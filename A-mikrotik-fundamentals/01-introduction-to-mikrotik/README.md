@@ -100,6 +100,15 @@ This topic  A.01 Introduction to MikroTik
 Leads to    A.02 Connecting to RouterOS Using WinBox
 ```
 
+## 🧪 Lab Environment
+
+| Physical environment | Virtual environment |
+| --- | --- |
+| MikroTik hAP lite (RB941-2nD) | GNS3 and MikroTik CHR |
+| Ethernet connection and WinBox | VirtualBox and virtual network interfaces |
+
+This lesson is theory only, so there is nothing to configure. The header of every lab lesson says whether the lab was run, and on which version.
+
 ## 📖 References
 
 1. [MikroTik — Company](https://mikrotik.com/aboutus/company)
