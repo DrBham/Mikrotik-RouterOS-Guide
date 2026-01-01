@@ -1,0 +1,121 @@
+<div align="center">
+
+# Introduction to MikroTik
+
+*Chapter A — MikroTik Fundamentals | Topic A.01*
+
+![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
+
+[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
+
+</div>
+
+## 📝 Overview
+
+Before learning how to configure a MikroTik router, it helps to understand what MikroTik is, what RouterOS does, and how we interact with it. These names often appear together, but they refer to different things.
+
+This lesson separates the names, so that the lessons with commands are easier to follow.
+
+| What you will learn | Why it matters |
+| --- | --- |
+| MikroTik, RouterOS, and RouterBOARD | Understand the difference between the company, software, and hardware. |
+| Cloud Hosted Router (CHR) | Understand how RouterOS can be used in a virtual lab. |
+| Management tools | Know how to access a router and why closing a management application does not stop the router. |
+
+## 🎯 Why This Matters
+
+Every later lesson uses the names MikroTik, RouterOS, RouterBOARD, CHR, and WinBox. Mixing them up leads to wrong assumptions, for example that closing WinBox stops the router, or that every feature works the same on a hAP lite and on a virtual CHR.
+
+## 📋 Prerequisites
+
+None. This is the first lesson of the guide.
+
+## 📚 Theory
+
+### 1. What is MikroTik?
+
+MikroTik is a company that develops networking hardware and the RouterOS software that runs on it. According to its company page, product development takes place in the EU. [1]
+
+MikroTik was founded in 1996. [8] The company, SIA Mikrotīkls, is based in Riga, Latvia. [9]
+
+The name MikroTik is often used to refer to a router, but the company also develops switches, wireless devices, and the operating system used to manage network functions.
+
+### 2. RouterOS and RouterBOARD
+
+RouterOS is MikroTik's stand-alone operating system, based on the Linux kernel, and it powers MikroTik hardware devices. Its features include routing, firewall, bandwidth management, wireless access point, hotspot gateway, and VPN server functions. [2]
+
+RouterBOARD is the name of MikroTik's hardware line; it is not another name for the operating system. The RouterOS manual describes RouterBOARD devices as hardware with their own firmware, RouterBOOT, read from the `/system/routerboard` menu. [10] MikroTik product codes use RB as the short version of RouterBOARD. [11]
+
+| Component | What it means |
+| --- | --- |
+| MikroTik | The company that develops networking products. |
+| RouterBOARD | MikroTik network hardware. |
+| RouterOS | The operating system that runs network services and processes traffic. |
+| WinBox | A graphical application used to manage RouterOS. |
+
+For comparison, a computer runs an operating system and applications allow us to interact with it. Similarly, a MikroTik router runs RouterOS, while WinBox provides a graphical way to configure it.
+
+### 3. What is Cloud Hosted Router (CHR)?
+
+Cloud Hosted Router (CHR) is a virtualized edition of RouterOS designed to run on x86_64 virtual environments. [3] It lets you practise RouterOS without a physical router.
+
+The labs of this guide use both, a physical hAP lite and virtual routers:
+
+| Physical lab | Virtual lab |
+| --- | --- |
+| MikroTik hAP lite (RB941-2nD) | MikroTik CHR |
+| Physical Ethernet ports and built-in Wi-Fi radio | Virtual network interfaces; no built-in physical Wi-Fi radio |
+| Resources limited by the device hardware | Resources depend on VM allocation and platform limits |
+| Useful for hands-on cabling and wireless exercises | Useful for multi-router topologies in GNS3 |
+
+Both environments support core routing and firewall concepts. However, not every hardware-dependent feature can be reproduced in CHR. RouterOS versions, installed packages, and device capabilities must be checked before following a configuration guide. [2][3][4]
+
+### 4. Management tools
+
+RouterOS can be managed in several ways. [5]
+
+| Tool | How it is used |
+| --- | --- |
+| WinBox | Graphical application for administering RouterOS. WinBox v4 runs natively on Windows, Linux, and macOS. [7] |
+| WebFig | Browser-based management interface. |
+| Console (CLI) | Text-based access over serial, Telnet, SSH, or the WinBox terminal. [5] |
+
+SSH and WebFig require the relevant service to be enabled and reachable, along with valid authentication. Management services should not be exposed directly to the public internet. [6]
+
+#### Does closing WinBox stop the router?
+
+No. WinBox is a management application that runs on your computer; RouterOS runs on the router itself.
+
+For example, if you configure a DHCP server on a hAP lite and then close WinBox, another laptop connected to the correct LAN can still receive an IP address, provided the DHCP service is working. Closing the management application does not stop that service.
+
+Receiving an IP address is not the same as having internet access. Internet connectivity also depends on the upstream connection, routing, firewall policy, and, where needed, NAT and DNS.
+
+### How it connects
+
+```text
+Builds on   nothing earlier
+This topic  A.01 Introduction to MikroTik
+Leads to    A.02 Connecting to RouterOS Using WinBox
+```
+
+## 📖 References
+
+1. [MikroTik — Company](https://mikrotik.com/aboutus/company)
+2. [MikroTik — RouterOS](https://mikrotik.com/software)
+3. [RouterOS Manual — CHR Installation](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/)
+4. [MikroTik — hAP lite](https://mikrotik.com/product/RB941-2nD)
+5. [RouterOS Manual — Management Tools](https://manual.mikrotik.com/docs/management-tools/)
+6. [RouterOS Manual — Securing Your Router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/)
+7. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/)
+8. [MikroTik — Company profile 2025/2026 (PDF), "History"](https://mt.lv/MT_profile)
+9. [MikroTik — About us, contact addresses](https://mikrotik.com/aboutus)
+10. [RouterOS Manual — RouterBOARD](https://manual.mikrotik.com/docs/hardware/routerboard/)
+11. [RouterOS Manual — Product Naming, "RouterBOARD (short version RB)"](https://manual.mikrotik.com/docs/hardware/product-naming/)
+
+---
+
+**Previous:** Start of the guide · **Next:** [A.02 — Connecting to RouterOS Using WinBox](../02-connecting-to-routeros-using-winbox/README.md)
+
+[Back to the RouterOS Field Manual index](../../README.md)
