@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -72,6 +72,101 @@ A.01 What RouterOS is ──► A.02 How to log in ──► A.03 Lab internet a
                                │
                                └── MAC access is the recovery path when IP settings break (used again in A.05 reset)
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Computer | Laptop, Windows 11 |
+| Connection | Laptop Ethernet ↔ hAP lite **ether2** |
+| Starting state | Factory default configuration (reset with the reset button) |
+
+![Lab topology](images/topology.svg)
+
+### Internet access during this topic
+
+This topic does not need the router to be online. If your laptop loses internet access when the cable is connected, open this guide on your phone for now. The next topic, [A.03 — Lab Internet Access](../03-lab-internet-access/README.md), gives the lab router an internet connection so that later topics can be followed on the laptop.
+
+### Starting state: reset to defaults
+
+If the router was configured before, return it to the factory default configuration with the reset button [7]:
+
+1. Disconnect power, then press and hold the reset button.
+2. Reconnect power while holding the button.
+3. Release the button when the **USR** LED starts flashing.
+4. The device reboots with the default configuration.
+
+The reset also removes the current password. [7] Holding the button longer after the LED flashes starts other modes (CAPsMAN, Netinstall), so release it as soon as the LED starts flashing. [7]
+
+## 💻 Method A — CLI
+
+In this method we reach the RouterOS command line directly over SSH, without WinBox. The console is available over serial, Telnet, SSH, or the WinBox terminal. [4]
+
+### Step 1 — Connect the cable
+
+Connect the laptop to **ether2** (any port except ether1) and power on the router. Wait about one minute. [1]
+
+With the default configuration, the LAN bridge has the address `192.168.88.1/24` and runs a DHCP server, so the laptop should receive an address in `192.168.88.0/24` automatically. [5]
+
+```powershell
+ipconfig
+```
+
+Use plain `ipconfig`, not `ipconfig /all`, so the laptop's MAC addresses are not shown.
+
+### Step 2 — Log in over SSH
+
+Open PowerShell on the laptop and run:
+
+```powershell
+ssh admin@192.168.88.1
+```
+
+Username `admin`; the password is empty, or the one printed on the device label. [1]
+
+The RouterOS SSH server is enabled by default and listens on TCP port 22. [6]
+
+### Step 3 — Read router information
+
+These commands only read information; they do not change the configuration.
+
+```routeros
+/system/resource/print
+/system/identity/print
+/ip/address/print
+```
+
+| Command | What it shows |
+| --- | --- |
+| `/system/resource/print` | RouterOS version, board name, uptime, CPU, and memory. |
+| `/system/identity/print` | The router's name, shown in the prompt. |
+| `/ip/address/print` | IP addresses configured on each interface. |
+
+### Step 4 — Practise CLI navigation
+
+```routeros
+/ip
+address
+print
+..
+/
+```
+
+Press **Tab** twice after `/ip/` to list the submenus, and **F1** for help. [4]
+
+### Step 5 — Log out
+
+Type `/quit`, or press Ctrl+D on an empty prompt. [4]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Laptop IP address | An address in `192.168.88.0/24` [5] |
+| SSH login | Prompt similar to `[admin@MikroTik] >` [4] |
+| `/system/resource/print` | `board-name: RB941-2nD` and the RouterOS version |
+| `/ip/address/print` | `192.168.88.1/24` on the LAN bridge [5] |
 
 ## 📖 References
 
