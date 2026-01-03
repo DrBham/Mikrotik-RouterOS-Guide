@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Quick Recap](#-quick-recap) · [Key Takeaways](#-key-takeaways) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -108,6 +108,24 @@ Leads to    A.02 Connecting to RouterOS Using WinBox
 | Ethernet connection and WinBox | VirtualBox and virtual network interfaces |
 
 This lesson is theory only, so there is nothing to configure. The header of every lab lesson says whether the lab was run, and on which version.
+
+## ⚡ Quick Recap
+
+| Term | Meaning |
+| --- | --- |
+| MikroTik | The company. |
+| RouterOS | The operating system on MikroTik devices. |
+| RouterBOARD | MikroTik hardware. |
+| CHR | RouterOS for virtual machines (x86_64). |
+| WinBox / WebFig / Console | Ways to manage RouterOS, not RouterOS itself. |
+
+## 💡 Key Takeaways
+
+- MikroTik is the company; RouterOS is the network operating system.
+- RouterBOARD is the hardware platform, while CHR is a virtual edition of RouterOS.
+- WinBox, WebFig, and SSH provide ways to manage RouterOS; they are not the operating system itself.
+- Closing a management application does not stop normal router operation.
+- Physical and virtual labs are both useful, but their capabilities are not always identical.
 
 ## 📖 References
 
