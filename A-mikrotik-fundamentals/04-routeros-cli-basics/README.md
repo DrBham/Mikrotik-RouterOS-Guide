@@ -261,6 +261,6 @@ Click **Safe Mode**, change the comment again, and then disconnect without leavi
 
 ---
 
-**Previous:** [A.03 — Lab Internet Access](../03-lab-internet-access/README.md) · **Next:** A.05 — Default Configuration and Reset
+**Previous:** [A.03 — Lab Internet Access](../03-lab-internet-access/README.md) · **Next:** [A.05 — Default Configuration and Reset](../05-default-configuration-and-reset/README.md)
 
 [Back to the main learning journal](../../README.md)
