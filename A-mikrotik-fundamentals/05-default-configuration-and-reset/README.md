@@ -243,6 +243,6 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 
 ---
 
-**Previous:** [A.04 — RouterOS CLI Basics](../04-routeros-cli-basics/README.md) · **Next:** A.06 — Users and Basic Router Security
+**Previous:** [A.04 — RouterOS CLI Basics](../04-routeros-cli-basics/README.md) · **Next:** [A.06 — Users and Basic Router Security](../06-users-and-basic-router-security/README.md)
 
 [Back to the main learning journal](../../README.md)
