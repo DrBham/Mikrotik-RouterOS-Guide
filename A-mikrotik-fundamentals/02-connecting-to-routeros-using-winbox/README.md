@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -208,6 +208,34 @@ Click **New Terminal**. This is the same RouterOS console used in Method A, reac
 | MAC login | WinBox main window opens |
 | IP login | WinBox main window opens |
 | System → Resources | Same board name and version as Method A |
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Router does not appear in Neighbors | Cable in ether1, or not on the same layer 2 segment | Move the cable to ether2–ether4. [1] |
+| IP shows `0.0.0.0` or IP login fails | No usable IP on the router, or laptop in a different subnet | Log in with the MAC address. [1] |
+| MAC login drops or is unstable | MAC sessions use broadcasts and are not fully reliable [2] | Use the MAC session only to set an IP address, then reconnect by IP. |
+| Login rejected with empty password | Device has a password on its label | Use the password printed on the label. [1] |
+
+## ⚡ Quick Recap
+
+| Item | Value |
+| --- | --- |
+| Laptop port | Any Ethernet port except ether1 [1] |
+| Default LAN address | `192.168.88.1/24` [5] |
+| Default user | `admin`, password empty or from the label [1] |
+| WinBox over IP | TCP 8291 [2] |
+| SSH | TCP 22, enabled by default [6] |
+| WinBox over MAC | Layer 2, UDP 20561 in Ethernet frames, for setup and recovery [3] |
+| CLI navigation | `/` top level, `..` up, Tab completes, F1 help [4] |
+| Safe mode | Ctrl+X or F4 [4] |
+
+## 💡 Key Takeaways
+
+- Connect the laptop to a LAN port, not ether1.
+- Prefer IP connections; keep MAC connections for first setup and recovery.
+- The CLI and WinBox manage the same router; they are two views of one configuration.
 
 ## 📖 References
 
