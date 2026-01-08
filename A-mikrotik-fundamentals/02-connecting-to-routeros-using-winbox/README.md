@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -167,6 +167,47 @@ Type `/quit`, or press Ctrl+D on an empty prompt. [4]
 | SSH login | Prompt similar to `[admin@MikroTik] >` [4] |
 | `/system/resource/print` | `board-name: RB941-2nD` and the RouterOS version |
 | `/ip/address/print` | `192.168.88.1/24` on the LAN bridge [5] |
+
+## 🔄 Reset Before Method B
+
+Method A only read information, so the router is still in its starting state. **No reset is needed for this topic.** Later topics that change the configuration will reset here before Method B.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Download WinBox
+
+Download WinBox from the official link `https://mt.lv/winbox`. On Windows it is a ZIP file containing `WinBox.exe`; no installation is needed. [1]
+
+### Step 2 — Find the router in Neighbors
+
+Keep the laptop connected to ether2. Open WinBox and select the **Neighbors** tab. The router should appear with its MAC address, IP address, identity, and RouterOS version. [2]
+
+### Step 3 — Log in by MAC address
+
+1. Click the router's **MAC address**. [1]
+2. Login: `admin`. Password: empty, or the password from the device label. [1]
+3. Click **Connect**.
+
+### Step 4 — Log out and log in by IP address
+
+Disconnect, then log in again using `192.168.88.1`. This is the connection type the WinBox manual recommends for daily use. [2]
+
+### Step 5 — Check router information
+
+Open **System → Resources** to see the RouterOS version and board name. This shows the same information as `/system/resource/print` in Method A.
+
+### Step 6 — Open the CLI from WinBox
+
+Click **New Terminal**. This is the same RouterOS console used in Method A, reached through WinBox. [4]
+
+### Verify (WinBox)
+
+| Check | Expected result |
+| --- | --- |
+| Router appears in Neighbors | MAC address and identity listed [2] |
+| MAC login | WinBox main window opens |
+| IP login | WinBox main window opens |
+| System → Resources | Same board name and version as Method A |
 
 ## 📖 References
 
