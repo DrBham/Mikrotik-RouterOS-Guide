@@ -249,6 +249,6 @@ Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Ser
 
 ---
 
-**Previous:** [A.05 — Default Configuration and Reset](../05-default-configuration-and-reset/README.md) · **Next:** A.07 — Backup, Export, and Restore
+**Previous:** [A.05 — Default Configuration and Reset](../05-default-configuration-and-reset/README.md) · **Next:** [A.07 — Backup, Export, and Restore](../07-backup-export-and-restore/README.md)
 
 [Back to the main learning journal](../../README.md)
