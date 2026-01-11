@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Option 1 — Wired](#-option-1--wired-uplink-on-ether1) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Option 1 — Wired](#-option-1--wired-uplink-on-ether1) · [Option 2 — Wireless](#-option-2--wireless-uplink-on-wlan1) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -21,7 +21,7 @@ There are two ways to do it, depending on what you have at home:
 | Option | Uplink | Configuration needed |
 | --- | --- | --- |
 | [Option 1 — Wired](#-option-1--wired-uplink-on-ether1) | Cable from the home router or ISP modem to **ether1** | None (default configuration) |
-| Option 2 — Wireless | MikroTik **wlan1** connects as a Wi-Fi client to home Wi-Fi or a phone hotspot | Yes |
+| [Option 2 — Wireless](#-option-2--wireless-uplink-on-wlan1) | MikroTik **wlan1** connects as a Wi-Fi client to home Wi-Fi or a phone hotspot | Yes |
 
 Most learners do not have a free cable from their ISP modem, so **Option 2 is the main lab method** in this guide.
 
@@ -125,6 +125,161 @@ ping 8.8.8.8
 ```
 
 No other configuration is needed because the default configuration already has a DHCP client, NAT, and firewall on ether1. [2]
+
+---
+
+## 📶 Option 2 — Wireless uplink on wlan1
+
+### Method A — CLI
+
+Log in over SSH or a WinBox terminal as in A.02.
+
+#### Step 1 — Look at the default configuration
+
+Before changing anything, see how the default configuration handles NAT and interface lists, so you know what to change.
+
+```routeros
+/interface/bridge/port/print
+/interface/list/member/print
+/ip/firewall/nat/print
+```
+
+Note which interface list the masquerade rule uses (for example `out-interface-list=WAN`) and which interfaces are members of that list.
+
+The hAP family uses the AP Router default configuration. [2] Its script creates the interface lists `WAN` and `LAN`, adds ether1 to `WAN` and the bridge to `LAN`, and adds a masquerade rule with `out-interface-list=WAN` and the comment `defconf: masquerade`. [12] `/system/default-configuration/print` shows the exact default script of your device. [2]
+
+#### Step 2 — Scan for the upstream Wi-Fi
+
+```routeros
+/interface/wireless/scan wlan1
+```
+
+Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** to stop. [10] Running a scan takes wlan1 off the air while it runs. [4]
+
+#### Step 3 — Create a security profile
+
+```routeros
+/interface/wireless/security-profiles/add name=uplink mode=dynamic-keys authentication-types=wpa2-psk wpa2-pre-shared-key="YOUR_WIFI_PASSWORD"
+```
+
+| Parameter | Meaning |
+| --- | --- |
+| `name=uplink` | Profile name, used in Step 5. |
+| `mode=dynamic-keys` | WPA/WPA2 mode. [4] |
+| `authentication-types=wpa2-psk` | WPA2 with a pre-shared key (password). [4] |
+| `wpa2-pre-shared-key` | The upstream Wi-Fi password. [4] |
+
+#### Step 4 — Remove wlan1 from the LAN bridge
+
+```routeros
+/interface/bridge/port/remove [find interface=wlan1]
+```
+
+The bridge port menu is `/interface/bridge/port`. [8] `find` selects the entry by its properties instead of by item number. [10] wlan1 is about to become the WAN side, so it must no longer be part of the LAN.
+
+#### Step 5 — Switch wlan1 to station mode
+
+```routeros
+/interface/wireless/set wlan1 mode=station ssid="YOUR_WIFI_NAME" security-profile=uplink disabled=no
+```
+
+This replaces the MikroTik's own Wi-Fi access point with a client connection. Then check that it has joined the access point:
+
+```routeros
+/interface/wireless/registration-table/print
+```
+
+#### Step 6 — Add a DHCP client on wlan1
+
+```routeros
+/ip/dhcp-client/add interface=wlan1
+/ip/dhcp-client/print
+```
+
+Wait until the wlan1 entry shows `bound`. [7] The router now has an address from the upstream network, a default route, and DNS servers. [7]
+
+#### Step 7 — Make wlan1 a WAN interface for NAT and the firewall
+
+If Step 1 showed that the masquerade rule uses the `WAN` interface list, add wlan1 to that list:
+
+```routeros
+/interface/list/member/add list=WAN interface=wlan1
+```
+
+If the masquerade rule uses `out-interface=ether1` instead, add a rule for wlan1, following the official guide's pattern [1][9]:
+
+```routeros
+/ip/firewall/nat/add chain=srcnat out-interface=wlan1 action=masquerade
+```
+
+#### Step 8 — Test from the router
+
+```routeros
+/ping 8.8.8.8 count=4
+/ping google.com count=4
+```
+
+The first test checks routing; the second also checks DNS. [1]
+
+#### Verify (CLI)
+
+From the laptop:
+
+```powershell
+ipconfig
+ping 8.8.8.8
+ping google.com
+```
+
+| Check | Expected result |
+| --- | --- |
+| Registration table | One entry for the upstream access point |
+| `/ip/dhcp-client/print` | wlan1 status `bound` |
+| Router ping 8.8.8.8 / google.com | Replies |
+| Laptop IP | `192.168.88.x`, gateway `192.168.88.1` [2] |
+| Laptop ping / browser | Replies; this guide opens |
+
+### Reset Before Method B
+
+Reset the router to the default configuration with the reset button, as in [A.02](../02-connecting-to-routeros-using-winbox/README.md#starting-state-reset-to-defaults). [11] Log in again; the configuration from Method A is gone.
+
+### Method B — WinBox (GUI)
+
+#### Step 1 — Look at the default configuration
+
+Open **Bridge → Ports**, **Interfaces → Interface List**, and **IP → Firewall → NAT**. Note the same things as CLI Step 1.
+
+#### Step 2 — Scan for the upstream Wi-Fi
+
+Open **Wireless**, double-click **wlan1**, and click **Scan**. Start the scan and find your SSID.
+
+#### Step 3 — Create a security profile
+
+**Wireless → Security Profiles → +**. Name `uplink`, Mode `dynamic keys`, tick `WPA2 PSK`, enter the WPA2 pre-shared key.
+
+#### Step 4 — Remove wlan1 from the LAN bridge
+
+**Bridge → Ports**, select the `wlan1` entry, click **−** (remove).
+
+#### Step 5 — Switch wlan1 to station mode
+
+**Wireless → wlan1 → Wireless** tab: Mode `station`, SSID your Wi-Fi name, Security Profile `uplink`. Click **OK** and enable the interface. Check **Wireless → Registration** for the upstream access point.
+
+#### Step 6 — Add a DHCP client on wlan1
+
+**IP → DHCP Client → +**, Interface `wlan1`, **OK**. Wait for status `bound`.
+
+#### Step 7 — Make wlan1 a WAN interface
+
+**Interfaces → Interface List → +**, List `WAN`, Interface `wlan1`. (Or add a NAT masquerade rule for wlan1 if the default rule uses ether1, as in CLI Step 7.)
+
+#### Step 8 — Test from the router
+
+**Tools → Ping**, address `8.8.8.8`, then `google.com`.
+
+#### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**, **IP → DHCP Client**, and the laptop.
 
 ---
 
