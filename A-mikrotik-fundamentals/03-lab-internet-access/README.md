@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Option 1 — Wired](#-option-1--wired-uplink-on-ether1) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -20,7 +20,7 @@ There are two ways to do it, depending on what you have at home:
 
 | Option | Uplink | Configuration needed |
 | --- | --- | --- |
-| Option 1 — Wired | Cable from the home router or ISP modem to **ether1** | None (default configuration) |
+| [Option 1 — Wired](#-option-1--wired-uplink-on-ether1) | Cable from the home router or ISP modem to **ether1** | None (default configuration) |
 | Option 2 — Wireless | MikroTik **wlan1** connects as a Wi-Fi client to home Wi-Fi or a phone hotspot | Yes |
 
 Most learners do not have a free cable from their ISP modem, so **Option 2 is the main lab method** in this guide.
@@ -79,6 +79,54 @@ Laptop ── ether2 ─[ LAN bridge 192.168.88.1 ]─ hAP lite ─[ wlan1: DHCP
 ```
 
 Chapter B explains the theory (IP addressing, gateway, DHCP, NAT), and Chapter C builds the same gateway from an empty configuration.
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Uplink (Option 2) | Home Wi-Fi or phone hotspot, 2.4 GHz |
+| Laptop | Connected to **ether2** |
+| Starting state | Factory default configuration ([reset steps](../02-connecting-to-routeros-using-winbox/README.md#starting-state-reset-to-defaults)) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"Option 1: ether1 cable<br/>Option 2: wlan1 station, 2.4 GHz"| R["hAP lite<br/>default configuration"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+```
+
+> [!IMPORTANT]
+> The upstream network must **not** use `192.168.88.0/24`, the same subnet as the MikroTik LAN. Check the address your phone or laptop gets from it before you start. Chapter B explains why two networks on a router cannot share a subnet.
+
+> [!IMPORTANT]
+> The hAP lite radio is 2.4 GHz only. [5] A phone hotspot set to 5 GHz will not appear in the scan.
+
+---
+
+## 🔌 Option 1 — Wired uplink on ether1
+
+Use this if you can run a cable from your home router or ISP modem.
+
+1. Reset the router to the default configuration.
+2. Connect the home router's LAN port to **ether1**, and the laptop to **ether2**. The official guide uses ether1 for the ISP connection. [1]
+3. Wait for the DHCP client on ether1 to reach `bound`:
+
+```routeros
+/ip/dhcp-client/print
+```
+
+4. Test from the laptop:
+
+```powershell
+ping 8.8.8.8
+```
+
+No other configuration is needed because the default configuration already has a DHCP client, NAT, and firewall on ether1. [2]
+
+---
 
 ## 📖 References
 
