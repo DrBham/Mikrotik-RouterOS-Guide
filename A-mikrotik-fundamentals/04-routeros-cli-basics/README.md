@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -85,6 +85,90 @@ Ctrl+X (or F4) turns on safe mode, and the prompt shows `<SAFE>`. If the session
 ```text
 A.02 Log in ──► A.04 Move around and change things safely ──► A.05 Reset ──► A.06 Users and security ──► every later topic
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | Default configuration, internet access from [A.03](../03-lab-internet-access/README.md) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Explore the menu tree
+
+```routeros
+/ip
+address
+print
+..
+/
+```
+
+Then type `/ip/` and press Tab twice to list the submenus, and press F1 inside `/ip/address`. [1]
+
+### Step 2 — Read the interface list
+
+```routeros
+/interface/print
+```
+
+Read the flag legend at the top of the output and find `R` (running) on ether2, the port your laptop uses. [1]
+
+### Step 3 — Add a comment by name
+
+```routeros
+/interface/set ether3 comment="spare LAN port"
+/interface/print
+```
+
+The comment appears above the item. We used the name `ether3`, not a number. [1]
+
+### Step 4 — Select an item with `find`
+
+```routeros
+/interface/print where comment="spare LAN port"
+/interface/disable [find comment="spare LAN port"]
+/interface/print
+/interface/enable [find comment="spare LAN port"]
+```
+
+`find` picks the item by a property, so this works even if the item numbers change. [1] After `disable`, the interface shows the `X` flag. [1]
+
+### Step 5 — Undo a change
+
+```routeros
+/system/history/print
+/undo
+/interface/print
+```
+
+`/undo` reverts the most recent change. [2] Run it until the comment from Step 3 is gone.
+
+### Step 6 — Practise safe mode
+
+1. Press Ctrl+X. The prompt shows `<SAFE>`. [1]
+2. Run `/interface/set ether3 comment="safe mode test"`.
+3. Press Ctrl+D to leave and undo, then log in again. [1]
+4. Run `/interface/print`: the comment is gone.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Tab twice after `/ip/` | List of `/ip` submenus [1] |
+| ether3 after `disable` | `X` flag [1] |
+| After `/undo` | Comment removed [2] |
+| After Ctrl+D in safe mode | Change undone [1] |
 
 ## 📖 References
 
