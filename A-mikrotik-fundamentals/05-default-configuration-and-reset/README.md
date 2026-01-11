@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -81,6 +81,79 @@ With `no-defaults=yes` the router has no IP address on any port. You reach it ag
 A.05 Reset to defaults ──► A.03 internet lab works again
 A.05 Reset to empty    ──► Chapter C builds the gateway by hand
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Laptop | On ether2 |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+```
+
+> [!WARNING]
+> Both resets erase the A.03 internet setup. Save this page on your phone first. After the topic, reset to defaults and repeat A.03.
+
+## 💻 Method A — CLI
+
+### Step 1 — Read the default configuration script
+
+```routeros
+/system/default-configuration/print
+```
+
+Look for the parts described in the theory: the bridge, the address `192.168.88.1/24`, the DHCP server, the DHCP client on ether1, and the NAT rule. [1]
+
+### Step 2 — Reset to the default configuration
+
+```routeros
+/system/reset-configuration
+```
+
+Answer `y`. [3] The router reboots. Log in again by SSH at `192.168.88.1` after about a minute.
+
+### Step 3 — Find the automatic backup
+
+```routeros
+/file/print
+```
+
+The reset saved `auto-before-reset.backup`. [3]
+
+### Step 4 — Reset to an empty configuration
+
+```routeros
+/system/reset-configuration no-defaults=yes skip-backup=yes
+```
+
+Source: [3]
+
+After the reboot, SSH to `192.168.88.1` no longer works because the router has no IP address.
+
+### Step 5 — Reconnect by MAC and check
+
+Open WinBox, connect to the router's MAC address from **Neighbors**, and open **New Terminal**. [5]
+
+```routeros
+/ip/address/print
+/interface/bridge/print
+```
+
+Both lists are empty.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| After default reset | `192.168.88.1/24` on the bridge [1] |
+| `/file/print` | `auto-before-reset.backup` [3] |
+| After empty reset | No addresses, no bridge |
 
 ## 📖 References
 
