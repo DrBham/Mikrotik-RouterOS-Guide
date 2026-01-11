@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Option 1 — Wired](#-option-1--wired-uplink-on-ether1) · [Option 2 — Wireless](#-option-2--wireless-uplink-on-wlan1) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Option 1 — Wired](#-option-1--wired-uplink-on-ether1) · [Option 2 — Wireless](#-option-2--wireless-uplink-on-wlan1) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -282,6 +282,43 @@ Open **Wireless**, double-click **wlan1**, and click **Scan**. Start the scan an
 Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**, **IP → DHCP Client**, and the laptop.
 
 ---
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| SSID not in scan | Hotspot set to 5 GHz; hAP lite is 2.4 GHz only [5] | Set the hotspot to 2.4 GHz. |
+| Registration table empty | Wrong SSID or password | Check `ssid` and the security profile. |
+| DHCP client stays `searching...` | Not associated with the access point [7] | Fix the wireless connection first. |
+| Router can ping, laptop cannot | wlan1 not covered by NAT | Redo Step 7. |
+| `ping 8.8.8.8` works, `ping google.com` fails | No DNS | Check `use-peer-dns` on the DHCP client. [7] |
+| Upstream gives `192.168.88.x` | Same subnet as the MikroTik LAN | Use another upstream or change the hotspot subnet. Chapter C covers changing the LAN subnet. |
+| Lost access after Step 4/5 | Changed the interface you were connected through | Connect by cable on ether2 and log in again. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The radio is 2.4 GHz only, so a 5 GHz hotspot cannot be used as the uplink.
+- While wlan1 is a station for the uplink, it cannot also be the access point for your devices.
+
+## ⚡ Quick Recap
+
+| Item | Value |
+| --- | --- |
+| Wired uplink | Cable to ether1, default configuration, nothing to set [2] |
+| Wireless driver on hAP lite | Legacy `wireless`, `/interface/wireless` [3][5] |
+| Station mode | `mode=station` joins an access point as a client [4] |
+| Password | Security profile, `dynamic-keys` + `wpa2-psk` [4] |
+| WAN address | `/ip/dhcp-client/add interface=wlan1` [6] |
+| NAT | wlan1 in the `WAN` list, or a masquerade rule on wlan1 [1] |
+| Checks | Registration table, DHCP `bound`, ping 8.8.8.8 and google.com |
+
+## 💡 Key Takeaways
+
+- The default configuration is already an internet gateway when the internet arrives on ether1.
+- Moving the WAN to wireless means: take wlan1 out of the LAN, make it a station, give it a DHCP client, and cover it with NAT.
+- An export of this lab contains your Wi-Fi name. Remove it, the password, and every MAC address before you share the file.
 
 ## 📖 References
 
