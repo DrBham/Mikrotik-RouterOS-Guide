@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -169,6 +169,41 @@ The comment appears above the item. We used the name `ether3`, not a number. [1]
 | ether3 after `disable` | `X` flag [1] |
 | After `/undo` | Comment removed [2] |
 | After Ctrl+D in safe mode | Change undone [1] |
+
+## 🔄 Reset Before Method B
+
+Method A undid its own changes, so the router is back where it started. Check with `/interface/print` that ether3 has no comment and is enabled. No reset is needed.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Find the same menus
+
+Open **Interfaces** and **IP → Addresses**. These windows show the same lists as `/interface/print` and `/ip/address/print`.
+
+### Step 2 — Add a comment
+
+Select **ether3** and use the comment button (or open the item and fill in **Comment**). Enter `spare LAN port`.
+
+### Step 3 — Disable and enable
+
+Select ether3 and use the disable and enable buttons. Watch the item change state in the list.
+
+### Step 4 — Undo
+
+Use WinBox's undo button, then check that the comment is gone. The change history is the same one `/system/history/print` shows. [2]
+
+### Step 5 — Safe mode
+
+Click **Safe Mode**, change the comment again, and then disconnect without leaving safe mode. Log in again and check that the change was undone.
+
+### Verify (WinBox)
+
+| Check | Expected result |
+| --- | --- |
+| Comment shown in Interfaces | `spare LAN port` above ether3 |
+| Disabled interface | Shown as disabled |
+| Undo | Comment removed |
+| Safe mode disconnect | Change undone |
 
 ## 📖 References
 
