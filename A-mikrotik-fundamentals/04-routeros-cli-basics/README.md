@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -204,6 +204,39 @@ Click **Safe Mode**, change the comment again, and then disconnect without leavi
 | Disabled interface | Shown as disabled |
 | Undo | Comment removed |
 | Safe mode disconnect | Change undone |
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| `bad command name` | Wrong menu level or typo | Press Tab to complete, or `/` to return to the top level. [1] |
+| A command changed the wrong item | Item numbers changed since the last `print` | Use names or `find` instead of numbers. [1] |
+| `/undo` does nothing after a reboot | History is cleared on reboot [2] | Use a backup or export (A.07). |
+| Safe mode did not undo a reset | Safe mode ignores commands that need a reboot [1] | Use the reset button procedure (A.05). |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Safe mode keeps at most 100 changes and does not cover commands that need a reboot, such as a reset or a backup restore.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/`, `..`, `/ip/route` | Top level, up one level, enter a menu [1] |
+| Tab, Tab Tab, F1 | Complete, list completions, help [1] |
+| `print`, `set`, `add`, `remove`, `enable`, `disable`, `comment` | General commands in every menu [1] |
+| `[find comment="x"]` | Select items by property; safer than numbers [1] |
+| Flags `X`, `R`, `I` | Disabled, running, invalid [1] |
+| Ctrl+X / F4 | Safe mode [1] |
+| `/undo`, `/redo`, `/system/history/print` | Last 100 changes until reboot [2] |
+
+## 💡 Key Takeaways
+
+- The same general commands work in every menu, and both space and `/` separate menu levels.
+- Item numbers belong to one `print` output; use names or `find` for anything that matters.
+- Turn on safe mode before a change that could cut your connection.
 
 ## 📖 References
 
