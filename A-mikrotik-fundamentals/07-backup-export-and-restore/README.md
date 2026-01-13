@@ -237,6 +237,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [A.06 — Users and Basic Router Security](../06-users-and-basic-router-security/README.md) · **Next:** A.08 — Upgrading RouterOS and Packages
+**Previous:** [A.06 — Users and Basic Router Security](../06-users-and-basic-router-security/README.md) · **Next:** [A.08 — Upgrading RouterOS and Packages](../08-upgrading-routeros-and-packages/README.md)
 
 [Back to the main learning journal](../../README.md)
