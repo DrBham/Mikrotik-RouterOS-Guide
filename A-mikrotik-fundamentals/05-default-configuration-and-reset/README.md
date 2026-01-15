@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -188,6 +188,38 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 | After default reset | Address `192.168.88.1/24` in IP → Addresses [1] |
 | After empty reset | IP → Addresses is empty |
 | After Step 5 | Default configuration back |
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Router not found after empty reset | Looking for an IP that no longer exists | Use the MAC address in Neighbors. [5] |
+| Neighbors list empty | Cable on ether1, or MAC session unreliable [5] | Use ether2; retry the MAC connection. |
+| Router came up in CAPs or Netinstall mode | Reset button held too long [2] | Repeat, releasing as soon as the USR LED flashes. |
+| Internet stopped working | The reset removed the A.03 setup | Repeat A.03. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- A reset cannot be undone with Ctrl+X or `/undo`; take a backup (A.07) first.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/system/default-configuration/print` | Show the default script [1] |
+| `/system/reset-configuration` | Reset to defaults, after a backup [2][3] |
+| `no-defaults=yes` | Empty configuration [3] |
+| `skip-backup=yes` | No `auto-before-reset.backup` [3] |
+| Reset button | Hold, power on, release when USR flashes [2] |
+| After empty reset | Log in by MAC [5] |
+
+## 💡 Key Takeaways
+
+- The default configuration already makes a SOHO router a working gateway with ether1 as WAN.
+- A reset cannot be undone with safe mode or `/undo`.
+- After an empty reset, the MAC connection is the way back in.
 
 ## 📖 References
 
