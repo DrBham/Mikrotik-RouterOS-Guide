@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -78,6 +78,90 @@ The default firewall already blocks management access from the WAN side, and Mik
 ```text
 A.06 own user + fewer services ──► Chapter H firewall builds the next layer of protection
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | Default configuration with A.03 internet access |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+```
+
+> [!WARNING]
+> Do the steps in order. Never disable `admin` before you have logged in successfully with the new account. If you lock yourself out, use the reset button (A.05).
+
+## 💻 Method A — CLI
+
+### Step 1 — Look at users, groups, and services
+
+```routeros
+/user/print
+/user/group/print
+/ip/service/print
+```
+
+### Step 2 — Create your own administrator
+
+```routeros
+/user/add name=netadmin group=full password="YOUR_STRONG_PASSWORD"
+```
+
+The password is mandatory. [1] Use your own name instead of `netadmin` and a password that follows the rules above. [2]
+
+### Step 3 — Log in as the new user
+
+Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the first session open until this works.
+
+### Step 4 — Disable `admin` and restrict your user
+
+```routeros
+/user/disable admin
+/user/set netadmin address=192.168.88.0/24
+/user/print
+```
+
+[2][1] `admin` now shows the `X` flag.
+
+### Step 5 — Turn off unused services
+
+```routeros
+/ip/service/disable telnet,ftp,www,api
+/ip/service/set winbox,ssh available-from=192.168.88.0/24
+/ip/ssh/set strong-crypto=yes
+/ip/service/print
+```
+
+[2][4]
+
+### Step 6 — Disable other unused features
+
+```routeros
+/tool/bandwidth-server/set enabled=no
+/ip/proxy/set enabled=no
+/ip/socks/set enabled=no
+/ip/upnp/set enabled=no
+```
+
+Source: [2]
+
+MAC access stays allowed on `LAN` so the recovery path from A.02 keeps working. [3]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| `ssh admin@192.168.88.1` | Login refused |
+| `ssh netadmin@192.168.88.1` | Login works |
+| `/ip/service/print` | telnet, ftp, www, api disabled |
+| Internet from laptop | Still works |
 
 ## 📖 References
 
