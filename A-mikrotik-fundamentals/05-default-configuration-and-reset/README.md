@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -154,6 +154,40 @@ Both lists are empty.
 | After default reset | `192.168.88.1/24` on the bridge [1] |
 | `/file/print` | `auto-before-reset.backup` [3] |
 | After empty reset | No addresses, no bridge |
+
+## 🔄 Reset Before Method B
+
+Use the reset button to return to the default configuration [2], then log in again by IP.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Open Reset Configuration
+
+Open **System → Reset Configuration**. [2]
+
+### Step 2 — Reset to the defaults
+
+Leave every option unticked and click **Reset Configuration**. Confirm. The router reboots with the default configuration. [2]
+
+### Step 3 — Reset to an empty configuration
+
+Open the window again, tick **No Default Configuration** and **Do Not Backup**, and reset. [2][3]
+
+### Step 4 — Reconnect by MAC
+
+Connect from **Neighbors** using the MAC address, then check **IP → Addresses** is empty. [5]
+
+### Step 5 — Return to the defaults
+
+Reset again with every option unticked, or use the reset button, so the lab is ready for A.06. Then repeat A.03 for internet access.
+
+### Verify (WinBox)
+
+| Check | Expected result |
+| --- | --- |
+| After default reset | Address `192.168.88.1/24` in IP → Addresses [1] |
+| After empty reset | IP → Addresses is empty |
+| After Step 5 | Default configuration back |
 
 ## 📖 References
 
