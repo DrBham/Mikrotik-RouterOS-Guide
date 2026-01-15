@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -162,6 +162,36 @@ MAC access stays allowed on `LAN` so the recovery path from A.02 keeps working. 
 | `ssh netadmin@192.168.88.1` | Login works |
 | `/ip/service/print` | telnet, ftp, www, api disabled |
 | Internet from laptop | Still works |
+
+## 🔄 Reset Before Method B
+
+Reset to the default configuration with the reset button (A.05), log in as `admin`, and repeat A.03 if you need internet access while following Method B.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Create your own administrator
+
+**System → Users → +**: Name `netadmin`, Group `full`, password twice. [1]
+
+### Step 2 — Log in as the new user
+
+Open a second WinBox window and log in as `netadmin`.
+
+### Step 3 — Disable `admin` and restrict your user
+
+In **System → Users**, disable `admin`. Open `netadmin` and set **Allowed Address** to `192.168.88.0/24`. [1]
+
+### Step 4 — Turn off unused services
+
+**IP → Services**: disable telnet, ftp, www, and api. Open winbox and ssh and set **Available From** to `192.168.88.0/24`. [4][2]
+
+### Step 5 — Disable other unused features
+
+**Tools → BTest Server**: disable. **IP → Proxy**, **IP → SOCKS**, **IP → UPnP**: make sure each is disabled. [2]
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Services**.
 
 ## 📖 References
 
