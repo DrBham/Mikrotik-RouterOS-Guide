@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -65,6 +65,92 @@ A backup without a password is stored unencrypted. [1] A backup should be restor
 ```text
 A.07 backup ──► taken before A.08 upgrade and before any risky lab
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | A.06 configuration (own user, services limited) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox, backup copies"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Print an export
+
+```routeros
+/export
+/ip/address/export
+```
+
+The first command prints the whole non-default configuration; the second only one menu. [2]
+
+### Step 2 — Save an export to a file
+
+```routeros
+/export file=lab-a07
+/file/print
+```
+
+`lab-a07.rsc` appears in the file list. [2]
+
+### Step 3 — Save an encrypted backup
+
+```routeros
+/system/backup/save name=lab-a07 password="YOUR_BACKUP_PASSWORD"
+/file/print
+```
+
+Source: [1]
+
+### Step 4 — Copy the files to the laptop
+
+From PowerShell on the laptop:
+
+```powershell
+scp netadmin@192.168.88.1:lab-a07.rsc .
+scp netadmin@192.168.88.1:lab-a07.backup .
+```
+
+The RouterOS manual documents file transfer over SFTP, which uses the router's SSH service. [3][4] Since OpenSSH 9.0, the `scp` client uses the SFTP protocol by default. [5]
+
+> [!NOTE]
+> The RouterOS manual does not mention the legacy SCP protocol (`scp -O`), and the OpenSSH version on your laptop may be older than 9.0. If `scp` fails, use Method B Step 3 to download the files.
+
+### Step 5 — Change something, then restore the backup
+
+```routeros
+/interface/set ether3 comment="before restore"
+/system/backup/load name=lab-a07 password="YOUR_BACKUP_PASSWORD"
+```
+
+Answer `y` to reboot. [1] After the reboot, `/interface/print` no longer shows the comment.
+
+### Step 6 — Test an import without applying it
+
+```routeros
+/import lab-a07.rsc dry-run
+```
+
+Source: [2]
+
+On a router that already has this configuration, expect errors for entries that exist. That is the behaviour described above.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| `/file/print` | `lab-a07.rsc` and `lab-a07.backup` |
+| After backup load | Comment from Step 5 gone |
+| Export file opened on laptop | Readable commands, no user passwords [2] |
 
 ## 📖 References
 
