@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -68,6 +68,88 @@ RouterOS version numbers are not decimals: the manual notes that the dot does no
 ```text
 A.07 backup ──► A.08 upgrade ──► every later topic runs on a current RouterOS
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | A.06/A.07 configuration with internet access |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+    UP --- NET(("MikroTik<br/>update server"))
+```
+
+> [!WARNING]
+> Do not power off the router during an upgrade. Make a backup (A.07) first.
+
+## 💻 Method A — CLI
+
+### Step 1 — Record the current state
+
+```routeros
+/system/resource/print
+/system/package/print
+/system/routerboard/print
+```
+
+Note `version`, `architecture-name`, and the free storage, the installed packages, and the current and upgrade firmware versions.
+
+### Step 2 — Back up
+
+```routeros
+/system/backup/save name=before-upgrade password="YOUR_BACKUP_PASSWORD"
+```
+
+Source: [4]
+
+### Step 3 — Check for updates
+
+```routeros
+/system/package/update/set channel=stable
+/system/package/update/check-for-updates
+```
+
+The status says either that a new version is available or that the system is up to date. [1]
+
+### Step 4 — Install
+
+```routeros
+/system/package/update/install
+```
+
+The router downloads the packages and reboots. [1] Log in again after a few minutes.
+
+### Step 5 — Upgrade RouterBOOT
+
+```routeros
+/system/routerboard/upgrade
+/system/reboot
+```
+
+Source: [1]
+
+### Step 6 — Confirm
+
+```routeros
+/system/resource/print
+/system/routerboard/print
+/log/print where message~"install"
+```
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| `version` | Newer than before (or "already up to date") [1] |
+| RouterBOOT | current-firmware equals upgrade-firmware |
+| Configuration | Users, services, A.03 internet unchanged |
 
 ## 📖 References
 
