@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -151,6 +151,36 @@ On a router that already has this configuration, expect errors for entries that 
 | `/file/print` | `lab-a07.rsc` and `lab-a07.backup` |
 | After backup load | Comment from Step 5 gone |
 | Export file opened on laptop | Readable commands, no user passwords [2] |
+
+## 🔄 Reset Before Method B
+
+Delete the two files so Method B starts clean:
+
+```routeros
+/file/remove [find name~"lab-a07"]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Make a backup
+
+Open **Files** and click **Backup**. Enter the name `lab-a07` and a password. [1]
+
+### Step 2 — Make an export
+
+Open **New Terminal** and run `/export file=lab-a07`. [2]
+
+### Step 3 — Download both files
+
+In **Files**, drag `lab-a07.backup` and `lab-a07.rsc` to a folder on the laptop.
+
+### Step 4 — Restore the backup
+
+Change the ether3 comment, then in **Files** select `lab-a07.backup`, click **Restore**, enter the password, and confirm the reboot. [1]
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
