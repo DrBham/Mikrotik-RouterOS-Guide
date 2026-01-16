@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -181,6 +181,37 @@ Change the ether3 comment, then in **Files** select `lab-a07.backup`, click **Re
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Backup will not load on another router | Backups are meant for the same device [1] | Use an export instead. |
+| Import stops with an error | An entry already exists; import only adds [2] | Run on a clean router, or edit the `.rsc`. |
+| Exported Wi-Fi password missing | Sensitive values are hidden by default [2] | Expected. Use `show-sensitive` only for private files. |
+| Users missing after import | Exports do not contain user accounts [2] | Recreate users, or restore a backup. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- A binary backup is meant for the same device; use an export to move a configuration to another model.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/export`, `/export file=x` | Text configuration, non-default only [2] |
+| `show-sensitive` | Include secrets; never publish [2] |
+| `/system/backup/save name=x password=…` | Encrypted binary backup [1] |
+| `/system/backup/load name=x` | Restore and reboot [1] |
+| `/import x.rsc dry-run` | Check a script without applying it [2] |
+
+## 💡 Key Takeaways
+
+- Backups restore the same router; exports move configuration between routers.
+- Export without `show-sensitive` before you share or publish a configuration.
+- Take a backup before an upgrade, a reset, or a lab that could lock you out.
 
 ## 📖 References
 
