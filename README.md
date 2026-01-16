@@ -8,7 +8,7 @@
 ![Lessons](https://img.shields.io/badge/Lessons-8-2563EB?style=flat-square)
 ![License](https://img.shields.io/badge/License-CC%20BY%204.0-64748B?style=flat-square)
 
-[Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md)
+[Start here](#-start-here) · [Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md)
 
 </div>
 
@@ -19,6 +19,35 @@ A router decides where the traffic of a network goes. MikroTik routers do this w
 This guide teaches RouterOS one topic at a time. Each lesson explains the idea first, with a link to the official manual or the internet standard (RFC) that it comes from. Then you build it twice, first with commands and then with the mouse, and check the result against a table.
 
 It is written for networking students, candidates for the MTCNA certificate, IT support staff, and junior network engineers. If you already know the topic, go straight to the **Quick Recap** table near the end of a lesson.
+
+## 🚀 Start here
+
+**What you need**
+
+| Item | What it is for |
+| --- | --- |
+| A MikroTik router with RouterOS v7, **or** a virtual one | Every lab. See [Lab environment](#-lab-environment). |
+| A computer with [WinBox](https://mikrotik.com/download/winbox) | Management. The commands for the computer are written for PowerShell on Windows. |
+
+**First steps**
+
+1. Read [A.01 Introduction to MikroTik](A-mikrotik-fundamentals/01-introduction-to-mikrotik/README.md).
+2. Get a router: take a real one, or build a virtual one.
+3. Log in with [A.02 Connecting to RouterOS Using WinBox](A-mikrotik-fundamentals/02-connecting-to-routeros-using-winbox/README.md). You are done when you see a prompt such as `[admin@MikroTik] >` and the router appears in the Neighbors list of WinBox.
+4. Give the router internet access with [A.03 Lab Internet Access](A-mikrotik-fundamentals/03-lab-internet-access/README.md). You are done when `ping google.com` on your computer gets replies through the router.
+
+After that, finish chapters A, B, and C in order. From chapter D on, choose what you need: every lesson lists its prerequisites.
+
+**How to follow a lesson**
+
+1. Read **Theory** and **Why This Matters**.
+2. Do **Method A — CLI** and compare with the **Verify (CLI)** table.
+3. Reset the router as described in **Reset Before Method B**. If you skip this, the second method creates every entry twice.
+4. Do **Method B — WinBox** and compare with **Verify (WinBox)**.
+5. If a check fails, look at **Troubleshooting**.
+
+> [!WARNING]
+> Several lessons reset the router or change its firewall. Use a lab router, not the one that your home or office depends on, and make a backup first ([A.07](A-mikrotik-fundamentals/07-backup-export-and-restore/README.md)).
 
 ## 🧪 Lab Environment
 
