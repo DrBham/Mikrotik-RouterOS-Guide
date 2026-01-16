@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -192,6 +192,38 @@ In **System → Users**, disable `admin`. Open `netadmin` and set **Allowed Addr
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Services**.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Locked out after disabling `admin` | New user's password or address wrong | Reset button (A.05). |
+| Login refused from the laptop | Laptop not in the user's `address` network [1] | Check the laptop IP with `ipconfig`. |
+| WinBox cannot connect by IP | `available-from` excludes the laptop [2] | Use MAC WinBox from the LAN [3] and fix the setting. |
+| Password with `$` rejected or changed | Special characters not escaped [2] | Escape `"`, `\`, `$` with `\`. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- This is a starting point, not a complete hardening: the firewall comes in Chapter H.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/user/add name=… group=full password=…` | New administrator [1] |
+| `/user/disable admin` | Retire the default name [2] |
+| `/user/set … address=192.168.88.0/24` | Log in only from the LAN [1] |
+| `/ip/service/disable telnet,ftp,www,api` | Fewer open services [2] |
+| `available-from=` | Limit a service to a network [2] |
+| MAC-WinBox on `LAN` only | Default; keeps recovery possible [3] |
+
+## 💡 Key Takeaways
+
+- Log in with the new account before disabling `admin`.
+- Disable what you do not use and limit the rest to the LAN.
+- Management from the internet belongs behind a VPN, not on an open port.
 
 ## 📖 References
 
