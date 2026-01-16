@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -150,6 +150,32 @@ Source: [1]
 | `version` | Newer than before (or "already up to date") [1] |
 | RouterBOOT | current-firmware equals upgrade-firmware |
 | Configuration | Users, services, A.03 internet unchanged |
+
+## 🔄 Reset Before Method B
+
+An upgrade cannot be repeated on the same version. For Method B, either wait for the next release or downgrade first by switching the channel to `long-term` and installing, which the manual describes as the way to move to an older version. [1] Otherwise follow Method B as a check-only walkthrough.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Check the current version
+
+Open **System → Resources** and **System → Packages**.
+
+### Step 2 — Check for updates
+
+In **System → Packages**, click **Check For Updates**, choose the **stable** channel, and check. The manual describes this button as the way to upgrade from WinBox. [5]
+
+### Step 3 — Download and install
+
+Click **Download & Install**. The router reboots.
+
+### Step 4 — Upgrade RouterBOOT
+
+Open **System → RouterBOARD**, click **Upgrade**, then **System → Reboot**. [1]
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and **System → RouterBOARD**.
 
 ## 📖 References
 
