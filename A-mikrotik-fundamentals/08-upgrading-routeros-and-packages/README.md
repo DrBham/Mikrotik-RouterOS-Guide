@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -176,6 +176,38 @@ Open **System → RouterBOARD**, click **Upgrade**, then **System → Reboot**. 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and **System → RouterBOARD**.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Check for updates fails | No DNS or no internet | `:put [:resolve upgrade.mikrotik.com]` and ping, as the manual suggests. [1] |
+| Not enough space | Too many packages on 16 MB flash [3] | Remove unused packages with `/system/package/uninstall`. [2] |
+| Package uploaded but nothing happened | Router not rebooted, or wrong architecture | Reboot; check `architecture-name`. [1][2] |
+| Wireless disappeared after upgrade | `wireless` package missing | Check `/system/package/print`; install `wireless`. [2][3] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- An upgrade needs internet access and a reboot, so plan a short outage.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/system/package/update/check-for-updates` | Look for a new version [1] |
+| `/system/package/update/install` | Download, install, reboot [1] |
+| `channel=stable` / `long-term` | Release channel [1] |
+| `/system/routerboard/upgrade` + reboot | Firmware after RouterOS [1] |
+| `/system/package/print` | Installed packages [2] |
+| `architecture-name` | Which `.npk` files fit [2] |
+
+## 💡 Key Takeaways
+
+- Back up, upgrade RouterOS, then upgrade RouterBOOT.
+- The hAP lite uses the `wireless` package and has little flash; keep extra packages to a minimum.
+- 7.10 is newer than 7.9: RouterOS versions are not decimals.
 
 ## 📖 References
 
