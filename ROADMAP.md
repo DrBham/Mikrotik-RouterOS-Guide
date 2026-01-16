@@ -1,6 +1,6 @@
 # Lesson Index
 
-The [main page](README.md) explains how to start.
+All 8 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -10,7 +10,16 @@ The [main page](README.md) explains how to start.
 
 Log in, use the command line, secure, back up, reset, and upgrade a router.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [Introduction to MikroTik](A-mikrotik-fundamentals/01-introduction-to-mikrotik/README.md) | Beginner | Theory |
+| 02 | [Connecting to RouterOS Using WinBox](A-mikrotik-fundamentals/02-connecting-to-routeros-using-winbox/README.md) | Beginner | Practice |
+| 03 | [Lab Internet Access](A-mikrotik-fundamentals/03-lab-internet-access/README.md) | Beginner | Theory + Practice |
+| 04 | [RouterOS CLI Basics](A-mikrotik-fundamentals/04-routeros-cli-basics/README.md) | Beginner | Practice |
+| 05 | [Default Configuration and Reset](A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md) | Beginner | Theory + Practice |
+| 06 | [Users and Basic Router Security](A-mikrotik-fundamentals/06-users-and-basic-router-security/README.md) | Beginner | Practice |
+| 07 | [Backup, Export, and Restore](A-mikrotik-fundamentals/07-backup-export-and-restore/README.md) | Beginner | Practice |
+| 08 | [Upgrading RouterOS and Packages](A-mikrotik-fundamentals/08-upgrading-routeros-and-packages/README.md) | Beginner | Practice |
 
 ## B — Network Fundamentals & IP Addressing
 

@@ -5,6 +5,7 @@
 **Step-by-step MikroTik RouterOS lessons, from the first login to VPN and dynamic routing. Every lab is shown twice: in the CLI and in WinBox.**
 
 ![RouterOS](https://img.shields.io/badge/MikroTik-RouterOS%20v7-293239?style=flat-square&logo=mikrotik&logoColor=white)
+![Lessons](https://img.shields.io/badge/Lessons-8-2563EB?style=flat-square)
 ![License](https://img.shields.io/badge/License-CC%20BY%204.0-64748B?style=flat-square)
 
 [Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md)
@@ -38,9 +39,11 @@ The labs use two kinds of routers:
 
 ## 🧭 Lessons
 
+8 lessons in 1 chapter. 1 explains theory only, 7 have a lab.
+
 | Chapter | Lessons | You learn to |
 | :--- | :---: | :--- |
-| A — MikroTik Fundamentals | planned | Log in, use the command line, secure, back up, reset, and upgrade a router |
+| [A — MikroTik Fundamentals](ROADMAP.md#a--mikrotik-fundamentals) | 8 | Log in, use the command line, secure, back up, reset, and upgrade a router |
 | B — Network Fundamentals & IP Addressing | planned | Understand addresses, subnets, gateways, ARP, DNS, DHCP, and NAT |
 | C — Basic Internet Connectivity | planned | Turn an empty router into an internet gateway, step by step |
 | D — Interface & Bridge | planned | Work with ports, MTU, bridges, spanning tree, port mirroring, and bonding |
@@ -78,6 +81,22 @@ Every lesson is one `README.md` with the same sections in the same order:
 | References | The sources |
 
 Theory lessons have a section **How It Appears in RouterOS** instead of a lab, with commands that only read.
+
+## 📁 Repository Structure
+
+```text
+Mikrotik-RouterOS-Guide/
+├── README.md               this page
+├── ROADMAP.md              index of all lessons
+├── LICENSE
+├── A-mikrotik-fundamentals/
+│   ├── 01-introduction-to-mikrotik/
+│   │   └── README.md       one lesson
+│   ├── 02-connecting-to-routeros-using-winbox/
+│   │   └── README.md
+│   └── ...
+└── ...
+```
 
 ## 🚧 Limitations
 
