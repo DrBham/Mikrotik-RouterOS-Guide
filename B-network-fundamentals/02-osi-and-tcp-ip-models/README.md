@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -82,6 +82,17 @@ Every topic in this chapter sits on one layer:
 | B.04–B.07 IPv4, subnets, private addresses, gateways | Internet |
 | B.08 DNS, B.09 DHCP | Application |
 | B.10 NAT | Internet and Transport (addresses and ports) |
+
+## 🔍 How It Appears in RouterOS
+
+RouterOS menus follow the same layers. These commands only read information:
+
+| Layer | Where in RouterOS | Command |
+| --- | --- | --- |
+| Link | Interfaces, Ethernet, bridge | `/interface/print` [5] |
+| Internet | IP addresses and routes | `/ip/address/print`, `/ip/route/print` [6][7] |
+| Transport | Firewall rules match `protocol` and ports | `/ip/firewall/nat/print` [8] |
+| Application | DNS resolver, management services | `/ip/dns/print`, `/ip/service/print` [9][10] |
 
 ## 📖 References
 
