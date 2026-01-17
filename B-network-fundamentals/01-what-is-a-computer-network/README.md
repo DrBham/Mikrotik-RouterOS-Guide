@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -77,6 +77,22 @@ RouterOS automatically creates a connected route for each IP network on an enabl
 Source: [4]
 
 Expect one connected route for the LAN bridge and one for wlan1.
+
+## ⚡ Quick Recap
+
+| Term | Meaning |
+| --- | --- |
+| Host | Runs applications; the end of communication [1] |
+| Router (gateway) | Connects networks and forwards packets between them [1][2] |
+| Network of networks | The internet: hosts attach to one network, routers join them [1] |
+| Datagram | Independent unit of data; IP does not guarantee delivery [3] |
+| Connected route | Created by RouterOS for each IP network on an interface [4] |
+
+## 💡 Key Takeaways
+
+- A router is what lets a host on one network reach hosts on another.
+- Routers forward each packet on its own; reliability is the hosts' job.
+- Every IP network a MikroTik is attached to appears as a connected route.
 
 ## 📖 References
 
