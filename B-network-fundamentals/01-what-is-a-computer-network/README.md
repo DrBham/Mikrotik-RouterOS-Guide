@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -56,6 +56,27 @@ B.01 hosts, routers, networks
        └─► B.03–B.07 how hosts on one network and across networks find each other
             └─► B.08–B.10 the services that make the internet usable (DNS, DHCP, NAT)
 ```
+
+## 🔍 How It Appears in RouterOS
+
+The A.03 lab is a small internet in itself:
+
+```text
+[ Laptop ] ──── ether2 ─[ hAP lite ]─ wlan1 )))) [ Home Wi-Fi ] ──── Internet
+   host                    router                    router
+ network 1: 192.168.88.0/24                 network 2: home Wi-Fi subnet
+```
+
+RouterOS automatically creates a connected route for each IP network on an enabled interface. [4] So the route table shows the networks the router joins:
+
+```routeros
+/interface/print
+/ip/route/print where connect
+```
+
+Source: [4]
+
+Expect one connected route for the LAN bridge and one for wlan1.
 
 ## 📖 References
 
