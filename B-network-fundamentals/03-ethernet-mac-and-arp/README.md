@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -87,6 +87,23 @@ From the laptop, the Windows ARP cache shows the router's entry:
 ```powershell
 arp -a
 ```
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| MAC / EUI-48 | 48-bit hardware address; first 3 octets are the OUI [1] |
+| Group bit | 0 unicast, 1 multicast/broadcast [1] |
+| Ethertype `0x0800` | IPv4 inside an Ethernet frame [2] |
+| 1500 | Maximum IP datagram on Ethernet [2] |
+| ARP request / reply | Broadcast "who has", unicast answer [3] |
+| Host table | Bridge's MAC-to-port memory, 5 min ageing [4] |
+
+## 💡 Key Takeaways
+
+- Inside a LAN, frames are delivered by MAC address; ARP turns an IP address into one.
+- An ARP entry that is `failed` or missing means the device did not answer at layer 2.
+- A bridge learns MAC addresses per port and is invisible to IP tools like traceroute.
 
 ## 📖 References
 
