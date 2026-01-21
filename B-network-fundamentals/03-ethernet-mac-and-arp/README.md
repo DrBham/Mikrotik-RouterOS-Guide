@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -64,6 +64,28 @@ A bridge joins several Ethernet segments so that hosts on them behave as one LAN
 B.03 MAC + ARP (deliver within one LAN)
   └─► B.04 IPv4 addresses (who is on which network)
        └─► B.07 gateways (deliver to another network: ARP for the gateway's MAC, not the destination's)
+```
+
+## 🔍 How It Appears in RouterOS
+
+```routeros
+/interface/ethernet/print
+/ip/arp/print
+/interface/bridge/host/print
+```
+
+| Command | What to look for |
+| --- | --- |
+| `/interface/ethernet/print` | MTU and MAC address of each port [5] |
+| `/ip/arp/print` | IP-to-MAC entries. Flags: `D` dynamic, `C` complete, `H` added by the DHCP server, `P` published. Status values such as `reachable`, `stale`, `failed`. [6] |
+| `/interface/bridge/host/print` | Which MAC address was learned on which bridge port [4] |
+
+Each interface also has an `arp` mode: `enabled`, `disabled`, `proxy-arp`, `reply-only`, or `local-proxy-arp`. [5][6] `enabled` is normal behaviour.
+
+From the laptop, the Windows ARP cache shows the router's entry:
+
+```powershell
+arp -a
 ```
 
 ## 📖 References
