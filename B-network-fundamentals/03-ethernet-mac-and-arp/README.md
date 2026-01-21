@@ -1,0 +1,82 @@
+<div align="center">
+
+# Ethernet, MAC Addresses, and ARP
+
+*Chapter B — Network Fundamentals & IP Addressing | Topic B.03*
+
+![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
+
+[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
+
+</div>
+
+## 📝 Overview
+
+Inside one local network, devices do not deliver frames by IP address. They use hardware (MAC) addresses. This topic explains MAC addresses, how IP travels inside Ethernet frames, how ARP connects an IP address to a MAC address, and how a bridge learns where each MAC address lives.
+
+## 🎯 Why This Matters
+
+A.02 logged in by MAC address, A.03 put a laptop and a bridge on the same LAN, and every ping on that LAN starts with ARP. When "the IP is right but nothing answers", the ARP table is one of the first places to look.
+
+## 📋 Prerequisites
+
+| Topic | Why it is needed |
+| --- | --- |
+| [B.02 — OSI and TCP/IP Models](../02-osi-and-tcp-ip-models/README.md) | The link layer and encapsulation. |
+
+## 📚 Theory
+
+### MAC addresses
+
+A globally unique 48-bit MAC address is also called an EUI-48 identifier. [1] The first 3 octets (24 bits) identify the organisation that was assigned the block, the OUI. [1] Two bits in the first octet have a special meaning [1]:
+
+| Bit | 0 | 1 |
+| --- | --- | --- |
+| Group bit (lowest bit of the first octet) | Unicast: one device | Group: multicast or broadcast |
+| Local bit | Globally administered by the prefix owner | Locally administered |
+
+Documentation uses the reserved range `00:00:5E:00:53:00` to `00:00:5E:00:53:FF`, so examples never point at a real device. [1] This guide uses that range in every example.
+
+### IP inside Ethernet
+
+An IP datagram is carried inside an Ethernet frame whose type field is `0x0800`. [2] The largest IP datagram sent over Ethernet is 1500 octets. [2] This number is the Ethernet MTU you will see on every RouterOS Ethernet interface.
+
+### ARP: from IP address to MAC address
+
+To send a frame to `192.168.88.1`, a host needs the router's MAC address. ARP finds it. The sender broadcasts an ARP request that contains its own addresses and the IP address it is looking for. The device that owns that IP address answers with an ARP reply sent directly to the requester. [3] RFC 894 strongly recommends ARP for IP over Ethernet. [2]
+
+```text
+Laptop ── broadcast: "Who has 192.168.88.1? Tell 192.168.88.254" ──► everyone on the LAN
+Router ── unicast:  "192.168.88.1 is at 00:00:5E:00:53:01"      ──► laptop
+```
+
+The answer is cached in an ARP table, so the next packets do not need a new request.
+
+### Bridges and MAC learning
+
+A bridge joins several Ethernet segments so that hosts on them behave as one LAN. Bridges are transparent: they do not show up in a traceroute. [4] The bridge keeps a host table of which MAC address was seen on which port. The `ageing-time` setting (5 minutes by default) controls how long an entry is kept. [4]
+
+### How it connects
+
+```text
+B.03 MAC + ARP (deliver within one LAN)
+  └─► B.04 IPv4 addresses (who is on which network)
+       └─► B.07 gateways (deliver to another network: ARP for the gateway's MAC, not the destination's)
+```
+
+## 📖 References
+
+1. [RFC 9542 — IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1](https://www.rfc-editor.org/rfc/rfc9542)
+2. [RFC 894 — IP Datagrams over Ethernet Networks](https://www.rfc-editor.org/rfc/rfc894)
+3. [RFC 826 — An Ethernet Address Resolution Protocol](https://www.rfc-editor.org/rfc/rfc826)
+4. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/)
+5. [RouterOS CLI Reference — interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/)
+6. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/)
+
+---
+
+**Previous:** [B.02 — OSI and TCP/IP Models](../02-osi-and-tcp-ip-models/README.md) · **Next:** [B.04 — IPv4 Addresses and Subnet Masks](../04-ipv4-addresses-and-subnet-masks/README.md)
+
+[Back to the RouterOS Field Manual index](../../README.md)
