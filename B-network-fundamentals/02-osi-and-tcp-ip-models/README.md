@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -93,6 +93,22 @@ RouterOS menus follow the same layers. These commands only read information:
 | Internet | IP addresses and routes | `/ip/address/print`, `/ip/route/print` [6][7] |
 | Transport | Firewall rules match `protocol` and ports | `/ip/firewall/nat/print` [8] |
 | Application | DNS resolver, management services | `/ip/dns/print`, `/ip/service/print` [9][10] |
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| Internet suite | Application, Transport, Internet, Link [1] |
+| OSI | Application, Presentation, Session, Transport, Network, Data Link, Physical [2] |
+| TCP / UDP | Reliable connection oriented / connectionless datagrams [1] |
+| IP | Connectionless delivery between hosts, with addressing and fragmentation [1] |
+| Encapsulation | Each layer adds a header; routers replace only the link-layer header [4] |
+
+## 💡 Key Takeaways
+
+- The internet runs on the four-layer suite; OSI gives names used in documentation.
+- IP delivers between hosts, TCP and UDP between applications.
+- A router keeps the IP packet and swaps the link-layer frame at every hop.
 
 ## 📖 References
 
