@@ -125,6 +125,6 @@ RouterOS menus follow the same layers. These commands only read information:
 
 ---
 
-**Previous:** [B.01 — What Is a Computer Network](../01-what-is-a-computer-network/README.md) · **Next:** B.03 — Ethernet, MAC, and ARP
+**Previous:** [B.01 — What Is a Computer Network](../01-what-is-a-computer-network/README.md) · **Next:** [B.03 — Ethernet, MAC Addresses, and ARP](../03-ethernet-mac-and-arp/README.md)
 
 [Back to the main learning journal](../../README.md)
