@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -86,6 +86,29 @@ With the network address (host part all zeros) and the broadcast address taken, 
 ```text
 B.04 address + mask ──► B.05 split networks into subnets ──► B.06 which ranges are private ──► B.07 send to a gateway when "not the same network"
 ```
+
+## 🔍 How It Appears in RouterOS
+
+An address in RouterOS is entered as an address with a prefix length; RouterOS calculates the `network` from it. [5]
+
+```routeros
+/ip/address/print
+/ip/address/print detail
+```
+
+| Field | Meaning [5] |
+| --- | --- |
+| `address` | Address and prefix, e.g. `192.168.88.1/24` |
+| `network` | Calculated network address, `192.168.88.0` |
+| `interface` | Where the address lives (here the LAN bridge) |
+
+On the laptop:
+
+```powershell
+ipconfig
+```
+
+Compare the laptop's IPv4 address and subnet mask with the router's address: both should be in `192.168.88.0/24`.
 
 ## 📖 References
 
