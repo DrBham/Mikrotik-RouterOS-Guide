@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -109,6 +109,23 @@ ipconfig
 ```
 
 Compare the laptop's IPv4 address and subnet mask with the router's address: both should be in `192.168.88.0/24`.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| IPv4 address | 32 bits, four octets [1] |
+| Mask | Selects the network bits [2]; contiguous from the left [3] |
+| `/24` | 24 network bits, mask 255.255.255.0, 256 addresses [4] |
+| Local or remote | Compare network bits; remote goes to a gateway [2] |
+| Host all ones | Directed broadcast, not a host address [2] |
+| 255.255.255.255 | Limited broadcast, never forwarded [2] |
+
+## 💡 Key Takeaways
+
+- The mask decides where the network ends and the host begins.
+- Two devices talk directly only if their network bits match.
+- In a `/24`, `.0` and `.255` are not for devices.
 
 ## 📖 References
 
