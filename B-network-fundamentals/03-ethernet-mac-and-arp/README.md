@@ -121,6 +121,6 @@ arp -a
 
 ---
 
-**Previous:** [B.02 — OSI and TCP/IP Models](../02-osi-and-tcp-ip-models/README.md) · **Next:** B.04 — IPv4 Addresses and Subnet Masks
+**Previous:** [B.02 — OSI and TCP/IP Models](../02-osi-and-tcp-ip-models/README.md) · **Next:** [B.04 — IPv4 Addresses and Subnet Masks](../04-ipv4-addresses-and-subnet-masks/README.md)
 
 [Back to the main learning journal](../../README.md)
