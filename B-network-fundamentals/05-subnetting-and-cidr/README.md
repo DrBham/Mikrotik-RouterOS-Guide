@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -88,6 +88,21 @@ When several routes match a destination, routers must use the most specific one,
 B.05 subnet sizes ──► C.05 LAN subnet ──► Chapter J one subnet per VLAN
 B.05 longest match ──► B.07 default route ──► Chapter G static routing
 ```
+
+## 🔍 How It Appears in RouterOS
+
+RouterOS chooses the most specific route when several apply. [5] Every address added on an interface also creates a connected route for its subnet. [5]
+
+Optional exercise on a spare port (ether3 has no cable, so nothing is affected):
+
+```routeros
+/ip/address/add address=10.10.10.1/30 interface=ether3 comment="B.05 exercise"
+/ip/address/print
+/ip/route/print where connect
+/ip/address/remove [find comment="B.05 exercise"]
+```
+
+[6][5] The `network` column shows `10.10.10.0`, the start of the `/30`. The connected route appears once the interface is running.
 
 ## 📖 References
 
