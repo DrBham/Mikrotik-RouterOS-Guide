@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -103,6 +103,23 @@ Optional exercise on a spare port (ether3 has no cable, so nothing is affected):
 ```
 
 [6][5] The `network` column shows `10.10.10.0`, the start of the `/30`. The connected route appears once the interface is running.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| CIDR | Classless prefixes of any power-of-two size [1] |
+| Subnetting | Borrow host bits to make smaller networks [2] |
+| /26, /28, /30 | 64, 16, 4 addresses [1] |
+| Usable | Block size minus network and broadcast [3] |
+| Aggregation | One short prefix covers many long ones [1] |
+| Longest match | The most specific route wins [4][5] |
+
+## 💡 Key Takeaways
+
+- Every extra prefix bit halves the block; count usable addresses as size minus two.
+- Plan subnets on power-of-two boundaries so they can be aggregated.
+- The most specific route always wins, which is what makes summarised routes safe.
 
 ## 📖 References
 
