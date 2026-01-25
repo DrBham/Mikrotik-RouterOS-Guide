@@ -31,9 +31,9 @@ Most tutorials, including Chapter C of this guide, start from a known state. If 
 
 ### Default configuration types
 
-MikroTik ships different default configurations depending on the device: CPE Router, LTE CPE AP router, AP Router, PTP Bridge, W60G Bridge, WISP Bridge, Switch, IP Only, and CAP. [1]
+MikroTik ships different default configurations depending on the device: CPE Router, LTE CPE AP router, AP Router, PTP Bridge, W60G Bridge, WISP Bridge, Switch, IP Only, and CAP. [[1a]]
 
-For the AP Router type, ether1 is the WAN port with a DHCP client, the IP firewall, and NAT. The other Ethernet ports and the wireless interfaces are in a LAN bridge with `192.168.88.1/24`, a DHCP server, and DNS. [1] The IP Only type only puts `192.168.88.1/24` on the first port. [1]
+For the AP Router type, ether1 is the WAN port with a DHCP client, the IP firewall, and NAT. The other Ethernet ports and the wireless interfaces are in a LAN bridge with `192.168.88.1/24`, a DHCP server, and DNS. [[1b]] The IP Only type only puts `192.168.88.1/24` on the first port. [[1c]]
 
 The exact commands that build the default configuration can be printed on the router:
 
@@ -41,15 +41,15 @@ The exact commands that build the default configuration can be printed on the ro
 /system/default-configuration/print
 ```
 
-Source: [1]
+Source: [[1d]]
 
 ### What a reset does
 
-`/system/reset-configuration` (or **System → Reset Configuration** in WinBox) resets the configuration, including users and the `admin` password, and saves a backup first. [2] RouterOS asks for confirmation before it continues. [3]
+`/system/reset-configuration` (or **System → Reset Configuration** in WinBox) resets the configuration, including users and the `admin` password, and saves a backup first. [[2a]] RouterOS asks for confirmation before it continues. [3]
 
 | Option | Effect |
 | --- | --- |
-| *(none)* | Reboot with the default configuration. [2] |
+| *(none)* | Reboot with the default configuration. [[2a]] |
 | `no-defaults=yes` | Reboot with no configuration at all. [3] |
 | `skip-backup=yes` | Do not save `auto-before-reset.backup` first. [3] |
 | `keep-users=yes` | Keep the existing user accounts. [3] |
@@ -65,7 +65,7 @@ Source: [3]
 
 ### The reset button
 
-Without a login, use the reset button: disconnect power, hold the button, reconnect power, and release when the USR LED starts flashing. The device reboots with the default configuration. Holding the button longer starts other modes (backup RouterBOOT loader, CAPs mode, Netinstall). [2]
+Without a login, use the reset button: disconnect power, hold the button, reconnect power, and release when the USR LED starts flashing. The device reboots with the default configuration. Holding the button longer starts other modes (backup RouterBOOT loader, CAPs mode, Netinstall). [[2b]]
 
 ### Safe mode does not protect a reset
 
@@ -108,7 +108,7 @@ flowchart LR
 /system/default-configuration/print
 ```
 
-Look for the parts described in the theory: the bridge, the address `192.168.88.1/24`, the DHCP server, the DHCP client on ether1, and the NAT rule. [1]
+Look for the parts described in the theory: the bridge, the address `192.168.88.1/24`, the DHCP server, the DHCP client on ether1, and the NAT rule. [[1b]]
 
 ### Step 2 — Reset to the default configuration
 
@@ -151,27 +151,27 @@ Both lists are empty.
 
 | Check | Expected result |
 | --- | --- |
-| After default reset | `192.168.88.1/24` on the bridge [1] |
+| After default reset | `192.168.88.1/24` on the bridge [[1b]] |
 | `/file/print` | `auto-before-reset.backup` [3] |
 | After empty reset | No addresses, no bridge |
 
 ## 🔄 Reset Before Method B
 
-Use the reset button to return to the default configuration [2], then log in again by IP.
+Use the reset button to return to the default configuration [[2b]], then log in again by IP.
 
 ## 🪟 Method B — WinBox (GUI)
 
 ### Step 1 — Open Reset Configuration
 
-Open **System → Reset Configuration**. [2]
+Open **System → Reset Configuration**. [[2a]]
 
 ### Step 2 — Reset to the defaults
 
-Leave every option unticked and click **Reset Configuration**. Confirm. The router reboots with the default configuration. [2]
+Leave every option unticked and click **Reset Configuration**. Confirm. The router reboots with the default configuration. [[2a]]
 
 ### Step 3 — Reset to an empty configuration
 
-Open the window again, tick **No Default Configuration** and **Do Not Backup**, and reset. [2][3]
+Open the window again, tick **No Default Configuration** and **Do Not Backup**, and reset. [[2a]][3]
 
 ### Step 4 — Reconnect by MAC
 
@@ -185,7 +185,7 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 
 | Check | Expected result |
 | --- | --- |
-| After default reset | Address `192.168.88.1/24` in IP → Addresses [1] |
+| After default reset | Address `192.168.88.1/24` in IP → Addresses [[1b]] |
 | After empty reset | IP → Addresses is empty |
 | After Step 5 | Default configuration back |
 
@@ -194,8 +194,8 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Router not found after empty reset | Looking for an IP that no longer exists | Use the MAC address in Neighbors. [5] |
-| Neighbors list empty | Cable on ether1, or MAC session unreliable [5] | Use ether2; retry the MAC connection. |
-| Router came up in CAPs or Netinstall mode | Reset button held too long [2] | Repeat, releasing as soon as the USR LED flashes. |
+| Neighbors list empty | Cable on ether1, or MAC session unreliable [[6]] | Use ether2; retry the MAC connection. |
+| Router came up in CAPs or Netinstall mode | Reset button held too long [[2c]] | Repeat, releasing as soon as the USR LED flashes. |
 | Internet stopped working | The reset removed the A.03 setup | Repeat A.03. |
 
 ## 🚧 Limitations
@@ -208,11 +208,11 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 
 | Item | Meaning |
 | --- | --- |
-| `/system/default-configuration/print` | Show the default script [1] |
-| `/system/reset-configuration` | Reset to defaults, after a backup [2][3] |
+| `/system/default-configuration/print` | Show the default script [[1d]] |
+| `/system/reset-configuration` | Reset to defaults, after a backup [[2a]][3] |
 | `no-defaults=yes` | Empty configuration [3] |
 | `skip-backup=yes` | No `auto-before-reset.backup` [3] |
-| Reset button | Hold, power on, release when USR flashes [2] |
+| Reset button | Hold, power on, release when USR flashes [[2b]] |
 | After empty reset | Log in by MAC [5] |
 
 ## 💡 Key Takeaways
@@ -223,11 +223,23 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 
 ## 📖 References
 
-1. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/)
-2. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[1a]] top of the page · [[1b]] AP router · [[1c]] IP only · [[1d]] Read the default configuration of your device
+2. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/): [[2a]] Reset from RouterOS · [[2b]] Reset with the reset button · [[2c]] Other reset button functions
 3. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/)
 4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
 5. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/)
+6. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[6]] Login section
+
+[1a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/ "Default configurations › top of the page"
+[1b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
+[1c]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ip-only "Default configurations › IP only"
+[1d]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#read-the-default-configuration-of-your-device "Default configurations › Read the default configuration of your device"
+[2a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#reset-from-routeros "RouterOS configuration reset › Reset from RouterOS"
+[2b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#reset-with-the-reset-button "RouterOS configuration reset › Reset with the reset button"
+[2c]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#other-reset-button-functions "RouterOS configuration reset › Other reset button functions"
+[6]: https://manual.mikrotik.com/docs/management-tools/winbox/#login-section "WinBox › Login section"
 
 ---
 
