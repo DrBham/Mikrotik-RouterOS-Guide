@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -75,6 +75,17 @@ Laptop 192.168.88.x (RFC 1918)
        └─ home router: NAT ─► WAN: public address, or 100.64.x.x if the ISP uses CGN (RFC 6598)
             └─ ISP ─► internet (public addresses only)
 ```
+
+## 🔍 How It Appears in RouterOS
+
+```routeros
+/ip/address/print
+/ip/dhcp-client/print
+```
+
+Classify each address: the LAN bridge (`192.168.88.1/24`) and the wlan1 address from A.03 should both be private. [1]
+
+On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with the Ethernet adapter still enabled. If Windows assigns a `169.254.x.x` address, that is the link-local fallback. [6]
 
 ## 📖 References
 
