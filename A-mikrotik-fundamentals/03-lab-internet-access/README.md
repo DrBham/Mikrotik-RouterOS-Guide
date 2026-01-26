@@ -154,7 +154,7 @@ The hAP family uses the AP Router default configuration. [[2a]] Its script creat
 /interface/wireless/scan wlan1
 ```
 
-Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** to stop. [10] Running a scan takes wlan1 off the air while it runs. [[4b]]
+Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** to stop. [[10a]] Running a scan takes wlan1 off the air while it runs. [[4b]]
 
 #### Step 3 — Create a security profile
 
@@ -175,7 +175,7 @@ Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** t
 /interface/bridge/port/remove [find interface=wlan1]
 ```
 
-The bridge port menu is `/interface/bridge/port`. [[8]] `find` selects the entry by its properties instead of by item number. [10] wlan1 is about to become the WAN side, so it must no longer be part of the LAN.
+The bridge port menu is `/interface/bridge/port`. [[8]] `find` selects the entry by its properties instead of by item number. [[10b]] wlan1 is about to become the WAN side, so it must no longer be part of the LAN.
 
 #### Step 5 — Switch wlan1 to station mode
 
@@ -206,7 +206,7 @@ If Step 1 showed that the masquerade rule uses the `WAN` interface list, add wla
 /interface/list/member/add list=WAN interface=wlan1
 ```
 
-If the masquerade rule uses `out-interface=ether1` instead, add a rule for wlan1, following the official guide's pattern [[1b]][9]:
+If the masquerade rule uses `out-interface=ether1` instead, add a rule for wlan1, following the official guide's pattern [[1b]][[9]]:
 
 ```routeros
 /ip/firewall/nat/add chain=srcnat out-interface=wlan1 action=masquerade
@@ -332,8 +332,8 @@ Each citation number opens the exact section of the source.
 6. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[6]] Simple DHCP client
 7. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/): [[7]] ip/dhcp-client
 8. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/): [[8]] interface/bridge/port
-9. [RouterOS CLI Reference — ip/firewall/nat](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/)
-10. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
+9. [RouterOS CLI Reference — ip/firewall/nat](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/): [[9]] ip/firewall/nat
+10. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[10a]] List of Keys · [[10b]] Item Numbers
 11. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/)
 12. [RouterOS Manual — Default configurations, AP Router configuration preview (RouterMode.txt)](https://manual.mikrotik.com/assets/167706790_RouterMode.txt)
 13. [RouterOS CLI Reference — interface/wireless](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/): [[13]] interface/wireless
@@ -351,6 +351,9 @@ Each citation number opens the exact section of the source.
 [6]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#simple-dhcp-client "DHCP Client › Simple DHCP client"
 [7]: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client "ip/dhcp-client › ip/dhcp-client"
 [8]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port "interface/bridge/port › interface/bridge/port"
+[9]: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat "ip/firewall/nat › ip/firewall/nat"
+[10a]: https://manual.mikrotik.com/docs/management-tools/console/#list-of-keys "Console › List of Keys"
+[10b]: https://manual.mikrotik.com/docs/management-tools/console/#item-numbers "Console › Item Numbers"
 [13]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
 
 ---
