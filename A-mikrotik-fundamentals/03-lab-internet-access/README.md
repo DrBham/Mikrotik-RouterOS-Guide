@@ -42,7 +42,7 @@ Every later topic needs a working lab with internet access, so that we can test 
 
 ### WAN and LAN on the default configuration
 
-On devices with a default configuration, the first Ethernet port (ether1) is the WAN port. It has a DHCP client, is protected by the IP firewall, and NAT is enabled. The other Ethernet ports and the wireless interfaces are in the LAN bridge, which has the address `192.168.88.1/24`, a DHCP server, and DNS. [2]
+On devices with a default configuration, the first Ethernet port (ether1) is the WAN port. It has a DHCP client, is protected by the IP firewall, and NAT is enabled. The other Ethernet ports and the wireless interfaces are in the LAN bridge, which has the address `192.168.88.1/24`, a DHCP server, and DNS. [[2a]]
 
 In other words, the default configuration already turns the router into an internet gateway, **as long as the internet arrives on ether1**. Option 1 uses exactly that. Option 2 moves the WAN role to the wireless interface.
 
@@ -52,13 +52,13 @@ The hAP lite (RB941-2nD) has an SMIPS CPU and a 2.4 GHz 802.11b/g/n radio. [5] M
 
 ### Station mode
 
-The `mode` setting decides what the wireless interface does. `station` is the basic client mode: it finds and connects to an acceptable access point. [4] This is the same thing a phone or laptop does when it joins a Wi-Fi network.
+The `mode` setting decides what the wireless interface does. `station` is the basic client mode: it finds and connects to an acceptable access point. [[13]] This is the same thing a phone or laptop does when it joins a Wi-Fi network.
 
-The manual lists separate modes, `station-pseudobridge` and `station-bridge`, for when a station interface must be bridged. [4] We do not want that here: wlan1 becomes the WAN side, so we take it **out** of the LAN bridge and give it its own IP address by DHCP.
+The manual lists separate modes, `station-pseudobridge` and `station-bridge`, for when a station interface must be bridged. [[13]] We do not want that here: wlan1 becomes the WAN side, so we take it **out** of the LAN bridge and give it its own IP address by DHCP.
 
 ### Security profiles
 
-The Wi-Fi password is not set on the interface itself but in a **security profile**. For WPA2 networks, the profile uses `mode=dynamic-keys`, `authentication-types=wpa2-psk`, and the network password in `wpa2-pre-shared-key`. [4][1] The interface then refers to the profile by name.
+The Wi-Fi password is not set on the interface itself but in a **security profile**. For WPA2 networks, the profile uses `mode=dynamic-keys`, `authentication-types=wpa2-psk`, and the network password in `wpa2-pre-shared-key`. [4][[1a]] The interface then refers to the profile by name.
 
 ### DHCP client
 
@@ -66,7 +66,7 @@ A DHCP client asks the upstream network for an IP address. Its status shows prog
 
 ### NAT
 
-The laptop has a private address in `192.168.88.0/24`. The default configuration enables NAT on the WAN side so that LAN devices can reach the internet. [2] The official setup guide does this with a `masquerade` rule in the `srcnat` chain on the WAN interface, or on an interface list named `WAN`. [1] When wlan1 becomes the WAN, the NAT rule must also apply to wlan1.
+The laptop has a private address in `192.168.88.0/24`. The default configuration enables NAT on the WAN side so that LAN devices can reach the internet. [[2a]] The official setup guide does this with a `masquerade` rule in the `srcnat` chain on the WAN interface, or on an interface list named `WAN`. [[1b]] When wlan1 becomes the WAN, the NAT rule must also apply to wlan1.
 
 ### How it connects
 
@@ -111,7 +111,7 @@ flowchart LR
 Use this if you can run a cable from your home router or ISP modem.
 
 1. Reset the router to the default configuration.
-2. Connect the home router's LAN port to **ether1**, and the laptop to **ether2**. The official guide uses ether1 for the ISP connection. [1]
+2. Connect the home router's LAN port to **ether1**, and the laptop to **ether2**. The official guide uses ether1 for the ISP connection. [[1c]]
 3. Wait for the DHCP client on ether1 to reach `bound`:
 
 ```routeros
@@ -124,7 +124,7 @@ Use this if you can run a cable from your home router or ISP modem.
 ping 8.8.8.8
 ```
 
-No other configuration is needed because the default configuration already has a DHCP client, NAT, and firewall on ether1. [2]
+No other configuration is needed because the default configuration already has a DHCP client, NAT, and firewall on ether1. [[2a]]
 
 ---
 
@@ -146,7 +146,7 @@ Before changing anything, see how the default configuration handles NAT and inte
 
 Note which interface list the masquerade rule uses (for example `out-interface-list=WAN`) and which interfaces are members of that list.
 
-The hAP family uses the AP Router default configuration. [2] Its script creates the interface lists `WAN` and `LAN`, adds ether1 to `WAN` and the bridge to `LAN`, and adds a masquerade rule with `out-interface-list=WAN` and the comment `defconf: masquerade`. [12] `/system/default-configuration/print` shows the exact default script of your device. [2]
+The hAP family uses the AP Router default configuration. [[2a]] Its script creates the interface lists `WAN` and `LAN`, adds ether1 to `WAN` and the bridge to `LAN`, and adds a masquerade rule with `out-interface-list=WAN` and the comment `defconf: masquerade`. [12] `/system/default-configuration/print` shows the exact default script of your device. [[2b]]
 
 #### Step 2 — Scan for the upstream Wi-Fi
 
@@ -206,7 +206,7 @@ If Step 1 showed that the masquerade rule uses the `WAN` interface list, add wla
 /interface/list/member/add list=WAN interface=wlan1
 ```
 
-If the masquerade rule uses `out-interface=ether1` instead, add a rule for wlan1, following the official guide's pattern [1][9]:
+If the masquerade rule uses `out-interface=ether1` instead, add a rule for wlan1, following the official guide's pattern [[1b]][9]:
 
 ```routeros
 /ip/firewall/nat/add chain=srcnat out-interface=wlan1 action=masquerade
@@ -219,7 +219,7 @@ If the masquerade rule uses `out-interface=ether1` instead, add a rule for wlan1
 /ping google.com count=4
 ```
 
-The first test checks routing; the second also checks DNS. [1]
+The first test checks routing; the second also checks DNS. [[1d]]
 
 #### Verify (CLI)
 
@@ -236,7 +236,7 @@ ping google.com
 | Registration table | One entry for the upstream access point |
 | `/ip/dhcp-client/print` | wlan1 status `bound` |
 | Router ping 8.8.8.8 / google.com | Replies |
-| Laptop IP | `192.168.88.x`, gateway `192.168.88.1` [2] |
+| Laptop IP | `192.168.88.x`, gateway `192.168.88.1` [[2a]] |
 | Laptop ping / browser | Replies; this guide opens |
 
 ### Reset Before Method B
@@ -306,12 +306,12 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 
 | Item | Value |
 | --- | --- |
-| Wired uplink | Cable to ether1, default configuration, nothing to set [2] |
+| Wired uplink | Cable to ether1, default configuration, nothing to set [[2a]] |
 | Wireless driver on hAP lite | Legacy `wireless`, `/interface/wireless` [3][5] |
-| Station mode | `mode=station` joins an access point as a client [4] |
+| Station mode | `mode=station` joins an access point as a client [[13]] |
 | Password | Security profile, `dynamic-keys` + `wpa2-psk` [4] |
 | WAN address | `/ip/dhcp-client/add interface=wlan1` [6] |
-| NAT | wlan1 in the `WAN` list, or a masquerade rule on wlan1 [1] |
+| NAT | wlan1 in the `WAN` list, or a masquerade rule on wlan1 [[1b]] |
 | Checks | Registration table, DHCP `bound`, ping 8.8.8.8 and google.com |
 
 ## 💡 Key Takeaways
@@ -322,8 +322,10 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 
 ## 📖 References
 
-1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
-2. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[1a]] Setting up Wireless / WiFi · [[1b]] NAT Configuration · [[1c]] Step 1: Physical Connection · [[1d]] Verify Internet Connectivity
+2. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[2a]] AP router · [[2b]] Read the default configuration of your device
 3. [RouterOS Manual — Wireless](https://manual.mikrotik.com/docs/wireless/)
 4. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/)
 5. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
@@ -334,6 +336,15 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 10. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
 11. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/)
 12. [RouterOS Manual — Default configurations, AP Router configuration preview (RouterMode.txt)](https://manual.mikrotik.com/assets/167706790_RouterMode.txt)
+13. [RouterOS CLI Reference — interface/wireless](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/): [[13]] interface/wireless
+
+[1a]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#setting-up-wireless--wifi "First Time Configuration › Setting up Wireless / WiFi"
+[1b]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#nat-configuration "First Time Configuration › NAT Configuration"
+[1c]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#step-1-physical-connection "First Time Configuration › Step 1: Physical Connection"
+[1d]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#verify-internet-connectivity "First Time Configuration › Verify Internet Connectivity"
+[2a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
+[2b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#read-the-default-configuration-of-your-device "Default configurations › Read the default configuration of your device"
+[13]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
 
 ---
 
