@@ -73,7 +73,7 @@ Safe mode ignores commands that require a reboot, such as resetting the configur
 
 ### After an empty reset
 
-With `no-defaults=yes` the router has no IP address on any port. You reach it again through a MAC connection in WinBox, which works without an IP address. [5]
+With `no-defaults=yes` the router has no IP address on any port. You reach it again through a MAC connection in WinBox, which works without an IP address. [[5a]]
 
 ### How it connects
 
@@ -138,7 +138,7 @@ After the reboot, SSH to `192.168.88.1` no longer works because the router has n
 
 ### Step 5 — Reconnect by MAC and check
 
-Open WinBox, connect to the router's MAC address from **Neighbors**, and open **New Terminal**. [5]
+Open WinBox, connect to the router's MAC address from **Neighbors**, and open **New Terminal**. [[5a]]
 
 ```routeros
 /ip/address/print
@@ -175,7 +175,7 @@ Open the window again, tick **No Default Configuration** and **Do Not Backup**, 
 
 ### Step 4 — Reconnect by MAC
 
-Connect from **Neighbors** using the MAC address, then check **IP → Addresses** is empty. [5]
+Connect from **Neighbors** using the MAC address, then check **IP → Addresses** is empty. [[5a]]
 
 ### Step 5 — Return to the defaults
 
@@ -193,7 +193,7 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Router not found after empty reset | Looking for an IP that no longer exists | Use the MAC address in Neighbors. [5] |
+| Router not found after empty reset | Looking for an IP that no longer exists | Use the MAC address in Neighbors. [[5a]] |
 | Neighbors list empty | Cable on ether1, or MAC session unreliable [[6]] | Use ether2; retry the MAC connection. |
 | Router came up in CAPs or Netinstall mode | Reset button held too long [[2c]] | Repeat, releasing as soon as the USR LED flashes. |
 | Internet stopped working | The reset removed the A.03 setup | Repeat A.03. |
@@ -213,7 +213,7 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 | `no-defaults=yes` | Empty configuration [[3a]] |
 | `skip-backup=yes` | No `auto-before-reset.backup` [[3a]] |
 | Reset button | Hold, power on, release when USR flashes [[2b]] |
-| After empty reset | Log in by MAC [5] |
+| After empty reset | Log in by MAC [[5a]] |
 
 ## 💡 Key Takeaways
 
@@ -229,7 +229,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/): [[2a]] Reset from RouterOS · [[2b]] Reset with the reset button · [[2c]] Other reset button functions
 3. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/): [[3a]] Reset the configuration
 4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[4]] Safe Mode
-5. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/)
+5. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/): [[5a]] Connect with MAC Telnet
 6. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[6]] Login section
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/ "Default configurations › top of the page"
@@ -241,6 +241,7 @@ Each citation number opens the exact section of the source.
 [2c]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#other-reset-button-functions "RouterOS configuration reset › Other reset button functions"
 [3a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#reset-the-configuration "Configuration Management › Reset the configuration"
 [4]: https://manual.mikrotik.com/docs/management-tools/console/#safe-mode "Console › Safe Mode"
+[5a]: https://manual.mikrotik.com/docs/management-tools/mac-server/#connect-with-mac-telnet "MAC server › Connect with MAC Telnet"
 [6]: https://manual.mikrotik.com/docs/management-tools/winbox/#login-section "WinBox › Login section"
 
 ---
