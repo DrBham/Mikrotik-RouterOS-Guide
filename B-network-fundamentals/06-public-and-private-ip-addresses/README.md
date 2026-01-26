@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -86,6 +86,22 @@ Laptop 192.168.88.x (RFC 1918)
 Classify each address: the LAN bridge (`192.168.88.1/24`) and the wlan1 address from A.03 should both be private. [1]
 
 On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with the Ethernet adapter still enabled. If Windows assigns a `169.254.x.x` address, that is the link-local fallback. [6]
+
+## ⚡ Quick Recap
+
+| Range | Meaning |
+| --- | --- |
+| 10/8, 172.16/12, 192.168/16 | Private, not routed on the internet [1] |
+| 100.64/10 | Carrier-grade NAT shared space [2] |
+| 127/8 | Loopback [3] |
+| 169.254/16 | Link local; "no DHCP answer" on a laptop [3][6] |
+| 192.0.2/24, 198.51.100/24, 203.0.113/24 | Documentation [5] |
+
+## 💡 Key Takeaways
+
+- Private addresses need NAT to reach the internet.
+- `169.254.x.x` on a client points to a DHCP problem.
+- `100.64.x.x` on the WAN means the ISP does NAT for you; port forwarding at home will not work through it.
 
 ## 📖 References
 
