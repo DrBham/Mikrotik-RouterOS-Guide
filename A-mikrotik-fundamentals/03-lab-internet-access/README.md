@@ -62,7 +62,7 @@ The Wi-Fi password is not set on the interface itself but in a **security profil
 
 ### DHCP client
 
-A DHCP client asks the upstream network for an IP address. Its status shows progress: `searching...`, `requesting...`, and `bound` when it has a lease. [7] By default it also adds a default route through the received gateway (`add-default-route=yes`) and uses the received DNS servers (`use-peer-dns=yes`). [7][[6]]
+A DHCP client asks the upstream network for an IP address. Its status shows progress: `searching...`, `requesting...`, and `bound` when it has a lease. [[7]] By default it also adds a default route through the received gateway (`add-default-route=yes`) and uses the received DNS servers (`use-peer-dns=yes`). [[7]][[6]]
 
 ### NAT
 
@@ -175,7 +175,7 @@ Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** t
 /interface/bridge/port/remove [find interface=wlan1]
 ```
 
-The bridge port menu is `/interface/bridge/port`. [8] `find` selects the entry by its properties instead of by item number. [10] wlan1 is about to become the WAN side, so it must no longer be part of the LAN.
+The bridge port menu is `/interface/bridge/port`. [[8]] `find` selects the entry by its properties instead of by item number. [10] wlan1 is about to become the WAN side, so it must no longer be part of the LAN.
 
 #### Step 5 — Switch wlan1 to station mode
 
@@ -196,7 +196,7 @@ This replaces the MikroTik's own Wi-Fi access point with a client connection. Th
 /ip/dhcp-client/print
 ```
 
-Wait until the wlan1 entry shows `bound`. [7] The router now has an address from the upstream network, a default route, and DNS servers. [7]
+Wait until the wlan1 entry shows `bound`. [[7]] The router now has an address from the upstream network, a default route, and DNS servers. [[7]]
 
 #### Step 7 — Make wlan1 a WAN interface for NAT and the firewall
 
@@ -289,9 +289,9 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 | --- | --- | --- |
 | SSID not in scan | Hotspot set to 5 GHz; hAP lite is 2.4 GHz only [[5]] | Set the hotspot to 2.4 GHz. |
 | Registration table empty | Wrong SSID or password | Check `ssid` and the security profile. |
-| DHCP client stays `searching...` | Not associated with the access point [7] | Fix the wireless connection first. |
+| DHCP client stays `searching...` | Not associated with the access point [[7]] | Fix the wireless connection first. |
 | Router can ping, laptop cannot | wlan1 not covered by NAT | Redo Step 7. |
-| `ping 8.8.8.8` works, `ping google.com` fails | No DNS | Check `use-peer-dns` on the DHCP client. [7] |
+| `ping 8.8.8.8` works, `ping google.com` fails | No DNS | Check `use-peer-dns` on the DHCP client. [[7]] |
 | Upstream gives `192.168.88.x` | Same subnet as the MikroTik LAN | Use another upstream or change the hotspot subnet. Chapter C covers changing the LAN subnet. |
 | Lost access after Step 4/5 | Changed the interface you were connected through | Connect by cable on ether2 and log in again. |
 
@@ -330,8 +330,8 @@ Each citation number opens the exact section of the source.
 4. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/): [[4a]] Security profiles · [[4b]] Scan
 5. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD): [[5]] Specification
 6. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[6]] Simple DHCP client
-7. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/)
-8. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/)
+7. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/): [[7]] ip/dhcp-client
+8. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/): [[8]] interface/bridge/port
 9. [RouterOS CLI Reference — ip/firewall/nat](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/)
 10. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
 11. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/)
@@ -349,6 +349,8 @@ Each citation number opens the exact section of the source.
 [4b]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#scan "Wireless Interface › Scan"
 [5]: https://mikrotik.com/product/RB941-2nD#:~:text=QCA9533 "hAP lite (RB941-2nD) › Specification"
 [6]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#simple-dhcp-client "DHCP Client › Simple DHCP client"
+[7]: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client "ip/dhcp-client › ip/dhcp-client"
+[8]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port "interface/bridge/port › interface/bridge/port"
 [13]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
 
 ---
