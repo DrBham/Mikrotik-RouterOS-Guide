@@ -48,7 +48,7 @@ In other words, the default configuration already turns the router into an inter
 
 ### Which wireless driver the hAP lite uses
 
-The hAP lite (RB941-2nD) has an SMIPS CPU and a 2.4 GHz 802.11b/g/n radio. [5] MIPS-based devices only support the legacy `wireless` driver, configured in the `/interface/wireless` menu. [[3]] That is why this topic uses `/interface/wireless`, not the newer `/interface/wifi` shown in some official examples.
+The hAP lite (RB941-2nD) has an SMIPS CPU and a 2.4 GHz 802.11b/g/n radio. [[5]] MIPS-based devices only support the legacy `wireless` driver, configured in the `/interface/wireless` menu. [[3]] That is why this topic uses `/interface/wireless`, not the newer `/interface/wifi` shown in some official examples.
 
 ### Station mode
 
@@ -62,7 +62,7 @@ The Wi-Fi password is not set on the interface itself but in a **security profil
 
 ### DHCP client
 
-A DHCP client asks the upstream network for an IP address. Its status shows progress: `searching...`, `requesting...`, and `bound` when it has a lease. [7] By default it also adds a default route through the received gateway (`add-default-route=yes`) and uses the received DNS servers (`use-peer-dns=yes`). [7][6]
+A DHCP client asks the upstream network for an IP address. Its status shows progress: `searching...`, `requesting...`, and `bound` when it has a lease. [7] By default it also adds a default route through the received gateway (`add-default-route=yes`) and uses the received DNS servers (`use-peer-dns=yes`). [7][[6]]
 
 ### NAT
 
@@ -102,7 +102,7 @@ flowchart LR
 > The upstream network must **not** use `192.168.88.0/24`, the same subnet as the MikroTik LAN. Check the address your phone or laptop gets from it before you start. Chapter B explains why two networks on a router cannot share a subnet.
 
 > [!IMPORTANT]
-> The hAP lite radio is 2.4 GHz only. [5] A phone hotspot set to 5 GHz will not appear in the scan.
+> The hAP lite radio is 2.4 GHz only. [[5]] A phone hotspot set to 5 GHz will not appear in the scan.
 
 ---
 
@@ -287,7 +287,7 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| SSID not in scan | Hotspot set to 5 GHz; hAP lite is 2.4 GHz only [5] | Set the hotspot to 2.4 GHz. |
+| SSID not in scan | Hotspot set to 5 GHz; hAP lite is 2.4 GHz only [[5]] | Set the hotspot to 2.4 GHz. |
 | Registration table empty | Wrong SSID or password | Check `ssid` and the security profile. |
 | DHCP client stays `searching...` | Not associated with the access point [7] | Fix the wireless connection first. |
 | Router can ping, laptop cannot | wlan1 not covered by NAT | Redo Step 7. |
@@ -307,10 +307,10 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 | Item | Value |
 | --- | --- |
 | Wired uplink | Cable to ether1, default configuration, nothing to set [[2a]] |
-| Wireless driver on hAP lite | Legacy `wireless`, `/interface/wireless` [[3]][5] |
+| Wireless driver on hAP lite | Legacy `wireless`, `/interface/wireless` [[3]][[5]] |
 | Station mode | `mode=station` joins an access point as a client [[13]] |
 | Password | Security profile, `dynamic-keys` + `wpa2-psk` [[4a]] |
-| WAN address | `/ip/dhcp-client/add interface=wlan1` [6] |
+| WAN address | `/ip/dhcp-client/add interface=wlan1` [[6]] |
 | NAT | wlan1 in the `WAN` list, or a masquerade rule on wlan1 [[1b]] |
 | Checks | Registration table, DHCP `bound`, ping 8.8.8.8 and google.com |
 
@@ -328,8 +328,8 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[2a]] AP router · [[2b]] Read the default configuration of your device
 3. [RouterOS Manual — Wireless](https://manual.mikrotik.com/docs/wireless/): [[3]] Which section is for my device?
 4. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/): [[4a]] Security profiles · [[4b]] Scan
-5. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
-6. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
+5. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD): [[5]] Specification
+6. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[6]] Simple DHCP client
 7. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/)
 8. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/)
 9. [RouterOS CLI Reference — ip/firewall/nat](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/)
@@ -347,6 +347,8 @@ Each citation number opens the exact section of the source.
 [3]: https://manual.mikrotik.com/docs/wireless/#which-section-is-for-my-device "Wireless › Which section is for my device?"
 [4a]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#security-profiles "Wireless Interface › Security profiles"
 [4b]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#scan "Wireless Interface › Scan"
+[5]: https://mikrotik.com/product/RB941-2nD#:~:text=QCA9533 "hAP lite (RB941-2nD) › Specification"
+[6]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#simple-dhcp-client "DHCP Client › Simple DHCP client"
 [13]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
 
 ---
