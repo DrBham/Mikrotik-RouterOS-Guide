@@ -51,9 +51,9 @@ A user's `address` property limits logins to the given network, for example `192
 
 ### Management services
 
-RouterOS runs a set of management services, each on a default port. [4]
+RouterOS runs a set of management services, each on a default port. [[4a]]
 
-| Service | Port [4] |
+| Service | Port [[4b]] |
 | --- | --- |
 | ftp | 21 |
 | ssh | 22 |
@@ -63,11 +63,11 @@ RouterOS runs a set of management services, each on a default port. [4]
 | winbox | 8291 |
 | api / api-ssl | 8728 / 8729 |
 
-Services cannot be added, only enabled, disabled, or changed. [4] MikroTik's guide disables telnet, ftp, www, and api, and shows how to limit a service to one network with `available-from`. [[2c]] Telnet sends everything unencrypted.
+Services cannot be added, only enabled, disabled, or changed. [[4a]] MikroTik's guide disables telnet, ftp, www, and api, and shows how to limit a service to one network with `available-from`. [[2c]] Telnet sends everything unencrypted.
 
 ### Layer 2 access and discovery
 
-MAC-Telnet and MAC-WinBox work without an IP address and are not blocked by the IP firewall. [3] In the default configuration they are allowed only on the `LAN` interface list. [3] The guide also shows how to stop Neighbor Discovery from announcing the router. [[2d]]
+MAC-Telnet and MAC-WinBox work without an IP address and are not blocked by the IP firewall. [[3a]] In the default configuration they are allowed only on the `LAN` interface list. [[3b]] The guide also shows how to stop Neighbor Discovery from announcing the router. [[2d]]
 
 ### Firewall from the WAN
 
@@ -139,7 +139,7 @@ Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the fi
 /ip/service/print
 ```
 
-[[2c]][4]
+[[2c]][[4c]]
 
 ### Step 6 — Disable other unused features
 
@@ -152,7 +152,7 @@ Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the fi
 
 Source: [[2g]]
 
-MAC access stays allowed on `LAN` so the recovery path from A.02 keeps working. [3]
+MAC access stays allowed on `LAN` so the recovery path from A.02 keeps working. [[3c]]
 
 ### Verify (CLI)
 
@@ -183,7 +183,7 @@ In **System → Users**, disable `admin`. Open `netadmin` and set **Allowed Addr
 
 ### Step 4 — Turn off unused services
 
-**IP → Services**: disable telnet, ftp, www, and api. Open winbox and ssh and set **Available From** to `192.168.88.0/24`. [4][[2c]]
+**IP → Services**: disable telnet, ftp, www, and api. Open winbox and ssh and set **Available From** to `192.168.88.0/24`. [[4c]][[2c]]
 
 ### Step 5 — Disable other unused features
 
@@ -199,7 +199,7 @@ Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Ser
 | --- | --- | --- |
 | Locked out after disabling `admin` | New user's password or address wrong | Reset button (A.05). |
 | Login refused from the laptop | Laptop not in the user's `address` network [[1d]] | Check the laptop IP with `ipconfig`. |
-| WinBox cannot connect by IP | `available-from` excludes the laptop [[2c]] | Use MAC WinBox from the LAN [3] and fix the setting. |
+| WinBox cannot connect by IP | `available-from` excludes the laptop [[2c]] | Use MAC WinBox from the LAN [[3b]] and fix the setting. |
 | Password with `$` rejected or changed | Special characters not escaped [[2b]] | Escape `"`, `\`, `$` with `\`. |
 
 ## 🚧 Limitations
@@ -217,7 +217,7 @@ Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Ser
 | `/user/set … address=192.168.88.0/24` | Log in only from the LAN [[1d]] |
 | `/ip/service/disable telnet,ftp,www,api` | Fewer open services [[2c]] |
 | `available-from=` | Limit a service to a network [[2c]] |
-| MAC-WinBox on `LAN` only | Default; keeps recovery possible [3] |
+| MAC-WinBox on `LAN` only | Default; keeps recovery possible [[3c]] |
 
 ## 💡 Key Takeaways
 
@@ -231,8 +231,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — User](https://manual.mikrotik.com/docs/authentication-authorization-accounting/user/): [[1a]] top of the page · [[1b]] User groups · [[1c]] Change a password · [[1d]] Create a user
 2. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/): [[2a]] top of the page · [[2b]] Access password · [[2c]] Management service ports · [[2d]] Neighbor Discovery · [[2e]] Securing access to the device · [[2f]] Access Username · [[2g]] Additional Services
-3. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/)
-4. [RouterOS Manual — Services](https://manual.mikrotik.com/docs/system-information-and-utilities/services/)
+3. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/): [[3a]] Transport · [[3b]] top of the page · [[3c]] Allow MAC access only on trusted interfaces
+4. [RouterOS Manual — Services](https://manual.mikrotik.com/docs/system-information-and-utilities/services/): [[4a]] top of the page · [[4b]] Manage services in WinBox · [[4c]] Limit who can use a service
 
 [1a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user/ "User › top of the page"
 [1b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user/#user-groups "User › User groups"
@@ -245,6 +245,12 @@ Each citation number opens the exact section of the source.
 [2e]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#securing-access-to-the-device "Securing your router › Securing access to the device"
 [2f]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#access-username "Securing your router › Access Username"
 [2g]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#additional-services "Securing your router › Additional Services"
+[3a]: https://manual.mikrotik.com/docs/management-tools/mac-server/#transport "MAC server › Transport"
+[3b]: https://manual.mikrotik.com/docs/management-tools/mac-server/ "MAC server › top of the page"
+[3c]: https://manual.mikrotik.com/docs/management-tools/mac-server/#allow-mac-access-only-on-trusted-interfaces "MAC server › Allow MAC access only on trusted interfaces"
+[4a]: https://manual.mikrotik.com/docs/system-information-and-utilities/services/ "Services › top of the page"
+[4b]: https://manual.mikrotik.com/docs/system-information-and-utilities/services/#manage-services-in-winbox "Services › Manage services in WinBox"
+[4c]: https://manual.mikrotik.com/docs/system-information-and-utilities/services/#limit-who-can-use-a-service "Services › Limit who can use a service"
 
 ---
 
