@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -97,6 +97,23 @@ From the laptop:
 ```powershell
 nslookup mikrotik.com 192.168.88.1
 ```
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| Name space, name servers, resolvers | The three parts of DNS [1] |
+| A, NS, CNAME, PTR, MX | Common record types [1][2] |
+| TTL | Seconds a record may be cached [1] |
+| Port 53 | UDP and TCP [2] |
+| `/ip/dns` | RouterOS caching resolver [3] |
+| `allow-remote-requests` | Serve the LAN; block from the WAN [3] |
+
+## 💡 Key Takeaways
+
+- Ping by address works but by name fails: check DNS.
+- The MikroTik caches answers for its LAN and learns upstream servers from DHCP or PPP.
+- Never let the WAN side query the router's DNS.
 
 ## 📖 References
 
