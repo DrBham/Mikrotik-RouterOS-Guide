@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -102,6 +102,23 @@ route print -4
 ```
 
 The laptop's default route points to `192.168.88.1`.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| Gateway | Router on your own network that forwards to other networks [1] |
+| `0.0.0.0/0` | Default route; used when nothing more specific matches [3][4] |
+| Connected route | Automatic, one per IP network on an interface [2] |
+| Longest prefix, then distance | How a route is chosen [2] |
+| No route at all | Drop and ICMP network unreachable [5] |
+| TTL | Decreased per hop; traceroute relies on it [6][7] |
+
+## 💡 Key Takeaways
+
+- A host only needs to know its own network and one gateway.
+- The default route is the "everything else" route, chosen last.
+- Network unreachable means a router had no route, not even a default one.
 
 ## 📖 References
 
