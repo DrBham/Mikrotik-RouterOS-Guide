@@ -146,7 +146,7 @@ Before changing anything, see how the default configuration handles NAT and inte
 
 Note which interface list the masquerade rule uses (for example `out-interface-list=WAN`) and which interfaces are members of that list.
 
-The hAP family uses the AP Router default configuration. [[2a]] Its script creates the interface lists `WAN` and `LAN`, adds ether1 to `WAN` and the bridge to `LAN`, and adds a masquerade rule with `out-interface-list=WAN` and the comment `defconf: masquerade`. [12] `/system/default-configuration/print` shows the exact default script of your device. [[2b]]
+The hAP family uses the AP Router default configuration. [[2a]] Its script creates the interface lists `WAN` and `LAN`, adds ether1 to `WAN` and the bridge to `LAN`, and adds a masquerade rule with `out-interface-list=WAN` and the comment `defconf: masquerade`. [[12]] `/system/default-configuration/print` shows the exact default script of your device. [[2b]]
 
 #### Step 2 — Scan for the upstream Wi-Fi
 
@@ -241,7 +241,7 @@ ping google.com
 
 ### Reset Before Method B
 
-Reset the router to the default configuration with the reset button, as in [A.02](../02-connecting-to-routeros-using-winbox/README.md#starting-state-reset-to-defaults). [11] Log in again; the configuration from Method A is gone.
+Reset the router to the default configuration with the reset button, as in [A.02](../02-connecting-to-routeros-using-winbox/README.md#starting-state-reset-to-defaults). [[11]] Log in again; the configuration from Method A is gone.
 
 ### Method B — WinBox (GUI)
 
@@ -334,7 +334,7 @@ Each citation number opens the exact section of the source.
 8. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/): [[8]] interface/bridge/port
 9. [RouterOS CLI Reference — ip/firewall/nat](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/): [[9]] ip/firewall/nat
 10. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[10a]] List of Keys · [[10b]] Item Numbers
-11. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/)
+11. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/): [[11]] Reset with the reset button
 12. [RouterOS Manual — Default configurations, AP Router configuration preview (RouterMode.txt)](https://manual.mikrotik.com/assets/167706790_RouterMode.txt)
 13. [RouterOS CLI Reference — interface/wireless](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/): [[13]] interface/wireless
 
@@ -354,6 +354,8 @@ Each citation number opens the exact section of the source.
 [9]: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat "ip/firewall/nat › ip/firewall/nat"
 [10a]: https://manual.mikrotik.com/docs/management-tools/console/#list-of-keys "Console › List of Keys"
 [10b]: https://manual.mikrotik.com/docs/management-tools/console/#item-numbers "Console › Item Numbers"
+[11]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#reset-with-the-reset-button "RouterOS configuration reset › Reset with the reset button"
+[12]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt "Default configurations, AP Router configuration preview (RouterMode.txt) › top of the page"
 [13]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
 
 ---
