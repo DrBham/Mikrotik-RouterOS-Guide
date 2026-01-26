@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -74,6 +74,34 @@ RouterOS can check whether a route's gateway still answers, with ARP probes, ICM
 B.07 default route ──► C.02 from DHCP ──► C.03 static ──► C.04 from PPPoE
                     └► Chapter G static routing, Chapter N failover with check-gateway
 ```
+
+## 🔍 How It Appears in RouterOS
+
+```routeros
+/ip/route/print
+/ip/route/print where dst-address=0.0.0.0/0
+```
+
+Source: [2]
+
+With A.03 running you should see the connected LAN route, the connected wlan1 route, and a default route with the `d` (DHCP) flag and distance 1, added by the DHCP client. [8]
+
+```routeros
+/tool/traceroute 8.8.8.8 count=1
+```
+
+Source: [7]
+
+The first hop is the home router (your A.03 uplink gateway). The hAP lite does not show itself because the probe starts there.
+
+On the laptop:
+
+```powershell
+ipconfig
+route print -4
+```
+
+The laptop's default route points to `192.168.88.1`.
 
 ## 📖 References
 
