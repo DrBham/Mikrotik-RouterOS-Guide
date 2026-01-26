@@ -45,15 +45,15 @@ Source: [[1d]]
 
 ### What a reset does
 
-`/system/reset-configuration` (or **System → Reset Configuration** in WinBox) resets the configuration, including users and the `admin` password, and saves a backup first. [[2a]] RouterOS asks for confirmation before it continues. [3]
+`/system/reset-configuration` (or **System → Reset Configuration** in WinBox) resets the configuration, including users and the `admin` password, and saves a backup first. [[2a]] RouterOS asks for confirmation before it continues. [[3a]]
 
 | Option | Effect |
 | --- | --- |
 | *(none)* | Reboot with the default configuration. [[2a]] |
-| `no-defaults=yes` | Reboot with no configuration at all. [3] |
-| `skip-backup=yes` | Do not save `auto-before-reset.backup` first. [3] |
-| `keep-users=yes` | Keep the existing user accounts. [3] |
-| `run-after-reset=` | Run your own `.rsc` script after the reset. [3] |
+| `no-defaults=yes` | Reboot with no configuration at all. [[3a]] |
+| `skip-backup=yes` | Do not save `auto-before-reset.backup` first. [[3a]] |
+| `keep-users=yes` | Keep the existing user accounts. [[3a]] |
+| `run-after-reset=` | Run your own `.rsc` script after the reset. [[3a]] |
 
 The manual's example for an empty router is:
 
@@ -61,7 +61,7 @@ The manual's example for an empty router is:
 /system/reset-configuration no-defaults=yes skip-backup=yes
 ```
 
-Source: [3]
+Source: [[3a]]
 
 ### The reset button
 
@@ -69,7 +69,7 @@ Without a login, use the reset button: disconnect power, hold the button, reconn
 
 ### Safe mode does not protect a reset
 
-Safe mode ignores commands that require a reboot, such as resetting the configuration. [4] A reset cannot be undone with Ctrl+X or `/undo`.
+Safe mode ignores commands that require a reboot, such as resetting the configuration. [[4]] A reset cannot be undone with Ctrl+X or `/undo`.
 
 ### After an empty reset
 
@@ -116,7 +116,7 @@ Look for the parts described in the theory: the bridge, the address `192.168.88.
 /system/reset-configuration
 ```
 
-Answer `y`. [3] The router reboots. Log in again by SSH at `192.168.88.1` after about a minute.
+Answer `y`. [[3a]] The router reboots. Log in again by SSH at `192.168.88.1` after about a minute.
 
 ### Step 3 — Find the automatic backup
 
@@ -124,7 +124,7 @@ Answer `y`. [3] The router reboots. Log in again by SSH at `192.168.88.1` after 
 /file/print
 ```
 
-The reset saved `auto-before-reset.backup`. [3]
+The reset saved `auto-before-reset.backup`. [[3a]]
 
 ### Step 4 — Reset to an empty configuration
 
@@ -132,7 +132,7 @@ The reset saved `auto-before-reset.backup`. [3]
 /system/reset-configuration no-defaults=yes skip-backup=yes
 ```
 
-Source: [3]
+Source: [[3a]]
 
 After the reboot, SSH to `192.168.88.1` no longer works because the router has no IP address.
 
@@ -152,7 +152,7 @@ Both lists are empty.
 | Check | Expected result |
 | --- | --- |
 | After default reset | `192.168.88.1/24` on the bridge [[1b]] |
-| `/file/print` | `auto-before-reset.backup` [3] |
+| `/file/print` | `auto-before-reset.backup` [[3a]] |
 | After empty reset | No addresses, no bridge |
 
 ## 🔄 Reset Before Method B
@@ -171,7 +171,7 @@ Leave every option unticked and click **Reset Configuration**. Confirm. The rout
 
 ### Step 3 — Reset to an empty configuration
 
-Open the window again, tick **No Default Configuration** and **Do Not Backup**, and reset. [[2a]][3]
+Open the window again, tick **No Default Configuration** and **Do Not Backup**, and reset. [[2a]][[3a]]
 
 ### Step 4 — Reconnect by MAC
 
@@ -209,9 +209,9 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 | Item | Meaning |
 | --- | --- |
 | `/system/default-configuration/print` | Show the default script [[1d]] |
-| `/system/reset-configuration` | Reset to defaults, after a backup [[2a]][3] |
-| `no-defaults=yes` | Empty configuration [3] |
-| `skip-backup=yes` | No `auto-before-reset.backup` [3] |
+| `/system/reset-configuration` | Reset to defaults, after a backup [[2a]][[3a]] |
+| `no-defaults=yes` | Empty configuration [[3a]] |
+| `skip-backup=yes` | No `auto-before-reset.backup` [[3a]] |
 | Reset button | Hold, power on, release when USR flashes [[2b]] |
 | After empty reset | Log in by MAC [5] |
 
@@ -227,8 +227,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[1a]] top of the page · [[1b]] AP router · [[1c]] IP only · [[1d]] Read the default configuration of your device
 2. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/): [[2a]] Reset from RouterOS · [[2b]] Reset with the reset button · [[2c]] Other reset button functions
-3. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/)
-4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
+3. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/): [[3a]] Reset the configuration
+4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[4]] Safe Mode
 5. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/)
 6. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[6]] Login section
 
@@ -239,6 +239,8 @@ Each citation number opens the exact section of the source.
 [2a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#reset-from-routeros "RouterOS configuration reset › Reset from RouterOS"
 [2b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#reset-with-the-reset-button "RouterOS configuration reset › Reset with the reset button"
 [2c]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#other-reset-button-functions "RouterOS configuration reset › Other reset button functions"
+[3a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#reset-the-configuration "Configuration Management › Reset the configuration"
+[4]: https://manual.mikrotik.com/docs/management-tools/console/#safe-mode "Console › Safe Mode"
 [6]: https://manual.mikrotik.com/docs/management-tools/winbox/#login-section "WinBox › Login section"
 
 ---
