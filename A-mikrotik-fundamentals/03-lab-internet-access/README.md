@@ -48,7 +48,7 @@ In other words, the default configuration already turns the router into an inter
 
 ### Which wireless driver the hAP lite uses
 
-The hAP lite (RB941-2nD) has an SMIPS CPU and a 2.4 GHz 802.11b/g/n radio. [5] MIPS-based devices only support the legacy `wireless` driver, configured in the `/interface/wireless` menu. [3] That is why this topic uses `/interface/wireless`, not the newer `/interface/wifi` shown in some official examples.
+The hAP lite (RB941-2nD) has an SMIPS CPU and a 2.4 GHz 802.11b/g/n radio. [5] MIPS-based devices only support the legacy `wireless` driver, configured in the `/interface/wireless` menu. [[3]] That is why this topic uses `/interface/wireless`, not the newer `/interface/wifi` shown in some official examples.
 
 ### Station mode
 
@@ -58,7 +58,7 @@ The manual lists separate modes, `station-pseudobridge` and `station-bridge`, fo
 
 ### Security profiles
 
-The Wi-Fi password is not set on the interface itself but in a **security profile**. For WPA2 networks, the profile uses `mode=dynamic-keys`, `authentication-types=wpa2-psk`, and the network password in `wpa2-pre-shared-key`. [4][[1a]] The interface then refers to the profile by name.
+The Wi-Fi password is not set on the interface itself but in a **security profile**. For WPA2 networks, the profile uses `mode=dynamic-keys`, `authentication-types=wpa2-psk`, and the network password in `wpa2-pre-shared-key`. [[4a]][[1a]] The interface then refers to the profile by name.
 
 ### DHCP client
 
@@ -154,7 +154,7 @@ The hAP family uses the AP Router default configuration. [[2a]] Its script creat
 /interface/wireless/scan wlan1
 ```
 
-Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** to stop. [10] Running a scan takes wlan1 off the air while it runs. [4]
+Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** to stop. [10] Running a scan takes wlan1 off the air while it runs. [[4b]]
 
 #### Step 3 — Create a security profile
 
@@ -165,9 +165,9 @@ Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** t
 | Parameter | Meaning |
 | --- | --- |
 | `name=uplink` | Profile name, used in Step 5. |
-| `mode=dynamic-keys` | WPA/WPA2 mode. [4] |
-| `authentication-types=wpa2-psk` | WPA2 with a pre-shared key (password). [4] |
-| `wpa2-pre-shared-key` | The upstream Wi-Fi password. [4] |
+| `mode=dynamic-keys` | WPA/WPA2 mode. [[4a]] |
+| `authentication-types=wpa2-psk` | WPA2 with a pre-shared key (password). [[4a]] |
+| `wpa2-pre-shared-key` | The upstream Wi-Fi password. [[4a]] |
 
 #### Step 4 — Remove wlan1 from the LAN bridge
 
@@ -307,9 +307,9 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 | Item | Value |
 | --- | --- |
 | Wired uplink | Cable to ether1, default configuration, nothing to set [[2a]] |
-| Wireless driver on hAP lite | Legacy `wireless`, `/interface/wireless` [3][5] |
+| Wireless driver on hAP lite | Legacy `wireless`, `/interface/wireless` [[3]][5] |
 | Station mode | `mode=station` joins an access point as a client [[13]] |
-| Password | Security profile, `dynamic-keys` + `wpa2-psk` [4] |
+| Password | Security profile, `dynamic-keys` + `wpa2-psk` [[4a]] |
 | WAN address | `/ip/dhcp-client/add interface=wlan1` [6] |
 | NAT | wlan1 in the `WAN` list, or a masquerade rule on wlan1 [[1b]] |
 | Checks | Registration table, DHCP `bound`, ping 8.8.8.8 and google.com |
@@ -326,8 +326,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[1a]] Setting up Wireless / WiFi · [[1b]] NAT Configuration · [[1c]] Step 1: Physical Connection · [[1d]] Verify Internet Connectivity
 2. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[2a]] AP router · [[2b]] Read the default configuration of your device
-3. [RouterOS Manual — Wireless](https://manual.mikrotik.com/docs/wireless/)
-4. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/)
+3. [RouterOS Manual — Wireless](https://manual.mikrotik.com/docs/wireless/): [[3]] Which section is for my device?
+4. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/): [[4a]] Security profiles · [[4b]] Scan
 5. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
 6. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
 7. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/)
@@ -344,6 +344,9 @@ Each citation number opens the exact section of the source.
 [1d]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#verify-internet-connectivity "First Time Configuration › Verify Internet Connectivity"
 [2a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
 [2b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#read-the-default-configuration-of-your-device "Default configurations › Read the default configuration of your device"
+[3]: https://manual.mikrotik.com/docs/wireless/#which-section-is-for-my-device "Wireless › Which section is for my device?"
+[4a]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#security-profiles "Wireless Interface › Security profiles"
+[4b]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#scan "Wireless Interface › Scan"
 [13]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
 
 ---
