@@ -18,7 +18,7 @@ A router reset to defaults has one account, `admin`, and several management serv
 
 ## 🎯 Why This Matters
 
-`admin` is the user name every attacker tries first, and every open management service is one more way in. MikroTik's guide recommends changing the default user name, using strong passwords, keeping management off the internet, and disabling what you do not use. [2] Doing this early means every later lab runs on a router you control.
+`admin` is the user name every attacker tries first, and every open management service is one more way in. MikroTik's guide recommends changing the default user name, using strong passwords, keeping management off the internet, and disabling what you do not use. [[2a]] Doing this early means every later lab runs on a router you control.
 
 ## 📋 Prerequisites
 
@@ -31,23 +31,23 @@ A router reset to defaults has one account, `admin`, and several management serv
 
 ### Users and groups
 
-The default configuration has one user, `admin`, in the `full` group. Each user belongs to exactly one group, and the group's policies decide what the user may do. [1]
+The default configuration has one user, `admin`, in the `full` group. Each user belongs to exactly one group, and the group's policies decide what the user may do. [[1a]]
 
-| Default group | Summary [1] |
+| Default group | Summary [[1b]] |
 | --- | --- |
 | `read` | Can view, but not change, the configuration. It still includes `reboot` and `sensitive`. |
 | `write` | Can change the configuration, but not users and groups (`!policy`). |
 | `full` | Everything, including `policy` (managing users). |
 
-The three default groups cannot be deleted. A policy written with `!` in front is revoked. [1]
+The three default groups cannot be deleted. A policy written with `!` in front is revoked. [[1b]]
 
 ### Passwords
 
-MikroTik recommends passwords of at least 12 characters, mixing character classes and avoiding dictionary words. Inside quotes, `"`, `\`, and `$` must be escaped with a backslash. [2] `/user/settings` can enforce a minimum length and number of character categories. [1]
+MikroTik recommends passwords of at least 12 characters, mixing character classes and avoiding dictionary words. Inside quotes, `"`, `\`, and `$` must be escaped with a backslash. [[2b]] `/user/settings` can enforce a minimum length and number of character categories. [[1c]]
 
 ### Restricting where a user may log in from
 
-A user's `address` property limits logins to the given network, for example `192.168.88.0/24`. [1]
+A user's `address` property limits logins to the given network, for example `192.168.88.0/24`. [[1c]]
 
 ### Management services
 
@@ -63,15 +63,15 @@ RouterOS runs a set of management services, each on a default port. [4]
 | winbox | 8291 |
 | api / api-ssl | 8728 / 8729 |
 
-Services cannot be added, only enabled, disabled, or changed. [4] MikroTik's guide disables telnet, ftp, www, and api, and shows how to limit a service to one network with `available-from`. [2] Telnet sends everything unencrypted.
+Services cannot be added, only enabled, disabled, or changed. [4] MikroTik's guide disables telnet, ftp, www, and api, and shows how to limit a service to one network with `available-from`. [[2c]] Telnet sends everything unencrypted.
 
 ### Layer 2 access and discovery
 
-MAC-Telnet and MAC-WinBox work without an IP address and are not blocked by the IP firewall. [3] In the default configuration they are allowed only on the `LAN` interface list. [3] The guide also shows how to stop Neighbor Discovery from announcing the router. [2]
+MAC-Telnet and MAC-WinBox work without an IP address and are not blocked by the IP firewall. [3] In the default configuration they are allowed only on the `LAN` interface list. [3] The guide also shows how to stop Neighbor Discovery from announcing the router. [[2d]]
 
 ### Firewall from the WAN
 
-The default firewall already blocks management access from the WAN side, and MikroTik advises against exposing management services to the internet at all; use a VPN such as WireGuard instead. [2]
+The default firewall already blocks management access from the WAN side, and MikroTik advises against exposing management services to the internet at all; use a VPN such as WireGuard instead. [[2e]]
 
 ### How it connects
 
@@ -114,7 +114,7 @@ flowchart LR
 /user/add name=netadmin group=full password="YOUR_STRONG_PASSWORD"
 ```
 
-The password is mandatory. [1] Use your own name instead of `netadmin` and a password that follows the rules above. [2]
+The password is mandatory. [[1d]] Use your own name instead of `netadmin` and a password that follows the rules above. [[2b]]
 
 ### Step 3 — Log in as the new user
 
@@ -128,7 +128,7 @@ Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the fi
 /user/print
 ```
 
-[2][1] `admin` now shows the `X` flag.
+[[2f]][[1d]] `admin` now shows the `X` flag.
 
 ### Step 5 — Turn off unused services
 
@@ -139,7 +139,7 @@ Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the fi
 /ip/service/print
 ```
 
-[2][4]
+[[2c]][4]
 
 ### Step 6 — Disable other unused features
 
@@ -150,7 +150,7 @@ Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the fi
 /ip/upnp/set enabled=no
 ```
 
-Source: [2]
+Source: [[2g]]
 
 MAC access stays allowed on `LAN` so the recovery path from A.02 keeps working. [3]
 
@@ -171,7 +171,7 @@ Reset to the default configuration with the reset button (A.05), log in as `admi
 
 ### Step 1 — Create your own administrator
 
-**System → Users → +**: Name `netadmin`, Group `full`, password twice. [1]
+**System → Users → +**: Name `netadmin`, Group `full`, password twice. [[1d]]
 
 ### Step 2 — Log in as the new user
 
@@ -179,15 +179,15 @@ Open a second WinBox window and log in as `netadmin`.
 
 ### Step 3 — Disable `admin` and restrict your user
 
-In **System → Users**, disable `admin`. Open `netadmin` and set **Allowed Address** to `192.168.88.0/24`. [1]
+In **System → Users**, disable `admin`. Open `netadmin` and set **Allowed Address** to `192.168.88.0/24`. [[1d]]
 
 ### Step 4 — Turn off unused services
 
-**IP → Services**: disable telnet, ftp, www, and api. Open winbox and ssh and set **Available From** to `192.168.88.0/24`. [4][2]
+**IP → Services**: disable telnet, ftp, www, and api. Open winbox and ssh and set **Available From** to `192.168.88.0/24`. [4][[2c]]
 
 ### Step 5 — Disable other unused features
 
-**Tools → BTest Server**: disable. **IP → Proxy**, **IP → SOCKS**, **IP → UPnP**: make sure each is disabled. [2]
+**Tools → BTest Server**: disable. **IP → Proxy**, **IP → SOCKS**, **IP → UPnP**: make sure each is disabled. [[2g]]
 
 ### Verify (WinBox)
 
@@ -198,9 +198,9 @@ Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Ser
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Locked out after disabling `admin` | New user's password or address wrong | Reset button (A.05). |
-| Login refused from the laptop | Laptop not in the user's `address` network [1] | Check the laptop IP with `ipconfig`. |
-| WinBox cannot connect by IP | `available-from` excludes the laptop [2] | Use MAC WinBox from the LAN [3] and fix the setting. |
-| Password with `$` rejected or changed | Special characters not escaped [2] | Escape `"`, `\`, `$` with `\`. |
+| Login refused from the laptop | Laptop not in the user's `address` network [[1d]] | Check the laptop IP with `ipconfig`. |
+| WinBox cannot connect by IP | `available-from` excludes the laptop [[2c]] | Use MAC WinBox from the LAN [3] and fix the setting. |
+| Password with `$` rejected or changed | Special characters not escaped [[2b]] | Escape `"`, `\`, `$` with `\`. |
 
 ## 🚧 Limitations
 
@@ -212,11 +212,11 @@ Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Ser
 
 | Item | Meaning |
 | --- | --- |
-| `/user/add name=… group=full password=…` | New administrator [1] |
-| `/user/disable admin` | Retire the default name [2] |
-| `/user/set … address=192.168.88.0/24` | Log in only from the LAN [1] |
-| `/ip/service/disable telnet,ftp,www,api` | Fewer open services [2] |
-| `available-from=` | Limit a service to a network [2] |
+| `/user/add name=… group=full password=…` | New administrator [[1d]] |
+| `/user/disable admin` | Retire the default name [[2f]] |
+| `/user/set … address=192.168.88.0/24` | Log in only from the LAN [[1d]] |
+| `/ip/service/disable telnet,ftp,www,api` | Fewer open services [[2c]] |
+| `available-from=` | Limit a service to a network [[2c]] |
 | MAC-WinBox on `LAN` only | Default; keeps recovery possible [3] |
 
 ## 💡 Key Takeaways
@@ -227,10 +227,24 @@ Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Ser
 
 ## 📖 References
 
-1. [RouterOS Manual — User](https://manual.mikrotik.com/docs/authentication-authorization-accounting/user/)
-2. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — User](https://manual.mikrotik.com/docs/authentication-authorization-accounting/user/): [[1a]] top of the page · [[1b]] User groups · [[1c]] Change a password · [[1d]] Create a user
+2. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/): [[2a]] top of the page · [[2b]] Access password · [[2c]] Management service ports · [[2d]] Neighbor Discovery · [[2e]] Securing access to the device · [[2f]] Access Username · [[2g]] Additional Services
 3. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/)
 4. [RouterOS Manual — Services](https://manual.mikrotik.com/docs/system-information-and-utilities/services/)
+
+[1a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user/ "User › top of the page"
+[1b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user/#user-groups "User › User groups"
+[1c]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user/#change-a-password "User › Change a password"
+[1d]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user/#create-a-user "User › Create a user"
+[2a]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/ "Securing your router › top of the page"
+[2b]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#access-password "Securing your router › Access password"
+[2c]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#management-service-ports "Securing your router › Management service ports"
+[2d]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#neighbor-discovery "Securing your router › Neighbor Discovery"
+[2e]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#securing-access-to-the-device "Securing your router › Securing access to the device"
+[2f]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#access-username "Securing your router › Access Username"
+[2g]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#additional-services "Securing your router › Additional Services"
 
 ---
 
