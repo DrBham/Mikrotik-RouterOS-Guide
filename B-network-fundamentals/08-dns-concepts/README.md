@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -73,6 +73,29 @@ DNS messages use server port 53 over UDP and over TCP. [2] A UDP message is limi
 B.08 DNS ──► B.09 DHCP hands out the DNS server address
          ──► C.03 static WAN needs DNS set by hand; C.02/C.04 receive it automatically
          ──► Chapter H drop DNS requests from the WAN
+```
+
+## 🔍 How It Appears in RouterOS
+
+The router has its own caching DNS resolver, and the default configuration already works. [3] Upstream servers come from static `servers` or from `dynamic-servers` learned, for example, by a DHCP client with `use-peer-dns=yes`; static servers are tried first. [3][4]
+
+```routeros
+/ip/dns/print
+/ip/dns/cache/print
+:put [:resolve mikrotik.com]
+```
+
+Source: [3]
+
+`allow-remote-requests=yes` makes the router answer DNS queries on port 53 from other devices, which is what lets the LAN use `192.168.88.1` as its DNS server. [3]
+
+> [!WARNING]
+> If you write your own firewall, drop DNS requests coming from the WAN, or the router becomes an open resolver for the internet. [3] The default firewall already blocks them.
+
+From the laptop:
+
+```powershell
+nslookup mikrotik.com 192.168.88.1
 ```
 
 ## 📖 References
