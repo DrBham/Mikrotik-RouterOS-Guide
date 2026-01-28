@@ -18,7 +18,7 @@ RouterOS can save its configuration in two forms: a binary **backup** and a text
 
 ## 🎯 Why This Matters
 
-`/undo` only covers the last 100 changes and is cleared on reboot. [2] A backup or export taken before a risky change, a RouterOS upgrade, or a reset is what lets you return to a working router. Exports are also how configurations are shared, so it matters which one leaks passwords and which one does not.
+`/undo` only covers the last 100 changes and is cleared on reboot. [[2a]] A backup or export taken before a risky change, a RouterOS upgrade, or a reset is what lets you return to a working router. Exports are also how configurations are shared, so it matters which one leaks passwords and which one does not.
 
 ## 📋 Prerequisites
 
@@ -33,18 +33,18 @@ RouterOS can save its configuration in two forms: a binary **backup** and a text
 
 | | Backup | Export |
 | --- | --- | --- |
-| Format | Binary file, `.backup` [1] | RouterOS commands, `.rsc` text [2] |
-| Contents | The whole configuration [1] | Only settings that differ from the defaults, unless `verbose` [2] |
-| Encryption | With `password`; `aes-sha256` by default [1] | None; sensitive values are left out unless `show-sensitive` [2] |
-| Users | Included | Not included: user accounts and passwords are not exported [2] |
-| Where to restore | The same device; it contains the device's MAC addresses [1] | The same router or another router [2] |
-| Partial | No | Yes, with `path=` or from inside a menu [2] |
+| Format | Binary file, `.backup` [[1a]] | RouterOS commands, `.rsc` text [[2b]] |
+| Contents | The whole configuration [[1a]] | Only settings that differ from the defaults, unless `verbose` [[2b]] |
+| Encryption | With `password`; `aes-sha256` by default [[1b]] | None; sensitive values are left out unless `show-sensitive` [[2b]] |
+| Users | Included | Not included: user accounts and passwords are not exported [[2b]] |
+| Where to restore | The same device; it contains the device's MAC addresses [[1a]] | The same router or another router [[2c]] |
+| Partial | No | Yes, with `path=` or from inside a menu [[2b]] |
 
-A backup without a password is stored unencrypted. [1] A backup should be restored on the same RouterOS version. [1]
+A backup without a password is stored unencrypted. [[1b]] A backup should be restored on the same RouterOS version. [[1c]]
 
 ### Export options
 
-| Option | Effect [2] |
+| Option | Effect [[2b]] |
 | --- | --- |
 | `file=name` | Write `name.rsc` instead of printing. |
 | `verbose` | Include default values. |
@@ -54,11 +54,11 @@ A backup without a password is stored unencrypted. [1] A backup should be restor
 
 ### Import
 
-`/import name.rsc` runs the commands in the file. It adds to the existing configuration and removes nothing, so an existing entry can make it fail. `dry-run` checks a file without applying it. [2]
+`/import name.rsc` runs the commands in the file. It adds to the existing configuration and removes nothing, so an existing entry can make it fail. `dry-run` checks a file without applying it. [[2c]]
 
 ### Restore
 
-`/system/backup/load name=… password=…` restores a backup and asks to reboot. The name is given without `.backup`. [1]
+`/system/backup/load name=… password=…` restores a backup and asks to reboot. The name is given without `.backup`. [[1c]]
 
 ### How it connects
 
@@ -91,7 +91,7 @@ flowchart LR
 /ip/address/export
 ```
 
-The first command prints the whole non-default configuration; the second only one menu. [2]
+The first command prints the whole non-default configuration; the second only one menu. [[2b]]
 
 ### Step 2 — Save an export to a file
 
@@ -100,7 +100,7 @@ The first command prints the whole non-default configuration; the second only on
 /file/print
 ```
 
-`lab-a07.rsc` appears in the file list. [2]
+`lab-a07.rsc` appears in the file list. [[2b]]
 
 ### Step 3 — Save an encrypted backup
 
@@ -109,7 +109,7 @@ The first command prints the whole non-default configuration; the second only on
 /file/print
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### Step 4 — Copy the files to the laptop
 
@@ -132,7 +132,7 @@ The RouterOS manual documents file transfer over SFTP, which uses the router's S
 /system/backup/load name=lab-a07 password="YOUR_BACKUP_PASSWORD"
 ```
 
-Answer `y` to reboot. [1] After the reboot, `/interface/print` no longer shows the comment.
+Answer `y` to reboot. [[1c]] After the reboot, `/interface/print` no longer shows the comment.
 
 ### Step 6 — Test an import without applying it
 
@@ -140,7 +140,7 @@ Answer `y` to reboot. [1] After the reboot, `/interface/print` no longer shows t
 /import lab-a07.rsc dry-run
 ```
 
-Source: [2]
+Source: [[2d]]
 
 On a router that already has this configuration, expect errors for entries that exist. That is the behaviour described above.
 
@@ -150,7 +150,7 @@ On a router that already has this configuration, expect errors for entries that 
 | --- | --- |
 | `/file/print` | `lab-a07.rsc` and `lab-a07.backup` |
 | After backup load | Comment from Step 5 gone |
-| Export file opened on laptop | Readable commands, no user passwords [2] |
+| Export file opened on laptop | Readable commands, no user passwords [[2b]] |
 
 ## 🔄 Reset Before Method B
 
@@ -164,11 +164,11 @@ Delete the two files so Method B starts clean:
 
 ### Step 1 — Make a backup
 
-Open **Files** and click **Backup**. Enter the name `lab-a07` and a password. [1]
+Open **Files** and click **Backup**. Enter the name `lab-a07` and a password. [[1b]]
 
 ### Step 2 — Make an export
 
-Open **New Terminal** and run `/export file=lab-a07`. [2]
+Open **New Terminal** and run `/export file=lab-a07`. [[2b]]
 
 ### Step 3 — Download both files
 
@@ -176,7 +176,7 @@ In **Files**, drag `lab-a07.backup` and `lab-a07.rsc` to a folder on the laptop.
 
 ### Step 4 — Restore the backup
 
-Change the ether3 comment, then in **Files** select `lab-a07.backup`, click **Restore**, enter the password, and confirm the reboot. [1]
+Change the ether3 comment, then in **Files** select `lab-a07.backup`, click **Restore**, enter the password, and confirm the reboot. [[1c]]
 
 ### Verify (WinBox)
 
@@ -186,10 +186,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Backup will not load on another router | Backups are meant for the same device [1] | Use an export instead. |
-| Import stops with an error | An entry already exists; import only adds [2] | Run on a clean router, or edit the `.rsc`. |
-| Exported Wi-Fi password missing | Sensitive values are hidden by default [2] | Expected. Use `show-sensitive` only for private files. |
-| Users missing after import | Exports do not contain user accounts [2] | Recreate users, or restore a backup. |
+| Backup will not load on another router | Backups are meant for the same device [[1a]] | Use an export instead. |
+| Import stops with an error | An entry already exists; import only adds [[2c]] | Run on a clean router, or edit the `.rsc`. |
+| Exported Wi-Fi password missing | Sensitive values are hidden by default [[2b]] | Expected. Use `show-sensitive` only for private files. |
+| Users missing after import | Exports do not contain user accounts [[2b]] | Recreate users, or restore a backup. |
 
 ## 🚧 Limitations
 
@@ -201,11 +201,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/export`, `/export file=x` | Text configuration, non-default only [2] |
-| `show-sensitive` | Include secrets; never publish [2] |
-| `/system/backup/save name=x password=…` | Encrypted binary backup [1] |
-| `/system/backup/load name=x` | Restore and reboot [1] |
-| `/import x.rsc dry-run` | Check a script without applying it [2] |
+| `/export`, `/export file=x` | Text configuration, non-default only [[2b]] |
+| `show-sensitive` | Include secrets; never publish [[2b]] |
+| `/system/backup/save name=x password=…` | Encrypted binary backup [[1b]] |
+| `/system/backup/load name=x` | Restore and reboot [[1c]] |
+| `/import x.rsc dry-run` | Check a script without applying it [[2d]] |
 
 ## 💡 Key Takeaways
 
@@ -215,11 +215,21 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Backup](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/)
-2. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Backup](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/): [[1a]] top of the page · [[1b]] Save a backup · [[1c]] Restore a backup
+2. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/): [[2a]] Undo and redo changes · [[2b]] Export the configuration · [[2c]] Import a configuration · [[2d]] Check a file before you import it
 3. [RouterOS Manual — SSH, upload a key file over SFTP](https://manual.mikrotik.com/docs/management-tools/ssh/)
 4. [RouterOS Manual — Fetch, download and upload files (SFTP)](https://manual.mikrotik.com/docs/system-information-and-utilities/fetch/)
 5. [OpenSSH 9.0 release notes — scp uses SFTP by default](https://www.openssh.org/txt/release-9.0)
+
+[1a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/ "Backup › top of the page"
+[1b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/#save-a-backup "Backup › Save a backup"
+[1c]: https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/#restore-a-backup "Backup › Restore a backup"
+[2a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#undo-and-redo-changes "Configuration Management › Undo and redo changes"
+[2b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#export-the-configuration "Configuration Management › Export the configuration"
+[2c]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#import-a-configuration "Configuration Management › Import a configuration"
+[2d]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#check-a-file-before-you-import-it "Configuration Management › Check a file before you import it"
 
 ---
 
