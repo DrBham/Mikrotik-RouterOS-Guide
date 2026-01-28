@@ -36,11 +36,11 @@ Every later topic gives CLI commands. Reading them is easier once you know how t
 
 ### The prompt and the menu tree
 
-The prompt shows the user name, the router identity, and the current menu path, for example `[admin@MikroTik] /ip/route>`. [1]
+The prompt shows the user name, the router identity, and the current menu path, for example `[admin@MikroTik] /ip/route>`. [[1a]]
 
-RouterOS commands are organised in a hierarchy of menus. Words in a path can be separated by a space or by `/`, so `/ip route print` and `/ip/route/print` mean the same. [1] You can also enter a menu and run commands inside it:
+RouterOS commands are organised in a hierarchy of menus. Words in a path can be separated by a space or by `/`, so `/ip route print` and `/ip/route/print` mean the same. [[1b]] You can also enter a menu and run commands inside it:
 
-| Input | Effect [1] |
+| Input | Effect [[1b]] |
 | --- | --- |
 | `/ip/route` | Move into the `/ip/route` menu. |
 | `..` | Move up one level. |
@@ -49,36 +49,36 @@ RouterOS commands are organised in a hierarchy of menus. Words in a path can be 
 
 ### Help and completion
 
-Tab completes a command or argument, and pressing Tab twice lists every possible completion. Abbreviations are accepted when they are unambiguous, so `pin 10.1 c 3 si 100` is read as `ping 10.0.0.1 count 3 size 100`. [1] F1 shows context help for the current menu. [1]
+Tab completes a command or argument, and pressing Tab twice lists every possible completion. Abbreviations are accepted when they are unambiguous, so `pin 10.1 c 3 si 100` is read as `ping 10.0.0.1 count 3 size 100`. [[1c]] F1 shows context help for the current menu. [[1d]]
 
-The Up arrow recalls earlier commands, and F3 or Ctrl+R searches the history. Commands that contain passwords are not kept in the history. [1]
+The Up arrow recalls earlier commands, and F3 or Ctrl+R searches the history. Commands that contain passwords are not kept in the history. [[1e]]
 
 ### General commands
 
-Most menus share the same commands: `add`, `edit`, `find`, `move`, `print`, `remove`, `set`, `reset`, `export`, `get`, `enable`, `disable`, and `comment`. [1] Once you know them in one menu, you know them everywhere.
+Most menus share the same commands: `add`, `edit`, `find`, `move`, `print`, `remove`, `set`, `reset`, `export`, `get`, `enable`, `disable`, and `comment`. [[1f]] Once you know them in one menu, you know them everywhere.
 
 ### Item numbers, names, and `find`
 
-`print` assigns numbers to the items it lists. These numbers are not constant: they belong to that print output. [1] Several items can be changed at once, either by number or by name:
+`print` assigns numbers to the items it lists. These numbers are not constant: they belong to that print output. [[1g]] Several items can be changed at once, either by number or by name:
 
 ```routeros
 /interface/vlan/set 0,1 mtu=1400
 /interface/vlan/set vlan10,vlan20 mtu=1400
 ```
 
-Names are more stable than numbers, and the manual says not to use item numbers in scripts. Use `find` instead, which selects items by their properties. [1]
+Names are more stable than numbers, and the manual says not to use item numbers in scripts. Use `find` instead, which selects items by their properties. [[1g]]
 
 ### Flags
 
-`print` output marks items with flag letters, explained at the top of the output. For example, `X` means disabled, `R` running, and `I` invalid. [1]
+`print` output marks items with flag letters, explained at the top of the output. For example, `X` means disabled, `R` running, and `I` invalid. [[1b]]
 
 ### Safe mode
 
-Ctrl+X (or F4) turns on safe mode, and the prompt shows `<SAFE>`. If the session ends abnormally, for example because a change cut your connection, RouterOS undoes the changes made in safe mode. Pressing Ctrl+X again keeps the changes; Ctrl+D, or `/quit` answered with `y`, undoes them. Safe mode remembers at most 100 changes and does not apply to commands that need a reboot, such as a reset or a backup restore. [1]
+Ctrl+X (or F4) turns on safe mode, and the prompt shows `<SAFE>`. If the session ends abnormally, for example because a change cut your connection, RouterOS undoes the changes made in safe mode. Pressing Ctrl+X again keeps the changes; Ctrl+D, or `/quit` answered with `y`, undoes them. Safe mode remembers at most 100 changes and does not apply to commands that need a reboot, such as a reset or a backup restore. [[1h]]
 
 ### Undo and history
 
-`/undo` and `/redo` step through recent configuration changes, and `/system/history/print` lists them. The history keeps the last 100 changes and is cleared on reboot. [2]
+`/undo` and `/redo` step through recent configuration changes, and `/system/history/print` lists them. The history keeps the last 100 changes and is cleared on reboot. [[2]]
 
 ### How it connects
 
@@ -114,7 +114,7 @@ print
 /
 ```
 
-Then type `/ip/` and press Tab twice to list the submenus, and press F1 inside `/ip/address`. [1]
+Then type `/ip/` and press Tab twice to list the submenus, and press F1 inside `/ip/address`. [[1i]]
 
 ### Step 2 — Read the interface list
 
@@ -122,7 +122,7 @@ Then type `/ip/` and press Tab twice to list the submenus, and press F1 inside `
 /interface/print
 ```
 
-Read the flag legend at the top of the output and find `R` (running) on ether2, the port your laptop uses. [1]
+Read the flag legend at the top of the output and find `R` (running) on ether2, the port your laptop uses. [[1b]]
 
 ### Step 3 — Add a comment by name
 
@@ -131,7 +131,7 @@ Read the flag legend at the top of the output and find `R` (running) on ether2, 
 /interface/print
 ```
 
-The comment appears above the item. We used the name `ether3`, not a number. [1]
+The comment appears above the item. We used the name `ether3`, not a number. [[1j]]
 
 ### Step 4 — Select an item with `find`
 
@@ -142,7 +142,7 @@ The comment appears above the item. We used the name `ether3`, not a number. [1]
 /interface/enable [find comment="spare LAN port"]
 ```
 
-`find` picks the item by a property, so this works even if the item numbers change. [1] After `disable`, the interface shows the `X` flag. [1]
+`find` picks the item by a property, so this works even if the item numbers change. [[1g]] After `disable`, the interface shows the `X` flag. [[1b]]
 
 ### Step 5 — Undo a change
 
@@ -152,23 +152,23 @@ The comment appears above the item. We used the name `ether3`, not a number. [1]
 /interface/print
 ```
 
-`/undo` reverts the most recent change. [2] Run it until the comment from Step 3 is gone.
+`/undo` reverts the most recent change. [[2]] Run it until the comment from Step 3 is gone.
 
 ### Step 6 — Practise safe mode
 
-1. Press Ctrl+X. The prompt shows `<SAFE>`. [1]
+1. Press Ctrl+X. The prompt shows `<SAFE>`. [[1h]]
 2. Run `/interface/set ether3 comment="safe mode test"`.
-3. Press Ctrl+D to leave and undo, then log in again. [1]
+3. Press Ctrl+D to leave and undo, then log in again. [[1h]]
 4. Run `/interface/print`: the comment is gone.
 
 ### Verify (CLI)
 
 | Check | Expected result |
 | --- | --- |
-| Tab twice after `/ip/` | List of `/ip` submenus [1] |
-| ether3 after `disable` | `X` flag [1] |
-| After `/undo` | Comment removed [2] |
-| After Ctrl+D in safe mode | Change undone [1] |
+| Tab twice after `/ip/` | List of `/ip` submenus [[1i]] |
+| ether3 after `disable` | `X` flag [[1b]] |
+| After `/undo` | Comment removed [[2]] |
+| After Ctrl+D in safe mode | Change undone [[1h]] |
 
 ## 🔄 Reset Before Method B
 
@@ -190,7 +190,7 @@ Select ether3 and use the disable and enable buttons. Watch the item change stat
 
 ### Step 4 — Undo
 
-Use WinBox's undo button, then check that the comment is gone. The change history is the same one `/system/history/print` shows. [2]
+Use WinBox's undo button, then check that the comment is gone. The change history is the same one `/system/history/print` shows. [[2]]
 
 ### Step 5 — Safe mode
 
@@ -209,10 +209,10 @@ Click **Safe Mode**, change the comment again, and then disconnect without leavi
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| `bad command name` | Wrong menu level or typo | Press Tab to complete, or `/` to return to the top level. [1] |
-| A command changed the wrong item | Item numbers changed since the last `print` | Use names or `find` instead of numbers. [1] |
-| `/undo` does nothing after a reboot | History is cleared on reboot [2] | Use a backup or export (A.07). |
-| Safe mode did not undo a reset | Safe mode ignores commands that need a reboot [1] | Use the reset button procedure (A.05). |
+| `bad command name` | Wrong menu level or typo | Press Tab to complete, or `/` to return to the top level. [[1b]] |
+| A command changed the wrong item | Item numbers changed since the last `print` | Use names or `find` instead of numbers. [[1g]] |
+| `/undo` does nothing after a reboot | History is cleared on reboot [[2]] | Use a backup or export (A.07). |
+| Safe mode did not undo a reset | Safe mode ignores commands that need a reboot [[1h]] | Use the reset button procedure (A.05). |
 
 ## 🚧 Limitations
 
@@ -224,13 +224,13 @@ Click **Safe Mode**, change the comment again, and then disconnect without leavi
 
 | Item | Meaning |
 | --- | --- |
-| `/`, `..`, `/ip/route` | Top level, up one level, enter a menu [1] |
-| Tab, Tab Tab, F1 | Complete, list completions, help [1] |
-| `print`, `set`, `add`, `remove`, `enable`, `disable`, `comment` | General commands in every menu [1] |
-| `[find comment="x"]` | Select items by property; safer than numbers [1] |
-| Flags `X`, `R`, `I` | Disabled, running, invalid [1] |
-| Ctrl+X / F4 | Safe mode [1] |
-| `/undo`, `/redo`, `/system/history/print` | Last 100 changes until reboot [2] |
+| `/`, `..`, `/ip/route` | Top level, up one level, enter a menu [[1b]] |
+| Tab, Tab Tab, F1 | Complete, list completions, help [[1d]] |
+| `print`, `set`, `add`, `remove`, `enable`, `disable`, `comment` | General commands in every menu [[1f]] |
+| `[find comment="x"]` | Select items by property; safer than numbers [[1g]] |
+| Flags `X`, `R`, `I` | Disabled, running, invalid [[1b]] |
+| Ctrl+X / F4 | Safe mode [[1h]] |
+| `/undo`, `/redo`, `/system/history/print` | Last 100 changes until reboot [[2]] |
 
 ## 💡 Key Takeaways
 
@@ -240,8 +240,22 @@ Click **Safe Mode**, change the comment again, and then disconnect without leavi
 
 ## 📖 References
 
-1. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
-2. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[1a]] Command Prompt · [[1b]] Hierarchy · [[1c]] Quick Typing · [[1d]] List of Keys · [[1e]] Console Search · [[1f]] General Commands · [[1g]] Item Numbers · [[1h]] Safe Mode · [[1i]] Built-in Help · [[1j]] Item Names
+2. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/): [[2]] Undo and redo changes
+
+[1a]: https://manual.mikrotik.com/docs/management-tools/console/#command-prompt "Console › Command Prompt"
+[1b]: https://manual.mikrotik.com/docs/management-tools/console/#hierarchy "Console › Hierarchy"
+[1c]: https://manual.mikrotik.com/docs/management-tools/console/#quick-typing "Console › Quick Typing"
+[1d]: https://manual.mikrotik.com/docs/management-tools/console/#list-of-keys "Console › List of Keys"
+[1e]: https://manual.mikrotik.com/docs/management-tools/console/#console-search "Console › Console Search"
+[1f]: https://manual.mikrotik.com/docs/management-tools/console/#general-commands "Console › General Commands"
+[1g]: https://manual.mikrotik.com/docs/management-tools/console/#item-numbers "Console › Item Numbers"
+[1h]: https://manual.mikrotik.com/docs/management-tools/console/#safe-mode "Console › Safe Mode"
+[1i]: https://manual.mikrotik.com/docs/management-tools/console/#built-in-help "Console › Built-in Help"
+[1j]: https://manual.mikrotik.com/docs/management-tools/console/#item-names "Console › Item Names"
+[2]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#undo-and-redo-changes "Configuration Management › Undo and redo changes"
 
 ---
 
