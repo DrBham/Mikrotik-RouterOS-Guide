@@ -18,7 +18,7 @@ RouterOS is updated regularly, and its features come in packages. This topic che
 
 ## 🎯 Why This Matters
 
-Upgrading RouterOS is the first item in MikroTik's hardening guide. [5] The examples in this guide follow the current manual, so an old version can also explain why a command or menu looks different. On a small device like the hAP lite, it also matters which packages are installed, because each one uses flash storage.
+Upgrading RouterOS is the first item in MikroTik's hardening guide. [[5]] The examples in this guide follow the current manual, so an old version can also explain why a command or menu looks different. On a small device like the hAP lite, it also matters which packages are installed, because each one uses flash storage.
 
 ## 📋 Prerequisites
 
@@ -163,7 +163,7 @@ Open **System → Resources** and **System → Packages**.
 
 ### Step 2 — Check for updates
 
-In **System → Packages**, click **Check For Updates**, choose the **stable** channel, and check. The manual describes this button as the way to upgrade from WinBox. [5]
+In **System → Packages**, click **Check For Updates**, choose the **stable** channel, and check. The manual describes this button as the way to upgrade from WinBox. [[5]]
 
 ### Step 3 — Download and install
 
@@ -217,7 +217,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Packages](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/): [[2a]] Extra packages · [[2b]] Disable, uninstall and downgrade · [[2c]] Check the installation · [[2d]] Install a package from a file · [[2e]] Install a package from the router
 3. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD): [[3]] Specification
 4. [RouterOS Manual — Backup](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/): [[4]] Save a backup
-5. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/)
+5. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/): [[5]] RouterOS Version
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/#version-numbering "Upgrade › Version numbering"
 [1b]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/#check-for-updates-settings "Upgrade › Check for Updates settings"
@@ -233,6 +233,7 @@ Each citation number opens the exact section of the source.
 [2e]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/#install-a-package-from-the-router "Packages › Install a package from the router"
 [3]: https://mikrotik.com/product/RB941-2nD#:~:text=QCA9533 "hAP lite (RB941-2nD) › Specification"
 [4]: https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/#save-a-backup "Backup › Save a backup"
+[5]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#routeros-version "Securing your router › RouterOS Version"
 
 ---
 
