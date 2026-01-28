@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -81,6 +81,23 @@ B.10 srcnat masquerade ──► A.03 Step 7, C.06 NAT lab
 B.10 dstnat            ──► Chapter I port forwarding and hairpin NAT
 B.10 conntrack         ──► Chapter H firewall uses the same connection states
 ```
+
+## 🔍 How It Appears in RouterOS
+
+```routeros
+/ip/firewall/nat/print
+/ip/firewall/connection/print count-only
+```
+
+[3][4] With the default configuration plus A.03 you should see one `srcnat` `masquerade` rule. The connection count shows how many connections are being tracked and translated.
+
+The manual's general form of a masquerade rule is:
+
+```routeros
+/ip/firewall/nat add chain=srcnat action=masquerade out-interface-list=WAN
+```
+
+[3] (The manual's example also limits `src-address` to the LAN subnet.)
 
 ## 📖 References
 
