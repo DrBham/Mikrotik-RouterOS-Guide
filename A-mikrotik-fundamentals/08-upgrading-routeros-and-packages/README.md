@@ -31,37 +31,37 @@ Upgrading RouterOS is the first item in MikroTik's hardening guide. [5] The exam
 
 ### Release channels
 
-RouterOS updates come from four channels: long-term, stable, testing, and development. Each channel offers only its latest version, so switching to a channel with an older release is also how you downgrade. [1]
+RouterOS updates come from four channels: long-term, stable, testing, and development. Each channel offers only its latest version, so switching to a channel with an older release is also how you downgrade. [[1a]]
 
 ```routeros
 /system/package/update/set channel=stable
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### Packages
 
-RouterOS software is distributed as `.npk` packages. `routeros` is the main package; extra packages add features such as `container`, `wifi-qcom`, `user-manager`, or `iot`. [2] Packages can be enabled, disabled, or uninstalled, and the change is applied with `/system/package/apply-changes`. [2]
+RouterOS software is distributed as `.npk` packages. `routeros` is the main package; extra packages add features such as `container`, `wifi-qcom`, `user-manager`, or `iot`. [[2a]] Packages can be enabled, disabled, or uninstalled, and the change is applied with `/system/package/apply-changes`. [[2b]]
 
-The `wireless` package conflicts with `wifi-qcom` and `wifi-qcom-ac`. [2] The hAP lite uses `wireless`: its product page lists an SMIPS CPU, 16 MB of flash, and `wireless` as the default wireless package. [3]
+The `wireless` package conflicts with `wifi-qcom` and `wifi-qcom-ac`. [[2a]] The hAP lite uses `wireless`: its product page lists an SMIPS CPU, 16 MB of flash, and `wireless` as the default wireless package. [3]
 
 ### Upgrade paths
 
-| Method | How [1] |
+| Method | How [[1d]] |
 | --- | --- |
 | Online | `/system/package/update/check-for-updates`, then `/system/package/update/install`. |
 | Download only | `/system/package/update/download`, then reboot later. |
 | Manual | Upload `routeros-*.npk` (and matching extras) to the root of Files, then `/system/reboot`. |
 
-Uploaded package files are removed after the reboot. [1][2] The correct package architecture is shown by `/system/resource/print` as `architecture-name`. [2]
+Uploaded package files are removed after the reboot. [[1e]][[2c]] The correct package architecture is shown by `/system/resource/print` as `architecture-name`. [[2d]]
 
 ### RouterBOOT firmware
 
-On RouterBOARD devices, the bootloader (RouterBOOT) is upgraded separately after RouterOS, with `/system/routerboard/upgrade` followed by a reboot. [1]
+On RouterBOARD devices, the bootloader (RouterBOOT) is upgraded separately after RouterOS, with `/system/routerboard/upgrade` followed by a reboot. [[1f]]
 
 ### Version numbers
 
-RouterOS version numbers are not decimals: the manual notes that the dot does not mean a decimal point. [1] So 7.10 is newer than 7.9.
+RouterOS version numbers are not decimals: the manual notes that the dot does not mean a decimal point. [[1a]] So 7.10 is newer than 7.9.
 
 ### How it connects
 
@@ -116,7 +116,7 @@ Source: [4]
 /system/package/update/check-for-updates
 ```
 
-The status says either that a new version is available or that the system is up to date. [1]
+The status says either that a new version is available or that the system is up to date. [[1c]]
 
 ### Step 4 — Install
 
@@ -124,7 +124,7 @@ The status says either that a new version is available or that the system is up 
 /system/package/update/install
 ```
 
-The router downloads the packages and reboots. [1] Log in again after a few minutes.
+The router downloads the packages and reboots. [[1c]] Log in again after a few minutes.
 
 ### Step 5 — Upgrade RouterBOOT
 
@@ -133,7 +133,7 @@ The router downloads the packages and reboots. [1] Log in again after a few minu
 /system/reboot
 ```
 
-Source: [1]
+Source: [[1f]]
 
 ### Step 6 — Confirm
 
@@ -147,13 +147,13 @@ Source: [1]
 
 | Check | Expected result |
 | --- | --- |
-| `version` | Newer than before (or "already up to date") [1] |
+| `version` | Newer than before (or "already up to date") [[1c]] |
 | RouterBOOT | current-firmware equals upgrade-firmware |
 | Configuration | Users, services, A.03 internet unchanged |
 
 ## 🔄 Reset Before Method B
 
-An upgrade cannot be repeated on the same version. For Method B, either wait for the next release or downgrade first by switching the channel to `long-term` and installing, which the manual describes as the way to move to an older version. [1] Otherwise follow Method B as a check-only walkthrough.
+An upgrade cannot be repeated on the same version. For Method B, either wait for the next release or downgrade first by switching the channel to `long-term` and installing, which the manual describes as the way to move to an older version. [[1b]] Otherwise follow Method B as a check-only walkthrough.
 
 ## 🪟 Method B — WinBox (GUI)
 
@@ -171,7 +171,7 @@ Click **Download & Install**. The router reboots.
 
 ### Step 4 — Upgrade RouterBOOT
 
-Open **System → RouterBOARD**, click **Upgrade**, then **System → Reboot**. [1]
+Open **System → RouterBOARD**, click **Upgrade**, then **System → Reboot**. [[1f]]
 
 ### Verify (WinBox)
 
@@ -181,10 +181,10 @@ Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and *
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Check for updates fails | No DNS or no internet | `:put [:resolve upgrade.mikrotik.com]` and ping, as the manual suggests. [1] |
-| Not enough space | Too many packages on 16 MB flash [3] | Remove unused packages with `/system/package/uninstall`. [2] |
-| Package uploaded but nothing happened | Router not rebooted, or wrong architecture | Reboot; check `architecture-name`. [1][2] |
-| Wireless disappeared after upgrade | `wireless` package missing | Check `/system/package/print`; install `wireless`. [2][3] |
+| Check for updates fails | No DNS or no internet | `:put [:resolve upgrade.mikrotik.com]` and ping, as the manual suggests. [[1g]] |
+| Not enough space | Too many packages on 16 MB flash [3] | Remove unused packages with `/system/package/uninstall`. [[2b]] |
+| Package uploaded but nothing happened | Router not rebooted, or wrong architecture | Reboot; check `architecture-name`. [[1d]][[2d]] |
+| Wireless disappeared after upgrade | `wireless` package missing | Check `/system/package/print`; install `wireless`. [[2e]][3] |
 
 ## 🚧 Limitations
 
@@ -196,12 +196,12 @@ Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and *
 
 | Item | Meaning |
 | --- | --- |
-| `/system/package/update/check-for-updates` | Look for a new version [1] |
-| `/system/package/update/install` | Download, install, reboot [1] |
-| `channel=stable` / `long-term` | Release channel [1] |
-| `/system/routerboard/upgrade` + reboot | Firmware after RouterOS [1] |
-| `/system/package/print` | Installed packages [2] |
-| `architecture-name` | Which `.npk` files fit [2] |
+| `/system/package/update/check-for-updates` | Look for a new version [[1b]] |
+| `/system/package/update/install` | Download, install, reboot [[1b]] |
+| `channel=stable` / `long-term` | Release channel [[1b]] |
+| `/system/routerboard/upgrade` + reboot | Firmware after RouterOS [[1f]] |
+| `/system/package/print` | Installed packages [[2b]] |
+| `architecture-name` | Which `.npk` files fit [[2d]] |
 
 ## 💡 Key Takeaways
 
@@ -211,11 +211,26 @@ Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and *
 
 ## 📖 References
 
-1. [RouterOS Manual — Upgrade](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/)
-2. [RouterOS Manual — Packages](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Upgrade](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/): [[1a]] Version numbering · [[1b]] Check for Updates settings · [[1c]] Standard upgrade · [[1d]] Manual upgrade process · [[1e]] Using S/FTP · [[1f]] Manual upgrade · [[1g]] Troubleshooting
+2. [RouterOS Manual — Packages](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/): [[2a]] Extra packages · [[2b]] Disable, uninstall and downgrade · [[2c]] Check the installation · [[2d]] Install a package from a file · [[2e]] Install a package from the router
 3. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
 4. [RouterOS Manual — Backup](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/)
 5. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/)
+
+[1a]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/#version-numbering "Upgrade › Version numbering"
+[1b]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/#check-for-updates-settings "Upgrade › Check for Updates settings"
+[1c]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/#standard-upgrade "Upgrade › Standard upgrade"
+[1d]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/#manual-upgrade-process "Upgrade › Manual upgrade process"
+[1e]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/#using-sftp "Upgrade › Using S/FTP"
+[1f]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/#manual-upgrade "Upgrade › Manual upgrade"
+[1g]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/#troubleshooting "Upgrade › Troubleshooting"
+[2a]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/#extra-packages "Packages › Extra packages"
+[2b]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/#disable-uninstall-and-downgrade "Packages › Disable, uninstall and downgrade"
+[2c]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/#check-the-installation "Packages › Check the installation"
+[2d]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/#install-a-package-from-a-file "Packages › Install a package from a file"
+[2e]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/#install-a-package-from-the-router "Packages › Install a package from the router"
 
 ---
 
