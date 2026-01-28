@@ -120,7 +120,7 @@ scp netadmin@192.168.88.1:lab-a07.rsc .
 scp netadmin@192.168.88.1:lab-a07.backup .
 ```
 
-The RouterOS manual documents file transfer over SFTP, which uses the router's SSH service. [3][4] Since OpenSSH 9.0, the `scp` client uses the SFTP protocol by default. [5]
+The RouterOS manual documents file transfer over SFTP, which uses the router's SSH service. [[3]][[4]] Since OpenSSH 9.0, the `scp` client uses the SFTP protocol by default. [[5]]
 
 > [!NOTE]
 > The RouterOS manual does not mention the legacy SCP protocol (`scp -O`), and the OpenSSH version on your laptop may be older than 9.0. If `scp` fails, use Method B Step 3 to download the files.
@@ -219,8 +219,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Backup](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/): [[1a]] top of the page · [[1b]] Save a backup · [[1c]] Restore a backup
 2. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/): [[2a]] Undo and redo changes · [[2b]] Export the configuration · [[2c]] Import a configuration · [[2d]] Check a file before you import it
-3. [RouterOS Manual — SSH, upload a key file over SFTP](https://manual.mikrotik.com/docs/management-tools/ssh/)
-4. [RouterOS Manual — Fetch, download and upload files (SFTP)](https://manual.mikrotik.com/docs/system-information-and-utilities/fetch/)
+3. [RouterOS Manual — SSH, upload a key file over SFTP](https://manual.mikrotik.com/docs/management-tools/ssh/): [[3]] Log in with an SSH key
+4. [RouterOS Manual — Fetch, download and upload files (SFTP)](https://manual.mikrotik.com/docs/system-information-and-utilities/fetch/): [[4]] Download and upload files
 5. [OpenSSH 9.0 release notes — scp uses SFTP by default](https://www.openssh.org/txt/release-9.0)
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/ "Backup › top of the page"
@@ -230,6 +230,9 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#export-the-configuration "Configuration Management › Export the configuration"
 [2c]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#import-a-configuration "Configuration Management › Import a configuration"
 [2d]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#check-a-file-before-you-import-it "Configuration Management › Check a file before you import it"
+[3]: https://manual.mikrotik.com/docs/management-tools/ssh/#log-in-with-an-ssh-key "SSH, upload a key file over SFTP › Log in with an SSH key"
+[4]: https://manual.mikrotik.com/docs/system-information-and-utilities/fetch/#download-and-upload-files "Fetch, download and upload files (SFTP) › Download and upload files"
+[5]: https://www.openssh.org/txt/release-9.0 "scp uses SFTP by default › top of the page"
 
 ---
 
