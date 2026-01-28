@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -62,6 +62,36 @@ An address is given for a limited time, a lease. The client can extend it or giv
 ```text
 LAN side:  hAP lite DHCP server ──► laptop gets 192.168.88.x, gateway .1, DNS .1   (C.05)
 WAN side:  home router DHCP server ──► hAP lite wlan1 gets an address and a default route  (A.03, C.02)
+```
+
+## 🔍 How It Appears in RouterOS
+
+### DHCP server (LAN)
+
+A RouterOS DHCP server is three objects working together: an address pool, a network entry with the gateway and DNS to hand out, and the server bound to an interface. [3] The `setup` command creates all three at once. [3]
+
+```routeros
+/ip/pool/print
+/ip/dhcp-server/network/print
+/ip/dhcp-server/print
+/ip/dhcp-server/lease/print
+```
+
+The pool must not include the router's own address. [3] Leases learned dynamically disappear when they expire or are released; static leases stay. [3]
+
+### DHCP client (WAN)
+
+```routeros
+/ip/dhcp-client/print detail
+```
+
+The status goes through `searching...` and `requesting...` to `bound`. [5] `add-default-route=yes` (the default) installs a default route from the router option, with distance 1, and `use-peer-dns=yes` passes the DNS servers to the router's resolver. [4][5]
+
+On the laptop:
+
+```powershell
+ipconfig /renew
+ipconfig
 ```
 
 ## 📖 References
