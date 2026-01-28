@@ -43,7 +43,7 @@ Source: [[1b]]
 
 RouterOS software is distributed as `.npk` packages. `routeros` is the main package; extra packages add features such as `container`, `wifi-qcom`, `user-manager`, or `iot`. [[2a]] Packages can be enabled, disabled, or uninstalled, and the change is applied with `/system/package/apply-changes`. [[2b]]
 
-The `wireless` package conflicts with `wifi-qcom` and `wifi-qcom-ac`. [[2a]] The hAP lite uses `wireless`: its product page lists an SMIPS CPU, 16 MB of flash, and `wireless` as the default wireless package. [3]
+The `wireless` package conflicts with `wifi-qcom` and `wifi-qcom-ac`. [[2a]] The hAP lite uses `wireless`: its product page lists an SMIPS CPU, 16 MB of flash, and `wireless` as the default wireless package. [[3]]
 
 ### Upgrade paths
 
@@ -107,7 +107,7 @@ Note `version`, `architecture-name`, and the free storage, the installed package
 /system/backup/save name=before-upgrade password="YOUR_BACKUP_PASSWORD"
 ```
 
-Source: [4]
+Source: [[4]]
 
 ### Step 3 — Check for updates
 
@@ -182,9 +182,9 @@ Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and *
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Check for updates fails | No DNS or no internet | `:put [:resolve upgrade.mikrotik.com]` and ping, as the manual suggests. [[1g]] |
-| Not enough space | Too many packages on 16 MB flash [3] | Remove unused packages with `/system/package/uninstall`. [[2b]] |
+| Not enough space | Too many packages on 16 MB flash [[3]] | Remove unused packages with `/system/package/uninstall`. [[2b]] |
 | Package uploaded but nothing happened | Router not rebooted, or wrong architecture | Reboot; check `architecture-name`. [[1d]][[2d]] |
-| Wireless disappeared after upgrade | `wireless` package missing | Check `/system/package/print`; install `wireless`. [[2e]][3] |
+| Wireless disappeared after upgrade | `wireless` package missing | Check `/system/package/print`; install `wireless`. [[2e]][[3]] |
 
 ## 🚧 Limitations
 
@@ -215,8 +215,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Upgrade](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/): [[1a]] Version numbering · [[1b]] Check for Updates settings · [[1c]] Standard upgrade · [[1d]] Manual upgrade process · [[1e]] Using S/FTP · [[1f]] Manual upgrade · [[1g]] Troubleshooting
 2. [RouterOS Manual — Packages](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/): [[2a]] Extra packages · [[2b]] Disable, uninstall and downgrade · [[2c]] Check the installation · [[2d]] Install a package from a file · [[2e]] Install a package from the router
-3. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
-4. [RouterOS Manual — Backup](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/)
+3. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD): [[3]] Specification
+4. [RouterOS Manual — Backup](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/): [[4]] Save a backup
 5. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/)
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/#version-numbering "Upgrade › Version numbering"
@@ -231,6 +231,8 @@ Each citation number opens the exact section of the source.
 [2c]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/#check-the-installation "Packages › Check the installation"
 [2d]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/#install-a-package-from-a-file "Packages › Install a package from a file"
 [2e]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/#install-a-package-from-the-router "Packages › Install a package from the router"
+[3]: https://mikrotik.com/product/RB941-2nD#:~:text=QCA9533 "hAP lite (RB941-2nD) › Specification"
+[4]: https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/#save-a-backup "Backup › Save a backup"
 
 ---
 
