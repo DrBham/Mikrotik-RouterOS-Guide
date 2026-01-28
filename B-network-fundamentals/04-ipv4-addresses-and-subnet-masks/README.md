@@ -137,6 +137,6 @@ Compare the laptop's IPv4 address and subnet mask with the router's address: bot
 
 ---
 
-**Previous:** [B.03 — Ethernet, MAC Addresses, and ARP](../03-ethernet-mac-and-arp/README.md) · **Next:** B.05 — Subnetting and CIDR
+**Previous:** [B.03 — Ethernet, MAC Addresses, and ARP](../03-ethernet-mac-and-arp/README.md) · **Next:** [B.05 — Subnetting and CIDR](../05-subnetting-and-cidr/README.md)
 
 [Back to the main learning journal](../../README.md)
