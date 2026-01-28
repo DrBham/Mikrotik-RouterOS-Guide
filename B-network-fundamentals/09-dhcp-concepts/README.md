@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -93,6 +93,23 @@ On the laptop:
 ipconfig /renew
 ipconfig
 ```
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| DORA | Discover, Offer, Request, Ack [1] |
+| UDP 67 / 68 | Server port / client port [1] |
+| Options 1, 3, 6 | Mask, gateway, DNS [2] |
+| Lease, T1, T2 | Address on loan; renew at 50%, rebind at 87.5% [1] |
+| Pool + network + server | RouterOS DHCP server parts [3] |
+| `bound` | RouterOS DHCP client has a lease [5] |
+
+## 💡 Key Takeaways
+
+- One DHCP exchange gives a client its address, gateway, and DNS together.
+- A client stuck in `searching...` never got an offer: check the link and the server.
+- Only one DHCP server should answer on a LAN.
 
 ## 📖 References
 
