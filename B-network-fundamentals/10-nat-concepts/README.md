@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -98,6 +98,23 @@ The manual's general form of a masquerade rule is:
 ```
 
 [3] (The manual's example also limits `src-address` to the LAN subnet.)
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| NAT | Rewrite addresses between realms [1] |
+| NAPT | Many inside hosts share one address using ports [2] |
+| `srcnat` / `dstnat` | Outgoing source / incoming destination [3] |
+| `masquerade` | srcnat for a changing WAN address [3] |
+| First packet only | Conntrack applies the rest [3][4] |
+| CGN | No public address at home, no port forwarding [5] |
+
+## 💡 Key Takeaways
+
+- A home router does NAPT: many private hosts, one WAN address, told apart by port.
+- Use `masquerade` on DHCP or PPPoE WAN links and `src-nat` on fixed ones.
+- NAT depends on connection tracking.
 
 ## 📖 References
 
