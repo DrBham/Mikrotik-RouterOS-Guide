@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [The plan](#-the-chapter-c-plan) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -59,6 +59,48 @@ Adding a bridge to a list is not the same as adding all its ports. [5] When the 
 ### Why start from an empty configuration
 
 After `/system/reset-configuration no-defaults=yes`, nothing is configured. [7] Every entry you see afterwards is one you added, so you know exactly what each command did. Access is through a MAC WinBox connection until the LAN has an IP address. [8]
+
+## 🧭 The Chapter C plan
+
+```text
+Internet
+   │
+[ Upstream: home router / phone hotspot / ISP ]
+   │  WAN: ether1 (cable)  or  wlan1 (Wi-Fi client, as in A.03)
+[ hAP lite ]
+   │  LAN: bridge-lan = ether2, ether3, ether4
+[ Laptop ]
+```
+
+| Item | Value | Topic |
+| --- | --- | --- |
+| WAN interface | `ether1`, or `wlan1` in station mode | C.02 |
+| WAN address | From DHCP (C.02), static (C.03), or PPPoE (C.04) | C.02–C.04 |
+| LAN bridge | `bridge-lan` with ether2–ether4 | C.05 |
+| LAN address | `192.168.88.1/24` | C.05 |
+| DHCP pool | `192.168.88.10–192.168.88.254` (excludes the router) | C.05 |
+| DNS for clients | `192.168.88.1` (router resolver) | C.05 |
+| NAT | `srcnat` `masquerade` out of the `WAN` list | C.06 |
+
+> [!IMPORTANT]
+> The upstream network must not use `192.168.88.0/24` (B.05). If it does, choose another LAN subnet such as `192.168.77.0/24` and use it in every topic.
+
+### Build order
+
+1. Reset to an empty configuration and connect by MAC.
+2. WAN: get an address and a default route; ping `8.8.8.8` from the router.
+3. DNS: ping `google.com` from the router.
+4. LAN: bridge, address, DHCP server; the laptop gets an address.
+5. NAT: the laptop reaches the internet.
+6. Verify and troubleshoot layer by layer.
+
+Each step can be tested before the next one, so a fault is always in the last thing you changed.
+
+### How it connects
+
+```text
+C.01 plan ──► C.02–C.04 WAN ──► C.05 LAN ──► C.06 NAT ──► C.07 verify ──► Chapter H adds the firewall
+```
 
 ## 📖 References
 
