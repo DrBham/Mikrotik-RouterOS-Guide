@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -181,6 +181,36 @@ Run the three pings from the laptop, then check **IP → Routes** and **IP → A
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Cannot ping 10.10.10.1 | ether3 still in the bridge, or wrong laptop mask | Step 2; compare networks (B.04). |
+| Can ping 10.10.10.1 but not 8.8.8.8 | Wrong laptop gateway, or NAT limited to `192.168.88.0/24` | Check gateway; check NAT `src-address`. [4] |
+| Can ping 8.8.8.8 but not google.com | Laptop DNS not set | Set DNS to `10.10.10.1`. |
+| Lost WinBox access | Laptop moved before ether3 was configured | Move back to ether2. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/ip/address/add address=x/y interface=z` | Static address; network calculated [1] |
+| Connected route | Created automatically [2] |
+| Bridge port | Belongs to the bridge's network [3] |
+| Client needs | Address, mask, gateway, DNS |
+| Test order | Gateway ping, internet IP, then a name |
+
+## 💡 Key Takeaways
+
+- A static client needs the same four values DHCP would have given it.
+- Remove a port from the bridge before giving it its own subnet.
+- Test by layer: local, routed, then DNS.
 
 ## 📖 References
 
