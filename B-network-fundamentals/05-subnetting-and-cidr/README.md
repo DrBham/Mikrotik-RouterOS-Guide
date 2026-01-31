@@ -132,6 +132,6 @@ Optional exercise on a spare port (ether3 has no cable, so nothing is affected):
 
 ---
 
-**Previous:** [B.04 — IPv4 Addresses and Subnet Masks](../04-ipv4-addresses-and-subnet-masks/README.md) · **Next:** B.06 — Public and Private IP Addresses
+**Previous:** [B.04 — IPv4 Addresses and Subnet Masks](../04-ipv4-addresses-and-subnet-masks/README.md) · **Next:** [B.06 — Public and Private IP Addresses](../06-public-and-private-ip-addresses/README.md)
 
 [Back to the main learning journal](../../README.md)
