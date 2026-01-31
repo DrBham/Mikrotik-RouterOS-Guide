@@ -90,8 +90,8 @@ RouterOS menus follow the same layers. These commands only read information:
 | Layer | Where in RouterOS | Command |
 | --- | --- | --- |
 | Link | Interfaces, Ethernet, bridge | `/interface/print` [[5]] |
-| Internet | IP addresses and routes | `/ip/address/print`, `/ip/route/print` [[6]][7] |
-| Transport | Firewall rules match `protocol` and ports | `/ip/firewall/nat/print` [8] |
+| Internet | IP addresses and routes | `/ip/address/print`, `/ip/route/print` [[6]][[7]] |
+| Transport | Firewall rules match `protocol` and ports | `/ip/firewall/nat/print` [[8]] |
 | Application | DNS resolver, management services | `/ip/dns/print`, `/ip/service/print` [9][10] |
 
 ## ⚡ Quick Recap
@@ -120,8 +120,8 @@ Each citation number opens the exact section of the source.
 4. [RFC 1812 — Requirements for IP Version 4 Routers, §1 and §2.2.1](https://www.rfc-editor.org/rfc/rfc1812.html): [[4a]] §2.2.1 Protocol Layering · [[4b]] §1 INTRODUCTION
 5. [RouterOS CLI Reference — interface](https://manual.mikrotik.com/docs/cli-reference/interface/): [[5]] interface
 6. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/): [[6]] ip/address
-7. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/)
-8. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
+7. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/): [[7]] ip/route
+8. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[8]] Redirect DNS requests to the router
 9. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
 10. [RouterOS Manual — Services](https://manual.mikrotik.com/docs/system-information-and-utilities/services/)
 
@@ -132,6 +132,8 @@ Each citation number opens the exact section of the source.
 [4b]: https://www.rfc-editor.org/rfc/rfc1812.html#section-1 "Requirements for IP Version 4 Routers, §1 and §2.2.1 › §1 INTRODUCTION"
 [5]: https://manual.mikrotik.com/docs/cli-reference/interface/#interface "interface › interface"
 [6]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
+[7]: https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route "ip/route › ip/route"
+[8]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#redirect-dns-requests-to-the-router "NAT › Redirect DNS requests to the router"
 
 ---
 
