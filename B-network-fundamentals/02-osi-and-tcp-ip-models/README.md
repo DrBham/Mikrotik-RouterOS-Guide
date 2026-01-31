@@ -92,7 +92,7 @@ RouterOS menus follow the same layers. These commands only read information:
 | Link | Interfaces, Ethernet, bridge | `/interface/print` [[5]] |
 | Internet | IP addresses and routes | `/ip/address/print`, `/ip/route/print` [[6]][[7]] |
 | Transport | Firewall rules match `protocol` and ports | `/ip/firewall/nat/print` [[8]] |
-| Application | DNS resolver, management services | `/ip/dns/print`, `/ip/service/print` [9][10] |
+| Application | DNS resolver, management services | `/ip/dns/print`, `/ip/service/print` [[9]][[10]] |
 
 ## ⚡ Quick Recap
 
@@ -122,8 +122,8 @@ Each citation number opens the exact section of the source.
 6. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/): [[6]] ip/address
 7. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/): [[7]] ip/route
 8. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[8]] Redirect DNS requests to the router
-9. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
-10. [RouterOS Manual — Services](https://manual.mikrotik.com/docs/system-information-and-utilities/services/)
+9. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[9]] Check and troubleshoot
+10. [RouterOS Manual — Services](https://manual.mikrotik.com/docs/system-information-and-utilities/services/): [[10]] See what the router listens on
 
 [1]: https://www.rfc-editor.org/rfc/rfc1122.html#page-8 "Requirements for Internet Hosts: Communication Layers, §1.1.3 › §1.1.3 Internet Protocol Suite"
 [2]: https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-X.200-199407-I!!PDF-E&type=items#page=36 "OSI Basic Reference Model (PDF) › Clauses 7.1 to 7.7, PDF pages 36 to 53"
@@ -134,6 +134,8 @@ Each citation number opens the exact section of the source.
 [6]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
 [7]: https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route "ip/route › ip/route"
 [8]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#redirect-dns-requests-to-the-router "NAT › Redirect DNS requests to the router"
+[9]: https://manual.mikrotik.com/docs/network-management/dns/#check-and-troubleshoot "DNS › Check and troubleshoot"
+[10]: https://manual.mikrotik.com/docs/system-information-and-utilities/services/#see-what-the-router-listens-on "Services › See what the router listens on"
 
 ---
 
