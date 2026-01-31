@@ -89,8 +89,8 @@ RouterOS menus follow the same layers. These commands only read information:
 
 | Layer | Where in RouterOS | Command |
 | --- | --- | --- |
-| Link | Interfaces, Ethernet, bridge | `/interface/print` [5] |
-| Internet | IP addresses and routes | `/ip/address/print`, `/ip/route/print` [6][7] |
+| Link | Interfaces, Ethernet, bridge | `/interface/print` [[5]] |
+| Internet | IP addresses and routes | `/ip/address/print`, `/ip/route/print` [[6]][7] |
 | Transport | Firewall rules match `protocol` and ports | `/ip/firewall/nat/print` [8] |
 | Application | DNS resolver, management services | `/ip/dns/print`, `/ip/service/print` [9][10] |
 
@@ -118,8 +118,8 @@ Each citation number opens the exact section of the source.
 2. [ITU-T X.200 (07/94) — OSI Basic Reference Model (PDF)](https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-X.200-199407-I!!PDF-E&type=items): [[2]] Clauses 7.1 to 7.7, PDF pages 36 to 53
 3. [RFC 894 — IP Datagrams over Ethernet Networks](https://www.rfc-editor.org/rfc/rfc894.html): [[3]] Frame Format
 4. [RFC 1812 — Requirements for IP Version 4 Routers, §1 and §2.2.1](https://www.rfc-editor.org/rfc/rfc1812.html): [[4a]] §2.2.1 Protocol Layering · [[4b]] §1 INTRODUCTION
-5. [RouterOS CLI Reference — interface](https://manual.mikrotik.com/docs/cli-reference/interface/)
-6. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/)
+5. [RouterOS CLI Reference — interface](https://manual.mikrotik.com/docs/cli-reference/interface/): [[5]] interface
+6. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/): [[6]] ip/address
 7. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/)
 8. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
 9. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
@@ -130,6 +130,8 @@ Each citation number opens the exact section of the source.
 [3]: https://www.rfc-editor.org/rfc/rfc894.html#:~:text=Frame%20Format "IP Datagrams over Ethernet Networks › Frame Format"
 [4a]: https://www.rfc-editor.org/rfc/rfc1812.html#section-2.2.1 "Requirements for IP Version 4 Routers, §1 and §2.2.1 › §2.2.1 Protocol Layering"
 [4b]: https://www.rfc-editor.org/rfc/rfc1812.html#section-1 "Requirements for IP Version 4 Routers, §1 and §2.2.1 › §1 INTRODUCTION"
+[5]: https://manual.mikrotik.com/docs/cli-reference/interface/#interface "interface › interface"
+[6]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
 
 ---
 
