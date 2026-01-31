@@ -42,7 +42,7 @@ RFC 1122 states the idea directly: the internet is a network of networks. A host
 
 ### Datagrams
 
-IP sends data in independent units called datagrams. IP delivers each datagram from a source to a destination across interconnected networks, but it does not guarantee delivery, order, or flow control. [3] Routers do not keep connection state; each datagram is forwarded on its own. [[1b]] End-to-end state, such as which data has arrived, lives in the hosts. [[1b]]
+IP sends data in independent units called datagrams. IP delivers each datagram from a source to a destination across interconnected networks, but it does not guarantee delivery, order, or flow control. [[3]] Routers do not keep connection state; each datagram is forwarded on its own. [[1b]] End-to-end state, such as which data has arrived, lives in the hosts. [[1b]]
 
 ### Where the work happens
 
@@ -67,14 +67,14 @@ The A.03 lab is a small internet in itself:
  network 1: 192.168.88.0/24                 network 2: home Wi-Fi subnet
 ```
 
-RouterOS automatically creates a connected route for each IP network on an enabled interface. [4] So the route table shows the networks the router joins:
+RouterOS automatically creates a connected route for each IP network on an enabled interface. [[4]] So the route table shows the networks the router joins:
 
 ```routeros
 /interface/print
 /ip/route/print where connect
 ```
 
-Source: [4]
+Source: [[4]]
 
 Expect one connected route for the LAN bridge and one for wlan1.
 
@@ -85,8 +85,8 @@ Expect one connected route for the LAN bridge and one for wlan1.
 | Host | Runs applications; the end of communication [[1a]] |
 | Router (gateway) | Connects networks and forwards packets between them [[1a]][[2]] |
 | Network of networks | The internet: hosts attach to one network, routers join them [[1b]] |
-| Datagram | Independent unit of data; IP does not guarantee delivery [3] |
-| Connected route | Created by RouterOS for each IP network on an interface [4] |
+| Datagram | Independent unit of data; IP does not guarantee delivery [[3]] |
+| Connected route | Created by RouterOS for each IP network on an interface [[4]] |
 
 ## 💡 Key Takeaways
 
@@ -100,12 +100,14 @@ Each citation number opens the exact section of the source.
 
 1. [RFC 1122 — Requirements for Internet Hosts, §1.1.1–1.1.2](https://www.rfc-editor.org/rfc/rfc1122.html): [[1a]] §1.1.1 Internet Hosts · [[1b]] §1.1.2 Architectural Assumptions
 2. [RFC 1812 — Requirements for IP Version 4 Routers, §1](https://www.rfc-editor.org/rfc/rfc1812.html): [[2]] §1 INTRODUCTION
-3. [RFC 791 — Internet Protocol, §1.2](https://www.rfc-editor.org/rfc/rfc791)
-4. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
+3. [RFC 791 — Internet Protocol, §1.2](https://www.rfc-editor.org/rfc/rfc791.html): [[3]] §1.2 Scope
+4. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[4]] Connected networks
 
 [1a]: https://www.rfc-editor.org/rfc/rfc1122.html#page-6 "Requirements for Internet Hosts, §1.1.1–1.1.2 › §1.1.1 Internet Hosts"
 [1b]: https://www.rfc-editor.org/rfc/rfc1122.html#page-7 "Requirements for Internet Hosts, §1.1.1–1.1.2 › §1.1.2 Architectural Assumptions"
 [2]: https://www.rfc-editor.org/rfc/rfc1812.html#section-1 "Requirements for IP Version 4 Routers, §1 › §1 INTRODUCTION"
+[3]: https://www.rfc-editor.org/rfc/rfc791.html#section-1.2 "Internet Protocol, §1.2 › §1.2 Scope"
+[4]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
 
 ---
 
