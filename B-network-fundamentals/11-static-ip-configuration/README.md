@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -146,6 +146,41 @@ On the router:
 | Connected route | `10.10.10.0/24` on ether3 [2] |
 | ARP entry | Laptop address on ether3 [7] |
 | Laptop pings | All three succeed |
+
+## 🔄 Reset Before Method B
+
+Undo Method A so Method B starts from the same point:
+
+```routeros
+/ip/address/remove [find comment="B.11 static subnet"]
+/interface/bridge/port/add bridge=bridge interface=ether3
+```
+
+Set the laptop back to automatic (DHCP) and reconnect it to ether2.
+
+The AP Router default configuration names the LAN bridge `bridge`. [8] Your device's exact default script is shown by `/system/default-configuration/print`. [3]
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Remove ether3 from the bridge
+
+**Bridge → Ports**, select ether3, remove.
+
+### Step 2 — Add the address
+
+**IP → Addresses → +**: Address `10.10.10.1/24`, Interface `ether3`.
+
+### Step 3 — Configure the laptop
+
+Same as Method A Step 4, using the Windows settings window.
+
+### Step 4 — Test
+
+Run the three pings from the laptop, then check **IP → Routes** and **IP → ARP** in WinBox.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
