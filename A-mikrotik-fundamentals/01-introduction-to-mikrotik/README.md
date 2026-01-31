@@ -38,13 +38,15 @@ None. This is the first lesson of the guide.
 
 MikroTik is a company that develops networking hardware and the RouterOS software that runs on it. According to its company page, product development takes place in the EU. [1]
 
-MikroTik was founded in 1996. [8] The company, SIA Mikrotīkls, is based in Riga, Latvia. [9]
+The company, SIA Mikrotīkls, is based in Riga, Latvia. [[9]]
 
 The name MikroTik is often used to refer to a router, but the company also develops switches, wireless devices, and the operating system used to manage network functions.
 
 ### 2. RouterOS and RouterBOARD
 
 RouterOS is MikroTik's stand-alone operating system, based on the Linux kernel, and it powers MikroTik hardware devices. Its features include routing, firewall, bandwidth management, wireless access point, hotspot gateway, and VPN server functions. [2]
+
+RouterOS is not MikroTik's only operating system. SwitchOS (SwOS) is a lightweight system built only for managing MikroTik switches, where it forwards Ethernet frames at layer 2. [[8]] Everything in this guide is about RouterOS.
 
 RouterBOARD is the name of MikroTik's hardware line; it is not another name for the operating system. The RouterOS manual describes RouterBOARD devices as hardware with their own firmware, RouterBOOT, read from the `/system/routerboard` menu. [10] MikroTik product codes use RB as the short version of RouterBOARD. [11]
 
@@ -129,6 +131,8 @@ This lesson is theory only, so there is nothing to configure. The header of ever
 
 ## 📖 References
 
+Each citation number opens the exact section of the source.
+
 1. [MikroTik — Company](https://mikrotik.com/aboutus/company)
 2. [MikroTik — RouterOS](https://mikrotik.com/software)
 3. [RouterOS Manual — CHR Installation](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/)
@@ -136,10 +140,13 @@ This lesson is theory only, so there is nothing to configure. The header of ever
 5. [RouterOS Manual — Management Tools](https://manual.mikrotik.com/docs/management-tools/)
 6. [RouterOS Manual — Securing Your Router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/)
 7. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/)
-8. [MikroTik — Company profile 2025/2026 (PDF), "History"](https://mt.lv/MT_profile)
+8. [RouterOS Manual — Introduction to SwitchOS (SwOS)](https://manual.mikrotik.com/docs/bridging-and-switching/swos/)
 9. [MikroTik — About us, contact addresses](https://mikrotik.com/aboutus)
 10. [RouterOS Manual — RouterBOARD](https://manual.mikrotik.com/docs/hardware/routerboard/)
 11. [RouterOS Manual — Product Naming, "RouterBOARD (short version RB)"](https://manual.mikrotik.com/docs/hardware/product-naming/)
+
+[8]: https://manual.mikrotik.com/docs/bridging-and-switching/swos/ "Introduction to SwitchOS (SwOS) › top of the page"
+[9]: https://mikrotik.com/aboutus "About us, contact addresses › top of the page"
 
 ---
 
