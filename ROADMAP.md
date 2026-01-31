@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 8 lessons with their level and type. The [main page](README.md) explains how to start.
+All 19 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -25,7 +25,19 @@ Log in, use the command line, secure, back up, reset, and upgrade a router.
 
 Understand addresses, subnets, gateways, ARP, DNS, DHCP, and NAT.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [What Is a Computer Network](B-network-fundamentals/01-what-is-a-computer-network/README.md) | Beginner | Theory |
+| 02 | [OSI and TCP/IP Models](B-network-fundamentals/02-osi-and-tcp-ip-models/README.md) | Beginner | Theory |
+| 03 | [Ethernet, MAC Addresses, and ARP](B-network-fundamentals/03-ethernet-mac-and-arp/README.md) | Beginner | Theory |
+| 04 | [IPv4 Addresses and Subnet Masks](B-network-fundamentals/04-ipv4-addresses-and-subnet-masks/README.md) | Beginner | Theory |
+| 05 | [Subnetting and CIDR](B-network-fundamentals/05-subnetting-and-cidr/README.md) | Beginner | Theory |
+| 06 | [Public and Private IP Addresses](B-network-fundamentals/06-public-and-private-ip-addresses/README.md) | Beginner | Theory |
+| 07 | [Gateway and Default Route](B-network-fundamentals/07-gateway-and-default-route/README.md) | Beginner | Theory |
+| 08 | [DNS Concepts](B-network-fundamentals/08-dns-concepts/README.md) | Beginner | Theory |
+| 09 | [DHCP Concepts](B-network-fundamentals/09-dhcp-concepts/README.md) | Beginner | Theory |
+| 10 | [NAT Concepts](B-network-fundamentals/10-nat-concepts/README.md) | Beginner | Theory |
+| 11 | [Static IP Configuration](B-network-fundamentals/11-static-ip-configuration/README.md) | Beginner | Practice |
 
 ## C — Basic Internet Connectivity
 
