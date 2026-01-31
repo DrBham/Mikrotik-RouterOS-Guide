@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [The plan](#-the-chapter-c-plan) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [The plan](#-the-chapter-c-plan) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -101,6 +101,21 @@ Each step can be tested before the next one, so a fault is always in the last th
 ```text
 C.01 plan ──► C.02–C.04 WAN ──► C.05 LAN ──► C.06 NAT ──► C.07 verify ──► Chapter H adds the firewall
 ```
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| WAN / LAN lists | Roles that NAT and firewall rules refer to [3][4] |
+| Empty start | `reset-configuration no-defaults=yes`, then MAC login [7][8] |
+| Build order | WAN, DNS, LAN, NAT, verify [1] |
+| LAN plan | `192.168.88.1/24`, pool excluding the router [9] |
+
+## 💡 Key Takeaways
+
+- Write the interface and address plan before touching the router.
+- Rules that use the `WAN` and `LAN` lists survive a change of WAN interface.
+- Build and test one layer at a time.
 
 ## 📖 References
 
