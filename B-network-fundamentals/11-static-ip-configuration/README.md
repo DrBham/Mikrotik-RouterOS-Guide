@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -56,6 +56,96 @@ Builds on   B.04 IPv4 Addresses and Subnet Masks · B.07 Gateway and Default Rou
 This topic  B.11 Static IP Configuration
 Leads to    F.04 Virtual AP Guest Network · G.01 Static Routes
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | Default configuration + A.03 (internet over wlan1) |
+| Laptop | Moves from ether2 to **ether3** during the lab |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether3<br/>10.10.10.1/24"| PC["Laptop<br/>10.10.10.2/24, gateway 10.10.10.1"]
+    R ---|"bridge, ether2<br/>192.168.88.0/24"| LAN["Default LAN"]
+```
+
+> [!WARNING]
+> Keep the laptop on ether2 until Step 3 is done, so you do not lose access to the router.
+
+## 💻 Method A — CLI
+
+### Step 1 — Check the starting point
+
+```routeros
+/ip/address/print
+/interface/bridge/port/print
+/ip/firewall/nat/print
+```
+
+### Step 2 — Remove ether3 from the bridge
+
+```routeros
+/interface/bridge/port/remove [find interface=ether3]
+```
+
+[5][6]
+
+### Step 3 — Add the static address
+
+```routeros
+/ip/address/add address=10.10.10.1/24 interface=ether3 comment="B.11 static subnet"
+/ip/address/print
+```
+
+Source: [1]
+
+The `network` column shows `10.10.10.0`.
+
+### Step 4 — Configure the laptop
+
+Move the cable to **ether3**. In Windows: **Settings → Network & internet → Ethernet → IP assignment → Edit → Manual**, IPv4 on, address `10.10.10.2`, subnet mask `255.255.255.0`, gateway `10.10.10.1`, DNS `10.10.10.1`. Or in an administrator PowerShell:
+
+```powershell
+netsh interface ipv4 set address name="Ethernet" static 10.10.10.2 255.255.255.0 10.10.10.1
+netsh interface ipv4 set dnsservers name="Ethernet" static 10.10.10.1 primary
+```
+
+### Step 5 — Test layer by layer
+
+```powershell
+ping 10.10.10.1
+ping 8.8.8.8
+ping google.com
+```
+
+| Test | Proves |
+| --- | --- |
+| `ping 10.10.10.1` | Same subnet, ARP and addressing are right (B.03, B.04) |
+| `ping 8.8.8.8` | Gateway, routing, and NAT work (B.07, B.10) |
+| `ping google.com` | DNS works (B.08) |
+
+On the router:
+
+```routeros
+/ip/route/print where connect
+/ip/arp/print where interface=ether3
+```
+
+[2][7]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Connected route | `10.10.10.0/24` on ether3 [2] |
+| ARP entry | Laptop address on ether3 [7] |
+| Laptop pings | All three succeed |
 
 ## 📖 References
 
