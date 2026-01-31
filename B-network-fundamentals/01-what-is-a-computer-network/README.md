@@ -28,25 +28,25 @@ None. This is the first theory topic.
 
 ### Hosts
 
-A host is the ultimate consumer of communication services: the computer that runs applications for its users, such as a laptop or a phone. [1] A host with more than one network interface is called multihomed. [1]
+A host is the ultimate consumer of communication services: the computer that runs applications for its users, such as a laptop or a phone. [[1a]] A host with more than one network interface is called multihomed. [[1a]]
 
 ### Packet networks and routers
 
-The internet is built from interconnected packet networks. The computers that join those networks together are called gateways or IP routers. [1] In OSI terms they are called intermediate systems. [1] This guide uses the word router, which is what RFC 1812 calls them. [2]
+The internet is built from interconnected packet networks. The computers that join those networks together are called gateways or IP routers. [[1a]] In OSI terms they are called intermediate systems. [[1a]] This guide uses the word router, which is what RFC 1812 calls them. [[2]]
 
-A router examines the IP header of each packet, removes the link-layer header, updates the IP header, and sends the packet out with a new link-layer header for the next network. [2]
+A router examines the IP header of each packet, removes the link-layer header, updates the IP header, and sends the packet out with a new link-layer header for the next network. [[2]]
 
 ### The internet is a network of networks
 
-RFC 1122 states the idea directly: the internet is a network of networks. A host is attached to one particular network; its connection to the wider internet exists only through routers. [1]
+RFC 1122 states the idea directly: the internet is a network of networks. A host is attached to one particular network; its connection to the wider internet exists only through routers. [[1b]]
 
 ### Datagrams
 
-IP sends data in independent units called datagrams. IP delivers each datagram from a source to a destination across interconnected networks, but it does not guarantee delivery, order, or flow control. [3] Routers do not keep connection state; each datagram is forwarded on its own. [1] End-to-end state, such as which data has arrived, lives in the hosts. [1]
+IP sends data in independent units called datagrams. IP delivers each datagram from a source to a destination across interconnected networks, but it does not guarantee delivery, order, or flow control. [3] Routers do not keep connection state; each datagram is forwarded on its own. [[1b]] End-to-end state, such as which data has arrived, lives in the hosts. [[1b]]
 
 ### Where the work happens
 
-RFC 1122's design assumptions put routing complexity in the routers and keep hosts simpler, and they expect the network to tolerate wide variation in bandwidth, delay, loss, and packet size. [1]
+RFC 1122's design assumptions put routing complexity in the routers and keep hosts simpler, and they expect the network to tolerate wide variation in bandwidth, delay, loss, and packet size. [[1b]]
 
 ### How it connects
 
@@ -82,9 +82,9 @@ Expect one connected route for the LAN bridge and one for wlan1.
 
 | Term | Meaning |
 | --- | --- |
-| Host | Runs applications; the end of communication [1] |
-| Router (gateway) | Connects networks and forwards packets between them [1][2] |
-| Network of networks | The internet: hosts attach to one network, routers join them [1] |
+| Host | Runs applications; the end of communication [[1a]] |
+| Router (gateway) | Connects networks and forwards packets between them [[1a]][[2]] |
+| Network of networks | The internet: hosts attach to one network, routers join them [[1b]] |
 | Datagram | Independent unit of data; IP does not guarantee delivery [3] |
 | Connected route | Created by RouterOS for each IP network on an interface [4] |
 
@@ -96,10 +96,16 @@ Expect one connected route for the LAN bridge and one for wlan1.
 
 ## 📖 References
 
-1. [RFC 1122 — Requirements for Internet Hosts, §1.1.1–1.1.2](https://www.rfc-editor.org/rfc/rfc1122)
-2. [RFC 1812 — Requirements for IP Version 4 Routers, §1](https://www.rfc-editor.org/rfc/rfc1812)
+Each citation number opens the exact section of the source.
+
+1. [RFC 1122 — Requirements for Internet Hosts, §1.1.1–1.1.2](https://www.rfc-editor.org/rfc/rfc1122.html): [[1a]] §1.1.1 Internet Hosts · [[1b]] §1.1.2 Architectural Assumptions
+2. [RFC 1812 — Requirements for IP Version 4 Routers, §1](https://www.rfc-editor.org/rfc/rfc1812.html): [[2]] §1 INTRODUCTION
 3. [RFC 791 — Internet Protocol, §1.2](https://www.rfc-editor.org/rfc/rfc791)
 4. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
+
+[1a]: https://www.rfc-editor.org/rfc/rfc1122.html#page-6 "Requirements for Internet Hosts, §1.1.1–1.1.2 › §1.1.1 Internet Hosts"
+[1b]: https://www.rfc-editor.org/rfc/rfc1122.html#page-7 "Requirements for Internet Hosts, §1.1.1–1.1.2 › §1.1.2 Architectural Assumptions"
+[2]: https://www.rfc-editor.org/rfc/rfc1812.html#section-1 "Requirements for IP Version 4 Routers, §1 › §1 INTRODUCTION"
 
 ---
 
