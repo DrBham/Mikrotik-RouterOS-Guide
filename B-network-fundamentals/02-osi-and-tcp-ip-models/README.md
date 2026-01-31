@@ -49,21 +49,21 @@ ITU-T Recommendation X.200 defines the Open Systems Interconnection (OSI) Basic 
 | --- | --- | --- | --- |
 | 7 | Application | The only way for an application process to reach the OSI environment. | Application [[1]] |
 | 6 | Presentation | A common representation of the data that applications exchange, so they do not depend on its syntax. | Application [[1]] |
-| 5 | Session | Organizes and synchronizes the dialogue between two presentation entities and manages their data exchange. | Partly Application, partly Transport [4] |
-| 4 | Transport | Transparent, reliable, and cost effective transfer of data between session entities, end to end. | Transport [4] |
+| 5 | Session | Organizes and synchronizes the dialogue between two presentation entities and manages their data exchange. | Partly Application, partly Transport [[4a]] |
+| 4 | Transport | Transparent, reliable, and cost effective transfer of data between session entities, end to end. | Transport [[4a]] |
 | 3 | Network | Transfers data between transport entities and hides routing and relaying from them. | Internet |
-| 2 | Data Link | Transfers data between network entities over physical connections, and detects and possibly corrects Physical Layer errors. | Link [4] |
-| 1 | Physical | Mechanical, electrical, functional, and procedural means to activate, maintain, and deactivate physical connections for bit transmission. | Below Link (the media) [4] |
+| 2 | Data Link | Transfers data between network entities over physical connections, and detects and possibly corrects Physical Layer errors. | Link [[4a]] |
+| 1 | Physical | Mechanical, electrical, functional, and procedural means to activate, maintain, and deactivate physical connections for bit transmission. | Below Link (the media) [[4a]] |
 
-The functions come from the "Purpose" clauses 7.1.2 to 7.7.2 of X.200. [[2]] RFC 1812 places some OSI Session functions in the Internet application layer and the rest in the transport layer. [4] It describes the Link layer as everything below the Internet layer and above the Physical Layer. [4]
+The functions come from the "Purpose" clauses 7.1.2 to 7.7.2 of X.200. [[2]] RFC 1812 places some OSI Session functions in the Internet application layer and the rest in the transport layer. [[4a]] It describes the Link layer as everything below the Internet layer and above the Physical Layer. [[4a]]
 
 The OSI model is a reference for naming layers. The protocols actually used on the internet follow the four-layer suite above. [[1]]
 
 ### Encapsulation
 
-Each layer adds its own header in front of the data from the layer above. IP over Ethernet is a concrete example: an IP datagram travels inside an Ethernet frame whose type field is `0x0800`. [3]
+Each layer adds its own header in front of the data from the layer above. IP over Ethernet is a concrete example: an IP datagram travels inside an Ethernet frame whose type field is `0x0800`. [[3]]
 
-When a router forwards a packet, it removes the link-layer header, changes the IP header, and adds a new link-layer header for the next network. [4] The IP header survives from source to destination; the link-layer header only lives for one hop.
+When a router forwards a packet, it removes the link-layer header, changes the IP header, and adds a new link-layer header for the next network. [[4b]] The IP header survives from source to destination; the link-layer header only lives for one hop.
 
 ```text
  Application data
@@ -102,7 +102,7 @@ RouterOS menus follow the same layers. These commands only read information:
 | OSI | Application, Presentation, Session, Transport, Network, Data Link, Physical [[2]] |
 | TCP / UDP | Reliable connection oriented / connectionless datagrams [[1]] |
 | IP | Connectionless delivery between hosts, with addressing and fragmentation [[1]] |
-| Encapsulation | Each layer adds a header; routers replace only the link-layer header [4] |
+| Encapsulation | Each layer adds a header; routers replace only the link-layer header [[4b]] |
 
 ## 💡 Key Takeaways
 
@@ -116,8 +116,8 @@ Each citation number opens the exact section of the source.
 
 1. [RFC 1122 — Requirements for Internet Hosts: Communication Layers, §1.1.3](https://www.rfc-editor.org/rfc/rfc1122.html): [[1]] §1.1.3 Internet Protocol Suite
 2. [ITU-T X.200 (07/94) — OSI Basic Reference Model (PDF)](https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-X.200-199407-I!!PDF-E&type=items): [[2]] Clauses 7.1 to 7.7, PDF pages 36 to 53
-3. [RFC 894 — IP Datagrams over Ethernet Networks](https://www.rfc-editor.org/rfc/rfc894)
-4. [RFC 1812 — Requirements for IP Version 4 Routers, §1 and §2.2.1](https://www.rfc-editor.org/rfc/rfc1812)
+3. [RFC 894 — IP Datagrams over Ethernet Networks](https://www.rfc-editor.org/rfc/rfc894.html): [[3]] Frame Format
+4. [RFC 1812 — Requirements for IP Version 4 Routers, §1 and §2.2.1](https://www.rfc-editor.org/rfc/rfc1812.html): [[4a]] §2.2.1 Protocol Layering · [[4b]] §1 INTRODUCTION
 5. [RouterOS CLI Reference — interface](https://manual.mikrotik.com/docs/cli-reference/interface/)
 6. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/)
 7. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/)
@@ -127,6 +127,9 @@ Each citation number opens the exact section of the source.
 
 [1]: https://www.rfc-editor.org/rfc/rfc1122.html#page-8 "Requirements for Internet Hosts: Communication Layers, §1.1.3 › §1.1.3 Internet Protocol Suite"
 [2]: https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-X.200-199407-I!!PDF-E&type=items#page=36 "OSI Basic Reference Model (PDF) › Clauses 7.1 to 7.7, PDF pages 36 to 53"
+[3]: https://www.rfc-editor.org/rfc/rfc894.html#:~:text=Frame%20Format "IP Datagrams over Ethernet Networks › Frame Format"
+[4a]: https://www.rfc-editor.org/rfc/rfc1812.html#section-2.2.1 "Requirements for IP Version 4 Routers, §1 and §2.2.1 › §2.2.1 Protocol Layering"
+[4b]: https://www.rfc-editor.org/rfc/rfc1812.html#section-1 "Requirements for IP Version 4 Routers, §1 and §2.2.1 › §1 INTRODUCTION"
 
 ---
 
