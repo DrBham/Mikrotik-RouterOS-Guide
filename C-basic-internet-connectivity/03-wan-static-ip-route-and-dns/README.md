@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -168,6 +168,37 @@ Repeat Method A Step 1 preparation (lists and WAN membership) in WinBox or the t
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Gateway does not answer | Wrong prefix or address, or link down | Compare with the upstream subnet (B.04). |
+| Gateway answers, 8.8.8.8 does not | No default route, or gateway typo | `/ip/route/print`. [2] |
+| 8.8.8.8 answers, names fail | No DNS server | `/ip/dns/print`. [5] |
+| Works for a while, then another device loses access | Static address inside upstream DHCP pool | Choose an address outside the pool. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The upstream values are examples; use the address, gateway, and DNS your provider gives you.
+- A static default route stays active when the gateway stops answering unless `check-gateway` is set.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/ip/address/add address=a/p interface=wan` | Static WAN address [1] |
+| `/ip/route/add gateway=g` | Default route [1][2] |
+| `/ip/dns/set servers=d` | Router DNS [1][5] |
+| `check-gateway` | Stop using a dead gateway [2] |
+
+## 💡 Key Takeaways
+
+- Static WAN = address + default route + DNS; test after each one.
+- The symptom points to the missing piece: no gateway reply, no internet IP, or no names.
+- Never pick a static address from another device's DHCP pool.
 
 ## 📖 References
 
