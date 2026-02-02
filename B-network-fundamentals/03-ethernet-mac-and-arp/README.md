@@ -45,7 +45,7 @@ An IP datagram is carried inside an Ethernet frame whose type field is `0x0800`.
 
 ### ARP: from IP address to MAC address
 
-To send a frame to `192.168.88.1`, a host needs the router's MAC address. ARP finds it. The sender broadcasts an ARP request that contains its own addresses and the IP address it is looking for. The device that owns that IP address answers with an ARP reply sent directly to the requester. [3] RFC 894 strongly recommends ARP for IP over Ethernet. [[2b]]
+To send a frame to `192.168.88.1`, a host needs the router's MAC address. ARP finds it. The sender broadcasts an ARP request that contains its own addresses and the IP address it is looking for. The device that owns that IP address answers with an ARP reply sent directly to the requester. [[3]] RFC 894 strongly recommends ARP for IP over Ethernet. [[2b]]
 
 ```text
 Laptop ── broadcast: "Who has 192.168.88.1? Tell 192.168.88.254" ──► everyone on the LAN
@@ -56,7 +56,7 @@ The answer is cached in an ARP table, so the next packets do not need a new requ
 
 ### Bridges and MAC learning
 
-A bridge joins several Ethernet segments so that hosts on them behave as one LAN. Bridges are transparent: they do not show up in a traceroute. [4] The bridge keeps a host table of which MAC address was seen on which port. The `ageing-time` setting (5 minutes by default) controls how long an entry is kept. [4]
+A bridge joins several Ethernet segments so that hosts on them behave as one LAN. Bridges are transparent: they do not show up in a traceroute. [[4a]] The bridge keeps a host table of which MAC address was seen on which port. The `ageing-time` setting (5 minutes by default) controls how long an entry is kept. [[4d]]
 
 ### How it connects
 
@@ -78,7 +78,7 @@ B.03 MAC + ARP (deliver within one LAN)
 | --- | --- |
 | `/interface/ethernet/print` | MTU and MAC address of each port [5] |
 | `/ip/arp/print` | IP-to-MAC entries. Flags: `D` dynamic, `C` complete, `H` added by the DHCP server, `P` published. Status values such as `reachable`, `stale`, `failed`. [6] |
-| `/interface/bridge/host/print` | Which MAC address was learned on which bridge port [4] |
+| `/interface/bridge/host/print` | Which MAC address was learned on which bridge port [[4c]] |
 
 Each interface also has an `arp` mode: `enabled`, `disabled`, `proxy-arp`, `reply-only`, or `local-proxy-arp`. [5][6] `enabled` is normal behaviour.
 
@@ -96,8 +96,8 @@ arp -a
 | Group bit | 0 unicast, 1 multicast/broadcast [[1a]] |
 | Ethertype `0x0800` | IPv4 inside an Ethernet frame [[2a]] |
 | 1500 | Maximum IP datagram on Ethernet [[2a]] |
-| ARP request / reply | Broadcast "who has", unicast answer [3] |
-| Host table | Bridge's MAC-to-port memory, 5 min ageing [4] |
+| ARP request / reply | Broadcast "who has", unicast answer [[3]] |
+| Host table | Bridge's MAC-to-port memory, 5 min ageing [[4b]] |
 
 ## 💡 Key Takeaways
 
@@ -111,8 +111,8 @@ Each citation number opens the exact section of the source.
 
 1. [RFC 9542 — IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1](https://www.rfc-editor.org/rfc/rfc9542.html): [[1a]] §2.1 48-Bit MAC Identifiers, OUIs, and Other Prefixes · [[1b]] §2.1.4 48-Bit MAC Documentation Values
 2. [RFC 894 — IP Datagrams over Ethernet Networks](https://www.rfc-editor.org/rfc/rfc894.html): [[2a]] Frame Format · [[2b]] Address Mappings
-3. [RFC 826 — An Ethernet Address Resolution Protocol](https://www.rfc-editor.org/rfc/rfc826)
-4. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/)
+3. [RFC 826 — An Ethernet Address Resolution Protocol](https://www.rfc-editor.org/rfc/rfc826.html): [[3]] Packet Reception
+4. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[4a]] top of the page · [[4b]] Hosts table · [[4c]] Print the hosts table · [[4d]] Create a bridge
 5. [RouterOS CLI Reference — interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/)
 6. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/)
 
@@ -120,6 +120,11 @@ Each citation number opens the exact section of the source.
 [1b]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1.4 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1 › §2.1.4 48-Bit MAC Documentation Values"
 [2a]: https://www.rfc-editor.org/rfc/rfc894.html#:~:text=Frame%20Format "IP Datagrams over Ethernet Networks › Frame Format"
 [2b]: https://www.rfc-editor.org/rfc/rfc894.html#page-2 "IP Datagrams over Ethernet Networks › Address Mappings"
+[3]: https://www.rfc-editor.org/rfc/rfc826.html#:~:text=Packet%20Reception%3A "An Ethernet Address Resolution Protocol › Packet Reception"
+[4a]: https://manual.mikrotik.com/docs/bridging-and-switching/ "Bridging and Switching › top of the page"
+[4b]: https://manual.mikrotik.com/docs/bridging-and-switching/#hosts-table "Bridging and Switching › Hosts table"
+[4c]: https://manual.mikrotik.com/docs/bridging-and-switching/#print-the-hosts-table "Bridging and Switching › Print the hosts table"
+[4d]: https://manual.mikrotik.com/docs/bridging-and-switching/#create-a-bridge "Bridging and Switching › Create a bridge"
 
 ---
 
