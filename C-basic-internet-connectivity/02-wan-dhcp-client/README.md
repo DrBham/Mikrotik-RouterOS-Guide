@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -58,6 +58,98 @@ Builds on   C.01 Lab Topology and Planning · B.09 DHCP Concepts · A.03 Lab Int
 This topic  C.02 WAN via DHCP Client
 Leads to    C.03 WAN via Static IP, Route, and DNS · C.04 WAN via PPPoE Client · C.05 LAN Bridge, IP, and DHCP Server
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| WAN | ether1 (cable) or wlan1 (station, see A.03) |
+| Laptop | ether2, WinBox by MAC |
+| Starting state | Empty configuration |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"WAN: ether1 or wlan1<br/>DHCP client"| R["hAP lite<br/>empty configuration"]
+    R ---|"ether2, WinBox by MAC"| PC["Laptop"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Start from an empty configuration
+
+```routeros
+/system/reset-configuration no-defaults=yes skip-backup=yes
+```
+
+Source: [7]
+
+After the reboot, connect with WinBox by MAC address and open **New Terminal**. [8]
+
+### Step 2 — Create the interface lists
+
+```routeros
+/interface/list add name=WAN
+/interface/list add name=LAN
+```
+
+Source: [6]
+
+### Step 3 — Prepare the WAN interface
+
+**ether1:** connect the upstream cable. Nothing else to do.
+
+**wlan1:** repeat A.03 Steps 3 and 5 (security profile and station mode). In an empty configuration wlan1 is not in any bridge, so A.03 Step 4 is not needed. [9]
+
+### Step 4 — Add the DHCP client
+
+```routeros
+/ip/dhcp-client/add interface=ether1
+/ip/dhcp-client/print detail
+```
+
+Source: [2]
+
+Use `interface=wlan1` if that is your WAN. Wait for `status=bound`. [2]
+
+### Step 5 — Put the WAN interface in the WAN list
+
+```routeros
+/interface/list/member add list=WAN interface=ether1
+```
+
+Source: [6]
+
+### Step 6 — Check address, route, and DNS
+
+```routeros
+/ip/address/print
+/ip/route/print
+/ip/dns/print
+```
+
+Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP flag and distance 1, and dynamic DNS servers. [2][3][10]
+
+### Step 7 — Test from the router
+
+```routeros
+/ping 8.8.8.8 count=3
+/ping google.com count=3
+```
+
+[11][1]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| DHCP client | `bound` [2] |
+| Default route | `0.0.0.0/0`, distance 1 [2] |
+| DNS | Dynamic servers listed [3] |
+| Ping 8.8.8.8 and google.com | Replies |
 
 ## 📖 References
 
