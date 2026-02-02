@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -66,6 +66,78 @@ Builds on   C.02 WAN via DHCP Client · B.07 Gateway and Default Route · B.08 D
 This topic  C.03 WAN via Static IP, Route, and DNS
 Leads to    C.04 WAN via PPPoE Client
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| WAN | ether1 or wlan1 |
+| Upstream subnet | For example 192.168.1.0/24, gateway 192.168.1.1 |
+| Chosen static address | Outside the upstream DHCP pool |
+| Starting state | Empty configuration + `WAN`/`LAN` lists (C.02 Steps 1–3, 5) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>e.g. 192.168.1.0/24, gateway 192.168.1.1"]
+    UP ---|"WAN: ether1 or wlan1<br/>static address"| R["hAP lite"]
+    R ---|"ether2, WinBox by MAC"| PC["Laptop"]
+```
+
+The examples below use `192.168.1.50/24` and gateway `192.168.1.1`. Replace them with your values.
+
+## 💻 Method A — CLI
+
+### Step 1 — Prepare
+
+Reset to an empty configuration, create the lists, prepare wlan1 if used, and add the WAN interface to the `WAN` list, as in C.02 Steps 1, 2, 3, and 5. Do not add a DHCP client.
+
+### Step 2 — Add the WAN address
+
+```routeros
+/ip/address/add address=192.168.1.50/24 interface=ether1
+/ip/address/print
+```
+
+[1][3]
+
+### Step 3 — Test the gateway before routing
+
+```routeros
+/ping 192.168.1.1 count=3
+```
+
+The gateway is on the connected network, so this works without any route. [4]
+
+### Step 4 — Add the default route
+
+```routeros
+/ip/route/add gateway=192.168.1.1
+/ip/route/print
+/ping 8.8.8.8 count=3
+```
+
+[1][2]
+
+### Step 5 — Set DNS
+
+```routeros
+/ip/dns/set servers=8.8.8.8
+/ping google.com count=3
+```
+
+[1][5]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Ping gateway | Replies (Step 3) |
+| Ping 8.8.8.8 | Replies only after Step 4 |
+| Ping google.com | Replies only after Step 5 |
+| `/ip/route/print` | Static `0.0.0.0/0` via your gateway |
 
 ## 📖 References
 
