@@ -76,11 +76,11 @@ B.03 MAC + ARP (deliver within one LAN)
 
 | Command | What to look for |
 | --- | --- |
-| `/interface/ethernet/print` | MTU and MAC address of each port [5] |
-| `/ip/arp/print` | IP-to-MAC entries. Flags: `D` dynamic, `C` complete, `H` added by the DHCP server, `P` published. Status values such as `reachable`, `stale`, `failed`. [6] |
+| `/interface/ethernet/print` | MTU and MAC address of each port [[5]] |
+| `/ip/arp/print` | IP-to-MAC entries. Flags: `D` dynamic, `C` complete, `H` added by the DHCP server, `P` published. Status values such as `reachable`, `stale`, `failed`. [[6]] |
 | `/interface/bridge/host/print` | Which MAC address was learned on which bridge port [[4c]] |
 
-Each interface also has an `arp` mode: `enabled`, `disabled`, `proxy-arp`, `reply-only`, or `local-proxy-arp`. [5][6] `enabled` is normal behaviour.
+Each interface also has an `arp` mode: `enabled`, `disabled`, `proxy-arp`, `reply-only`, or `local-proxy-arp`. [[5]][[6]] `enabled` is normal behaviour.
 
 From the laptop, the Windows ARP cache shows the router's entry:
 
@@ -113,8 +113,8 @@ Each citation number opens the exact section of the source.
 2. [RFC 894 — IP Datagrams over Ethernet Networks](https://www.rfc-editor.org/rfc/rfc894.html): [[2a]] Frame Format · [[2b]] Address Mappings
 3. [RFC 826 — An Ethernet Address Resolution Protocol](https://www.rfc-editor.org/rfc/rfc826.html): [[3]] Packet Reception
 4. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[4a]] top of the page · [[4b]] Hosts table · [[4c]] Print the hosts table · [[4d]] Create a bridge
-5. [RouterOS CLI Reference — interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/)
-6. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/)
+5. [RouterOS CLI Reference — interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/): [[5]] interface/ethernet
+6. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/): [[6]] ip/arp
 
 [1a]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1 › §2.1 48-Bit MAC Identifiers, OUIs, and Other Prefixes"
 [1b]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1.4 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1 › §2.1.4 48-Bit MAC Documentation Values"
@@ -125,6 +125,8 @@ Each citation number opens the exact section of the source.
 [4b]: https://manual.mikrotik.com/docs/bridging-and-switching/#hosts-table "Bridging and Switching › Hosts table"
 [4c]: https://manual.mikrotik.com/docs/bridging-and-switching/#print-the-hosts-table "Bridging and Switching › Print the hosts table"
 [4d]: https://manual.mikrotik.com/docs/bridging-and-switching/#create-a-bridge "Bridging and Switching › Create a bridge"
+[5]: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/#interface-ethernet "interface/ethernet › interface/ethernet"
+[6]: https://manual.mikrotik.com/docs/cli-reference/ip/arp/#ip-arp "ip/arp › ip/arp"
 
 ---
 
