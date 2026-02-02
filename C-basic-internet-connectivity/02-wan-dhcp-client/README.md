@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -150,6 +150,40 @@ Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP f
 | Default route | `0.0.0.0/0`, distance 1 [2] |
 | DNS | Dynamic servers listed [3] |
 | Ping 8.8.8.8 and google.com | Replies |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/system/reset-configuration no-defaults=yes skip-backup=yes
+```
+
+Reconnect by MAC. For wlan1, repeat the station steps first.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Create the interface lists
+
+**Interfaces → Interface List → Lists → +**: `WAN`, then `LAN`.
+
+### Step 2 — Add the DHCP client
+
+**IP → DHCP Client → +**: Interface `ether1` (or `wlan1`). Leave **Use Peer DNS** and **Add Default Route** on. Click **OK** and wait for **Bound**. [2]
+
+### Step 3 — Put the WAN interface in the WAN list
+
+**Interfaces → Interface List → +**: List `WAN`, Interface `ether1`.
+
+### Step 4 — Check routes and DNS
+
+Open **IP → Routes** and **IP → DNS**.
+
+### Step 5 — Test
+
+**Tools → Ping**: `8.8.8.8`, then `google.com`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
