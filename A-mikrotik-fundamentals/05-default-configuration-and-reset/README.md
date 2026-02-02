@@ -69,7 +69,7 @@ Without a login, use the reset button: disconnect power, hold the button, reconn
 
 ### Safe mode does not protect a reset
 
-Safe mode ignores commands that require a reboot, such as resetting the configuration. [[4]] A reset cannot be undone with Ctrl+X or `/undo`.
+Safe mode ignores commands that require a reboot, such as resetting the configuration. [[4]] A reset cannot be undone with Ctrl+X or `/undo`. The way back is the backup that RouterOS saves by itself: restoring `auto-before-reset.backup` brings the old configuration back, and the files on the router survive the reset. [[3a]] That is why `skip-backup=yes` belongs only in a lab.
 
 ### After an empty reset
 
