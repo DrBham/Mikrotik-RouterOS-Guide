@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -138,6 +138,36 @@ The gateway is on the connected network, so this works without any route. [4]
 | Ping 8.8.8.8 | Replies only after Step 4 |
 | Ping google.com | Replies only after Step 5 |
 | `/ip/route/print` | Static `0.0.0.0/0` via your gateway |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/system/reset-configuration no-defaults=yes skip-backup=yes
+```
+
+Repeat Method A Step 1 preparation (lists and WAN membership) in WinBox or the terminal.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Add the WAN address
+
+**IP → Addresses → +**: Address `192.168.1.50/24`, Interface `ether1`.
+
+### Step 2 — Add the default route
+
+**IP → Routes → +**: Dst. Address `0.0.0.0/0`, Gateway `192.168.1.1`.
+
+### Step 3 — Set DNS
+
+**IP → DNS**: Servers `8.8.8.8`.
+
+### Step 4 — Test
+
+**Tools → Ping**: the gateway, `8.8.8.8`, then `google.com`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
