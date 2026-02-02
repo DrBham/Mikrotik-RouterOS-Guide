@@ -30,22 +30,22 @@ A.02 logged in by MAC address, A.03 put a laptop and a bridge on the same LAN, a
 
 ### MAC addresses
 
-A globally unique 48-bit MAC address is also called an EUI-48 identifier. [1] The first 3 octets (24 bits) identify the organisation that was assigned the block, the OUI. [1] Two bits in the first octet have a special meaning [1]:
+A globally unique 48-bit MAC address is also called an EUI-48 identifier. [[1a]] The first 3 octets (24 bits) identify the organisation that was assigned the block, the OUI. [[1a]] Two bits in the first octet have a special meaning [[1a]]:
 
 | Bit | 0 | 1 |
 | --- | --- | --- |
 | Group bit (lowest bit of the first octet) | Unicast: one device | Group: multicast or broadcast |
 | Local bit | Globally administered by the prefix owner | Locally administered |
 
-Documentation uses the reserved range `00:00:5E:00:53:00` to `00:00:5E:00:53:FF`, so examples never point at a real device. [1] This guide uses that range in every example.
+Documentation uses the reserved range `00:00:5E:00:53:00` to `00:00:5E:00:53:FF`, so examples never point at a real device. [[1b]] This guide uses that range in every example.
 
 ### IP inside Ethernet
 
-An IP datagram is carried inside an Ethernet frame whose type field is `0x0800`. [2] The largest IP datagram sent over Ethernet is 1500 octets. [2] This number is the Ethernet MTU you will see on every RouterOS Ethernet interface.
+An IP datagram is carried inside an Ethernet frame whose type field is `0x0800`. [[2a]] The largest IP datagram sent over Ethernet is 1500 octets. [[2a]] This number is the Ethernet MTU you will see on every RouterOS Ethernet interface.
 
 ### ARP: from IP address to MAC address
 
-To send a frame to `192.168.88.1`, a host needs the router's MAC address. ARP finds it. The sender broadcasts an ARP request that contains its own addresses and the IP address it is looking for. The device that owns that IP address answers with an ARP reply sent directly to the requester. [3] RFC 894 strongly recommends ARP for IP over Ethernet. [2]
+To send a frame to `192.168.88.1`, a host needs the router's MAC address. ARP finds it. The sender broadcasts an ARP request that contains its own addresses and the IP address it is looking for. The device that owns that IP address answers with an ARP reply sent directly to the requester. [3] RFC 894 strongly recommends ARP for IP over Ethernet. [[2b]]
 
 ```text
 Laptop ── broadcast: "Who has 192.168.88.1? Tell 192.168.88.254" ──► everyone on the LAN
@@ -92,10 +92,10 @@ arp -a
 
 | Item | Meaning |
 | --- | --- |
-| MAC / EUI-48 | 48-bit hardware address; first 3 octets are the OUI [1] |
-| Group bit | 0 unicast, 1 multicast/broadcast [1] |
-| Ethertype `0x0800` | IPv4 inside an Ethernet frame [2] |
-| 1500 | Maximum IP datagram on Ethernet [2] |
+| MAC / EUI-48 | 48-bit hardware address; first 3 octets are the OUI [[1a]] |
+| Group bit | 0 unicast, 1 multicast/broadcast [[1a]] |
+| Ethertype `0x0800` | IPv4 inside an Ethernet frame [[2a]] |
+| 1500 | Maximum IP datagram on Ethernet [[2a]] |
 | ARP request / reply | Broadcast "who has", unicast answer [3] |
 | Host table | Bridge's MAC-to-port memory, 5 min ageing [4] |
 
@@ -107,12 +107,19 @@ arp -a
 
 ## 📖 References
 
-1. [RFC 9542 — IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1](https://www.rfc-editor.org/rfc/rfc9542)
-2. [RFC 894 — IP Datagrams over Ethernet Networks](https://www.rfc-editor.org/rfc/rfc894)
+Each citation number opens the exact section of the source.
+
+1. [RFC 9542 — IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1](https://www.rfc-editor.org/rfc/rfc9542.html): [[1a]] §2.1 48-Bit MAC Identifiers, OUIs, and Other Prefixes · [[1b]] §2.1.4 48-Bit MAC Documentation Values
+2. [RFC 894 — IP Datagrams over Ethernet Networks](https://www.rfc-editor.org/rfc/rfc894.html): [[2a]] Frame Format · [[2b]] Address Mappings
 3. [RFC 826 — An Ethernet Address Resolution Protocol](https://www.rfc-editor.org/rfc/rfc826)
 4. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/)
 5. [RouterOS CLI Reference — interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/)
 6. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/)
+
+[1a]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1 › §2.1 48-Bit MAC Identifiers, OUIs, and Other Prefixes"
+[1b]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1.4 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1 › §2.1.4 48-Bit MAC Documentation Values"
+[2a]: https://www.rfc-editor.org/rfc/rfc894.html#:~:text=Frame%20Format "IP Datagrams over Ethernet Networks › Frame Format"
+[2b]: https://www.rfc-editor.org/rfc/rfc894.html#page-2 "IP Datagrams over Ethernet Networks › Address Mappings"
 
 ---
 
