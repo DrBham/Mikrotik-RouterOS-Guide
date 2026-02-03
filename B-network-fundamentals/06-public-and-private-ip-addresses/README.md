@@ -120,6 +120,6 @@ On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with t
 
 ---
 
-**Previous:** [B.05 — Subnetting and CIDR](../05-subnetting-and-cidr/README.md) · **Next:** B.07 — Gateway and Default Route
+**Previous:** [B.05 — Subnetting and CIDR](../05-subnetting-and-cidr/README.md) · **Next:** [B.07 — Gateway and Default Route](../07-gateway-and-default-route/README.md)
 
 [Back to the main learning journal](../../README.md)
