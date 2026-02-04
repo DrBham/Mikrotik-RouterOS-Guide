@@ -39,7 +39,7 @@ An IPv4 address is a fixed-length field of four octets, 32 bits. [[1]] It is wri
 
 ### The address mask
 
-RFC 1122 describes the address mask as a 32-bit mask that selects the network part of an address (including any subnet part). [[2a]] The remaining bits identify the host. RFC 950 recommends that the network bits be contiguous and start from the most significant end. [3] A mask of `255.255.255.0` is 24 one-bits followed by 8 zero-bits:
+RFC 1122 describes the address mask as a 32-bit mask that selects the network part of an address (including any subnet part). [[2a]] The remaining bits identify the host. RFC 950 recommends that the network bits be contiguous and start from the most significant end. [[3]] A mask of `255.255.255.0` is 24 one-bits followed by 8 zero-bits:
 
 ```text
 Address  11000000.10101000.01011000.00000001   192.168.88.1
@@ -49,7 +49,7 @@ Mask     11111111.11111111.11111111.00000000   255.255.255.0
 
 ### Prefix notation
 
-CIDR writes the mask as a prefix length: the address, a slash, and the number of network bits from 0 to 32. [4] `192.168.88.1/24` means the same as address `192.168.88.1` with mask `255.255.255.0`. A `/24` contains 256 addresses. [4]
+CIDR writes the mask as a prefix length: the address, a slash, and the number of network bits from 0 to 32. [[4]] `192.168.88.1/24` means the same as address `192.168.88.1` with mask `255.255.255.0`. A `/24` contains 256 addresses. [[4]]
 
 | Prefix | Mask | Addresses |
 | --- | --- | --- |
@@ -115,8 +115,8 @@ Compare the laptop's IPv4 address and subnet mask with the router's address: bot
 | Item | Meaning |
 | --- | --- |
 | IPv4 address | 32 bits, four octets [[1]] |
-| Mask | Selects the network bits [[2a]]; contiguous from the left [3] |
-| `/24` | 24 network bits, mask 255.255.255.0, 256 addresses [4] |
+| Mask | Selects the network bits [[2a]]; contiguous from the left [[3]] |
+| `/24` | 24 network bits, mask 255.255.255.0, 256 addresses [[4]] |
 | Local or remote | Compare network bits; remote goes to a gateway [[2a]] |
 | Host all ones | Directed broadcast, not a host address [[2b]] |
 | 255.255.255.255 | Limited broadcast, never forwarded [[2b]] |
@@ -133,13 +133,15 @@ Each citation number opens the exact section of the source.
 
 1. [RFC 791 — Internet Protocol, §2.3](https://www.rfc-editor.org/rfc/rfc791.html): [[1]] §2.3 Function Description
 2. [RFC 1122 — Requirements for Internet Hosts, §3.2.1.3 and §3.3.1.1](https://www.rfc-editor.org/rfc/rfc1122.html): [[2a]] §3.3.1.1 Local/Remote Decision · [[2b]] §3.2.1.3 Addressing
-3. [RFC 950 — Internet Standard Subnetting Procedure, §2.1](https://www.rfc-editor.org/rfc/rfc950)
-4. [RFC 4632 — Classless Inter-domain Routing (CIDR), §3.1](https://www.rfc-editor.org/rfc/rfc4632)
+3. [RFC 950 — Internet Standard Subnetting Procedure, §2.1](https://www.rfc-editor.org/rfc/rfc950.html): [[3]] §2.1 Interpretation of Internet Addresses
+4. [RFC 4632 — Classless Inter-domain Routing (CIDR), §3.1](https://www.rfc-editor.org/rfc/rfc4632.html): [[4]] §3.1 Basic Concept and Prefix Notation
 5. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/)
 
 [1]: https://www.rfc-editor.org/rfc/rfc791.html#section-2.3 "Internet Protocol, §2.3 › §2.3 Function Description"
 [2a]: https://www.rfc-editor.org/rfc/rfc1122.html#page-47 "Requirements for Internet Hosts, §3.2.1.3 and §3.3.1.1 › §3.3.1.1 Local/Remote Decision"
 [2b]: https://www.rfc-editor.org/rfc/rfc1122.html#page-29 "Requirements for Internet Hosts, §3.2.1.3 and §3.3.1.1 › §3.2.1.3 Addressing"
+[3]: https://www.rfc-editor.org/rfc/rfc950.html#page-4 "Internet Standard Subnetting Procedure, §2.1 › §2.1 Interpretation of Internet Addresses"
+[4]: https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1 "Classless Inter-domain Routing (CIDR), §3.1 › §3.1 Basic Concept and Prefix Notation"
 
 ---
 
