@@ -54,7 +54,7 @@ A backup without a password is stored unencrypted. [[1b]] A backup should be res
 
 ### Import
 
-`/import name.rsc` runs the commands in the file. It adds to the existing configuration and removes nothing, so an existing entry can make it fail. `dry-run` checks a file without applying it. [[2c]]
+`/import name.rsc` runs the commands in the file. It adds to the existing configuration and removes nothing, so an existing entry can make it fail. The import stops at the first failing line, and the lines before it stay applied. [[2c]] `verbose=yes dry-run` checks only the syntax: it changes nothing and does not find entries that already exist. [[2d]]
 
 ### Restore
 
@@ -137,12 +137,10 @@ Answer `y` to reboot. [[1c]] After the reboot, `/interface/print` no longer show
 ### Step 6 — Test an import without applying it
 
 ```routeros
-/import lab-a07.rsc dry-run
+/import lab-a07.rsc verbose=yes dry-run
 ```
 
-Source: [[2d]]
-
-On a router that already has this configuration, expect errors for entries that exist. That is the behaviour described above.
+RouterOS prints every line with its number and ends with `No syntax errors found in the import file`. `dry-run` works only together with `verbose=yes`. [[2d]] A clean result does not mean the import will succeed: an address that already exists still stops a real import.
 
 ### Verify (CLI)
 
@@ -205,7 +203,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `show-sensitive` | Include secrets; never publish [[2b]] |
 | `/system/backup/save name=x password=…` | Encrypted binary backup [[1b]] |
 | `/system/backup/load name=x` | Restore and reboot [[1c]] |
-| `/import x.rsc dry-run` | Check a script without applying it [[2d]] |
+| `/import x.rsc verbose=yes dry-run` | Check the syntax of a script without applying it [[2d]] |
 
 ## 💡 Key Takeaways
 
