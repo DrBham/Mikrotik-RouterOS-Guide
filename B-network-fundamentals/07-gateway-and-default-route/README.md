@@ -58,11 +58,11 @@ Example from the manual: a static route with distance 1 wins over an OSPF route 
 
 ### When there is no route
 
-If a router has no route at all to a destination, not even a default route, it must drop the packet and send an ICMP Destination Unreachable (Network Unreachable) message back. [5] That is the `network unreachable` you see in ping and traceroute.
+If a router has no route at all to a destination, not even a default route, it must drop the packet and send an ICMP Destination Unreachable (Network Unreachable) message back. [[5]] That is the `network unreachable` you see in ping and traceroute.
 
 ### TTL: protection against loops
 
-Every router that forwards a datagram decreases its Time to Live by at least one, and a datagram whose TTL reaches zero is destroyed. [6] A routing loop therefore cannot keep a packet alive forever. Traceroute uses this on purpose: it sends probes with TTL 1, 2, 3, and so on, and each router that drops one reports back with an ICMP time exceeded message. [7]
+Every router that forwards a datagram decreases its Time to Live by at least one, and a datagram whose TTL reaches zero is destroyed. [[6]] A routing loop therefore cannot keep a packet alive forever. Traceroute uses this on purpose: it sends probes with TTL 1, 2, 3, and so on, and each router that drops one reports back with an ICMP time exceeded message. [7]
 
 ### Checking the gateway
 
@@ -111,8 +111,8 @@ The laptop's default route points to `192.168.88.1`.
 | `0.0.0.0/0` | Default route; used when nothing more specific matches [[3]][[4]] |
 | Connected route | Automatic, one per IP network on an interface [[2a]] |
 | Longest prefix, then distance | How a route is chosen [[2e]] |
-| No route at all | Drop and ICMP network unreachable [5] |
-| TTL | Decreased per hop; traceroute relies on it [6][7] |
+| No route at all | Drop and ICMP network unreachable [[5]] |
+| TTL | Decreased per hop; traceroute relies on it [[6]][7] |
 
 ## 💡 Key Takeaways
 
@@ -128,8 +128,8 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[2a]] Connected networks · [[2b]] Routing Information Base · [[2c]] Default route · [[2d]] Forwarding Information Base · [[2e]] Route selection · [[2f]] Nexthop lookup
 3. [RFC 1812 — Requirements for IP Version 4 Routers, §2.2.5.2 and §5.2.4.3](https://www.rfc-editor.org/rfc/rfc1812.html): [[3]] §5.2.4.3 Next Hop Address
 4. [RFC 4632 — Classless Inter-domain Routing (CIDR), §5.1](https://www.rfc-editor.org/rfc/rfc4632.html): [[4]] §3.1 Basic Concept and Prefix Notation
-5. [RFC 1812 — §4.3.3.1 Destination Unreachable](https://www.rfc-editor.org/rfc/rfc1812)
-6. [RFC 791 — Internet Protocol, §3.1 Time to Live](https://www.rfc-editor.org/rfc/rfc791)
+5. [RFC 1812 — Requirements for IP Version 4 Routers, Destination Unreachable](https://www.rfc-editor.org/rfc/rfc1812.html): [[5]] §4.3.3.1 Destination Unreachable
+6. [RFC 791 — Internet Protocol, §3.1 Time to Live](https://www.rfc-editor.org/rfc/rfc791.html): [[6]] §3.1 Internet Header Format
 7. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/)
 8. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
 
@@ -143,6 +143,8 @@ Each citation number opens the exact section of the source.
 [2f]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#nexthop-lookup "Routing decision › Nexthop lookup"
 [3]: https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3 "Requirements for IP Version 4 Routers, §2.2.5.2 and §5.2.4.3 › §5.2.4.3 Next Hop Address"
 [4]: https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1 "Classless Inter-domain Routing (CIDR), §5.1 › §3.1 Basic Concept and Prefix Notation"
+[5]: https://www.rfc-editor.org/rfc/rfc1812.html#section-4.3.3.1 "Requirements for IP Version 4 Routers, Destination Unreachable › §4.3.3.1 Destination Unreachable"
+[6]: https://www.rfc-editor.org/rfc/rfc791.html#section-3.1 "Internet Protocol, §3.1 Time to Live › §3.1 Internet Header Format"
 
 ---
 
