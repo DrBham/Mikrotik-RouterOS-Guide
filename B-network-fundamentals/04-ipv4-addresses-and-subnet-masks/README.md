@@ -89,14 +89,14 @@ B.04 address + mask ──► B.05 split networks into subnets ──► B.06 wh
 
 ## 🔍 How It Appears in RouterOS
 
-An address in RouterOS is entered as an address with a prefix length; RouterOS calculates the `network` from it. [5]
+An address in RouterOS is entered as an address with a prefix length; RouterOS calculates the `network` from it. [[5]]
 
 ```routeros
 /ip/address/print
 /ip/address/print detail
 ```
 
-| Field | Meaning [5] |
+| Field | Meaning [[5]] |
 | --- | --- |
 | `address` | Address and prefix, e.g. `192.168.88.1/24` |
 | `network` | Calculated network address, `192.168.88.0` |
@@ -135,13 +135,14 @@ Each citation number opens the exact section of the source.
 2. [RFC 1122 — Requirements for Internet Hosts, §3.2.1.3 and §3.3.1.1](https://www.rfc-editor.org/rfc/rfc1122.html): [[2a]] §3.3.1.1 Local/Remote Decision · [[2b]] §3.2.1.3 Addressing
 3. [RFC 950 — Internet Standard Subnetting Procedure, §2.1](https://www.rfc-editor.org/rfc/rfc950.html): [[3]] §2.1 Interpretation of Internet Addresses
 4. [RFC 4632 — Classless Inter-domain Routing (CIDR), §3.1](https://www.rfc-editor.org/rfc/rfc4632.html): [[4]] §3.1 Basic Concept and Prefix Notation
-5. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/)
+5. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/): [[5]] ip/address
 
 [1]: https://www.rfc-editor.org/rfc/rfc791.html#section-2.3 "Internet Protocol, §2.3 › §2.3 Function Description"
 [2a]: https://www.rfc-editor.org/rfc/rfc1122.html#page-47 "Requirements for Internet Hosts, §3.2.1.3 and §3.3.1.1 › §3.3.1.1 Local/Remote Decision"
 [2b]: https://www.rfc-editor.org/rfc/rfc1122.html#page-29 "Requirements for Internet Hosts, §3.2.1.3 and §3.3.1.1 › §3.2.1.3 Addressing"
 [3]: https://www.rfc-editor.org/rfc/rfc950.html#page-4 "Internet Standard Subnetting Procedure, §2.1 › §2.1 Interpretation of Internet Addresses"
 [4]: https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1 "Classless Inter-domain Routing (CIDR), §3.1 › §3.1 Basic Concept and Prefix Notation"
+[5]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
 
 ---
 
