@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -161,6 +161,37 @@ Open the client and look at **Status**: connected, MTU 1492.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Client stays disconnected | No server reachable on that port | Run the scan. [1] |
+| Authentication fails | Wrong user or password | Check `/ppp/secret` on the server. |
+| Ping works, some websites hang | MTU 1492 | MSS clamping (`change-tcp-mss`) in the PPP profile. [1] |
+| LAN has no internet after switching to PPPoE | NAT still points at ether1 | Put `pppoe-out1` in the `WAN` list. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Most learners have no PPPoE line, so the provider side is a CHR running the manual's example server.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/interface/pppoe-client/add …` | Dial PPPoE [1] |
+| `monitor … once` | Status and MTU [1] |
+| MTU 1492 | 1500 minus PPPoE 6 and PPP 2 [1] |
+| WAN list | `pppoe-out1`, not ether1 [1] |
+| `scan` | Find PPPoE servers [1] |
+
+## 💡 Key Takeaways
+
+- With PPPoE, the WAN is the virtual `pppoe-out1` interface.
+- The PPPoE MTU is 1492, which explains a class of "half-working" internet problems.
+- A CHR makes a good practice ISP.
 
 ## 📖 References
 
