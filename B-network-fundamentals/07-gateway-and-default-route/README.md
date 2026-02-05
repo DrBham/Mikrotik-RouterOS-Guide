@@ -43,7 +43,7 @@ A router keeps a table of routes, each naming a destination prefix and where to 
 
 ### The default route
 
-The default route is the route to all networks for which there is no explicit route; by definition its prefix length is zero. [3] In IPv4 it is written `0.0.0.0/0`. [4][[2c]] Because every destination matches a `/0`, it is used only when nothing more specific matches.
+The default route is the route to all networks for which there is no explicit route; by definition its prefix length is zero. [[3]] In IPv4 it is written `0.0.0.0/0`. [[4]][[2c]] Because every destination matches a `/0`, it is used only when nothing more specific matches.
 
 ### Choosing a route
 
@@ -51,7 +51,7 @@ Two rules decide which route forwards a packet:
 
 | Rule | Meaning |
 | --- | --- |
-| Longest prefix | If several routes match, the most specific one (largest netmask) is used. [[2d]][3] |
+| Longest prefix | If several routes match, the most specific one (largest netmask) is used. [[2d]][[3]] |
 | Distance | If several routes for the same destination are candidates, the one with the lowest distance becomes active. [[2e]] |
 
 Example from the manual: a static route with distance 1 wins over an OSPF route with distance 110 to the same prefix. [[2e]]
@@ -108,7 +108,7 @@ The laptop's default route points to `192.168.88.1`.
 | Item | Meaning |
 | --- | --- |
 | Gateway | Router on your own network that forwards to other networks [[1b]] |
-| `0.0.0.0/0` | Default route; used when nothing more specific matches [3][4] |
+| `0.0.0.0/0` | Default route; used when nothing more specific matches [[3]][[4]] |
 | Connected route | Automatic, one per IP network on an interface [[2a]] |
 | Longest prefix, then distance | How a route is chosen [[2e]] |
 | No route at all | Drop and ICMP network unreachable [5] |
@@ -126,8 +126,8 @@ Each citation number opens the exact section of the source.
 
 1. [RFC 1122 — Requirements for Internet Hosts, §3.3.1](https://www.rfc-editor.org/rfc/rfc1122.html): [[1a]] §3.3.1 Routing Outbound Datagrams · [[1b]] §3.3.1.2 Gateway Selection
 2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[2a]] Connected networks · [[2b]] Routing Information Base · [[2c]] Default route · [[2d]] Forwarding Information Base · [[2e]] Route selection · [[2f]] Nexthop lookup
-3. [RFC 1812 — Requirements for IP Version 4 Routers, §2.2.5.2 and §5.2.4.3](https://www.rfc-editor.org/rfc/rfc1812)
-4. [RFC 4632 — Classless Inter-domain Routing (CIDR), §5.1](https://www.rfc-editor.org/rfc/rfc4632)
+3. [RFC 1812 — Requirements for IP Version 4 Routers, §2.2.5.2 and §5.2.4.3](https://www.rfc-editor.org/rfc/rfc1812.html): [[3]] §5.2.4.3 Next Hop Address
+4. [RFC 4632 — Classless Inter-domain Routing (CIDR), §5.1](https://www.rfc-editor.org/rfc/rfc4632.html): [[4]] §3.1 Basic Concept and Prefix Notation
 5. [RFC 1812 — §4.3.3.1 Destination Unreachable](https://www.rfc-editor.org/rfc/rfc1812)
 6. [RFC 791 — Internet Protocol, §3.1 Time to Live](https://www.rfc-editor.org/rfc/rfc791)
 7. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/)
@@ -141,6 +141,8 @@ Each citation number opens the exact section of the source.
 [2d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#forwarding-information-base "Routing decision › Forwarding Information Base"
 [2e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#route-selection "Routing decision › Route selection"
 [2f]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#nexthop-lookup "Routing decision › Nexthop lookup"
+[3]: https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3 "Requirements for IP Version 4 Routers, §2.2.5.2 and §5.2.4.3 › §5.2.4.3 Next Hop Address"
+[4]: https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1 "Classless Inter-domain Routing (CIDR), §5.1 › §3.1 Basic Concept and Prefix Notation"
 
 ---
 
