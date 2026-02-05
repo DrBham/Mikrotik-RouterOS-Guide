@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -56,6 +56,86 @@ Builds on   C.02 WAN via DHCP Client · B.03 Ethernet, MAC Addresses, and ARP
 This topic  C.04 WAN via PPPoE Client
 Leads to    L.01 PPPoE Server, Profiles, and Secrets
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Client | MikroTik hAP lite, empty configuration + `WAN`/`LAN` lists (C.02 Steps 1, 2) |
+| "ISP" | MikroTik CHR in GNS3 or VirtualBox |
+| Link | hAP lite ether1 ↔ CHR ether3 (bridged to the physical NIC) |
+| Account | user `alice`, password `Example-pass-1` (from the manual's example) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    ISP["ISP: CHR<br/>PPPoE server, pool 10.0.0.10-100"]
+    ISP ---|"CHR ether3 to hAP lite ether1<br/>PPPoE session"| R["hAP lite<br/>PPPoE client"]
+    R ---|"ether2, WinBox by MAC"| PC["Laptop"]
+```
+
+### ISP side (CHR)
+
+These are the manual's server commands. [1]
+
+```routeros
+/ip/pool/add name=pppoe-pool ranges=10.0.0.10-10.0.0.100
+/ppp/profile/add name=subscribers local-address=10.0.0.1 remote-address=pppoe-pool
+/ppp/secret/add name=alice password=Example-pass-1 profile=subscribers service=pppoe
+/interface/pppoe-server/server/add service-name=internet interface=ether3 default-profile=subscribers disabled=no
+```
+
+Do not give the server interface an IP address or a DHCP server. [1]
+
+## 💻 Method A — CLI
+
+### Step 1 — Scan for PPPoE servers
+
+```routeros
+/interface/pppoe-client/scan ether1 duration=5
+```
+
+Source: [1]
+
+The `internet` service from the CHR should appear.
+
+### Step 2 — Add the client
+
+```routeros
+/interface/pppoe-client/add name=pppoe-out1 interface=ether1 user=alice password=Example-pass-1 add-default-route=yes use-peer-dns=yes disabled=no
+```
+
+Source: [1]
+
+### Step 3 — Check the session
+
+```routeros
+/interface/pppoe-client/monitor pppoe-out1 once
+```
+
+Expect `status: connected` and `mtu: 1492`. [1]
+
+### Step 4 — Make it the WAN
+
+```routeros
+/interface/list/member/add list=WAN interface=pppoe-out1
+/ip/address/print
+/ip/route/print
+```
+
+Source: [1]
+
+The address from the pool and a default route via `pppoe-out1` appear.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Monitor | `connected`, MTU 1492 [1] |
+| Address | From `10.0.0.10–100` |
+| Default route | Via `pppoe-out1` |
+| Ping CHR `10.0.0.1` | Replies |
 
 ## 📖 References
 
