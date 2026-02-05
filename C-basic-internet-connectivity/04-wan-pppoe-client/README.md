@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -136,6 +136,31 @@ The address from the pool and a default route via `pppoe-out1` appear.
 | Address | From `10.0.0.10–100` |
 | Default route | Via `pppoe-out1` |
 | Ping CHR `10.0.0.1` | Replies |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/interface/pppoe-client/remove pppoe-out1
+/interface/list/member/remove [find interface=pppoe-out1]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Add the client
+
+**PPP → Interface → + → PPPoE Client**. General: Interface `ether1`. Dial Out: User `alice`, Password, tick **Use Peer DNS** and **Add Default Route**. **OK**.
+
+### Step 2 — Check the status
+
+Open the client and look at **Status**: connected, MTU 1492.
+
+### Step 3 — Make it the WAN
+
+**Interfaces → Interface List → +**: List `WAN`, Interface `pppoe-out1`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
