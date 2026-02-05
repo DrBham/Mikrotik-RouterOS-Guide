@@ -31,19 +31,19 @@ B.04 ended with a question: what does a host do when the destination is not on i
 
 ### Direct delivery or a gateway
 
-If the destination is on a connected network, the datagram is sent directly to it; otherwise it has to be sent to a gateway on a connected network. [1] The gateway must itself be on the host's own network, because the host reaches it with ARP (B.03).
+If the destination is on a connected network, the datagram is sent directly to it; otherwise it has to be sent to a gateway on a connected network. [[1a]] The gateway must itself be on the host's own network, because the host reaches it with ARP (B.03).
 
 ### The host's default gateway
 
-When a host has no specific information about a destination, it chooses a "default" gateway and sends the datagram there. [1] A host generally needs at least one default gateway to get started. [1] On your laptop, this is the "Default Gateway" line in `ipconfig`, and on the A.03 LAN it is `192.168.88.1`.
+When a host has no specific information about a destination, it chooses a "default" gateway and sends the datagram there. [[1b]] A host generally needs at least one default gateway to get started. [[1b]] On your laptop, this is the "Default Gateway" line in `ipconfig`, and on the A.03 LAN it is `192.168.88.1`.
 
 ### Routing tables
 
-A router keeps a table of routes, each naming a destination prefix and where to send matching packets. RouterOS creates a connected route automatically for every IP network on an enabled interface. [2] Other routes are added by hand (static), learned from DHCP or PPP, or learned from routing protocols (Chapter O). [2]
+A router keeps a table of routes, each naming a destination prefix and where to send matching packets. RouterOS creates a connected route automatically for every IP network on an enabled interface. [[2a]] Other routes are added by hand (static), learned from DHCP or PPP, or learned from routing protocols (Chapter O). [[2b]]
 
 ### The default route
 
-The default route is the route to all networks for which there is no explicit route; by definition its prefix length is zero. [3] In IPv4 it is written `0.0.0.0/0`. [4][2] Because every destination matches a `/0`, it is used only when nothing more specific matches.
+The default route is the route to all networks for which there is no explicit route; by definition its prefix length is zero. [3] In IPv4 it is written `0.0.0.0/0`. [4][[2c]] Because every destination matches a `/0`, it is used only when nothing more specific matches.
 
 ### Choosing a route
 
@@ -51,10 +51,10 @@ Two rules decide which route forwards a packet:
 
 | Rule | Meaning |
 | --- | --- |
-| Longest prefix | If several routes match, the most specific one (largest netmask) is used. [2][3] |
-| Distance | If several routes for the same destination are candidates, the one with the lowest distance becomes active. [2] |
+| Longest prefix | If several routes match, the most specific one (largest netmask) is used. [[2d]][3] |
+| Distance | If several routes for the same destination are candidates, the one with the lowest distance becomes active. [[2e]] |
 
-Example from the manual: a static route with distance 1 wins over an OSPF route with distance 110 to the same prefix. [2]
+Example from the manual: a static route with distance 1 wins over an OSPF route with distance 110 to the same prefix. [[2e]]
 
 ### When there is no route
 
@@ -66,7 +66,7 @@ Every router that forwards a datagram decreases its Time to Live by at least one
 
 ### Checking the gateway
 
-RouterOS can check whether a route's gateway still answers, with ARP probes, ICMP, or BFD, and stop using the route when it does not. [2] Chapter N uses this for failover between two internet connections.
+RouterOS can check whether a route's gateway still answers, with ARP probes, ICMP, or BFD, and stop using the route when it does not. [[2f]] Chapter N uses this for failover between two internet connections.
 
 ### How it connects
 
@@ -82,7 +82,7 @@ B.07 default route ──► C.02 from DHCP ──► C.03 static ──► C.04
 /ip/route/print where dst-address=0.0.0.0/0
 ```
 
-Source: [2]
+Source: [[2c]]
 
 With A.03 running you should see the connected LAN route, the connected wlan1 route, and a default route with the `d` (DHCP) flag and distance 1, added by the DHCP client. [8]
 
@@ -107,10 +107,10 @@ The laptop's default route points to `192.168.88.1`.
 
 | Item | Meaning |
 | --- | --- |
-| Gateway | Router on your own network that forwards to other networks [1] |
+| Gateway | Router on your own network that forwards to other networks [[1b]] |
 | `0.0.0.0/0` | Default route; used when nothing more specific matches [3][4] |
-| Connected route | Automatic, one per IP network on an interface [2] |
-| Longest prefix, then distance | How a route is chosen [2] |
+| Connected route | Automatic, one per IP network on an interface [[2a]] |
+| Longest prefix, then distance | How a route is chosen [[2e]] |
 | No route at all | Drop and ICMP network unreachable [5] |
 | TTL | Decreased per hop; traceroute relies on it [6][7] |
 
@@ -122,14 +122,25 @@ The laptop's default route points to `192.168.88.1`.
 
 ## 📖 References
 
-1. [RFC 1122 — Requirements for Internet Hosts, §3.3.1](https://www.rfc-editor.org/rfc/rfc1122)
-2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
+Each citation number opens the exact section of the source.
+
+1. [RFC 1122 — Requirements for Internet Hosts, §3.3.1](https://www.rfc-editor.org/rfc/rfc1122.html): [[1a]] §3.3.1 Routing Outbound Datagrams · [[1b]] §3.3.1.2 Gateway Selection
+2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[2a]] Connected networks · [[2b]] Routing Information Base · [[2c]] Default route · [[2d]] Forwarding Information Base · [[2e]] Route selection · [[2f]] Nexthop lookup
 3. [RFC 1812 — Requirements for IP Version 4 Routers, §2.2.5.2 and §5.2.4.3](https://www.rfc-editor.org/rfc/rfc1812)
 4. [RFC 4632 — Classless Inter-domain Routing (CIDR), §5.1](https://www.rfc-editor.org/rfc/rfc4632)
 5. [RFC 1812 — §4.3.3.1 Destination Unreachable](https://www.rfc-editor.org/rfc/rfc1812)
 6. [RFC 791 — Internet Protocol, §3.1 Time to Live](https://www.rfc-editor.org/rfc/rfc791)
 7. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/)
 8. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
+
+[1a]: https://www.rfc-editor.org/rfc/rfc1122.html#page-47 "Requirements for Internet Hosts, §3.3.1 › §3.3.1 Routing Outbound Datagrams"
+[1b]: https://www.rfc-editor.org/rfc/rfc1122.html#page-48 "Requirements for Internet Hosts, §3.3.1 › §3.3.1.2 Gateway Selection"
+[2a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
+[2b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#routing-information-base "Routing decision › Routing Information Base"
+[2c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#default-route "Routing decision › Default route"
+[2d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#forwarding-information-base "Routing decision › Forwarding Information Base"
+[2e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#route-selection "Routing decision › Route selection"
+[2f]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#nexthop-lookup "Routing decision › Nexthop lookup"
 
 ---
 
