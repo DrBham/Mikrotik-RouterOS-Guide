@@ -61,7 +61,7 @@ Splitting `192.168.88.0/24` into four `/26` subnets (2 borrowed bits):
 | 3 | 192.168.88.128/26 | .129 | .190 | .191 |
 | 4 | 192.168.88.192/26 | .193 | .254 | .255 |
 
-Each subnet loses its network address and its broadcast address, as in B.04. [3]
+Each subnet loses its network address and its broadcast address, as in B.04. [[3]]
 
 ### How to size a subnet
 
@@ -80,7 +80,7 @@ CIDR's purpose is to conserve address space and to limit routing table growth. [
 
 ### Longest match
 
-When several routes match a destination, routers must use the most specific one, the route with the longest matching prefix. [4] So a route to `192.168.89.0/24` wins over a route to `192.168.88.0/22` for traffic to `192.168.89.10`. B.07 builds on this.
+When several routes match a destination, routers must use the most specific one, the route with the longest matching prefix. [[4]] So a route to `192.168.89.0/24` wins over a route to `192.168.88.0/22` for traffic to `192.168.89.10`. B.07 builds on this.
 
 ### How it connects
 
@@ -111,9 +111,9 @@ Optional exercise on a spare port (ether3 has no cable, so nothing is affected):
 | CIDR | Classless prefixes of any power-of-two size [[1b]] |
 | Subnetting | Borrow host bits to make smaller networks [[2]] |
 | /26, /28, /30 | 64, 16, 4 addresses [[1b]] |
-| Usable | Block size minus network and broadcast [3] |
+| Usable | Block size minus network and broadcast [[3]] |
 | Aggregation | One short prefix covers many long ones [[1e]] |
-| Longest match | The most specific route wins [4][5] |
+| Longest match | The most specific route wins [[4]][5] |
 
 ## 💡 Key Takeaways
 
@@ -127,8 +127,8 @@ Each citation number opens the exact section of the source.
 
 1. [RFC 4632 — Classless Inter-domain Routing (CIDR), §1–§5](https://www.rfc-editor.org/rfc/rfc4632.html): [[1a]] §3 Classless Addressing as a Solution · [[1b]] §3.1 Basic Concept and Prefix Notation · [[1c]] §5 Routing Implementation Considerations · [[1d]] §1 Introduction · [[1e]] §4.1 Aggregation Efficiency and Limitations
 2. [RFC 950 — Internet Standard Subnetting Procedure, §2.1](https://www.rfc-editor.org/rfc/rfc950.html): [[2]] §2.1 Interpretation of Internet Addresses
-3. [RFC 1122 — Requirements for Internet Hosts, §3.2.1.3](https://www.rfc-editor.org/rfc/rfc1122)
-4. [RFC 1812 — Requirements for IP Version 4 Routers, §2.2.5.2](https://www.rfc-editor.org/rfc/rfc1812)
+3. [RFC 1122 — Requirements for Internet Hosts, §3.2.1.3](https://www.rfc-editor.org/rfc/rfc1122.html): [[3]] §3.2.1.3 Addressing
+4. [RFC 1812 — Requirements for IP Version 4 Routers, §2.2.5.2](https://www.rfc-editor.org/rfc/rfc1812.html): [[4]] §5.2.4.3 Next Hop Address
 5. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
 6. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/)
 
@@ -138,6 +138,8 @@ Each citation number opens the exact section of the source.
 [1d]: https://www.rfc-editor.org/rfc/rfc4632.html#section-1 "Classless Inter-domain Routing (CIDR), §1–§5 › §1 Introduction"
 [1e]: https://www.rfc-editor.org/rfc/rfc4632.html#section-4.1 "Classless Inter-domain Routing (CIDR), §1–§5 › §4.1 Aggregation Efficiency and Limitations"
 [2]: https://www.rfc-editor.org/rfc/rfc950.html#page-4 "Internet Standard Subnetting Procedure, §2.1 › §2.1 Interpretation of Internet Addresses"
+[3]: https://www.rfc-editor.org/rfc/rfc1122.html#page-29 "Requirements for Internet Hosts, §3.2.1.3 › §3.2.1.3 Addressing"
+[4]: https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3 "Requirements for IP Version 4 Routers, §2.2.5.2 › §5.2.4.3 Next Hop Address"
 
 ---
 
