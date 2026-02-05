@@ -30,13 +30,13 @@ Later chapters give each part of a network its own subnet: a LAN, a guest Wi-Fi,
 
 ### From classes to prefixes
 
-Early IPv4 had only three network sizes: Class A, B, and C. CIDR deprecated that system in favour of classless prefixes, so the network size is no longer implied by the first bits of the address. [1] With explicit prefix lengths, a block can be any power-of-two size from 1 to 2^32 addresses. [1] Because the mask can no longer be guessed from the address, routing protocols must carry it explicitly. [1]
+Early IPv4 had only three network sizes: Class A, B, and C. CIDR deprecated that system in favour of classless prefixes, so the network size is no longer implied by the first bits of the address. [[1a]] With explicit prefix lengths, a block can be any power-of-two size from 1 to 2^32 addresses. [[1b]] Because the mask can no longer be guessed from the address, routing protocols must carry it explicitly. [[1c]]
 
 ### Block sizes
 
-RFC 4632 lists every prefix size. [1] The small ones are the ones you will use most:
+RFC 4632 lists every prefix size. [[1b]] The small ones are the ones you will use most:
 
-| Prefix | Addresses | Note [1] |
+| Prefix | Addresses | Note [[1b]] |
 | --- | --- | --- |
 | /32 | 1 | "host route" |
 | /31 | 2 | "p2p link" |
@@ -50,7 +50,7 @@ RFC 4632 lists every prefix size. [1] The small ones are the ones you will use m
 
 ### Subnetting: borrowing host bits
 
-RFC 950 defines subnetting as taking bits from the host part of an address to number subnets, identified by the mask. [2] Each borrowed bit doubles the number of subnets and halves their size.
+RFC 950 defines subnetting as taking bits from the host part of an address to number subnets, identified by the mask. [[2]] Each borrowed bit doubles the number of subnets and halves their size.
 
 Splitting `192.168.88.0/24` into four `/26` subnets (2 borrowed bits):
 
@@ -76,7 +76,7 @@ Pick the smallest block whose usable addresses cover the devices plus the router
 
 ### Aggregation (supernetting)
 
-CIDR's purpose is to conserve address space and to limit routing table growth. [1] It does that by aggregation: one shorter prefix advertises many longer ones. [1] For example, `192.168.88.0/24`, `192.168.89.0/24`, `192.168.90.0/24`, and `192.168.91.0/24` share their first 22 bits, so one route to `192.168.88.0/22` covers all four.
+CIDR's purpose is to conserve address space and to limit routing table growth. [[1d]] It does that by aggregation: one shorter prefix advertises many longer ones. [[1e]] For example, `192.168.88.0/24`, `192.168.89.0/24`, `192.168.90.0/24`, and `192.168.91.0/24` share their first 22 bits, so one route to `192.168.88.0/22` covers all four.
 
 ### Longest match
 
@@ -108,11 +108,11 @@ Optional exercise on a spare port (ether3 has no cable, so nothing is affected):
 
 | Item | Meaning |
 | --- | --- |
-| CIDR | Classless prefixes of any power-of-two size [1] |
-| Subnetting | Borrow host bits to make smaller networks [2] |
-| /26, /28, /30 | 64, 16, 4 addresses [1] |
+| CIDR | Classless prefixes of any power-of-two size [[1b]] |
+| Subnetting | Borrow host bits to make smaller networks [[2]] |
+| /26, /28, /30 | 64, 16, 4 addresses [[1b]] |
 | Usable | Block size minus network and broadcast [3] |
-| Aggregation | One short prefix covers many long ones [1] |
+| Aggregation | One short prefix covers many long ones [[1e]] |
 | Longest match | The most specific route wins [4][5] |
 
 ## 💡 Key Takeaways
@@ -123,12 +123,21 @@ Optional exercise on a spare port (ether3 has no cable, so nothing is affected):
 
 ## 📖 References
 
-1. [RFC 4632 — Classless Inter-domain Routing (CIDR), §1–§5](https://www.rfc-editor.org/rfc/rfc4632)
-2. [RFC 950 — Internet Standard Subnetting Procedure, §2.1](https://www.rfc-editor.org/rfc/rfc950)
+Each citation number opens the exact section of the source.
+
+1. [RFC 4632 — Classless Inter-domain Routing (CIDR), §1–§5](https://www.rfc-editor.org/rfc/rfc4632.html): [[1a]] §3 Classless Addressing as a Solution · [[1b]] §3.1 Basic Concept and Prefix Notation · [[1c]] §5 Routing Implementation Considerations · [[1d]] §1 Introduction · [[1e]] §4.1 Aggregation Efficiency and Limitations
+2. [RFC 950 — Internet Standard Subnetting Procedure, §2.1](https://www.rfc-editor.org/rfc/rfc950.html): [[2]] §2.1 Interpretation of Internet Addresses
 3. [RFC 1122 — Requirements for Internet Hosts, §3.2.1.3](https://www.rfc-editor.org/rfc/rfc1122)
 4. [RFC 1812 — Requirements for IP Version 4 Routers, §2.2.5.2](https://www.rfc-editor.org/rfc/rfc1812)
 5. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
 6. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/)
+
+[1a]: https://www.rfc-editor.org/rfc/rfc4632.html#section-3 "Classless Inter-domain Routing (CIDR), §1–§5 › §3 Classless Addressing as a Solution"
+[1b]: https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1 "Classless Inter-domain Routing (CIDR), §1–§5 › §3.1 Basic Concept and Prefix Notation"
+[1c]: https://www.rfc-editor.org/rfc/rfc4632.html#section-5 "Classless Inter-domain Routing (CIDR), §1–§5 › §5 Routing Implementation Considerations"
+[1d]: https://www.rfc-editor.org/rfc/rfc4632.html#section-1 "Classless Inter-domain Routing (CIDR), §1–§5 › §1 Introduction"
+[1e]: https://www.rfc-editor.org/rfc/rfc4632.html#section-4.1 "Classless Inter-domain Routing (CIDR), §1–§5 › §4.1 Aggregation Efficiency and Limitations"
+[2]: https://www.rfc-editor.org/rfc/rfc950.html#page-4 "Internet Standard Subnetting Procedure, §2.1 › §2.1 Interpretation of Internet Addresses"
 
 ---
 
