@@ -91,7 +91,7 @@ B.05 longest match ──► B.07 default route ──► Chapter G static routi
 
 ## 🔍 How It Appears in RouterOS
 
-RouterOS chooses the most specific route when several apply. [5] Every address added on an interface also creates a connected route for its subnet. [5]
+RouterOS chooses the most specific route when several apply. [[5a]] Every address added on an interface also creates a connected route for its subnet. [[5b]]
 
 Optional exercise on a spare port (ether3 has no cable, so nothing is affected):
 
@@ -102,7 +102,7 @@ Optional exercise on a spare port (ether3 has no cable, so nothing is affected):
 /ip/address/remove [find comment="B.05 exercise"]
 ```
 
-[6][5] The `network` column shows `10.10.10.0`, the start of the `/30`. The connected route appears once the interface is running.
+[[6]][[5b]] The `network` column shows `10.10.10.0`, the start of the `/30`. The connected route appears once the interface is running.
 
 ## ⚡ Quick Recap
 
@@ -113,7 +113,7 @@ Optional exercise on a spare port (ether3 has no cable, so nothing is affected):
 | /26, /28, /30 | 64, 16, 4 addresses [[1b]] |
 | Usable | Block size minus network and broadcast [[3]] |
 | Aggregation | One short prefix covers many long ones [[1e]] |
-| Longest match | The most specific route wins [[4]][5] |
+| Longest match | The most specific route wins [[4]][[5a]] |
 
 ## 💡 Key Takeaways
 
@@ -129,8 +129,8 @@ Each citation number opens the exact section of the source.
 2. [RFC 950 — Internet Standard Subnetting Procedure, §2.1](https://www.rfc-editor.org/rfc/rfc950.html): [[2]] §2.1 Interpretation of Internet Addresses
 3. [RFC 1122 — Requirements for Internet Hosts, §3.2.1.3](https://www.rfc-editor.org/rfc/rfc1122.html): [[3]] §3.2.1.3 Addressing
 4. [RFC 1812 — Requirements for IP Version 4 Routers, §2.2.5.2](https://www.rfc-editor.org/rfc/rfc1812.html): [[4]] §5.2.4.3 Next Hop Address
-5. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
-6. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/)
+5. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[5a]] Forwarding Information Base · [[5b]] Connected networks
+6. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/): [[6]] ip/address
 
 [1a]: https://www.rfc-editor.org/rfc/rfc4632.html#section-3 "Classless Inter-domain Routing (CIDR), §1–§5 › §3 Classless Addressing as a Solution"
 [1b]: https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1 "Classless Inter-domain Routing (CIDR), §1–§5 › §3.1 Basic Concept and Prefix Notation"
@@ -140,6 +140,9 @@ Each citation number opens the exact section of the source.
 [2]: https://www.rfc-editor.org/rfc/rfc950.html#page-4 "Internet Standard Subnetting Procedure, §2.1 › §2.1 Interpretation of Internet Addresses"
 [3]: https://www.rfc-editor.org/rfc/rfc1122.html#page-29 "Requirements for Internet Hosts, §3.2.1.3 › §3.2.1.3 Addressing"
 [4]: https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3 "Requirements for IP Version 4 Routers, §2.2.5.2 › §5.2.4.3 Next Hop Address"
+[5a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#forwarding-information-base "Routing decision › Forwarding Information Base"
+[5b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
+[6]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
 
 ---
 
