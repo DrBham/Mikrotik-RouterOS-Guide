@@ -136,6 +136,6 @@ The laptop's default route points to `192.168.88.1`.
 
 ---
 
-**Previous:** [B.06 — Public and Private IP Addresses](../06-public-and-private-ip-addresses/README.md) · **Next:** B.08 — DNS Concepts
+**Previous:** [B.06 — Public and Private IP Addresses](../06-public-and-private-ip-addresses/README.md) · **Next:** [B.08 — DNS Concepts](../08-dns-concepts/README.md)
 
 [Back to the main learning journal](../../README.md)
