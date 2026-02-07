@@ -36,7 +36,7 @@ None. This is the first lesson of the guide.
 
 ### 1. What is MikroTik?
 
-MikroTik is a company that develops networking hardware and the RouterOS software that runs on it. According to its company page, product development takes place in the EU. [1]
+MikroTik is a company that develops networking hardware and the RouterOS software that runs on it. According to its company page, product development takes place in the EU. [[1]]
 
 The company, SIA Mikrotīkls, is based in Riga, Latvia. [[9]]
 
@@ -44,11 +44,11 @@ The name MikroTik is often used to refer to a router, but the company also devel
 
 ### 2. RouterOS and RouterBOARD
 
-RouterOS is MikroTik's stand-alone operating system, based on the Linux kernel, and it powers MikroTik hardware devices. Its features include routing, firewall, bandwidth management, wireless access point, hotspot gateway, and VPN server functions. [2]
+RouterOS is MikroTik's stand-alone operating system, based on the Linux kernel, and it powers MikroTik hardware devices. Its features include routing, firewall, bandwidth management, wireless access point, hotspot gateway, and VPN server functions. [[2]]
 
 RouterOS is not MikroTik's only operating system. SwitchOS (SwOS) is a lightweight system built only for managing MikroTik switches, where it forwards Ethernet frames at layer 2. [[8]] Everything in this guide is about RouterOS.
 
-RouterBOARD is the name of MikroTik's hardware line; it is not another name for the operating system. The RouterOS manual describes RouterBOARD devices as hardware with their own firmware, RouterBOOT, read from the `/system/routerboard` menu. [10] MikroTik product codes use RB as the short version of RouterBOARD. [11]
+RouterBOARD is the name of MikroTik's hardware line; it is not another name for the operating system. The RouterOS manual describes RouterBOARD devices as hardware with their own firmware, RouterBOOT, read from the `/system/routerboard` menu. [[10]] MikroTik product codes use RB as the short version of RouterBOARD. [[11]]
 
 | Component | What it means |
 | --- | --- |
@@ -61,7 +61,7 @@ For comparison, a computer runs an operating system and applications allow us to
 
 ### 3. What is Cloud Hosted Router (CHR)?
 
-Cloud Hosted Router (CHR) is a virtualized edition of RouterOS designed to run on x86_64 virtual environments. [3] It lets you practise RouterOS without a physical router.
+Cloud Hosted Router (CHR) is a virtualized edition of RouterOS designed to run on x86_64 virtual environments. [[3]] It lets you practise RouterOS without a physical router.
 
 The labs of this guide use both, a physical hAP lite and virtual routers:
 
@@ -72,17 +72,17 @@ The labs of this guide use both, a physical hAP lite and virtual routers:
 | Resources limited by the device hardware | Resources depend on VM allocation and platform limits |
 | Useful for hands-on cabling and wireless exercises | Useful for multi-router topologies in GNS3 |
 
-Both environments support core routing and firewall concepts. However, not every hardware-dependent feature can be reproduced in CHR. RouterOS versions, installed packages, and device capabilities must be checked before following a configuration guide. [2][3][4]
+Both environments support core routing and firewall concepts. However, not every hardware-dependent feature can be reproduced in CHR. RouterOS versions, installed packages, and device capabilities must be checked before following a configuration guide. [[2]][[3]][[4b]]
 
 ### 4. Management tools
 
-RouterOS can be managed in several ways. [5]
+RouterOS can be managed in several ways. [[5]]
 
 | Tool | How it is used |
 | --- | --- |
 | WinBox | Graphical application for administering RouterOS. WinBox v4 runs natively on Windows, Linux, and macOS. [[7]] |
 | WebFig | Browser-based management interface. |
-| Console (CLI) | Text-based access over serial, Telnet, SSH, or the WinBox terminal. [5] |
+| Console (CLI) | Text-based access over serial, Telnet, SSH, or the WinBox terminal. [[5]] |
 
 SSH and WebFig require the relevant service to be enabled and reachable, along with valid authentication. Management services should not be exposed directly to the public internet. [[6]]
 
@@ -136,19 +136,26 @@ Each citation number opens the exact section of the source.
 1. [MikroTik — Company](https://mikrotik.com/aboutus/company)
 2. [MikroTik — RouterOS](https://mikrotik.com/software)
 3. [RouterOS Manual — CHR Installation](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/)
-4. [MikroTik — hAP lite](https://mikrotik.com/product/RB941-2nD)
+4. [MikroTik — hAP lite](https://mikrotik.com/product/RB941-2nD): [[4b]] top of the page
 5. [RouterOS Manual — Management Tools](https://manual.mikrotik.com/docs/management-tools/)
 6. [RouterOS Manual — Securing Your Router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/): [[6]] Securing access to the device
 7. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[7]] Summary
 8. [RouterOS Manual — Introduction to SwitchOS (SwOS)](https://manual.mikrotik.com/docs/bridging-and-switching/swos/)
 9. [MikroTik — About us, contact addresses](https://mikrotik.com/aboutus)
 10. [RouterOS Manual — RouterBOARD](https://manual.mikrotik.com/docs/hardware/routerboard/)
-11. [RouterOS Manual — Product Naming, "RouterBOARD (short version RB)"](https://manual.mikrotik.com/docs/hardware/product-naming/)
+11. [RouterOS Manual — Product Naming, "RouterBOARD (short version RB)"](https://manual.mikrotik.com/docs/hardware/product-naming/): [[11]] RouterBOARD naming
 
+[1]: https://mikrotik.com/aboutus/company "Company › top of the page"
+[2]: https://mikrotik.com/software "RouterOS › top of the page"
+[3]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/ "CHR Installation › top of the page"
+[4b]: https://mikrotik.com/product/RB941-2nD "hAP lite › top of the page"
+[5]: https://manual.mikrotik.com/docs/management-tools/ "Management Tools › top of the page"
 [6]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#securing-access-to-the-device "Securing Your Router › Securing access to the device"
 [7]: https://manual.mikrotik.com/docs/management-tools/winbox/#summary "WinBox › Summary"
 [8]: https://manual.mikrotik.com/docs/bridging-and-switching/swos/ "Introduction to SwitchOS (SwOS) › top of the page"
 [9]: https://mikrotik.com/aboutus "About us, contact addresses › top of the page"
+[10]: https://manual.mikrotik.com/docs/hardware/routerboard/ "RouterBOARD › top of the page"
+[11]: https://manual.mikrotik.com/docs/hardware/product-naming/#routerboard-naming "Product Naming, 'RouterBOARD (short version RB)' › RouterBOARD naming"
 
 ---
 
