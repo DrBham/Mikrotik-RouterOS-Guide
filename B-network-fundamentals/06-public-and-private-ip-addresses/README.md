@@ -30,7 +30,7 @@ The MikroTik LAN `192.168.88.0/24` is a private range, which is exactly why the 
 
 ### Private address space
 
-RFC 1918 reserves three blocks for private networks [1]:
+RFC 1918 reserves three blocks for private networks [[1a]]:
 
 | Block | Range | Prefix |
 | --- | --- | --- |
@@ -38,15 +38,15 @@ RFC 1918 reserves three blocks for private networks [1]:
 | 172.16/12 | 172.16.0.0 – 172.31.255.255 | 172.16.0.0/12 |
 | 192.168/16 | 192.168.0.0 – 192.168.255.255 | 192.168.0.0/16 |
 
-Private addresses have no global meaning. Routes to them must not be advertised between organisations, and packets with private source or destination addresses should not be forwarded across those links; ISPs are expected to filter them. [1]
+Private addresses have no global meaning. Routes to them must not be advertised between organisations, and packets with private source or destination addresses should not be forwarded across those links; ISPs are expected to filter them. [[1a]]
 
 ### Why private addresses exist
 
-They conserve globally unique address space and give an organisation flexible addressing without asking a registry. [1] The cost is that a host with a private address cannot talk to the internet directly. NAT (B.10) solves that; RFC 1918 notes that otherwise the host would need renumbering. [1]
+They conserve globally unique address space and give an organisation flexible addressing without asking a registry. [[1b]] The cost is that a host with a private address cannot talk to the internet directly. NAT (B.10) solves that; RFC 1918 notes that otherwise the host would need renumbering. [[1b]]
 
 ### Shared address space for carrier-grade NAT
 
-`100.64.0.0/10` is reserved as shared address space for the links between a provider's carrier-grade NAT (CGN) and customer equipment. [2] Like RFC 1918 space it is not globally routable, but it is meant for service-provider networks, and it must not be forwarded across provider boundaries. [2]
+`100.64.0.0/10` is reserved as shared address space for the links between a provider's carrier-grade NAT (CGN) and customer equipment. [[2a]] Like RFC 1918 space it is not globally routable, but it is meant for service-provider networks, and it must not be forwarded across provider boundaries. [[2b]]
 
 ### Special-purpose ranges
 
@@ -83,7 +83,7 @@ Laptop 192.168.88.x (RFC 1918)
 /ip/dhcp-client/print
 ```
 
-Classify each address: the LAN bridge (`192.168.88.1/24`) and the wlan1 address from A.03 should both be private. [1]
+Classify each address: the LAN bridge (`192.168.88.1/24`) and the wlan1 address from A.03 should both be private. [[1a]]
 
 On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with the Ethernet adapter still enabled. If Windows assigns a `169.254.x.x` address, that is the link-local fallback. [6]
 
@@ -91,8 +91,8 @@ On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with t
 
 | Range | Meaning |
 | --- | --- |
-| 10/8, 172.16/12, 192.168/16 | Private, not routed on the internet [1] |
-| 100.64/10 | Carrier-grade NAT shared space [2] |
+| 10/8, 172.16/12, 192.168/16 | Private, not routed on the internet [[1a]] |
+| 100.64/10 | Carrier-grade NAT shared space [[2a]] |
 | 127/8 | Loopback [3] |
 | 169.254/16 | Link local; "no DHCP answer" on a laptop [3][6] |
 | 192.0.2/24, 198.51.100/24, 203.0.113/24 | Documentation [5] |
@@ -105,13 +105,20 @@ On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with t
 
 ## 📖 References
 
-1. [RFC 1918 — Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918)
-2. [RFC 6598 — IANA-Reserved IPv4 Prefix for Shared Address Space](https://www.rfc-editor.org/rfc/rfc6598)
+Each citation number opens the exact section of the source.
+
+1. [RFC 1918 — Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918.html): [[1a]] §3 Private Address Space · [[1b]] §4 Advantages and Disadvantages of Using Private Address Space
+2. [RFC 6598 — IANA-Reserved IPv4 Prefix for Shared Address Space](https://www.rfc-editor.org/rfc/rfc6598.html): [[2a]] §7 IANA Considerations · [[2b]] §4 Use of Shared CGN Space
 3. [RFC 6890 — Special-Purpose IP Address Registries, §2.2.2](https://www.rfc-editor.org/rfc/rfc6890)
 4. [RFC 1122 — Requirements for Internet Hosts, §3.2.1.3](https://www.rfc-editor.org/rfc/rfc1122)
 5. [RFC 5737 — IPv4 Address Blocks Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc5737)
 6. [RFC 3927 — Dynamic Configuration of IPv4 Link-Local Addresses](https://www.rfc-editor.org/rfc/rfc3927)
 7. [RFC 4632 — Classless Inter-domain Routing (CIDR), §3.1](https://www.rfc-editor.org/rfc/rfc4632)
+
+[1a]: https://www.rfc-editor.org/rfc/rfc1918.html#section-3 "Address Allocation for Private Internets › §3 Private Address Space"
+[1b]: https://www.rfc-editor.org/rfc/rfc1918.html#section-4 "Address Allocation for Private Internets › §4 Advantages and Disadvantages of Using Private Address Space"
+[2a]: https://www.rfc-editor.org/rfc/rfc6598.html#section-7 "IANA-Reserved IPv4 Prefix for Shared Address Space › §7 IANA Considerations"
+[2b]: https://www.rfc-editor.org/rfc/rfc6598.html#section-4 "IANA-Reserved IPv4 Prefix for Shared Address Space › §4 Use of Shared CGN Space"
 
 ---
 
