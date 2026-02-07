@@ -62,7 +62,7 @@ If a router has no route at all to a destination, not even a default route, it m
 
 ### TTL: protection against loops
 
-Every router that forwards a datagram decreases its Time to Live by at least one, and a datagram whose TTL reaches zero is destroyed. [[6]] A routing loop therefore cannot keep a packet alive forever. Traceroute uses this on purpose: it sends probes with TTL 1, 2, 3, and so on, and each router that drops one reports back with an ICMP time exceeded message. [7]
+Every router that forwards a datagram decreases its Time to Live by at least one, and a datagram whose TTL reaches zero is destroyed. [[6]] A routing loop therefore cannot keep a packet alive forever. Traceroute uses this on purpose: it sends probes with TTL 1, 2, 3, and so on, and each router that drops one reports back with an ICMP time exceeded message. [[7a]]
 
 ### Checking the gateway
 
@@ -84,13 +84,13 @@ B.07 default route ──► C.02 from DHCP ──► C.03 static ──► C.04
 
 Source: [[2c]]
 
-With A.03 running you should see the connected LAN route, the connected wlan1 route, and a default route with the `d` (DHCP) flag and distance 1, added by the DHCP client. [8]
+With A.03 running you should see the connected LAN route, the connected wlan1 route, and a default route with the `d` (DHCP) flag and distance 1, added by the DHCP client. [[8]]
 
 ```routeros
 /tool/traceroute 8.8.8.8 count=1
 ```
 
-Source: [7]
+Source: [[7b]]
 
 The first hop is the home router (your A.03 uplink gateway). The hAP lite does not show itself because the probe starts there.
 
@@ -112,7 +112,7 @@ The laptop's default route points to `192.168.88.1`.
 | Connected route | Automatic, one per IP network on an interface [[2a]] |
 | Longest prefix, then distance | How a route is chosen [[2e]] |
 | No route at all | Drop and ICMP network unreachable [[5]] |
-| TTL | Decreased per hop; traceroute relies on it [[6]][7] |
+| TTL | Decreased per hop; traceroute relies on it [[6]][[7a]] |
 
 ## 💡 Key Takeaways
 
@@ -130,8 +130,8 @@ Each citation number opens the exact section of the source.
 4. [RFC 4632 — Classless Inter-domain Routing (CIDR), §5.1](https://www.rfc-editor.org/rfc/rfc4632.html): [[4]] §3.1 Basic Concept and Prefix Notation
 5. [RFC 1812 — Requirements for IP Version 4 Routers, Destination Unreachable](https://www.rfc-editor.org/rfc/rfc1812.html): [[5]] §4.3.3.1 Destination Unreachable
 6. [RFC 791 — Internet Protocol, §3.1 Time to Live](https://www.rfc-editor.org/rfc/rfc791.html): [[6]] §3.1 Internet Header Format
-7. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/)
-8. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
+7. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/): [[7a]] top of the page · [[7b]] Trace the path to a host
+8. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[8]] Simple DHCP client
 
 [1a]: https://www.rfc-editor.org/rfc/rfc1122.html#page-47 "Requirements for Internet Hosts, §3.3.1 › §3.3.1 Routing Outbound Datagrams"
 [1b]: https://www.rfc-editor.org/rfc/rfc1122.html#page-48 "Requirements for Internet Hosts, §3.3.1 › §3.3.1.2 Gateway Selection"
@@ -145,6 +145,9 @@ Each citation number opens the exact section of the source.
 [4]: https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1 "Classless Inter-domain Routing (CIDR), §5.1 › §3.1 Basic Concept and Prefix Notation"
 [5]: https://www.rfc-editor.org/rfc/rfc1812.html#section-4.3.3.1 "Requirements for IP Version 4 Routers, Destination Unreachable › §4.3.3.1 Destination Unreachable"
 [6]: https://www.rfc-editor.org/rfc/rfc791.html#section-3.1 "Internet Protocol, §3.1 Time to Live › §3.1 Internet Header Format"
+[7a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/ "Traceroute › top of the page"
+[7b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#trace-the-path-to-a-host "Traceroute › Trace the path to a host"
+[8]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#simple-dhcp-client "DHCP Client › Simple DHCP client"
 
 ---
 
