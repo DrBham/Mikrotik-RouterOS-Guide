@@ -72,7 +72,11 @@ The labs of this guide use both, a physical hAP lite and virtual routers:
 | Resources limited by the device hardware | Resources depend on VM allocation and platform limits |
 | Useful for hands-on cabling and wireless exercises | Useful for multi-router topologies in GNS3 |
 
-Both environments support core routing and firewall concepts. However, not every hardware-dependent feature can be reproduced in CHR. RouterOS versions, installed packages, and device capabilities must be checked before following a configuration guide. [[2]][[3]][[4b]]
+Both environments run the same routing and firewall features, with limits that are worth knowing before a lab:
+
+- A CHR with the free license sends at most 1 Mbit/s per interface; received traffic is not limited. [[12]] Speed tests on a free CHR therefore measure the license, not the network.
+- The hAP lite has an SMIPS processor. [[4a]] On SMIPS, RouterOS has no BGP, MPLS, 802.1X (dot1x), User Manager, or ZeroTier, and HotSpot is a separate package. [[13a]]
+- `architecture-name` in `/system/resource/print` shows which architecture a router has. [[13b]]
 
 ### 4. Management tools
 
@@ -136,7 +140,7 @@ Each citation number opens the exact section of the source.
 1. [MikroTik — Company](https://mikrotik.com/aboutus/company)
 2. [MikroTik — RouterOS](https://mikrotik.com/software)
 3. [RouterOS Manual — CHR Installation](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/)
-4. [MikroTik — hAP lite](https://mikrotik.com/product/RB941-2nD): [[4b]] top of the page
+4. [MikroTik — hAP lite](https://mikrotik.com/product/RB941-2nD): [[4a]] Specification
 5. [RouterOS Manual — Management Tools](https://manual.mikrotik.com/docs/management-tools/)
 6. [RouterOS Manual — Securing Your Router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/): [[6]] Securing access to the device
 7. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[7]] Summary
@@ -144,11 +148,13 @@ Each citation number opens the exact section of the source.
 9. [MikroTik — About us, contact addresses](https://mikrotik.com/aboutus)
 10. [RouterOS Manual — RouterBOARD](https://manual.mikrotik.com/docs/hardware/routerboard/)
 11. [RouterOS Manual — Product Naming, "RouterBOARD (short version RB)"](https://manual.mikrotik.com/docs/hardware/product-naming/): [[11]] RouterBOARD naming
+12. [RouterOS Manual — CHR: Licensing](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/): [[12]] CHR License Levels
+13. [RouterOS Manual — Feature Support Based on Architecture](https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/): [[13a]] Feature Support by Architecture · [[13b]] Find the architecture of a router
 
 [1]: https://mikrotik.com/aboutus/company "Company › top of the page"
 [2]: https://mikrotik.com/software "RouterOS › top of the page"
 [3]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/ "CHR Installation › top of the page"
-[4b]: https://mikrotik.com/product/RB941-2nD "hAP lite › top of the page"
+[4a]: https://mikrotik.com/product/RB941-2nD#:~:text=QCA9533 "hAP lite › Specification"
 [5]: https://manual.mikrotik.com/docs/management-tools/ "Management Tools › top of the page"
 [6]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#securing-access-to-the-device "Securing Your Router › Securing access to the device"
 [7]: https://manual.mikrotik.com/docs/management-tools/winbox/#summary "WinBox › Summary"
@@ -156,6 +162,9 @@ Each citation number opens the exact section of the source.
 [9]: https://mikrotik.com/aboutus "About us, contact addresses › top of the page"
 [10]: https://manual.mikrotik.com/docs/hardware/routerboard/ "RouterBOARD › top of the page"
 [11]: https://manual.mikrotik.com/docs/hardware/product-naming/#routerboard-naming "Product Naming, 'RouterBOARD (short version RB)' › RouterBOARD naming"
+[12]: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/#chr-license-levels "CHR: Licensing › CHR License Levels"
+[13a]: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/#feature-support-by-architecture "Feature Support Based on Architecture › Feature Support by Architecture"
+[13b]: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/#find-the-architecture-of-a-router "Feature Support Based on Architecture › Find the architecture of a router"
 
 ---
 
