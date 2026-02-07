@@ -80,11 +80,11 @@ RouterOS can be managed in several ways. [5]
 
 | Tool | How it is used |
 | --- | --- |
-| WinBox | Graphical application for administering RouterOS. WinBox v4 runs natively on Windows, Linux, and macOS. [7] |
+| WinBox | Graphical application for administering RouterOS. WinBox v4 runs natively on Windows, Linux, and macOS. [[7]] |
 | WebFig | Browser-based management interface. |
 | Console (CLI) | Text-based access over serial, Telnet, SSH, or the WinBox terminal. [5] |
 
-SSH and WebFig require the relevant service to be enabled and reachable, along with valid authentication. Management services should not be exposed directly to the public internet. [6]
+SSH and WebFig require the relevant service to be enabled and reachable, along with valid authentication. Management services should not be exposed directly to the public internet. [[6]]
 
 #### Does closing WinBox stop the router?
 
@@ -138,13 +138,15 @@ Each citation number opens the exact section of the source.
 3. [RouterOS Manual — CHR Installation](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/)
 4. [MikroTik — hAP lite](https://mikrotik.com/product/RB941-2nD)
 5. [RouterOS Manual — Management Tools](https://manual.mikrotik.com/docs/management-tools/)
-6. [RouterOS Manual — Securing Your Router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/)
-7. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/)
+6. [RouterOS Manual — Securing Your Router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/): [[6]] Securing access to the device
+7. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[7]] Summary
 8. [RouterOS Manual — Introduction to SwitchOS (SwOS)](https://manual.mikrotik.com/docs/bridging-and-switching/swos/)
 9. [MikroTik — About us, contact addresses](https://mikrotik.com/aboutus)
 10. [RouterOS Manual — RouterBOARD](https://manual.mikrotik.com/docs/hardware/routerboard/)
 11. [RouterOS Manual — Product Naming, "RouterBOARD (short version RB)"](https://manual.mikrotik.com/docs/hardware/product-naming/)
 
+[6]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#securing-access-to-the-device "Securing Your Router › Securing access to the device"
+[7]: https://manual.mikrotik.com/docs/management-tools/winbox/#summary "WinBox › Summary"
 [8]: https://manual.mikrotik.com/docs/bridging-and-switching/swos/ "Introduction to SwitchOS (SwOS) › top of the page"
 [9]: https://mikrotik.com/aboutus "About us, contact addresses › top of the page"
 
