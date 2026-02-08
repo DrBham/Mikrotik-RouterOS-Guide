@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -130,6 +130,31 @@ Source: [5]
 | Browser | This guide opens |
 | NAT stats | Counters increase [1] |
 | DNS drop rules | Present, input chain |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/firewall/nat/remove [find comment="Masquerade the local network"]
+/ip/firewall/filter/remove [find comment="drop DNS from WAN"]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Add the masquerade rule
+
+**IP → Firewall → NAT → +**. General: Chain `srcnat`, Src. Address `192.168.88.0/24`, Out. Interface List `WAN`. Action: `masquerade`. Comment: `Masquerade the local network`.
+
+### Step 2 — Test
+
+Ping and browse from the laptop. Watch the rule's **Packets** and **Bytes** columns.
+
+### Step 3 — Drop DNS from the WAN
+
+**IP → Firewall → Filter Rules → +** twice: Chain `input`, Protocol `udp` (then `tcp`), Dst. Port `53`, In. Interface List `WAN`, Action `drop`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
