@@ -85,7 +85,7 @@ The pool must not include the router's own address. [[3c]] Leases learned dynami
 /ip/dhcp-client/print detail
 ```
 
-The status goes through `searching...` and `requesting...` to `bound`. [5] `add-default-route=yes` (the default) installs a default route from the router option, with distance 1, and `use-peer-dns=yes` passes the DNS servers to the router's resolver. [[4]][5]
+The status goes through `searching...` and `requesting...` to `bound`. [[5]] `add-default-route=yes` (the default) installs a default route from the router option, with distance 1, and `use-peer-dns=yes` passes the DNS servers to the router's resolver. [[4]][[5]]
 
 On the laptop:
 
@@ -103,7 +103,7 @@ ipconfig
 | Options 1, 3, 6 | Mask, gateway, DNS [[2e]] |
 | Lease, T1, T2 | Address on loan; renew at 50%, rebind at 87.5% [[1e]] |
 | Pool + network + server | RouterOS DHCP server parts [[3c]] |
-| `bound` | RouterOS DHCP client has a lease [5] |
+| `bound` | RouterOS DHCP client has a lease [[5]] |
 
 ## 💡 Key Takeaways
 
@@ -119,7 +119,7 @@ Each citation number opens the exact section of the source.
 2. [RFC 2132 — DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8](https://www.rfc-editor.org/rfc/rfc2132.html): [[2a]] §2 BOOTP Extension/DHCP Option Field Format · [[2e]] §3 RFC 1497 Vendor Extensions
 3. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[3c]] Manual configuration · [[3d]] Setup · [[3e]] Leases
 4. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[4]] Simple DHCP client
-5. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/)
+5. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/): [[5]] ip/dhcp-client
 
 [1a]: https://www.rfc-editor.org/rfc/rfc2131.html#section-1 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §1 Introduction"
 [1b]: https://www.rfc-editor.org/rfc/rfc2131.html#section-3.1 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §3.1 Client-server interaction - allocating a network address"
@@ -132,6 +132,7 @@ Each citation number opens the exact section of the source.
 [3d]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#setup "DHCP Server › Setup"
 [3e]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#leases "DHCP Server › Leases"
 [4]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#simple-dhcp-client "DHCP Client › Simple DHCP client"
+[5]: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client "ip/dhcp-client › ip/dhcp-client"
 
 ---
 
