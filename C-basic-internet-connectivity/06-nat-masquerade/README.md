@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -60,6 +60,76 @@ Builds on   C.05 LAN Bridge, IP, and DHCP Server · B.10 NAT Concepts
 This topic  C.06 NAT Masquerade
 Leads to    C.07 Verify and Troubleshoot Connectivity · G.02 Policy Routing · H.01 Firewall Concepts and Packet Flow · H.02 Protecting the Router · N.01 WAN Failover
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | C.02 + C.05 complete |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"WAN (C.02), masquerade"| R["hAP lite"]
+    R ---|"bridge-lan<br/>192.168.88.0/24"| PC["Laptop"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Confirm the problem
+
+From the laptop:
+
+```powershell
+ping 192.168.88.1
+ping 8.8.8.8
+```
+
+The first works, the second fails.
+
+### Step 2 — Add the masquerade rule
+
+```routeros
+/ip/firewall/nat add chain=srcnat action=masquerade src-address=192.168.88.0/24 out-interface-list=WAN comment="Masquerade the local network"
+/ip/firewall/nat/print
+```
+
+Source: [1]
+
+### Step 3 — Test and watch the translations
+
+```powershell
+ping 8.8.8.8
+ping google.com
+```
+
+```routeros
+/ip/firewall/nat/print stats
+/ip/firewall/connection/print count-only
+```
+
+[1][4] The rule's packet counter grows only with new connections.
+
+### Step 4 — Drop DNS requests from the WAN
+
+```routeros
+/ip/firewall/filter/add chain=input in-interface-list=WAN protocol=udp dst-port=53 action=drop comment="drop DNS from WAN"
+/ip/firewall/filter/add chain=input in-interface-list=WAN protocol=tcp dst-port=53 action=drop comment="drop DNS from WAN"
+```
+
+Source: [5]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Laptop ping 8.8.8.8 / google.com | Replies |
+| Browser | This guide opens |
+| NAT stats | Counters increase [1] |
+| DNS drop rules | Present, input chain |
 
 ## 📖 References
 
