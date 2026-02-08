@@ -30,7 +30,7 @@ A.02 logged in by MAC address, A.03 put a laptop and a bridge on the same LAN, a
 
 ### MAC addresses
 
-A globally unique 48-bit MAC address is also called an EUI-48 identifier. [[1a]] The first 3 octets (24 bits) identify the organisation that was assigned the block, the OUI. [[1a]] Two bits in the first octet have a special meaning [[1a]]:
+A globally unique 48-bit MAC address is also called an EUI-48 identifier. [[1a]] It starts with a prefix that identifies the organisation. The common prefix is 24 bits long, the first 3 octets; smaller blocks use 28 or 36 bits. [[1a]] Two bits in the first octet have a special meaning [[1a]]:
 
 | Bit | 0 | 1 |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ arp -a
 
 | Item | Meaning |
 | --- | --- |
-| MAC / EUI-48 | 48-bit hardware address; first 3 octets are the OUI [[1a]] |
+| MAC / EUI-48 | 48-bit hardware address; starts with the prefix of the vendor, usually 24 bits [[1a]] |
 | Group bit | 0 unicast, 1 multicast/broadcast [[1a]] |
 | Ethertype `0x0800` | IPv4 inside an Ethernet frame [[2a]] |
 | 1500 | Maximum IP datagram on Ethernet [[2a]] |
