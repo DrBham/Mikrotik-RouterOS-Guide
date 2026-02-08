@@ -50,14 +50,14 @@ They conserve globally unique address space and give an organisation flexible ad
 
 ### Special-purpose ranges
 
-RFC 6890 is the registry of special-purpose IPv4 blocks. [3] The ones you will see:
+RFC 6890 is the registry of special-purpose IPv4 blocks. [[3]] The ones you will see:
 
 | Block | Name | Meaning |
 | --- | --- | --- |
-| 0.0.0.0/8 | "This host on this network" | Used only as a source while a host learns its address [3][4] |
-| 127.0.0.0/8 | Loopback | Never appears outside a host [3][4] |
-| 169.254.0.0/16 | Link local | Not forwarded by routers [3] |
-| 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 | Documentation (TEST-NET-1/2/3) | For examples in documents; should not appear on the internet [3][5] |
+| 0.0.0.0/8 | "This host on this network" | Used only as a source while a host learns its address [[3]][[4]] |
+| 127.0.0.0/8 | Loopback | Never appears outside a host [[3]][[4]] |
+| 169.254.0.0/16 | Link local | Not forwarded by routers [[3]] |
+| 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 | Documentation (TEST-NET-1/2/3) | For examples in documents; should not appear on the internet [[3]][5] |
 
 ### Link-local addresses
 
@@ -93,8 +93,8 @@ On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with t
 | --- | --- |
 | 10/8, 172.16/12, 192.168/16 | Private, not routed on the internet [[1a]] |
 | 100.64/10 | Carrier-grade NAT shared space [[2a]] |
-| 127/8 | Loopback [3] |
-| 169.254/16 | Link local; "no DHCP answer" on a laptop [3][6] |
+| 127/8 | Loopback [[3]] |
+| 169.254/16 | Link local; "no DHCP answer" on a laptop [[3]][6] |
 | 192.0.2/24, 198.51.100/24, 203.0.113/24 | Documentation [5] |
 
 ## 💡 Key Takeaways
@@ -109,8 +109,8 @@ Each citation number opens the exact section of the source.
 
 1. [RFC 1918 — Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918.html): [[1a]] §3 Private Address Space · [[1b]] §4 Advantages and Disadvantages of Using Private Address Space
 2. [RFC 6598 — IANA-Reserved IPv4 Prefix for Shared Address Space](https://www.rfc-editor.org/rfc/rfc6598.html): [[2a]] §7 IANA Considerations · [[2b]] §4 Use of Shared CGN Space
-3. [RFC 6890 — Special-Purpose IP Address Registries, §2.2.2](https://www.rfc-editor.org/rfc/rfc6890)
-4. [RFC 1122 — Requirements for Internet Hosts, §3.2.1.3](https://www.rfc-editor.org/rfc/rfc1122)
+3. [RFC 6890 — Special-Purpose IP Address Registries, §2.2.2](https://www.rfc-editor.org/rfc/rfc6890.html): [[3]] §2.2.2 IPv4 Special-Purpose Address Registry Entries
+4. [RFC 1122 — Requirements for Internet Hosts, §3.2.1.3](https://www.rfc-editor.org/rfc/rfc1122.html): [[4]] §3.2.1.3 Addressing
 5. [RFC 5737 — IPv4 Address Blocks Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc5737)
 6. [RFC 3927 — Dynamic Configuration of IPv4 Link-Local Addresses](https://www.rfc-editor.org/rfc/rfc3927)
 7. [RFC 4632 — Classless Inter-domain Routing (CIDR), §3.1](https://www.rfc-editor.org/rfc/rfc4632)
@@ -119,6 +119,8 @@ Each citation number opens the exact section of the source.
 [1b]: https://www.rfc-editor.org/rfc/rfc1918.html#section-4 "Address Allocation for Private Internets › §4 Advantages and Disadvantages of Using Private Address Space"
 [2a]: https://www.rfc-editor.org/rfc/rfc6598.html#section-7 "IANA-Reserved IPv4 Prefix for Shared Address Space › §7 IANA Considerations"
 [2b]: https://www.rfc-editor.org/rfc/rfc6598.html#section-4 "IANA-Reserved IPv4 Prefix for Shared Address Space › §4 Use of Shared CGN Space"
+[3]: https://www.rfc-editor.org/rfc/rfc6890.html#section-2.2.2 "Special-Purpose IP Address Registries, §2.2.2 › §2.2.2 IPv4 Special-Purpose Address Registry Entries"
+[4]: https://www.rfc-editor.org/rfc/rfc1122.html#page-29 "Requirements for Internet Hosts, §3.2.1.3 › §3.2.1.3 Addressing"
 
 ---
 
