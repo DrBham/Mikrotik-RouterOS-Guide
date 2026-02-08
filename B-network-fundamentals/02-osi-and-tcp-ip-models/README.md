@@ -74,6 +74,18 @@ When a router forwards a packet, it removes the link-layer header, changes the I
  [ Ethernet header | IP packet ]                Link
 ```
 
+### How a TCP connection opens
+
+TCP sends no data until both sides agreed to talk. This three-way handshake returns in Chapter H, where the firewall tells a new connection from an established one [[11b]]:
+
+| Step | Packet | From | Meaning |
+| --- | --- | --- | --- |
+| 1 | SYN | Client | Asks to open a connection and proposes a sequence number |
+| 2 | SYN-ACK | Server | Accepts and answers with its own number |
+| 3 | ACK | Client | Confirms; the connection is established |
+
+UDP has no handshake. It is connectionless and sends its data right away. [[11c]]
+
 ### How it connects
 
 Every topic in this chapter sits on one layer:
@@ -126,7 +138,7 @@ Each citation number opens the exact section of the source.
 8. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[8]] Redirect DNS requests to the router
 9. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[9]] Check and troubleshoot
 10. [RouterOS Manual — Services](https://manual.mikrotik.com/docs/system-information-and-utilities/services/): [[10]] See what the router listens on
-11. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[11a]] TCP/IP model
+11. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[11a]] TCP/IP model · [[11b]] TCP Protocol Operation · [[11c]] Transport Layer
 
 [1]: https://www.rfc-editor.org/rfc/rfc1122.html#page-8 "Requirements for Internet Hosts: Communication Layers, §1.1.3 › §1.1.3 Internet Protocol Suite"
 [2]: https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-X.200-199407-I!!PDF-E&type=items#page=36 "OSI Basic Reference Model (PDF) › Clauses 7.1 to 7.7, PDF pages 36 to 53"
@@ -140,6 +152,8 @@ Each citation number opens the exact section of the source.
 [9]: https://manual.mikrotik.com/docs/network-management/dns/#check-and-troubleshoot "DNS › Check and troubleshoot"
 [10]: https://manual.mikrotik.com/docs/system-information-and-utilities/services/#see-what-the-router-listens-on "Services › See what the router listens on"
 [11a]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#tcpip-model "Networking Fundamentals › TCP/IP model"
+[11b]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#tcp-protocol-operation "Networking Fundamentals › TCP Protocol Operation"
+[11c]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#transport-layer "Networking Fundamentals › Transport Layer"
 
 ---
 
