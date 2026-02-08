@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -59,6 +59,97 @@ Builds on   C.02 WAN via DHCP Client · B.03 Ethernet, MAC Addresses, and ARP ·
 This topic  C.05 LAN Bridge, IP, and DHCP Server
 Leads to    C.06 NAT Masquerade · D.02 Bridge Ports and Host Table · E.01 DHCP Static Leases and Options · F.04 Virtual AP Guest Network · J.02 VLAN Interfaces on a Router
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | C.02 finished (WAN online, `WAN`/`LAN` lists) |
+| Laptop | ether2, WinBox by MAC, Ethernet set to automatic (DHCP) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"WAN (C.02)"| R["hAP lite"]
+    R ---|"bridge-lan ether2-ether4<br/>192.168.88.1/24, DHCP server"| PC["Laptop<br/>DHCP client"]
+```
+
+> [!WARNING]
+> Adding ether2 to the bridge can interrupt the MAC WinBox session for a moment. Reconnect from Neighbors if it drops.
+
+## 💻 Method A — CLI
+
+### Step 1 — Create the bridge and add ports
+
+```routeros
+/interface/bridge/add name=bridge-lan
+/interface/bridge/port/add bridge=bridge-lan interface=ether2
+/interface/bridge/port/add bridge=bridge-lan interface=ether3
+/interface/bridge/port/add bridge=bridge-lan interface=ether4
+/interface/bridge/port/print
+```
+
+[1][5]
+
+### Step 2 — Add the LAN address and list membership
+
+```routeros
+/ip/address/add address=192.168.88.1/24 interface=bridge-lan
+/interface/list/member/add list=LAN interface=bridge-lan
+```
+
+[2][6]
+
+### Step 3 — Create the DHCP server
+
+The manual's manual-build commands, adapted to this lab's names and pool: [2]
+
+```routeros
+/ip/pool/add name=pool-lan ranges=192.168.88.10-192.168.88.254
+/ip/dhcp-server/network/add address=192.168.88.0/24 gateway=192.168.88.1 dns-server=192.168.88.1
+/ip/dhcp-server/add address-pool=pool-lan interface=bridge-lan name=dhcp-lan
+```
+
+Alternatively, run `/ip/dhcp-server/setup` and answer its prompts. [2]
+
+### Step 4 — Let the router answer DNS for the LAN
+
+```routeros
+/ip/dns/set allow-remote-requests=yes
+```
+
+Source: [3]
+
+### Step 5 — Test from the laptop
+
+```powershell
+ipconfig /renew
+ipconfig
+ping 192.168.88.1
+nslookup mikrotik.com 192.168.88.1
+```
+
+And on the router:
+
+```routeros
+/ip/dhcp-server/lease/print
+```
+
+Source: [2]
+
+The laptop should have an address from `.10–.254`, gateway and DNS `192.168.88.1`. It cannot reach the internet yet: NAT comes in C.06.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Laptop IP | `192.168.88.10–254`, gateway `.1` |
+| Lease | `bound` in the lease list [2] |
+| `nslookup` via 192.168.88.1 | Answer returned [3] |
+| `ping 8.8.8.8` from laptop | Fails (no NAT yet) |
 
 ## 📖 References
 
