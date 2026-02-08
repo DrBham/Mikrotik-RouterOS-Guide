@@ -1,0 +1,76 @@
+<div align="center">
+
+# NAT Masquerade
+
+*Chapter C — Basic Internet Connectivity | Topic C.06*
+
+![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
+
+[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+
+**Status:** theory; the lab comes next
+
+</div>
+
+## 📝 Overview
+
+The router is online and the LAN works, but the laptop still cannot reach the internet. One NAT rule fixes that. This topic adds it, watches it work, and closes the DNS hole that C.05 opened.
+
+## 🎯 Why This Matters
+
+This is the last piece of a working home gateway. It also shows clearly that "the router has internet" and "the LAN has internet" are two different things.
+
+## 📋 Prerequisites
+
+| Topic | Why it is needed |
+| --- | --- |
+| [C.05 — LAN Bridge, IP, and DHCP Server](../05-lan-bridge-ip-and-dhcp-server/README.md) | A working LAN. |
+| [B.10 — NAT Concepts](../../B-network-fundamentals/10-nat-concepts/README.md) | srcnat, masquerade, conntrack. |
+
+## 📚 Theory
+
+### Why the laptop has no internet yet
+
+The laptop sends packets from `192.168.88.x`, a private address (B.06). The router forwards them out of the WAN, but the upstream network has no route back to `192.168.88.0/24`, so replies never return. Source NAT replaces the private source address with the router's WAN address. [1][2]
+
+### The rule
+
+The manual's masquerade rule:
+
+```routeros
+/ip/firewall/nat add chain=srcnat action=masquerade src-address=10.0.0.0/24 out-interface-list=WAN comment="Masquerade the local network"
+```
+
+Source: [1]
+
+`masquerade` suits a WAN whose address can change (DHCP, PPPoE), and its connections are cleared when the interface goes down. [1] `out-interface-list=WAN` means the rule follows whatever interface is in the `WAN` list, whether ether1, wlan1, or `pppoe-out1`. [1][3]
+
+### Only the first packet
+
+The rule matches only the first packet of each connection; connection tracking applies the translation to the rest. [1][4]
+
+### DNS from the WAN
+
+C.05 enabled `allow-remote-requests`, so the router answers DNS on every address, including the WAN. The DNS manual says to drop DNS from the WAN when you write your own firewall, or the router becomes an open resolver. [5] Its rules are added here; the rest of the firewall comes in Chapter H.
+
+### How it connects
+
+```text
+Builds on   C.05 LAN Bridge, IP, and DHCP Server · B.10 NAT Concepts
+This topic  C.06 NAT Masquerade
+Leads to    C.07 Verify and Troubleshoot Connectivity · G.02 Policy Routing · H.01 Firewall Concepts and Packet Flow · H.02 Protecting the Router · N.01 WAN Failover
+```
+
+## 📖 References
+
+1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
+2. [RFC 3022 — Traditional IP Network Address Translator, §2.2](https://www.rfc-editor.org/rfc/rfc3022)
+3. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/)
+4. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
+5. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
+
+---
+
+**Previous:** [C.05 — LAN Bridge, IP, and DHCP Server](../05-lan-bridge-ip-and-dhcp-server/README.md) · **Next:** [C.07 — Verify and Troubleshoot Connectivity](../07-verify-and-troubleshoot-connectivity/README.md)
+
+[Back to the RouterOS Field Manual index](../../README.md)
