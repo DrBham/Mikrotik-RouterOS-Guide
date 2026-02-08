@@ -68,7 +68,7 @@ WAN side:  home router DHCP server ──► hAP lite wlan1 gets an address and 
 
 ### DHCP server (LAN)
 
-A RouterOS DHCP server is three objects working together: an address pool, a network entry with the gateway and DNS to hand out, and the server bound to an interface. [3] The `setup` command creates all three at once. [3]
+A RouterOS DHCP server is three objects working together: an address pool, a network entry with the gateway and DNS to hand out, and the server bound to an interface. [[3c]] The `setup` command creates all three at once. [[3d]]
 
 ```routeros
 /ip/pool/print
@@ -77,7 +77,7 @@ A RouterOS DHCP server is three objects working together: an address pool, a net
 /ip/dhcp-server/lease/print
 ```
 
-The pool must not include the router's own address. [3] Leases learned dynamically disappear when they expire or are released; static leases stay. [3]
+The pool must not include the router's own address. [[3c]] Leases learned dynamically disappear when they expire or are released; static leases stay. [[3e]]
 
 ### DHCP client (WAN)
 
@@ -85,7 +85,7 @@ The pool must not include the router's own address. [3] Leases learned dynamical
 /ip/dhcp-client/print detail
 ```
 
-The status goes through `searching...` and `requesting...` to `bound`. [5] `add-default-route=yes` (the default) installs a default route from the router option, with distance 1, and `use-peer-dns=yes` passes the DNS servers to the router's resolver. [4][5]
+The status goes through `searching...` and `requesting...` to `bound`. [5] `add-default-route=yes` (the default) installs a default route from the router option, with distance 1, and `use-peer-dns=yes` passes the DNS servers to the router's resolver. [[4]][5]
 
 On the laptop:
 
@@ -102,7 +102,7 @@ ipconfig
 | UDP 67 / 68 | Server port / client port [[1c]] |
 | Options 1, 3, 6 | Mask, gateway, DNS [[2e]] |
 | Lease, T1, T2 | Address on loan; renew at 50%, rebind at 87.5% [[1e]] |
-| Pool + network + server | RouterOS DHCP server parts [3] |
+| Pool + network + server | RouterOS DHCP server parts [[3c]] |
 | `bound` | RouterOS DHCP client has a lease [5] |
 
 ## 💡 Key Takeaways
@@ -117,8 +117,8 @@ Each citation number opens the exact section of the source.
 
 1. [RFC 2131 — Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5](https://www.rfc-editor.org/rfc/rfc2131.html): [[1a]] §1 Introduction · [[1b]] §3.1 Client-server interaction - allocating a network address · [[1c]] §4.1 Constructing and sending DHCP messages · [[1d]] §2.2 Dynamic allocation of network addresses · [[1e]] §4.4.5 Reacquisition and expiration
 2. [RFC 2132 — DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8](https://www.rfc-editor.org/rfc/rfc2132.html): [[2a]] §2 BOOTP Extension/DHCP Option Field Format · [[2e]] §3 RFC 1497 Vendor Extensions
-3. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
-4. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
+3. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[3c]] Manual configuration · [[3d]] Setup · [[3e]] Leases
+4. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[4]] Simple DHCP client
 5. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/)
 
 [1a]: https://www.rfc-editor.org/rfc/rfc2131.html#section-1 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §1 Introduction"
@@ -128,6 +128,10 @@ Each citation number opens the exact section of the source.
 [1e]: https://www.rfc-editor.org/rfc/rfc2131.html#section-4.4.5 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §4.4.5 Reacquisition and expiration"
 [2a]: https://www.rfc-editor.org/rfc/rfc2132.html#section-2 "DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8 › §2 BOOTP Extension/DHCP Option Field Format"
 [2e]: https://www.rfc-editor.org/rfc/rfc2132.html#section-3 "DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8 › §3 RFC 1497 Vendor Extensions"
+[3c]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#manual-configuration "DHCP Server › Manual configuration"
+[3d]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#setup "DHCP Server › Setup"
+[3e]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#leases "DHCP Server › Leases"
+[4]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#simple-dhcp-client "DHCP Client › Simple DHCP client"
 
 ---
 
