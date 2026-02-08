@@ -32,9 +32,9 @@ Your laptop got `192.168.88.x` from the hAP lite's DHCP server in A.02, and the 
 
 ### What DHCP gives a client
 
-DHCP delivers a network address and the other configuration parameters a host needs to operate. [1] The parameters travel as options; three of them matter for every LAN [2]:
+DHCP delivers a network address and the other configuration parameters a host needs to operate. [[1a]] The parameters travel as options; three of them matter for every LAN [[2a]]:
 
-| Option | Code [2] | Carries |
+| Option | Code [[2e]] | Carries |
 | --- | --- | --- |
 | Subnet Mask | 1 | The client's subnet mask |
 | Router | 3 | Routers (gateways) on the client's subnet, in order of preference |
@@ -42,20 +42,20 @@ DHCP delivers a network address and the other configuration parameters a host ne
 
 ### The four messages (DORA)
 
-| Step | Message [1] | Sent by |
+| Step | Message [[1b]] | Sent by |
 | --- | --- | --- |
 | 1 | DHCPDISCOVER | Client, broadcast on its local subnet |
 | 2 | DHCPOFFER | Each server that can offer an address |
 | 3 | DHCPREQUEST | Client, asking for the chosen offer |
 | 4 | DHCPACK | Server, confirming the address and parameters |
 
-DHCP uses UDP. Clients send to the DHCP server port 67, and servers reply to the client port 68. [1] Before it has an address, a client sends with source address `0` and broadcasts the DISCOVER to `255.255.255.255`. [1] This is the "this host on this network" and limited broadcast address from B.04.
+DHCP uses UDP. Clients send to the DHCP server port 67, and servers reply to the client port 68. [[1c]] Before it has an address, a client sends with source address `0` and broadcasts the DISCOVER to `255.255.255.255`. [[1c]] This is the "this host on this network" and limited broadcast address from B.04.
 
-Other messages include DHCPNAK (the server refuses), DHCPDECLINE (the address is already in use), DHCPRELEASE, and DHCPINFORM. [1]
+Other messages include DHCPNAK (the server refuses), DHCPDECLINE (the address is already in use), DHCPRELEASE, and DHCPINFORM. [[1b]]
 
 ### Leases
 
-An address is given for a limited time, a lease. The client can extend it or give it back early. [1] By default the client tries to renew at T1, half the lease time, and asks any server (rebinding) at T2, 87.5% of the lease time. [1]
+An address is given for a limited time, a lease. The client can extend it or give it back early. [[1d]] By default the client tries to renew at T1, half the lease time, and asks any server (rebinding) at T2, 87.5% of the lease time. [[1e]]
 
 ### How it connects
 
@@ -98,10 +98,10 @@ ipconfig
 
 | Item | Meaning |
 | --- | --- |
-| DORA | Discover, Offer, Request, Ack [1] |
-| UDP 67 / 68 | Server port / client port [1] |
-| Options 1, 3, 6 | Mask, gateway, DNS [2] |
-| Lease, T1, T2 | Address on loan; renew at 50%, rebind at 87.5% [1] |
+| DORA | Discover, Offer, Request, Ack [[1b]] |
+| UDP 67 / 68 | Server port / client port [[1c]] |
+| Options 1, 3, 6 | Mask, gateway, DNS [[2e]] |
+| Lease, T1, T2 | Address on loan; renew at 50%, rebind at 87.5% [[1e]] |
 | Pool + network + server | RouterOS DHCP server parts [3] |
 | `bound` | RouterOS DHCP client has a lease [5] |
 
@@ -113,11 +113,21 @@ ipconfig
 
 ## 📖 References
 
-1. [RFC 2131 — Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5](https://www.rfc-editor.org/rfc/rfc2131)
-2. [RFC 2132 — DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8](https://www.rfc-editor.org/rfc/rfc2132)
+Each citation number opens the exact section of the source.
+
+1. [RFC 2131 — Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5](https://www.rfc-editor.org/rfc/rfc2131.html): [[1a]] §1 Introduction · [[1b]] §3.1 Client-server interaction - allocating a network address · [[1c]] §4.1 Constructing and sending DHCP messages · [[1d]] §2.2 Dynamic allocation of network addresses · [[1e]] §4.4.5 Reacquisition and expiration
+2. [RFC 2132 — DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8](https://www.rfc-editor.org/rfc/rfc2132.html): [[2a]] §2 BOOTP Extension/DHCP Option Field Format · [[2e]] §3 RFC 1497 Vendor Extensions
 3. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
 4. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
 5. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/)
+
+[1a]: https://www.rfc-editor.org/rfc/rfc2131.html#section-1 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §1 Introduction"
+[1b]: https://www.rfc-editor.org/rfc/rfc2131.html#section-3.1 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §3.1 Client-server interaction - allocating a network address"
+[1c]: https://www.rfc-editor.org/rfc/rfc2131.html#section-4.1 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §4.1 Constructing and sending DHCP messages"
+[1d]: https://www.rfc-editor.org/rfc/rfc2131.html#section-2.2 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §2.2 Dynamic allocation of network addresses"
+[1e]: https://www.rfc-editor.org/rfc/rfc2131.html#section-4.4.5 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §4.4.5 Reacquisition and expiration"
+[2a]: https://www.rfc-editor.org/rfc/rfc2132.html#section-2 "DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8 › §2 BOOTP Extension/DHCP Option Field Format"
+[2e]: https://www.rfc-editor.org/rfc/rfc2132.html#section-3 "DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8 › §3 RFC 1497 Vendor Extensions"
 
 ---
 
