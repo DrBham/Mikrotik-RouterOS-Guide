@@ -56,7 +56,7 @@ The answer is cached in an ARP table, so the next packets do not need a new requ
 
 ### Bridges and MAC learning
 
-A bridge joins several Ethernet segments so that hosts on them behave as one LAN. Bridges are transparent: they do not show up in a traceroute. [[4a]] The bridge keeps a host table of which MAC address was seen on which port. The `ageing-time` setting (5 minutes by default) controls how long an entry is kept. [[4d]]
+A bridge joins several Ethernet segments so that hosts on them behave as one LAN. Bridges are transparent: they do not show up in a traceroute. [[4a]] The bridge keeps a host table of which MAC address was seen on which port. [[4b]] The `ageing-time` setting controls how long an entry is kept; the default is 5 minutes. [[7]]
 
 ### How it connects
 
@@ -112,9 +112,10 @@ Each citation number opens the exact section of the source.
 1. [RFC 9542 — IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1](https://www.rfc-editor.org/rfc/rfc9542.html): [[1a]] §2.1 48-Bit MAC Identifiers, OUIs, and Other Prefixes · [[1b]] §2.1.4 48-Bit MAC Documentation Values
 2. [RFC 894 — IP Datagrams over Ethernet Networks](https://www.rfc-editor.org/rfc/rfc894.html): [[2a]] Frame Format · [[2b]] Address Mappings
 3. [RFC 826 — An Ethernet Address Resolution Protocol](https://www.rfc-editor.org/rfc/rfc826.html): [[3]] Packet Reception
-4. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[4a]] top of the page · [[4b]] Hosts table · [[4c]] Print the hosts table · [[4d]] Create a bridge
+4. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[4a]] top of the page · [[4b]] Hosts table · [[4c]] Print the hosts table
 5. [RouterOS CLI Reference — interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/): [[5]] interface/ethernet
 6. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/): [[6]] ip/arp
+7. [RouterOS CLI Reference — interface/bridge](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/): [[7]] interface/bridge
 
 [1a]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1 › §2.1 48-Bit MAC Identifiers, OUIs, and Other Prefixes"
 [1b]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1.4 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1 › §2.1.4 48-Bit MAC Documentation Values"
@@ -124,9 +125,9 @@ Each citation number opens the exact section of the source.
 [4a]: https://manual.mikrotik.com/docs/bridging-and-switching/ "Bridging and Switching › top of the page"
 [4b]: https://manual.mikrotik.com/docs/bridging-and-switching/#hosts-table "Bridging and Switching › Hosts table"
 [4c]: https://manual.mikrotik.com/docs/bridging-and-switching/#print-the-hosts-table "Bridging and Switching › Print the hosts table"
-[4d]: https://manual.mikrotik.com/docs/bridging-and-switching/#create-a-bridge "Bridging and Switching › Create a bridge"
 [5]: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/#interface-ethernet "interface/ethernet › interface/ethernet"
 [6]: https://manual.mikrotik.com/docs/cli-reference/ip/arp/#ip-arp "ip/arp › ip/arp"
+[7]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge "interface/bridge › interface/bridge"
 
 ---
 
