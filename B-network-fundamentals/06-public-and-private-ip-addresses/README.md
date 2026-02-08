@@ -57,11 +57,11 @@ RFC 6890 is the registry of special-purpose IPv4 blocks. [[3]] The ones you will
 | 0.0.0.0/8 | "This host on this network" | Used only as a source while a host learns its address [[3]][[4]] |
 | 127.0.0.0/8 | Loopback | Never appears outside a host [[3]][[4]] |
 | 169.254.0.0/16 | Link local | Not forwarded by routers [[3]] |
-| 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 | Documentation (TEST-NET-1/2/3) | For examples in documents; should not appear on the internet [[3]][5] |
+| 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 | Documentation (TEST-NET-1/2/3) | For examples in documents; should not appear on the internet [[3]][[5]] |
 
 ### Link-local addresses
 
-A host may configure itself with an address in `169.254/16` when no other address configuration is available, such as on an isolated network. [6] Such an address only works with devices on the same link. [6] In practice, a laptop showing `169.254.x.x` did not get an address from a DHCP server.
+A host may configure itself with an address in `169.254/16` when no other address configuration is available, such as on an isolated network. [[6]] Such an address only works with devices on the same link. [[6]] In practice, a laptop showing `169.254.x.x` did not get an address from a DHCP server.
 
 ### Public addresses
 
@@ -85,7 +85,7 @@ Laptop 192.168.88.x (RFC 1918)
 
 Classify each address: the LAN bridge (`192.168.88.1/24`) and the wlan1 address from A.03 should both be private. [[1a]]
 
-On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with the Ethernet adapter still enabled. If Windows assigns a `169.254.x.x` address, that is the link-local fallback. [6]
+On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with the Ethernet adapter still enabled. If Windows assigns a `169.254.x.x` address, that is the link-local fallback. [[6]]
 
 ## ⚡ Quick Recap
 
@@ -94,8 +94,8 @@ On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with t
 | 10/8, 172.16/12, 192.168/16 | Private, not routed on the internet [[1a]] |
 | 100.64/10 | Carrier-grade NAT shared space [[2a]] |
 | 127/8 | Loopback [[3]] |
-| 169.254/16 | Link local; "no DHCP answer" on a laptop [[3]][6] |
-| 192.0.2/24, 198.51.100/24, 203.0.113/24 | Documentation [5] |
+| 169.254/16 | Link local; "no DHCP answer" on a laptop [[3]][[6]] |
+| 192.0.2/24, 198.51.100/24, 203.0.113/24 | Documentation [[5]] |
 
 ## 💡 Key Takeaways
 
@@ -111,8 +111,8 @@ Each citation number opens the exact section of the source.
 2. [RFC 6598 — IANA-Reserved IPv4 Prefix for Shared Address Space](https://www.rfc-editor.org/rfc/rfc6598.html): [[2a]] §7 IANA Considerations · [[2b]] §4 Use of Shared CGN Space
 3. [RFC 6890 — Special-Purpose IP Address Registries, §2.2.2](https://www.rfc-editor.org/rfc/rfc6890.html): [[3]] §2.2.2 IPv4 Special-Purpose Address Registry Entries
 4. [RFC 1122 — Requirements for Internet Hosts, §3.2.1.3](https://www.rfc-editor.org/rfc/rfc1122.html): [[4]] §3.2.1.3 Addressing
-5. [RFC 5737 — IPv4 Address Blocks Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc5737)
-6. [RFC 3927 — Dynamic Configuration of IPv4 Link-Local Addresses](https://www.rfc-editor.org/rfc/rfc3927)
+5. [RFC 5737 — IPv4 Address Blocks Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc5737.html): [[5]] §3 Documentation Address Blocks
+6. [RFC 3927 — Dynamic Configuration of IPv4 Link-Local Addresses](https://www.rfc-editor.org/rfc/rfc3927.html): [[6]] §1 Introduction
 7. [RFC 4632 — Classless Inter-domain Routing (CIDR), §3.1](https://www.rfc-editor.org/rfc/rfc4632)
 
 [1a]: https://www.rfc-editor.org/rfc/rfc1918.html#section-3 "Address Allocation for Private Internets › §3 Private Address Space"
@@ -121,6 +121,8 @@ Each citation number opens the exact section of the source.
 [2b]: https://www.rfc-editor.org/rfc/rfc6598.html#section-4 "IANA-Reserved IPv4 Prefix for Shared Address Space › §4 Use of Shared CGN Space"
 [3]: https://www.rfc-editor.org/rfc/rfc6890.html#section-2.2.2 "Special-Purpose IP Address Registries, §2.2.2 › §2.2.2 IPv4 Special-Purpose Address Registry Entries"
 [4]: https://www.rfc-editor.org/rfc/rfc1122.html#page-29 "Requirements for Internet Hosts, §3.2.1.3 › §3.2.1.3 Addressing"
+[5]: https://www.rfc-editor.org/rfc/rfc5737.html#section-3 "IPv4 Address Blocks Reserved for Documentation › §3 Documentation Address Blocks"
+[6]: https://www.rfc-editor.org/rfc/rfc3927.html#section-1 "Dynamic Configuration of IPv4 Link-Local Addresses › §1 Introduction"
 
 ---
 
