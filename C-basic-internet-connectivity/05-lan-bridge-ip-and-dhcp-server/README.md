@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -192,6 +192,37 @@ Renew the laptop's address and repeat the tests from Method A. Check **IP → DH
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Laptop gets `169.254.x.x` | DHCP server not on the bridge, or laptop port not in the bridge | Check `/interface/bridge/port/print` and the server interface. [2] |
+| DHCP server shows an error on the bridge | No bridge port receiving packets | Make sure the laptop port is a running bridge member. [2] |
+| `nslookup` times out | `allow-remote-requests=no` | Step 4. [3] |
+| Address conflict reported | Pool includes a static address | Keep the router and static devices outside the pool. [2] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The DHCP server on a bridge needs at least one real port that receives packets.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/interface/bridge/add`, `/port/add` | Join LAN ports [1][5] |
+| Address on the bridge | LAN gateway `192.168.88.1/24` [2] |
+| Pool, network, server | DHCP server parts [2] |
+| `allow-remote-requests=yes` | Router answers LAN DNS [3] |
+| `LAN` list member | The bridge, not each port [4] |
+
+## 💡 Key Takeaways
+
+- The bridge is the LAN; addresses and the DHCP server belong on it.
+- The DHCP network entry is where the client's gateway and DNS come from.
+- After this topic the LAN works locally; it reaches the internet only after NAT.
 
 ## 📖 References
 
