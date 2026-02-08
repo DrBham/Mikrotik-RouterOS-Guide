@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -150,6 +150,48 @@ The laptop should have an address from `.10–.254`, gateway and DNS `192.168.88
 | Lease | `bound` in the lease list [2] |
 | `nslookup` via 192.168.88.1 | Answer returned [3] |
 | `ping 8.8.8.8` from laptop | Fails (no NAT yet) |
+
+## 🔄 Reset Before Method B
+
+Remove what Method A added, keeping the WAN from C.02:
+
+```routeros
+/ip/dhcp-server/remove dhcp-lan
+/ip/dhcp-server/network/remove [find address=192.168.88.0/24]
+/ip/pool/remove pool-lan
+/ip/dns/set allow-remote-requests=no
+/interface/list/member/remove [find interface=bridge-lan]
+/ip/address/remove [find interface=bridge-lan]
+/interface/bridge/remove bridge-lan
+```
+
+Removing the bridge also removes its ports. Reconnect by MAC if needed.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Bridge and ports
+
+**Bridge → Bridge → +**: Name `bridge-lan`. **Bridge → Ports → +** three times: ether2, ether3, ether4.
+
+### Step 2 — Address and LAN list
+
+**IP → Addresses → +**: `192.168.88.1/24` on `bridge-lan`. **Interfaces → Interface List → +**: List `LAN`, Interface `bridge-lan`.
+
+### Step 3 — DHCP server
+
+**IP → DHCP Server → DHCP Setup**: interface `bridge-lan`, address space `192.168.88.0/24`, gateway `192.168.88.1`, pool `192.168.88.10-192.168.88.254`, DNS `192.168.88.1`. [2]
+
+### Step 4 — DNS
+
+**IP → DNS**: tick **Allow Remote Requests**. [3]
+
+### Step 5 — Test
+
+Renew the laptop's address and repeat the tests from Method A. Check **IP → DHCP Server → Leases**.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
