@@ -122,6 +122,6 @@ nslookup mikrotik.com 192.168.88.1
 
 ---
 
-**Previous:** [B.07 — Gateway and Default Route](../07-gateway-and-default-route/README.md) · **Next:** B.09 — DHCP Concepts
+**Previous:** [B.07 — Gateway and Default Route](../07-gateway-and-default-route/README.md) · **Next:** [B.09 — DHCP Concepts](../09-dhcp-concepts/README.md)
 
 [Back to the main learning journal](../../README.md)
