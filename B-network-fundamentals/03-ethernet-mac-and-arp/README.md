@@ -43,6 +43,16 @@ Documentation uses the reserved range `00:00:5E:00:53:00` to `00:00:5E:00:53:FF`
 
 An IP datagram is carried inside an Ethernet frame whose type field is `0x0800`. [[2a]] The largest IP datagram sent over Ethernet is 1500 octets. [[2a]] This number is the Ethernet MTU you will see on every RouterOS Ethernet interface.
 
+### Unicast, broadcast, and multicast
+
+The destination MAC address decides who accepts a frame [[8a]]:
+
+| Delivery | Destination address | Who accepts the frame |
+| --- | --- | --- |
+| Unicast | The MAC address of one device | Only that device |
+| Broadcast | `FF:FF:FF:FF:FF:FF` | Every device on the layer 2 network; switches forward it to all ports |
+| Multicast | A multicast address | The devices that listen to that address |
+
 ### ARP: from IP address to MAC address
 
 To send a frame to `192.168.88.1`, a host needs the router's MAC address. ARP finds it. The sender broadcasts an ARP request that contains its own addresses and the IP address it is looking for. The device that owns that IP address answers with an ARP reply sent directly to the requester. [[3]] RFC 894 strongly recommends ARP for IP over Ethernet. [[2b]]
@@ -116,6 +126,7 @@ Each citation number opens the exact section of the source.
 5. [RouterOS CLI Reference — interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/): [[5]] interface/ethernet
 6. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/): [[6]] ip/arp
 7. [RouterOS CLI Reference — interface/bridge](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/): [[7]] interface/bridge
+8. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[8a]] Ethernet
 
 [1a]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1 › §2.1 48-Bit MAC Identifiers, OUIs, and Other Prefixes"
 [1b]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1.4 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1 › §2.1.4 48-Bit MAC Documentation Values"
@@ -128,6 +139,7 @@ Each citation number opens the exact section of the source.
 [5]: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/#interface-ethernet "interface/ethernet › interface/ethernet"
 [6]: https://manual.mikrotik.com/docs/cli-reference/ip/arp/#ip-arp "ip/arp › ip/arp"
 [7]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge "interface/bridge › interface/bridge"
+[8a]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#ethernet "Networking Fundamentals › Ethernet"
 
 ---
 
