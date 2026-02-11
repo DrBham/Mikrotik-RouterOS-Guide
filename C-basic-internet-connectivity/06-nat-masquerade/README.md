@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -155,6 +155,35 @@ Ping and browse from the laptop. Watch the rule's **Packets** and **Bytes** colu
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Rule counters stay at 0 | WAN interface not in the `WAN` list | `/interface/list/member/print`. [3] |
+| Works with ether1 WAN, not after switching to wlan1 or PPPoE | New WAN interface not in the list | Add it to `WAN`. [3] |
+| Ping by IP works, browser does not | DNS (C.05 Step 4) or MTU with PPPoE (C.04) | Check each. |
+| Old connections still use a removed rule | Conntrack keeps existing translations [4] | `/ip/firewall/connection/remove [find]`. [4] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `chain=srcnat action=masquerade out-interface-list=WAN` | LAN to internet [1] |
+| `src-address=192.168.88.0/24` | Translate only the LAN |
+| `print stats` | Rule counters [1] |
+| Drop UDP/TCP 53 from WAN | No open resolver [5] |
+
+## 💡 Key Takeaways
+
+- The router being online does not mean the LAN is; NAT connects the two.
+- Use the `WAN` list so the rule survives a change of uplink.
+- Every service you enable for the LAN must be blocked from the WAN.
 
 ## 📖 References
 
