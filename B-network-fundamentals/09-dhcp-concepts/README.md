@@ -126,6 +126,6 @@ ipconfig
 
 ---
 
-**Previous:** [B.08 — DNS Concepts](../08-dns-concepts/README.md) · **Next:** B.10 — NAT Concepts
+**Previous:** [B.08 — DNS Concepts](../08-dns-concepts/README.md) · **Next:** [B.10 — NAT Concepts](../10-nat-concepts/README.md)
 
 [Back to the main learning journal](../../README.md)
