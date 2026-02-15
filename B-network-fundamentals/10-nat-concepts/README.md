@@ -126,6 +126,6 @@ The manual's general form of a masquerade rule is:
 
 ---
 
-**Previous:** [B.09 — DHCP Concepts](../09-dhcp-concepts/README.md) · **Next:** B.11 — Static IP Configuration
+**Previous:** [B.09 — DHCP Concepts](../09-dhcp-concepts/README.md) · **Next:** [B.11 — Static IP Configuration](../11-static-ip-configuration/README.md)
 
 [Back to the main learning journal](../../README.md)
