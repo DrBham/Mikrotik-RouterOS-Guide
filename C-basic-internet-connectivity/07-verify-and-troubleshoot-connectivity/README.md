@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -62,6 +62,84 @@ Builds on   C.06 NAT Masquerade · B.07 Gateway and Default Route
 This topic  C.07 Verify and Troubleshoot Connectivity
 Leads to    D.01 Ethernet Interfaces and MTU · Q.04 Traffic Flow
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | C.02 + C.05 + C.06 complete and working |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"WAN (C.02)"| R["hAP lite<br/>ping, traceroute, torch"]
+    R ---|"bridge-lan<br/>192.168.88.0/24"| PC["Laptop"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Baseline: all tests pass
+
+Run the seven tests from the table. On the router:
+
+```routeros
+/ping 8.8.8.8 count=3
+/ping google.com count=3
+/tool/traceroute 8.8.8.8 count=1
+```
+
+[1][2]
+
+### Step 2 — Watch traffic with torch
+
+While the laptop pings `8.8.8.8` continuously (`ping -t 8.8.8.8`):
+
+```routeros
+/tool/torch bridge-lan
+```
+
+Source: [3]
+
+Stop with Ctrl+C. Then run it on the WAN interface and compare the source address: on the WAN side it is the router's address, because of NAT.
+
+### Step 3 — Break DNS
+
+```routeros
+/ip/dns/set allow-remote-requests=no
+```
+
+Re-run tests 5–7: 5 and 6 pass, 7 fails. Restore with `allow-remote-requests=yes`. [4]
+
+### Step 4 — Break NAT
+
+```routeros
+/ip/firewall/nat/disable [find comment="Masquerade the local network"]
+/ip/firewall/connection/remove [find]
+```
+
+Tests 1–5 pass, 6 fails. Torch on the WAN now shows the laptop's private source address leaving the router. Re-enable the rule. [5][6]
+
+### Step 5 — Break the default route
+
+For a DHCP WAN:
+
+```routeros
+/ip/dhcp-client/set [find] add-default-route=no
+```
+
+Test 3 passes, test 4 fails with no reply or network unreachable. Set it back to `yes`. [7]
+
+### Verify (CLI)
+
+| Fault | First failing test |
+| --- | --- |
+| DNS off for LAN | 7 |
+| NAT disabled | 6 |
+| No default route | 4 |
+| All restored | None |
 
 ## 📖 References
 
