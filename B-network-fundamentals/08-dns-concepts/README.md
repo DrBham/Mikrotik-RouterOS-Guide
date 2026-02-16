@@ -77,7 +77,7 @@ B.08 DNS ──► B.09 DHCP hands out the DNS server address
 
 ## 🔍 How It Appears in RouterOS
 
-The router has its own caching DNS resolver, and the default configuration already works. [3] Upstream servers come from static `servers` or from `dynamic-servers` learned, for example, by a DHCP client with `use-peer-dns=yes`; static servers are tried first. [3][4]
+The router has its own caching DNS resolver, and the default configuration already works. [[3a]] Upstream servers come from static `servers` or from `dynamic-servers` learned, for example, by a DHCP client with `use-peer-dns=yes`; static servers are tried first. [[3b]][[4]]
 
 ```routeros
 /ip/dns/print
@@ -85,12 +85,12 @@ The router has its own caching DNS resolver, and the default configuration alrea
 :put [:resolve mikrotik.com]
 ```
 
-Source: [3]
+Source: [[3c]]
 
-`allow-remote-requests=yes` makes the router answer DNS queries on port 53 from other devices, which is what lets the LAN use `192.168.88.1` as its DNS server. [3]
+`allow-remote-requests=yes` makes the router answer DNS queries on port 53 from other devices, which is what lets the LAN use `192.168.88.1` as its DNS server. [[3d]]
 
 > [!WARNING]
-> If you write your own firewall, drop DNS requests coming from the WAN, or the router becomes an open resolver for the internet. [3] The default firewall already blocks them.
+> If you write your own firewall, drop DNS requests coming from the WAN, or the router becomes an open resolver for the internet. [[3d]] The default firewall already blocks them.
 
 From the laptop:
 
@@ -106,8 +106,8 @@ nslookup mikrotik.com 192.168.88.1
 | A, NS, CNAME, PTR, MX | Common record types [[1c]][[2a]] |
 | TTL | Seconds a record may be cached [[1c]] |
 | Port 53 | UDP and TCP [[2b]] |
-| `/ip/dns` | RouterOS caching resolver [3] |
-| `allow-remote-requests` | Serve the LAN; block from the WAN [3] |
+| `/ip/dns` | RouterOS caching resolver [[3a]] |
+| `allow-remote-requests` | Serve the LAN; block from the WAN [[3d]] |
 
 ## 💡 Key Takeaways
 
@@ -121,7 +121,7 @@ Each citation number opens the exact section of the source.
 
 1. [RFC 1034 — Domain Names: Concepts and Facilities, §2.4, §3.1, §3.6](https://www.rfc-editor.org/rfc/rfc1034.html): [[1a]] §2.4 Elements of the DNS · [[1b]] §3.1 Name space specifications and terminology · [[1c]] §3.6 Resource Records · [[1d]] §4.3.1 Queries and responses
 2. [RFC 1035 — Domain Names: Implementation and Specification, §3.2.2, §4.2](https://www.rfc-editor.org/rfc/rfc1035.html): [[2a]] §3.2.2 TYPE values · [[2b]] §4.2 Transport · [[2c]] §4.2.1 UDP usage
-3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
+3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[3a]] top of the page · [[3b]] Upstream servers · [[3c]] Check and troubleshoot · [[3d]] Use the router as the DNS server for your network
 4. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
 
 [1a]: https://www.rfc-editor.org/rfc/rfc1034.html#section-2.4 "Domain Names: Concepts and Facilities, §2.4, §3.1, §3.6 › §2.4 Elements of the DNS"
@@ -131,6 +131,11 @@ Each citation number opens the exact section of the source.
 [2a]: https://www.rfc-editor.org/rfc/rfc1035.html#section-3.2.2 "Domain Names: Implementation and Specification, §3.2.2, §4.2 › §3.2.2 TYPE values"
 [2b]: https://www.rfc-editor.org/rfc/rfc1035.html#section-4.2 "Domain Names: Implementation and Specification, §3.2.2, §4.2 › §4.2 Transport"
 [2c]: https://www.rfc-editor.org/rfc/rfc1035.html#section-4.2.1 "Domain Names: Implementation and Specification, §3.2.2, §4.2 › §4.2.1 UDP usage"
+[3a]: https://manual.mikrotik.com/docs/network-management/dns/ "DNS › top of the page"
+[3b]: https://manual.mikrotik.com/docs/network-management/dns/#upstream-servers "DNS › Upstream servers"
+[3c]: https://manual.mikrotik.com/docs/network-management/dns/#check-and-troubleshoot "DNS › Check and troubleshoot"
+[3d]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
+[4]: https://manual.mikrotik.com/docs/network-management/dhcp/client/ "DHCP Client › top of the page"
 
 ---
 
