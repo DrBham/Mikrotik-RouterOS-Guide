@@ -31,9 +31,9 @@ People type names like `mikrotik.com`; IP needs addresses. The Domain Name Syste
 
 ### Three parts of DNS
 
-RFC 1034 describes three major components [1]:
+RFC 1034 describes three major components [[1a]]:
 
-| Component | What it is [1] |
+| Component | What it is [[1a]] |
 | --- | --- |
 | Domain name space and resource records | A tree of names, with data attached to each name. |
 | Name servers | Programs that hold parts of the tree. A server is authoritative for the parts (zones) it has complete information about. |
@@ -43,11 +43,11 @@ Your laptop runs a resolver; the MikroTik router can be a caching name server fo
 
 ### Names
 
-A domain name is the list of labels from a node up to the root of the tree, for example `www` + `mikrotik` + `com`. Each label is at most 63 octets. [1]
+A domain name is the list of labels from a node up to the root of the tree, for example `www` + `mikrotik` + `com`. Each label is at most 63 octets. [[1b]]
 
 ### Resource records
 
-| Type | Value [2] | Holds [1] |
+| Type | Value [[2a]] | Holds [[1c]] |
 | --- | --- | --- |
 | A | 1 | A host address (IPv4) |
 | NS | 2 | The authoritative name server for a domain |
@@ -57,15 +57,15 @@ A domain name is the list of labels from a node up to the root of the tree, for 
 
 ### Caching and TTL
 
-Every record carries a TTL in seconds that says how long a resolver may cache it before discarding it. [1] Caching is why the second lookup of a name is instant, and also why a changed record can take time to be seen everywhere.
+Every record carries a TTL in seconds that says how long a resolver may cache it before discarding it. [[1c]] Caching is why the second lookup of a name is instant, and also why a changed record can take time to be seen everywhere.
 
 ### Recursive and non-recursive
 
-A server can answer a query fully on the client's behalf (recursive) or return referrals for the client to follow (non-recursive). Iterative service is required; recursion is optional. [1]
+A server can answer a query fully on the client's behalf (recursive) or return referrals for the client to follow (non-recursive). Iterative service is required; recursion is optional. [[1d]]
 
 ### Transport
 
-DNS messages use server port 53 over UDP and over TCP. [2] A UDP message is limited to 512 bytes; longer answers are truncated, with a flag telling the client to retry. [2]
+DNS messages use server port 53 over UDP and over TCP. [[2b]] A UDP message is limited to 512 bytes; longer answers are truncated, with a flag telling the client to retry. [[2c]]
 
 ### How it connects
 
@@ -102,10 +102,10 @@ nslookup mikrotik.com 192.168.88.1
 
 | Item | Meaning |
 | --- | --- |
-| Name space, name servers, resolvers | The three parts of DNS [1] |
-| A, NS, CNAME, PTR, MX | Common record types [1][2] |
-| TTL | Seconds a record may be cached [1] |
-| Port 53 | UDP and TCP [2] |
+| Name space, name servers, resolvers | The three parts of DNS [[1a]] |
+| A, NS, CNAME, PTR, MX | Common record types [[1c]][[2a]] |
+| TTL | Seconds a record may be cached [[1c]] |
+| Port 53 | UDP and TCP [[2b]] |
 | `/ip/dns` | RouterOS caching resolver [3] |
 | `allow-remote-requests` | Serve the LAN; block from the WAN [3] |
 
@@ -117,10 +117,20 @@ nslookup mikrotik.com 192.168.88.1
 
 ## 📖 References
 
-1. [RFC 1034 — Domain Names: Concepts and Facilities, §2.4, §3.1, §3.6](https://www.rfc-editor.org/rfc/rfc1034)
-2. [RFC 1035 — Domain Names: Implementation and Specification, §3.2.2, §4.2](https://www.rfc-editor.org/rfc/rfc1035)
+Each citation number opens the exact section of the source.
+
+1. [RFC 1034 — Domain Names: Concepts and Facilities, §2.4, §3.1, §3.6](https://www.rfc-editor.org/rfc/rfc1034.html): [[1a]] §2.4 Elements of the DNS · [[1b]] §3.1 Name space specifications and terminology · [[1c]] §3.6 Resource Records · [[1d]] §4.3.1 Queries and responses
+2. [RFC 1035 — Domain Names: Implementation and Specification, §3.2.2, §4.2](https://www.rfc-editor.org/rfc/rfc1035.html): [[2a]] §3.2.2 TYPE values · [[2b]] §4.2 Transport · [[2c]] §4.2.1 UDP usage
 3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
 4. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
+
+[1a]: https://www.rfc-editor.org/rfc/rfc1034.html#section-2.4 "Domain Names: Concepts and Facilities, §2.4, §3.1, §3.6 › §2.4 Elements of the DNS"
+[1b]: https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1 "Domain Names: Concepts and Facilities, §2.4, §3.1, §3.6 › §3.1 Name space specifications and terminology"
+[1c]: https://www.rfc-editor.org/rfc/rfc1034.html#section-3.6 "Domain Names: Concepts and Facilities, §2.4, §3.1, §3.6 › §3.6 Resource Records"
+[1d]: https://www.rfc-editor.org/rfc/rfc1034.html#section-4.3.1 "Domain Names: Concepts and Facilities, §2.4, §3.1, §3.6 › §4.3.1 Queries and responses"
+[2a]: https://www.rfc-editor.org/rfc/rfc1035.html#section-3.2.2 "Domain Names: Implementation and Specification, §3.2.2, §4.2 › §3.2.2 TYPE values"
+[2b]: https://www.rfc-editor.org/rfc/rfc1035.html#section-4.2 "Domain Names: Implementation and Specification, §3.2.2, §4.2 › §4.2 Transport"
+[2c]: https://www.rfc-editor.org/rfc/rfc1035.html#section-4.2.1 "Domain Names: Implementation and Specification, §3.2.2, §4.2 › §4.2.1 UDP usage"
 
 ---
 
