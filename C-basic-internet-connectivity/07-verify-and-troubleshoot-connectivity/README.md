@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -140,6 +140,28 @@ Test 3 passes, test 4 fails with no reply or network unreachable. Set it back to
 | NAT disabled | 6 |
 | No default route | 4 |
 | All restored | None |
+
+## 🔄 Reset Before Method B
+
+Make sure every fault from Method A is reverted and all seven tests pass again.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Ping and traceroute
+
+**Tools → Ping**: `8.8.8.8`, then `google.com`. **Tools → Traceroute**: `8.8.8.8`.
+
+### Step 2 — Torch
+
+**Tools → Torch**: Interface `bridge-lan`, **Start**, while the laptop pings.
+
+### Step 3 — Break and fix NAT
+
+In **IP → Firewall → NAT**, disable the masquerade rule; in **Connections**, remove all. Test from the laptop, then enable the rule again.
+
+### Verify (WinBox)
+
+Same table as [Verify (CLI)](#verify-cli), for the faults you reproduced.
 
 ## 📖 References
 
