@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -162,6 +162,37 @@ In **IP → Firewall → NAT**, disable the masquerade rule; in **Connections**,
 ### Verify (WinBox)
 
 Same table as [Verify (CLI)](#verify-cli), for the faults you reproduced.
+
+## 🔧 Troubleshooting
+
+This topic is the troubleshooting guide for Chapter C. Real problems met while doing the labs are added here.
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Ping shows `timeout` everywhere | Link or address problem | Tests 1–3 first. [1] |
+| Traceroute stops at hop 1 with "packet filtered" | Firewall on the first router | Check its filter rules. [2] |
+| Torch shows traffic in but nothing out | Firewall drop or no route | Torch sees packets before the firewall. [3] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The faults are introduced one at a time; real outages can combine several of them.
+
+## ⚡ Quick Recap
+
+| Tool | Shows |
+| --- | --- |
+| `/ping x count=3` | Reachability, loss, RTT, error status [1] |
+| `/tool/traceroute x` | Each hop on the path [2] |
+| `/tool/torch iface` | Live flows on one interface [3] |
+| Seven tests | Local, gateway, route, DNS, NAT, LAN DNS |
+
+## 💡 Key Takeaways
+
+- Test in layer order; the first failure names the fault.
+- Router online but LAN offline points to NAT or LAN DNS.
+- Torch shows traffic even when the firewall drops it.
 
 ## 📖 References
 
