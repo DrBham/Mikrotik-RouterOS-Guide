@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 19 lessons with their level and type. The [main page](README.md) explains how to start.
+All 26 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -43,7 +43,15 @@ Understand addresses, subnets, gateways, ARP, DNS, DHCP, and NAT.
 
 Turn an empty router into an internet gateway, step by step.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [Lab Topology and Planning](C-basic-internet-connectivity/01-lab-topology-and-planning/README.md) | Beginner | Theory |
+| 02 | [WAN via DHCP Client](C-basic-internet-connectivity/02-wan-dhcp-client/README.md) | Beginner | Practice |
+| 03 | [WAN via Static IP, Route, and DNS](C-basic-internet-connectivity/03-wan-static-ip-route-and-dns/README.md) | Beginner | Practice |
+| 04 | [WAN via PPPoE Client](C-basic-internet-connectivity/04-wan-pppoe-client/README.md) | Beginner | Practice |
+| 05 | [LAN Bridge, IP, and DHCP Server](C-basic-internet-connectivity/05-lan-bridge-ip-and-dhcp-server/README.md) | Beginner | Practice |
+| 06 | [NAT Masquerade](C-basic-internet-connectivity/06-nat-masquerade/README.md) | Beginner | Practice |
+| 07 | [Verify and Troubleshoot Connectivity](C-basic-internet-connectivity/07-verify-and-troubleshoot-connectivity/README.md) | Beginner | Practice |
 
 ## D — Interface & Bridge
 
