@@ -69,6 +69,10 @@ A host decides whether a destination is local by applying its mask to both addre
 | 192.168.88.254/24 | 192.168.88.1 | Yes: send directly (ARP for its MAC) |
 | 192.168.88.254/24 | 8.8.8.8 | No: send to the gateway (B.07) |
 
+### What a wrong mask breaks
+
+The manual has a good example. Host A should have the address `172.16.1.2/24`, but someone typed `/16`. With that mask Host A believes that `172.16.2.3` is on its own network, so it does not send the packet to its gateway. It broadcasts an ARP request instead, and nobody answers, because a router does not forward layer 2 broadcasts. [[6]] Everything else works, which is why this mistake is hard to see: check the mask on **both** ends.
+
 ### Addresses a host may not use
 
 A host-number field may not be all zeros or all ones, except in the special cases RFC 1122 lists. [[2b]] Two of those cases matter every day:
@@ -136,6 +140,7 @@ Each citation number opens the exact section of the source.
 3. [RFC 950 — Internet Standard Subnetting Procedure, §2.1](https://www.rfc-editor.org/rfc/rfc950.html): [[3]] §2.1 Interpretation of Internet Addresses
 4. [RFC 4632 — Classless Inter-domain Routing (CIDR), §3.1](https://www.rfc-editor.org/rfc/rfc4632.html): [[4]] §3.1 Basic Concept and Prefix Notation
 5. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/): [[5]] ip/address
+6. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[6]] Proxy ARP Example
 
 [1]: https://www.rfc-editor.org/rfc/rfc791.html#section-2.3 "Internet Protocol, §2.3 › §2.3 Function Description"
 [2a]: https://www.rfc-editor.org/rfc/rfc1122.html#page-47 "Requirements for Internet Hosts, §3.2.1.3 and §3.3.1.1 › §3.3.1.1 Local/Remote Decision"
@@ -143,6 +148,7 @@ Each citation number opens the exact section of the source.
 [3]: https://www.rfc-editor.org/rfc/rfc950.html#page-4 "Internet Standard Subnetting Procedure, §2.1 › §2.1 Interpretation of Internet Addresses"
 [4]: https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1 "Classless Inter-domain Routing (CIDR), §3.1 › §3.1 Basic Concept and Prefix Notation"
 [5]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
+[6]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#proxy-arp-example "Networking Fundamentals › Proxy ARP Example"
 
 ---
 
