@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -56,6 +56,83 @@ The maximum supported values appear as read-only `max-l2mtu`. [2] Changing the L
 D.01 physical port ──► D.02 ports joined in a bridge ──► D.03 loops between bridges (STP)
 MTU ──► C.04 PPPoE 1492 ──► Chapter J VLAN tags ──► Chapter M tunnels
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | Default configuration + A.03 |
+| Laptop | ether2 |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — List interfaces and MTU
+
+```routeros
+/interface/print
+/interface/ethernet/print
+```
+
+Note `mtu`, `l2mtu`, and `max-l2mtu` on ether2. [2]
+
+### Step 2 — Monitor the laptop port
+
+```routeros
+/interface/ethernet/monitor ether2
+```
+
+Source: [1]
+
+Record `status`, `auto-negotiation`, and `rate`. Press Ctrl+C to stop.
+
+### Step 3 — Read error counters
+
+```routeros
+/interface/ethernet/print stats
+```
+
+Source: [1]
+
+### Step 4 — Test the cable
+
+```routeros
+/interface/ethernet/cable-test ether2
+```
+
+Source: [1]
+
+Repeat on an empty port to see the difference.
+
+### Step 5 — Find the path MTU
+
+```routeros
+/ping 8.8.8.8 size=1500 do-not-fragment count=2
+/ping 8.8.8.8 size=1400 do-not-fragment count=2
+```
+
+Source: [3]
+
+Increase or decrease `size` until you find the largest size that passes.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| ether2 status | `link-ok`, negotiation `done` [1] |
+| ether2 rate | `100Mbps` (hAP lite ports are 10/100 [4]) |
+| FCS errors | 0 or not increasing |
+
+The hAP lite has four 10/100 Ethernet ports, so 100 Mbps is the highest rate a port can show. [4]
 
 ## 📖 References
 
