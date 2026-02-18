@@ -50,6 +50,14 @@ ether3 must leave the LAN bridge first: a port that is a bridge member belongs t
 
 The router's NAT rule from the default configuration translates traffic going out of the WAN interface list. [4] It does not care which LAN subnet the packet came from unless the rule limits `src-address`, so traffic from `10.10.10.0/24` should also be translated. Check your rule in Step 1.
 
+### How it connects
+
+```text
+Builds on   B.04 IPv4 Addresses and Subnet Masks · B.07 Gateway and Default Route · A.03 Lab Internet Access
+This topic  B.11 Static IP Configuration
+Leads to    F.04 Virtual AP Guest Network · G.01 Static Routes
+```
+
 ## Lab Environment
 
 | Item | Value |
