@@ -67,6 +67,16 @@ A host may configure itself with an address in `169.254/16` when no other addres
 
 Everything outside the reserved blocks is globally routable public space, administered by IANA and the regional registries and assigned onward to ISPs. [[7]] Your ISP's router or CGN holds the public address your traffic appears to come from.
 
+### Read your own WAN address
+
+The address on the WAN interface tells what is between you and the internet:
+
+| WAN address | What it means | Can port forwarding work? |
+| --- | --- | --- |
+| Private, for example `192.168.1.20` | Another router in front of yours does NAT | Only if that router forwards the port as well |
+| `100.64.0.0/10` | The provider uses carrier-grade NAT [[8]] | No. Users cannot set up port forwarding behind it. [[8]] |
+| Any other global address | Your router is reachable from the internet | Yes, with a `dstnat` rule (Chapter I) |
+
 ### How it connects
 
 ```text
@@ -114,6 +124,7 @@ Each citation number opens the exact section of the source.
 5. [RFC 5737 — IPv4 Address Blocks Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc5737.html): [[5]] §3 Documentation Address Blocks
 6. [RFC 3927 — Dynamic Configuration of IPv4 Link-Local Addresses](https://www.rfc-editor.org/rfc/rfc3927.html): [[6]] §1 Introduction
 7. [RFC 4632 — Classless Inter-domain Routing (CIDR), §3.1](https://www.rfc-editor.org/rfc/rfc4632.html): [[7]] §3.1 Basic Concept and Prefix Notation
+8. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[8]] CGNAT (NAT444)
 
 [1a]: https://www.rfc-editor.org/rfc/rfc1918.html#section-3 "Address Allocation for Private Internets › §3 Private Address Space"
 [1b]: https://www.rfc-editor.org/rfc/rfc1918.html#section-4 "Address Allocation for Private Internets › §4 Advantages and Disadvantages of Using Private Address Space"
@@ -124,6 +135,7 @@ Each citation number opens the exact section of the source.
 [5]: https://www.rfc-editor.org/rfc/rfc5737.html#section-3 "IPv4 Address Blocks Reserved for Documentation › §3 Documentation Address Blocks"
 [6]: https://www.rfc-editor.org/rfc/rfc3927.html#section-1 "Dynamic Configuration of IPv4 Link-Local Addresses › §1 Introduction"
 [7]: https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1 "Classless Inter-domain Routing (CIDR), §3.1 › §3.1 Basic Concept and Prefix Notation"
+[8]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#cgnat-nat444 "NAT › CGNAT (NAT444)"
 
 ---
 
