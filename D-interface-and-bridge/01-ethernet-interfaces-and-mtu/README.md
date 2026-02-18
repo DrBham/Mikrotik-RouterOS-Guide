@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -133,6 +133,32 @@ Increase or decrease `size` until you find the largest size that passes.
 | FCS errors | 0 or not increasing |
 
 The hAP lite has four 10/100 Ethernet ports, so 100 Mbps is the highest rate a port can show. [4]
+
+## 🔄 Reset Before Method B
+
+Method A only read information. No reset is needed.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Interface list
+
+**Interfaces**: add the MTU, L2 MTU, and Max L2 MTU columns.
+
+### Step 2 — Port status
+
+Open **ether2 → Status**. Compare with Method A Step 2.
+
+### Step 3 — Counters
+
+Open **ether2 → Overall Stats / Rx Stats**.
+
+### Step 4 — Cable test
+
+Open **ether2 → Cable Test**.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
