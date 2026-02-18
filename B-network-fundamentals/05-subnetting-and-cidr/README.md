@@ -69,10 +69,12 @@ Pick the smallest block whose usable addresses cover the devices plus the router
 
 | Need | Smallest block | Usable |
 | --- | --- | --- |
-| 2 routers on a link | /30 | 2 |
+| 2 routers on a link | /31 (or /30 for old devices) | 2 |
 | 10 devices | /28 | 14 |
 | 50 devices | /26 | 62 |
 | 200 devices | /24 | 254 |
+
+A point-to-point link is the exception to the two lost addresses: with a `/31`, both addresses belong to the two routers and there is no network or broadcast address. [[7]] The RouterOS manual lists two ways to save addresses on such a link: a `/31`, or a `/32` on each side with the other router's address as `network`. [[8]]
 
 ### Aggregation (supernetting)
 
@@ -131,6 +133,8 @@ Each citation number opens the exact section of the source.
 4. [RFC 1812 — Requirements for IP Version 4 Routers, §2.2.5.2](https://www.rfc-editor.org/rfc/rfc1812.html): [[4]] §5.2.4.3 Next Hop Address
 5. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[5a]] Forwarding Information Base · [[5b]] Connected networks
 6. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/): [[6]] ip/address
+7. [RFC 3021 — Using 31-Bit Prefixes on IPv4 Point-to-Point Links](https://www.rfc-editor.org/rfc/rfc3021.html): [[7]] §2.1 Addressing
+8. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[8]] Point-to-point addressing
 
 [1a]: https://www.rfc-editor.org/rfc/rfc4632.html#section-3 "Classless Inter-domain Routing (CIDR), §1–§5 › §3 Classless Addressing as a Solution"
 [1b]: https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1 "Classless Inter-domain Routing (CIDR), §1–§5 › §3.1 Basic Concept and Prefix Notation"
@@ -143,6 +147,8 @@ Each citation number opens the exact section of the source.
 [5a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#forwarding-information-base "Routing decision › Forwarding Information Base"
 [5b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
 [6]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
+[7]: https://www.rfc-editor.org/rfc/rfc3021.html#section-2.1 "Using 31-Bit Prefixes on IPv4 Point-to-Point Links › §2.1 Addressing"
+[8]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#point-to-point-addressing "Networking Fundamentals › Point-to-point addressing"
 
 ---
 
