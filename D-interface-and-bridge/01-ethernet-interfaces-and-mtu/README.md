@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -159,6 +159,37 @@ Open **ether2 → Cable Test**.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| `no-link` | Cable, port, or far end off | Cable test. [1] |
+| Link at 10 Mbps instead of 100 | Bad cable pair or forced speed | Cable test; keep auto-negotiation on both ends. [1] |
+| FCS errors increasing | Damaged cable or interference | Replace the cable. [1] |
+| Small pings work, large fail | MTU too small somewhere | Path MTU test. [3] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The hAP lite ports are 10/100 Mbps, so gigabit behaviour cannot be tested on this device.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/interface/ethernet/monitor ether2` | Link, negotiation, rate [1] |
+| `print stats` | Error counters [1] |
+| `cable-test` | Copper pair test [1] |
+| `mtu` / `l2mtu` | L3 packet / L2 frame size [2] |
+| `do-not-fragment size=` | Find the path MTU [3] |
+
+## 💡 Key Takeaways
+
+- Keep auto-negotiation on at both ends.
+- Rising FCS errors mean a physical problem, not a configuration one.
+- "Small works, large fails" is an MTU problem.
 
 ## 📖 References
 
