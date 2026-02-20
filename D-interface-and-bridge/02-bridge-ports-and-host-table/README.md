@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -64,6 +64,69 @@ Traffic between two ports of the same bridge only passes the bridge firewall. To
 D.02 bridge ──► D.03 STP between bridges ──► Chapter J VLAN filtering on the bridge
             └─► Chapter H firewall: bridged vs routed traffic
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | C.05 or default configuration |
+| Devices | Laptop on ether2, a second device (phone over Wi-Fi or a PC on ether3) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+    R ---|"wlan1 or ether3"| D2["Second device<br/>phone or PC"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Inspect the bridge
+
+```routeros
+/interface/bridge/print detail
+/interface/bridge/monitor bridge-lan
+```
+
+[1][2] Use your bridge's name (`bridge` in the default configuration).
+
+### Step 2 — Inspect the ports
+
+```routeros
+/interface/bridge/port/print
+/interface/bridge/port/monitor [find]
+```
+
+Source: [1]
+
+### Step 3 — Read the host table
+
+```routeros
+/interface/bridge/host/print
+```
+
+Source: [1]
+
+Find the laptop's MAC on ether2. Move the laptop cable to ether3, wait, and print again.
+
+### Step 4 — Check the fast-path counters
+
+```routeros
+/interface/bridge/settings/print
+```
+
+Source: [1]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Laptop MAC | Learned on ether2, then on ether3 after moving [1] |
+| Port roles | All ports listed with their status |
 
 ## 📖 References
 
