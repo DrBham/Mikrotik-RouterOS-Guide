@@ -127,6 +127,6 @@ C.01 plan ──► C.02–C.04 WAN ──► C.05 LAN ──► C.06 NAT ──
 
 ---
 
-**Previous:** [B.11 — Static IP Configuration](../../B-network-fundamentals/11-static-ip-configuration/README.md) · **Next:** C.02 — WAN via DHCP Client
+**Previous:** [B.11 — Static IP Configuration](../../B-network-fundamentals/11-static-ip-configuration/README.md) · **Next:** [C.02 — WAN via DHCP Client](../02-wan-dhcp-client/README.md)
 
 [Back to the main learning journal](../../README.md)
