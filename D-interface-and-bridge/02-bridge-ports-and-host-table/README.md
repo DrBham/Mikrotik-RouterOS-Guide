@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -127,6 +127,28 @@ Source: [1]
 | --- | --- |
 | Laptop MAC | Learned on ether2, then on ether3 after moving [1] |
 | Port roles | All ports listed with their status |
+
+## 🔄 Reset Before Method B
+
+Method A only read information. Move the laptop back to ether2.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Bridge settings
+
+**Bridge → Bridge** tab, open the bridge: General and STP tabs.
+
+### Step 2 — Ports
+
+**Bridge → Ports**.
+
+### Step 3 — Hosts
+
+**Bridge → Hosts**. Move the laptop cable and watch the entry change port.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
