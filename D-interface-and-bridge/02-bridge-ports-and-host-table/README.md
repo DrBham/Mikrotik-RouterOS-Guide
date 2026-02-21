@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -149,6 +149,35 @@ Method A only read information. Move the laptop back to ether2.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Device on a port gets no DHCP address | Port not a bridge member | `/interface/bridge/port/print`. [1] |
+| Firewall rule does not match LAN-to-LAN traffic | Bridged traffic skips the IP firewall | `use-ip-firewall=yes`, or use the bridge filter. [1] |
+| All LAN ports dropped briefly | A bridge setting that restarts ports was changed [1] | Expected; avoid changing it remotely. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Hardware offloading and fast paths depend on the switch chip; other models report different flags.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/interface/bridge/host/print` | Which MAC is on which port [1] |
+| `ageing-time` 5 min | How long hosts are remembered [1] |
+| Fast Forward | Two-port fast path; off with hardware offload [1] |
+| `use-ip-firewall=yes` | Send bridged traffic through the IP firewall [1] |
+
+## 💡 Key Takeaways
+
+- The host table tells you where a device is plugged in.
+- Bridged traffic does not pass the IP firewall unless you ask for it.
+- Some bridge settings restart every port; change them locally.
 
 ## 📖 References
 
