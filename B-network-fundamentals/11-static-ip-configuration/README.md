@@ -32,7 +32,7 @@ Routers, servers, printers, and point-to-point links use static addresses so the
 
 ### Addresses in RouterOS
 
-An address is entered as address plus prefix, for example `192.168.88.1/24`, and RouterOS calculates the `network`. [1] Adding an address also creates a connected route to its network. [2] The default configuration puts the LAN address on the bridge, not on the individual ports. [3]
+An address is entered as address plus prefix, for example `192.168.88.1/24`, and RouterOS calculates the `network`. [[1]] Adding an address also creates a connected route to its network. [[2]] The default configuration puts the LAN address on the bridge, not on the individual ports. [3]
 
 ### The plan
 
@@ -103,7 +103,7 @@ flowchart LR
 /ip/address/print
 ```
 
-Source: [1]
+Source: [[1]]
 
 The `network` column shows `10.10.10.0`.
 
@@ -137,13 +137,13 @@ On the router:
 /ip/arp/print where interface=ether3
 ```
 
-[2][7]
+[[2]][7]
 
 ### Verify (CLI)
 
 | Check | Expected result |
 | --- | --- |
-| Connected route | `10.10.10.0/24` on ether3 [2] |
+| Connected route | `10.10.10.0/24` on ether3 [[2]] |
 | ARP entry | Laptop address on ether3 [7] |
 | Laptop pings | All three succeed |
 
@@ -200,8 +200,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/ip/address/add address=x/y interface=z` | Static address; network calculated [1] |
-| Connected route | Created automatically [2] |
+| `/ip/address/add address=x/y interface=z` | Static address; network calculated [[1]] |
+| Connected route | Created automatically [[2]] |
 | Bridge port | Belongs to the bridge's network [3] |
 | Client needs | Address, mask, gateway, DNS |
 | Test order | Gateway ping, internet IP, then a name |
@@ -214,14 +214,19 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/)
-2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/): [[1]] ip/address
+2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[2]] Connected networks
 3. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/)
 4. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
 5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/)
 6. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
 7. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/)
 8. [RouterOS Manual — Default configurations, AP Router configuration preview (RouterMode.txt)](https://manual.mikrotik.com/assets/167706790_RouterMode.txt)
+
+[1]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
+[2]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
 
 ---
 
