@@ -137,14 +137,14 @@ On the router:
 /ip/arp/print where interface=ether3
 ```
 
-[[2]][7]
+[[2]][[7]]
 
 ### Verify (CLI)
 
 | Check | Expected result |
 | --- | --- |
 | Connected route | `10.10.10.0/24` on ether3 [[2]] |
-| ARP entry | Laptop address on ether3 [7] |
+| ARP entry | Laptop address on ether3 [[7]] |
 | Laptop pings | All three succeed |
 
 ## 🔄 Reset Before Method B
@@ -158,7 +158,7 @@ Undo Method A so Method B starts from the same point:
 
 Set the laptop back to automatic (DHCP) and reconnect it to ether2.
 
-The AP Router default configuration names the LAN bridge `bridge`. [8] Your device's exact default script is shown by `/system/default-configuration/print`. [[3b]]
+The AP Router default configuration names the LAN bridge `bridge`. [[8b]] Your device's exact default script is shown by `/system/default-configuration/print`. [[3b]]
 
 ## 🪟 Method B — WinBox (GUI)
 
@@ -222,8 +222,8 @@ Each citation number opens the exact section of the source.
 4. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[4]] Masquerade
 5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/): [[5]] interface/bridge/port
 6. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[6]] Item Numbers
-7. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/)
-8. [RouterOS Manual — Default configurations, AP Router configuration preview (RouterMode.txt)](https://manual.mikrotik.com/assets/167706790_RouterMode.txt)
+7. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/): [[7]] ip/arp
+8. [RouterOS Manual — Default configurations, AP Router configuration preview (RouterMode.txt)](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[8b]] top of the page
 
 [1]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
 [2]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
@@ -232,6 +232,8 @@ Each citation number opens the exact section of the source.
 [4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
 [5]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port "interface/bridge/port › interface/bridge/port"
 [6]: https://manual.mikrotik.com/docs/management-tools/console/#item-numbers "Console › Item Numbers"
+[7]: https://manual.mikrotik.com/docs/cli-reference/ip/arp/#ip-arp "ip/arp › ip/arp"
+[8b]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt "Default configurations, AP Router configuration preview (RouterMode.txt) › top of the page"
 
 ---
 
