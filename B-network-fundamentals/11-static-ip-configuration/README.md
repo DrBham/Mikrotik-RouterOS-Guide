@@ -32,7 +32,7 @@ Routers, servers, printers, and point-to-point links use static addresses so the
 
 ### Addresses in RouterOS
 
-An address is entered as address plus prefix, for example `192.168.88.1/24`, and RouterOS calculates the `network`. [[1]] Adding an address also creates a connected route to its network. [[2]] The default configuration puts the LAN address on the bridge, not on the individual ports. [3]
+An address is entered as address plus prefix, for example `192.168.88.1/24`, and RouterOS calculates the `network`. [[1]] Adding an address also creates a connected route to its network. [[2]] The default configuration puts the LAN address on the bridge, not on the individual ports. [[3a]]
 
 ### The plan
 
@@ -43,11 +43,11 @@ An address is entered as address plus prefix, for example `192.168.88.1/24`, and
 | Laptop gateway | `10.10.10.1` | The router address on this subnet (B.07) |
 | Laptop DNS | `10.10.10.1` | The router's resolver (B.08) |
 
-ether3 must leave the LAN bridge first: a port that is a bridge member belongs to the bridge's network. [3]
+ether3 must leave the LAN bridge first: a port that is a bridge member belongs to the bridge's network. [[3a]]
 
 ### Will it reach the internet?
 
-The router's NAT rule from the default configuration translates traffic going out of the WAN interface list. [4] It does not care which LAN subnet the packet came from unless the rule limits `src-address`, so traffic from `10.10.10.0/24` should also be translated. Check your rule in Step 1.
+The router's NAT rule from the default configuration translates traffic going out of the WAN interface list. [[4]] It does not care which LAN subnet the packet came from unless the rule limits `src-address`, so traffic from `10.10.10.0/24` should also be translated. Check your rule in Step 1.
 
 ### How it connects
 
@@ -158,7 +158,7 @@ Undo Method A so Method B starts from the same point:
 
 Set the laptop back to automatic (DHCP) and reconnect it to ether2.
 
-The AP Router default configuration names the LAN bridge `bridge`. [8] Your device's exact default script is shown by `/system/default-configuration/print`. [3]
+The AP Router default configuration names the LAN bridge `bridge`. [8] Your device's exact default script is shown by `/system/default-configuration/print`. [[3b]]
 
 ## 🪟 Method B — WinBox (GUI)
 
@@ -187,7 +187,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Cannot ping 10.10.10.1 | ether3 still in the bridge, or wrong laptop mask | Step 2; compare networks (B.04). |
-| Can ping 10.10.10.1 but not 8.8.8.8 | Wrong laptop gateway, or NAT limited to `192.168.88.0/24` | Check gateway; check NAT `src-address`. [4] |
+| Can ping 10.10.10.1 but not 8.8.8.8 | Wrong laptop gateway, or NAT limited to `192.168.88.0/24` | Check gateway; check NAT `src-address`. [[4]] |
 | Can ping 8.8.8.8 but not google.com | Laptop DNS not set | Set DNS to `10.10.10.1`. |
 | Lost WinBox access | Laptop moved before ether3 was configured | Move back to ether2. |
 
@@ -202,7 +202,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- |
 | `/ip/address/add address=x/y interface=z` | Static address; network calculated [[1]] |
 | Connected route | Created automatically [[2]] |
-| Bridge port | Belongs to the bridge's network [3] |
+| Bridge port | Belongs to the bridge's network [[3a]] |
 | Client needs | Address, mask, gateway, DNS |
 | Test order | Gateway ping, internet IP, then a name |
 
@@ -218,8 +218,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/): [[1]] ip/address
 2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[2]] Connected networks
-3. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/)
-4. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
+3. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[3a]] AP router · [[3b]] Read the default configuration of your device
+4. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[4]] Masquerade
 5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/)
 6. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
 7. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/)
@@ -227,6 +227,9 @@ Each citation number opens the exact section of the source.
 
 [1]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
 [2]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
+[3a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
+[3b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#read-the-default-configuration-of-your-device "Default configurations › Read the default configuration of your device"
+[4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
 
 ---
 
