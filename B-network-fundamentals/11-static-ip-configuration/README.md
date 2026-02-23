@@ -94,7 +94,7 @@ flowchart LR
 /interface/bridge/port/remove [find interface=ether3]
 ```
 
-[5][6]
+[[5]][[6]]
 
 ### Step 3 — Add the static address
 
@@ -220,8 +220,8 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[2]] Connected networks
 3. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[3a]] AP router · [[3b]] Read the default configuration of your device
 4. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[4]] Masquerade
-5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/)
-6. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
+5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/): [[5]] interface/bridge/port
+6. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[6]] Item Numbers
 7. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/)
 8. [RouterOS Manual — Default configurations, AP Router configuration preview (RouterMode.txt)](https://manual.mikrotik.com/assets/167706790_RouterMode.txt)
 
@@ -230,6 +230,8 @@ Each citation number opens the exact section of the source.
 [3a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
 [3b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#read-the-default-configuration-of-your-device "Default configurations › Read the default configuration of your device"
 [4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
+[5]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port "interface/bridge/port › interface/bridge/port"
+[6]: https://manual.mikrotik.com/docs/management-tools/console/#item-numbers "Console › Item Numbers"
 
 ---
 
