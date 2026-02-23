@@ -34,11 +34,11 @@ Your laptop got `192.168.88.x` from the hAP lite's DHCP server in A.02, and the 
 
 DHCP delivers a network address and the other configuration parameters a host needs to operate. [[1a]] The parameters travel as options; three of them matter for every LAN [[2a]]:
 
-| Option | Code [[2e]] | Carries |
+| Option | Code | Carries |
 | --- | --- | --- |
-| Subnet Mask | 1 | The client's subnet mask |
-| Router | 3 | Routers (gateways) on the client's subnet, in order of preference |
-| Domain Name Server | 6 | DNS servers, in order of preference |
+| Subnet Mask | 1 | The client's subnet mask [[2b]] |
+| Router | 3 | Routers (gateways) on the client's subnet, in order of preference [[2c]] |
+| Domain Name Server | 6 | DNS servers, in order of preference [[2d]] |
 
 ### The four messages (DORA)
 
@@ -116,7 +116,7 @@ ipconfig
 Each citation number opens the exact section of the source.
 
 1. [RFC 2131 — Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5](https://www.rfc-editor.org/rfc/rfc2131.html): [[1a]] §1 Introduction · [[1b]] §3.1 Client-server interaction - allocating a network address · [[1c]] §4.1 Constructing and sending DHCP messages · [[1d]] §2.2 Dynamic allocation of network addresses · [[1e]] §4.4.5 Reacquisition and expiration
-2. [RFC 2132 — DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8](https://www.rfc-editor.org/rfc/rfc2132.html): [[2a]] §2 BOOTP Extension/DHCP Option Field Format · [[2e]] §3 RFC 1497 Vendor Extensions
+2. [RFC 2132 — DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8](https://www.rfc-editor.org/rfc/rfc2132.html): [[2a]] §2 BOOTP Extension/DHCP Option Field Format · [[2b]] §3.3 Subnet Mask · [[2c]] §3.5 Router Option · [[2d]] §3.8 Domain Name Server Option · [[2e]] §3 RFC 1497 Vendor Extensions
 3. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[3c]] Manual configuration · [[3d]] Setup · [[3e]] Leases
 4. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[4]] Simple DHCP client
 5. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/): [[5]] ip/dhcp-client
@@ -127,6 +127,9 @@ Each citation number opens the exact section of the source.
 [1d]: https://www.rfc-editor.org/rfc/rfc2131.html#section-2.2 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §2.2 Dynamic allocation of network addresses"
 [1e]: https://www.rfc-editor.org/rfc/rfc2131.html#section-4.4.5 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §4.4.5 Reacquisition and expiration"
 [2a]: https://www.rfc-editor.org/rfc/rfc2132.html#section-2 "DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8 › §2 BOOTP Extension/DHCP Option Field Format"
+[2b]: https://www.rfc-editor.org/rfc/rfc2132.html#section-3.3 "DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8 › §3.3 Subnet Mask"
+[2c]: https://www.rfc-editor.org/rfc/rfc2132.html#section-3.5 "DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8 › §3.5 Router Option"
+[2d]: https://www.rfc-editor.org/rfc/rfc2132.html#section-3.8 "DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8 › §3.8 Domain Name Server Option"
 [2e]: https://www.rfc-editor.org/rfc/rfc2132.html#section-3 "DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8 › §3 RFC 1497 Vendor Extensions"
 [3c]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#manual-configuration "DHCP Server › Manual configuration"
 [3d]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#setup "DHCP Server › Setup"
