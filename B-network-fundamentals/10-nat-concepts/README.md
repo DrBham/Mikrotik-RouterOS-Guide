@@ -52,7 +52,7 @@ A connection is identified by source address, source port, destination address, 
 
 ### Source NAT and destination NAT
 
-RouterOS names the two directions by chain [3]:
+RouterOS names the two directions by chain [[3a]]:
 
 | Chain | Rewrites | Typical use |
 | --- | --- | --- |
@@ -61,14 +61,14 @@ RouterOS names the two directions by chain [3]:
 
 ### Masquerade and src-nat
 
-| Action | When to use [3] |
+| Action | When to use [[3b]] |
 | --- | --- |
 | `masquerade` | The WAN address changes (DHCP, PPPoE). Connections are removed when the interface goes down. |
 | `src-nat` with `to-addresses` | The WAN address is fixed. |
 
 ### NAT and connection tracking
 
-A NAT rule only matches the first packet of a connection. Connection tracking remembers the translation and applies it to every later packet in both directions. [3] Turning connection tracking off therefore breaks NAT. [4]
+A NAT rule only matches the first packet of a connection. Connection tracking remembers the translation and applies it to every later packet in both directions. [[3d]] Turning connection tracking off therefore breaks NAT. [[4a]]
 
 ### Limits
 
@@ -89,7 +89,7 @@ B.10 conntrack         ──► Chapter H firewall uses the same connection sta
 /ip/firewall/connection/print count-only
 ```
 
-[3][4] With the default configuration plus A.03 you should see one `srcnat` `masquerade` rule. The connection count shows how many connections are being tracked and translated.
+[[3b]][[4b]] With the default configuration plus A.03 you should see one `srcnat` `masquerade` rule. The connection count shows how many connections are being tracked and translated.
 
 The manual's general form of a masquerade rule is:
 
@@ -97,7 +97,7 @@ The manual's general form of a masquerade rule is:
 /ip/firewall/nat add chain=srcnat action=masquerade out-interface-list=WAN
 ```
 
-[3] (The manual's example also limits `src-address` to the LAN subnet.)
+[[3b]] (The manual's example also limits `src-address` to the LAN subnet.)
 
 ## ⚡ Quick Recap
 
@@ -105,9 +105,9 @@ The manual's general form of a masquerade rule is:
 | --- | --- |
 | NAT | Rewrite addresses between realms [[1b]] |
 | NAPT | Many inside hosts share one address using ports [[2b]] |
-| `srcnat` / `dstnat` | Outgoing source / incoming destination [3] |
-| `masquerade` | srcnat for a changing WAN address [3] |
-| First packet only | Conntrack applies the rest [3][4] |
+| `srcnat` / `dstnat` | Outgoing source / incoming destination [[3a]] |
+| `masquerade` | srcnat for a changing WAN address [[3b]] |
+| First packet only | Conntrack applies the rest [[3d]][[4a]] |
 | CGN | No public address at home, no port forwarding [5] |
 
 ## 💡 Key Takeaways
@@ -122,8 +122,8 @@ Each citation number opens the exact section of the source.
 
 1. [RFC 2663 — IP Network Address Translator Terminology and Considerations, §1–§3](https://www.rfc-editor.org/rfc/rfc2663.html): [[1a]] §1 Introduction and Overview · [[1b]] §3 What is NAT? · [[1c]] §2.3 Session flow vs. Packet flow
 2. [RFC 3022 — Traditional IP Network Address Translator, §2.1–§2.2](https://www.rfc-editor.org/rfc/rfc3022.html): [[2b]] §2.2 Overview of NAPT · [[2c]] §2 Overview of traditional NAT
-3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
-4. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
+3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3a]] Types of NAT and chains · [[3b]] Masquerade · [[3d]] top of the page
+4. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[4a]] Features that need connection tracking · [[4b]] View the connections
 5. [RFC 6598 — IANA-Reserved IPv4 Prefix for Shared Address Space](https://www.rfc-editor.org/rfc/rfc6598)
 
 [1a]: https://www.rfc-editor.org/rfc/rfc2663.html#section-1 "IP Network Address Translator Terminology and Considerations, §1–§3 › §1 Introduction and Overview"
@@ -131,6 +131,11 @@ Each citation number opens the exact section of the source.
 [1c]: https://www.rfc-editor.org/rfc/rfc2663.html#section-2.3 "IP Network Address Translator Terminology and Considerations, §1–§3 › §2.3 Session flow vs. Packet flow"
 [2b]: https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2 "Traditional IP Network Address Translator, §2.1–§2.2 › §2.2 Overview of NAPT"
 [2c]: https://www.rfc-editor.org/rfc/rfc3022.html#section-2 "Traditional IP Network Address Translator, §2.1–§2.2 › §2 Overview of traditional NAT"
+[3a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#types-of-nat-and-chains "NAT › Types of NAT and chains"
+[3b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
+[3d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/ "NAT › top of the page"
+[4a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#features-that-need-connection-tracking "Connection tracking › Features that need connection tracking"
+[4b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#view-the-connections "Connection tracking › View the connections"
 
 ---
 
