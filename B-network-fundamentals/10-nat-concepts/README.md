@@ -31,18 +31,18 @@ A.03 Step 7 was the moment the laptop could finally browse: wlan1 joined the NAT
 
 ### Why NAT exists
 
-NAT is needed when a network's internal addresses cannot be used outside it, either because they are not valid there or because they must stay private. [1] RFC 2663 describes it as mapping addresses from one address realm to another, transparently to the end hosts. [1]
+NAT is needed when a network's internal addresses cannot be used outside it, either because they are not valid there or because they must stay private. [[1a]] RFC 2663 describes it as mapping addresses from one address realm to another, transparently to the end hosts. [[1b]]
 
 ### Basic NAT and NAPT
 
-| Type | How it works [2] |
+| Type | How it works [[2c]] |
 | --- | --- |
 | Basic NAT | Private addresses are mapped to a set of global addresses. Only as many inside hosts as there are global addresses can be outside at the same time. |
 | NAPT (network address and port translation) | Each (private address, port) pair is mapped to (registered address, assigned port). Many hosts share one registered address. |
 
-RFC 3022 describes the home and small-office case directly: the router has one address from the provider, and NAPT lets every node on the private network use it at the same time. [2] The same model allows inbound access by statically mapping a port of the registered address to an inside host. [2]
+RFC 3022 describes the home and small-office case directly: the router has one address from the provider, and NAPT lets every node on the private network use it at the same time. [[2b]] The same model allows inbound access by statically mapping a port of the registered address to an inside host. [[2b]]
 
-A connection is identified by source address, source port, destination address, and destination port. [1] The ports are what let NAPT tell the replies for different inside hosts apart.
+A connection is identified by source address, source port, destination address, and destination port. [[1c]] The ports are what let NAPT tell the replies for different inside hosts apart.
 
 ```text
 192.168.88.10:51000 ──►┐                    ┌── 203.0.113.5:40001 ──► server
@@ -103,8 +103,8 @@ The manual's general form of a masquerade rule is:
 
 | Item | Meaning |
 | --- | --- |
-| NAT | Rewrite addresses between realms [1] |
-| NAPT | Many inside hosts share one address using ports [2] |
+| NAT | Rewrite addresses between realms [[1b]] |
+| NAPT | Many inside hosts share one address using ports [[2b]] |
 | `srcnat` / `dstnat` | Outgoing source / incoming destination [3] |
 | `masquerade` | srcnat for a changing WAN address [3] |
 | First packet only | Conntrack applies the rest [3][4] |
@@ -118,11 +118,19 @@ The manual's general form of a masquerade rule is:
 
 ## 📖 References
 
-1. [RFC 2663 — IP Network Address Translator Terminology and Considerations, §1–§3](https://www.rfc-editor.org/rfc/rfc2663)
-2. [RFC 3022 — Traditional IP Network Address Translator, §2.1–§2.2](https://www.rfc-editor.org/rfc/rfc3022)
+Each citation number opens the exact section of the source.
+
+1. [RFC 2663 — IP Network Address Translator Terminology and Considerations, §1–§3](https://www.rfc-editor.org/rfc/rfc2663.html): [[1a]] §1 Introduction and Overview · [[1b]] §3 What is NAT? · [[1c]] §2.3 Session flow vs. Packet flow
+2. [RFC 3022 — Traditional IP Network Address Translator, §2.1–§2.2](https://www.rfc-editor.org/rfc/rfc3022.html): [[2b]] §2.2 Overview of NAPT · [[2c]] §2 Overview of traditional NAT
 3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
 4. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
 5. [RFC 6598 — IANA-Reserved IPv4 Prefix for Shared Address Space](https://www.rfc-editor.org/rfc/rfc6598)
+
+[1a]: https://www.rfc-editor.org/rfc/rfc2663.html#section-1 "IP Network Address Translator Terminology and Considerations, §1–§3 › §1 Introduction and Overview"
+[1b]: https://www.rfc-editor.org/rfc/rfc2663.html#section-3 "IP Network Address Translator Terminology and Considerations, §1–§3 › §3 What is NAT?"
+[1c]: https://www.rfc-editor.org/rfc/rfc2663.html#section-2.3 "IP Network Address Translator Terminology and Considerations, §1–§3 › §2.3 Session flow vs. Packet flow"
+[2b]: https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2 "Traditional IP Network Address Translator, §2.1–§2.2 › §2.2 Overview of NAPT"
+[2c]: https://www.rfc-editor.org/rfc/rfc3022.html#section-2 "Traditional IP Network Address Translator, §2.1–§2.2 › §2 Overview of traditional NAT"
 
 ---
 
