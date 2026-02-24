@@ -72,7 +72,7 @@ A NAT rule only matches the first packet of a connection. Connection tracking re
 
 ### Limits
 
-Inbound connections cannot reach an inside host unless a `dstnat` rule maps them. If the ISP itself uses carrier-grade NAT (`100.64.0.0/10`, B.06), your router has no public address of its own, so port forwarding at home cannot work. [5]
+Inbound connections cannot reach an inside host unless a `dstnat` rule maps them. If the ISP itself uses carrier-grade NAT (`100.64.0.0/10`, B.06), your router has no public address of its own, so port forwarding at home cannot work. [[5]]
 
 ### How it connects
 
@@ -108,7 +108,7 @@ The manual's general form of a masquerade rule is:
 | `srcnat` / `dstnat` | Outgoing source / incoming destination [[3a]] |
 | `masquerade` | srcnat for a changing WAN address [[3b]] |
 | First packet only | Conntrack applies the rest [[3d]][[4a]] |
-| CGN | No public address at home, no port forwarding [5] |
+| CGN | No public address at home, no port forwarding [[5]] |
 
 ## 💡 Key Takeaways
 
@@ -124,7 +124,7 @@ Each citation number opens the exact section of the source.
 2. [RFC 3022 — Traditional IP Network Address Translator, §2.1–§2.2](https://www.rfc-editor.org/rfc/rfc3022.html): [[2b]] §2.2 Overview of NAPT · [[2c]] §2 Overview of traditional NAT
 3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3a]] Types of NAT and chains · [[3b]] Masquerade · [[3d]] top of the page
 4. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[4a]] Features that need connection tracking · [[4b]] View the connections
-5. [RFC 6598 — IANA-Reserved IPv4 Prefix for Shared Address Space](https://www.rfc-editor.org/rfc/rfc6598)
+5. [RFC 6598 — IANA-Reserved IPv4 Prefix for Shared Address Space](https://www.rfc-editor.org/rfc/rfc6598.html): [[5]] §7 IANA Considerations
 
 [1a]: https://www.rfc-editor.org/rfc/rfc2663.html#section-1 "IP Network Address Translator Terminology and Considerations, §1–§3 › §1 Introduction and Overview"
 [1b]: https://www.rfc-editor.org/rfc/rfc2663.html#section-3 "IP Network Address Translator Terminology and Considerations, §1–§3 › §3 What is NAT?"
@@ -136,6 +136,7 @@ Each citation number opens the exact section of the source.
 [3d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/ "NAT › top of the page"
 [4a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#features-that-need-connection-tracking "Connection tracking › Features that need connection tracking"
 [4b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#view-the-connections "Connection tracking › View the connections"
+[5]: https://www.rfc-editor.org/rfc/rfc6598.html#section-7 "IANA-Reserved IPv4 Prefix for Shared Address Space › §7 IANA Considerations"
 
 ---
 
