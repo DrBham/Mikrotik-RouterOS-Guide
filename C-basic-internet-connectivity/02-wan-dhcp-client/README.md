@@ -52,6 +52,14 @@ The router resolves names for itself using its DNS servers; static `servers` are
 
 The interface that faces the internet goes into the `WAN` interface list, so C.06's NAT rule and Chapter H's firewall can refer to it by role. [5][6]
 
+### How it connects
+
+```text
+Builds on   C.01 Lab Topology and Planning · B.09 DHCP Concepts · A.03 Lab Internet Access
+This topic  C.02 WAN via DHCP Client
+Leads to    C.03 WAN via Static IP, Route, and DNS · C.04 WAN via PPPoE Client · C.05 LAN Bridge, IP, and DHCP Server
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -239,6 +247,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [C.01 — Lab Topology and Planning](../01-lab-topology-and-planning/README.md) · **Next:** C.03 — WAN via Static IP, Route, and DNS
+**Previous:** [C.01 — Lab Topology and Planning](../01-lab-topology-and-planning/README.md) · **Next:** [C.03 — WAN via Static IP, Route, and DNS](../03-wan-static-ip-route-and-dns/README.md)
 
 [Back to the main learning journal](../../README.md)
