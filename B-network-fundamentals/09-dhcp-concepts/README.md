@@ -53,6 +53,8 @@ DHCP uses UDP. Clients send to the DHCP server port 67, and servers reply to the
 
 Other messages include DHCPNAK (the server refuses), DHCPDECLINE (the address is already in use), DHCPRELEASE, and DHCPINFORM. [[1b]]
 
+Both sides check that an address is free. Before its offer, the RouterOS server sends an ARP request and a ping for the address. If a host answers, the server marks the address as `conflict` and offers another one. A client that finds the address in use sends DHCPDECLINE. Static leases are not probed. [[7]]
+
 ### Leases
 
 An address is given for a limited time, a lease. The client can extend it or give it back early. [[1d]] By default the client tries to renew at T1, half the lease time, and asks any server (rebinding) at T2, 87.5% of the lease time. [[1e]]
@@ -130,6 +132,7 @@ Each citation number opens the exact section of the source.
 4. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[4]] Simple DHCP client
 5. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/): [[5]] ip/dhcp-client
 6. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[6]] DHCP snooping and DHCP option 82
+7. [RouterOS Manual — DHCP](https://manual.mikrotik.com/docs/network-management/dhcp/): [[7]] Address conflict checks
 
 [1a]: https://www.rfc-editor.org/rfc/rfc2131.html#section-1 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §1 Introduction"
 [1b]: https://www.rfc-editor.org/rfc/rfc2131.html#section-3.1 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §3.1 Client-server interaction - allocating a network address"
@@ -149,6 +152,7 @@ Each citation number opens the exact section of the source.
 [4]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#simple-dhcp-client "DHCP Client › Simple DHCP client"
 [5]: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client "ip/dhcp-client › ip/dhcp-client"
 [6]: https://manual.mikrotik.com/docs/bridging-and-switching/#dhcp-snooping-and-dhcp-option-82 "Bridging and Switching › DHCP snooping and DHCP option 82"
+[7]: https://manual.mikrotik.com/docs/network-management/dhcp/#address-conflict-checks "DHCP › Address conflict checks"
 
 ---
 
