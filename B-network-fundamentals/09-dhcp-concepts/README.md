@@ -57,6 +57,15 @@ Other messages include DHCPNAK (the server refuses), DHCPDECLINE (the address is
 
 An address is given for a limited time, a lease. The client can extend it or give it back early. [[1d]] By default the client tries to renew at T1, half the lease time, and asks any server (rebinding) at T2, 87.5% of the lease time. [[1e]]
 
+### A second DHCP server on the LAN
+
+DISCOVER is a broadcast, so every DHCP server on the LAN answers it. If someone plugs in a home router, some clients take its offer and get their address, gateway, and DNS servers from that device instead of from yours. [[3a]] RouterOS has two answers:
+
+| Feature | What it does | Limit |
+| --- | --- | --- |
+| DHCP alert | Logs replies from servers that are not on its list and can run a script. [[3b]] | It only reports the server. It does not stop it. [[3a]] |
+| DHCP snooping | A bridge drops DHCP server messages that arrive on ports you did not mark as trusted. [[6]] | It only protects ports of a bridge that you manage. |
+
 ### How it connects
 
 ```text
@@ -117,9 +126,10 @@ Each citation number opens the exact section of the source.
 
 1. [RFC 2131 — Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5](https://www.rfc-editor.org/rfc/rfc2131.html): [[1a]] §1 Introduction · [[1b]] §3.1 Client-server interaction - allocating a network address · [[1c]] §4.1 Constructing and sending DHCP messages · [[1d]] §2.2 Dynamic allocation of network addresses · [[1e]] §4.4.5 Reacquisition and expiration
 2. [RFC 2132 — DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8](https://www.rfc-editor.org/rfc/rfc2132.html): [[2a]] §2 BOOTP Extension/DHCP Option Field Format · [[2b]] §3.3 Subnet Mask · [[2c]] §3.5 Router Option · [[2d]] §3.8 Domain Name Server Option · [[2e]] §3 RFC 1497 Vendor Extensions
-3. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[3c]] Manual configuration · [[3d]] Setup · [[3e]] Leases
+3. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[3a]] Detect a rogue DHCP server · [[3b]] Alerts · [[3c]] Manual configuration · [[3d]] Setup · [[3e]] Leases
 4. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[4]] Simple DHCP client
 5. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/): [[5]] ip/dhcp-client
+6. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[6]] DHCP snooping and DHCP option 82
 
 [1a]: https://www.rfc-editor.org/rfc/rfc2131.html#section-1 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §1 Introduction"
 [1b]: https://www.rfc-editor.org/rfc/rfc2131.html#section-3.1 "Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5 › §3.1 Client-server interaction - allocating a network address"
@@ -131,11 +141,14 @@ Each citation number opens the exact section of the source.
 [2c]: https://www.rfc-editor.org/rfc/rfc2132.html#section-3.5 "DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8 › §3.5 Router Option"
 [2d]: https://www.rfc-editor.org/rfc/rfc2132.html#section-3.8 "DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8 › §3.8 Domain Name Server Option"
 [2e]: https://www.rfc-editor.org/rfc/rfc2132.html#section-3 "DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8 › §3 RFC 1497 Vendor Extensions"
+[3a]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#detect-a-rogue-dhcp-server "DHCP Server › Detect a rogue DHCP server"
+[3b]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#alerts "DHCP Server › Alerts"
 [3c]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#manual-configuration "DHCP Server › Manual configuration"
 [3d]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#setup "DHCP Server › Setup"
 [3e]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#leases "DHCP Server › Leases"
 [4]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#simple-dhcp-client "DHCP Client › Simple DHCP client"
 [5]: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client "ip/dhcp-client › ip/dhcp-client"
+[6]: https://manual.mikrotik.com/docs/bridging-and-switching/#dhcp-snooping-and-dhcp-option-82 "Bridging and Switching › DHCP snooping and DHCP option 82"
 
 ---
 
