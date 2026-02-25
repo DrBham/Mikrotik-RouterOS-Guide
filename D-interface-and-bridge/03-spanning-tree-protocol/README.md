@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -59,6 +59,76 @@ New RouterOS bridges use `protocol-mode=rstp`. [1] MSTP adds separate trees per 
 ```text
 D.03 STP ──► Chapter J VLANs (MSTP per VLAN group) ──► Chapter N redundancy
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | Default configuration (ether2–ether4 in `bridge`) |
+| Extra | One short Ethernet cable to connect ether3 to ether4 |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    R["hAP lite<br/>bridge, RSTP"]
+    R ---|"ether2"| PC["Laptop"]
+    R ---|"ether3 to ether4<br/>short cable (loop)"| R
+```
+
+> [!WARNING]
+> Do this only with RSTP enabled (check Step 1). With STP disabled, the loop floods the LAN.
+
+## 💻 Method A — CLI
+
+### Step 1 — Check the protocol and priority
+
+```routeros
+/interface/bridge/print detail
+/interface/bridge/monitor bridge
+```
+
+[1][2] `protocol-mode` should be `rstp`. The monitor shows whether this bridge is the root.
+
+### Step 2 — Create a loop
+
+Connect a cable from ether3 to ether4. Both are ports of the same bridge, so frames could circle back.
+
+```routeros
+/interface/bridge/port/monitor [find]
+```
+
+Source: [1]
+
+One of the two ports should become an alternate or backup port and stop forwarding.
+
+### Step 3 — Influence the choice with port priority
+
+```routeros
+/interface/bridge/port/set [find interface=ether4] priority=0x70
+/interface/bridge/port/monitor [find]
+```
+
+A lower port priority wins the tie. [2] Watch which port now forwards.
+
+### Step 4 — Set the bridge priority
+
+```routeros
+/interface/bridge/set bridge priority=0x1000
+```
+
+Source: [2]
+
+On a single router this keeps it the root; in a multi-switch network it makes this device the root on purpose.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Loop cable connected | One port not forwarding |
+| LAN during the loop | Still works (laptop pings 192.168.88.1) |
+| After priority change | The other port blocks |
 
 ## 📖 References
 
