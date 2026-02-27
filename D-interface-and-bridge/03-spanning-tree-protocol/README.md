@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -156,6 +156,35 @@ Open ether4 in **Bridge → Ports → STP** and set Priority `70`.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| LAN freezes when a loop cable is connected | `protocol-mode=none` | Set `rstp`. [1] |
+| Unexpected device becomes root | Priorities left at default; lowest MAC wins [2] | Set priorities manually. [2] |
+| STP does not work through a bridge filter | BPDUs blocked | Allow `01:80:C2:00:00:00`. [2] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- A loop is created on purpose with one cable; do it only with RSTP enabled and on a lab router.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| Root bridge | Lowest priority, then lowest MAC [2] |
+| Priority steps | 4096 (`0x1000`) [2] |
+| Port priority | `0x80` default, lower wins [2] |
+| `protocol-mode=rstp` | Default on new bridges [1] |
+
+## 💡 Key Takeaways
+
+- RSTP turns an accidental loop into a blocked port instead of an outage.
+- Choose the root on purpose with bridge priority.
+- Never disable STP on a bridge with more than one path.
 
 ## 📖 References
 
