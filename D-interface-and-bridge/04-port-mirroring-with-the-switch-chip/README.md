@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -57,6 +57,55 @@ The laptop on the target port receives copies of the source port's traffic and c
 ```text
 D.04 mirroring ──► Chapter Q packet sniffer and Wireshark
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Switch chip | Read it in Step 1 |
+| Source | A device on ether2 (or the uplink) |
+| Target | Laptop with Wireshark on ether3 |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    R["hAP lite<br/>switch chip"]
+    SRC["Source device"] ---|"ether2 (mirror source)"| R
+    R ---|"ether3 (mirror target)"| PC["Laptop<br/>Wireshark"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Read the switch chip
+
+```routeros
+/interface/ethernet/switch/print
+```
+
+Source: [1]
+
+### Step 2 — Mirror a port
+
+```routeros
+/interface/ethernet/switch set switch1 mirror-source=ether2 mirror-target=ether3
+```
+
+Source: [1]
+
+Use the switch name from Step 1.
+
+### Step 3 — Capture
+
+Start Wireshark on the laptop's Ethernet adapter. Generate traffic from the ether2 device and confirm its packets appear.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Switch chip listed | Name and type |
+| Wireshark | Frames from the source device |
 
 ## 📖 References
 
