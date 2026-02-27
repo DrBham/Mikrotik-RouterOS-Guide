@@ -1,0 +1,71 @@
+<div align="center">
+
+# Port Mirroring with the Switch Chip
+
+*Chapter D — Interface & Bridge | Topic D.04*
+
+![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
+
+[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+
+**Status:** theory; the lab comes next
+
+</div>
+
+## 📝 Overview
+
+Most RouterBOARD devices contain a switch chip that forwards traffic between ports in hardware. Besides speed, it offers features such as port mirroring: copying the traffic of one port to another, where a laptop with Wireshark can capture it. This topic reads the switch chip and mirrors a port.
+
+## 🎯 Why This Matters
+
+Some problems can only be solved by looking at the packets. Mirroring lets you capture traffic of a device that cannot run Wireshark itself, such as a printer, a camera, or a phone on another port.
+
+## 📋 Prerequisites
+
+| Topic | Why it is needed |
+| --- | --- |
+| [D.02 — Bridge Ports and Host Table](../02-bridge-ports-and-host-table/README.md) | Bridge and hardware offload. |
+
+## 📚 Theory
+
+### The switch chip
+
+RouterOS documents the built-in switch chips of RouterBOARD devices and their features: port switching, port mirroring, TX/RX limits, host table, VLAN table, rule table, port isolation, and CPU flow control. Which features exist depends on the chip model. [1] The switch is managed under `/interface/ethernet/switch`. [1]
+
+### Port mirroring
+
+Mirroring copies frames from a `mirror-source` port to a `mirror-target` port. [1] The manual's example:
+
+```routeros
+/interface/ethernet/switch set switch1 mirror-source=ether2 mirror-target=ether3
+```
+
+Source: [1]
+
+The manual warns that a mirror setup involving two switch chips can create a loop and make the device unreachable. [1]
+
+### The hAP lite switch chip
+
+The manual's device table lists the RB941-2nD (hAP lite) with an Atheros8227 switch chip on ether1 to ether4. [1] The feature table marks Port Mirroring as supported on the Atheros8227. [1] The product page names the switch chip model as QCA9533-BL3A. [3] Step 1 shows which type RouterOS reports on your device.
+
+### Capturing on the laptop
+
+The laptop on the target port receives copies of the source port's traffic and can capture them with Wireshark. RouterOS can also capture and stream packets itself with its packet sniffer (Chapter Q). [2]
+
+### How it connects
+
+```text
+D.04 mirroring ──► Chapter Q packet sniffer and Wireshark
+```
+
+## 📖 References
+
+1. [RouterOS Manual — Switch Chip Features](https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/)
+2. [RouterOS Manual — Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/)
+3. [MikroTik — hAP lite (RB941-2nD) product page](https://mikrotik.com/product/RB941-2nD)
+
+---
+
+**Previous:** [D.03 — Spanning Tree Protocol](../03-spanning-tree-protocol/README.md) · **Next:** [D.05 — Bonding](../05-bonding/README.md)
+
+[Back to the RouterOS Field Manual index](../../README.md)
