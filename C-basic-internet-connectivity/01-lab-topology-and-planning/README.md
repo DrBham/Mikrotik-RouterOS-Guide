@@ -31,7 +31,7 @@ In A.03 the default configuration did most of the work. That is convenient, but 
 
 ### What a SOHO gateway needs
 
-The official First Time Configuration guide walks through the same pieces this chapter builds: an internet connection on the WAN side (DHCP, static IP, or PPPoE), a connectivity check, and NAT for the LAN. [1] The default configuration of an AP-type router adds the LAN side: a bridge with `192.168.88.1/24`, a DHCP server, DNS, and a firewall. [2]
+The official First Time Configuration guide walks through the same pieces this chapter builds: an internet connection on the WAN side (DHCP, static IP, or PPPoE), a connectivity check, and NAT for the LAN. [[1a]] The default configuration of an AP-type router adds the LAN side: a bridge with `192.168.88.1/24`, a DHCP server, DNS, and a firewall. [[2]]
 
 | Piece | Chapter B theory | Topic |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ C.01 plan ──► C.02–C.04 WAN ──► C.05 LAN ──► C.06 NAT ──
 | --- | --- |
 | WAN / LAN lists | Roles that NAT and firewall rules refer to [3][4] |
 | Empty start | `reset-configuration no-defaults=yes`, then MAC login [7][8] |
-| Build order | WAN, DNS, LAN, NAT, verify [1] |
+| Build order | WAN, DNS, LAN, NAT, verify [[1b]] |
 | LAN plan | `192.168.88.1/24`, pool excluding the router [9] |
 
 ## 💡 Key Takeaways
@@ -119,8 +119,10 @@ C.01 plan ──► C.02–C.04 WAN ──► C.05 LAN ──► C.06 NAT ──
 
 ## 📖 References
 
-1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
-2. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[1a]] Configuring the Internet Connection (WAN) · [[1b]] Verify Internet Connectivity
+2. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[2]] AP router
 3. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/)
 4. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
 5. [RouterOS CLI Reference — interface/list/member](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/)
@@ -128,6 +130,10 @@ C.01 plan ──► C.02–C.04 WAN ──► C.05 LAN ──► C.06 NAT ──
 7. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/)
 8. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/)
 9. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
+
+[1a]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#configuring-the-internet-connection-wan "First Time Configuration › Configuring the Internet Connection (WAN)"
+[1b]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#verify-internet-connectivity "First Time Configuration › Verify Internet Connectivity"
+[2]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
 
 ---
 
