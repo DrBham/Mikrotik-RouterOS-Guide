@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -132,6 +132,32 @@ Same as Method A Step 3.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). Disable mirroring afterwards.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| No mirrored frames | Ports on different switch chips, or chip without mirroring [1] | Check the chip table. |
+| Device unreachable after mirroring | Loop through mirrored ports [1] | Remove the mirror locally or reset. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Mirroring depends on the switch chip read in Step 1; the packet sniffer (Q.05) is the software alternative.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/interface/ethernet/switch/print` | Switch chips [1] |
+| `mirror-source`, `mirror-target` | Copy traffic to a capture port [1] |
+| Chip features vary | Check the chip table [1] |
+
+## 💡 Key Takeaways
+
+- The switch chip, not RouterOS, decides which hardware features exist.
+- Mirroring turns any port into a capture point.
 
 ## 📖 References
 
