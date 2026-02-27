@@ -54,7 +54,7 @@ RouterOS interface lists group interfaces so that firewall and NAT rules can ref
 
 Source: [[4]]
 
-Adding a bridge to a list is not the same as adding all its ports. [5] When the WAN changes, for example from ether1 to wlan1 or to a PPPoE interface, only the list membership changes; the NAT and firewall rules stay the same. [6]
+Adding a bridge to a list is not the same as adding all its ports. [[5]] When the WAN changes, for example from ether1 to wlan1 or to a PPPoE interface, only the list membership changes; the NAT and firewall rules stay the same. [[6]]
 
 ### Why start from an empty configuration
 
@@ -125,8 +125,8 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[2]] AP router
 3. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/): [[3]] interface/list
 4. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[4]] Build an IPv4 firewall
-5. [RouterOS CLI Reference — interface/list/member](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/)
-6. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/)
+5. [RouterOS CLI Reference — interface/list/member](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/): [[5]] interface/list/member
+6. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/): [[6]] Connect to an internet provider
 7. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/)
 8. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/)
 9. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
@@ -136,6 +136,8 @@ Each citation number opens the exact section of the source.
 [2]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
 [3]: https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list "interface/list › interface/list"
 [4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv4-firewall "Filter › Build an IPv4 firewall"
+[5]: https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member "interface/list/member › interface/list/member"
+[6]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#connect-to-an-internet-provider "PPPoE › Connect to an internet provider"
 
 ---
 
