@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -106,6 +106,32 @@ Start Wireshark on the laptop's Ethernet adapter. Generate traffic from the ethe
 | --- | --- |
 | Switch chip listed | Name and type |
 | Wireshark | Frames from the source device |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/interface/ethernet/switch set switch1 mirror-source=none mirror-target=none
+```
+
+`none` is a valid value and the default for both `mirror-source` and `mirror-target`, so this returns the switch to its starting state. [1]
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Open the switch
+
+**Switch → Switch**, open `switch1`.
+
+### Step 2 — Set mirror source and target
+
+Mirror Source `ether2`, Mirror Target `ether3`. **OK**.
+
+### Step 3 — Capture
+
+Same as Method A Step 3.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli). Disable mirroring afterwards.
 
 ## 📖 References
 
