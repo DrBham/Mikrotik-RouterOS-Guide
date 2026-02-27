@@ -98,6 +98,16 @@ From the laptop:
 nslookup mikrotik.com 192.168.88.1
 ```
 
+### Where is the DNS problem?
+
+Three tests, from the router outwards, show which part fails:
+
+| Test | It fails | It works |
+| --- | --- | --- |
+| `:put [:resolve mikrotik.com]` on the router | The router cannot reach its upstream servers | Upstream DNS is fine |
+| `nslookup mikrotik.com 192.168.88.1` on the laptop | The router does not answer the LAN: check `allow-remote-requests` and the firewall [[3c]] | The router serves the LAN |
+| `nslookup mikrotik.com` on the laptop | The laptop uses another DNS server: check what DHCP gave it | DNS works from end to end |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
