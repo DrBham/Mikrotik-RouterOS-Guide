@@ -65,7 +65,7 @@ A server can answer a query fully on the client's behalf (recursive) or return r
 
 ### Transport
 
-DNS messages use server port 53 over UDP and over TCP. [[2b]] A UDP message is limited to 512 bytes; longer answers are truncated, with a flag telling the client to retry. [[2c]]
+DNS messages use server port 53 over UDP and over TCP. [[2b]] In the original standard a UDP message holds at most 512 bytes; a longer answer is truncated and marked with a flag. [[2c]] The EDNS(0) extension lets the client announce that it accepts larger messages. [[5]] RouterOS uses `max-udp-packet-size=4096` by default. [[6]]
 
 ### How it connects
 
@@ -123,6 +123,8 @@ Each citation number opens the exact section of the source.
 2. [RFC 1035 — Domain Names: Implementation and Specification, §3.2.2, §4.2](https://www.rfc-editor.org/rfc/rfc1035.html): [[2a]] §3.2.2 TYPE values · [[2b]] §4.2 Transport · [[2c]] §4.2.1 UDP usage
 3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[3a]] top of the page · [[3b]] Upstream servers · [[3c]] Check and troubleshoot · [[3d]] Use the router as the DNS server for your network
 4. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
+5. [RFC 6891 — Extension Mechanisms for DNS (EDNS(0))](https://www.rfc-editor.org/rfc/rfc6891.html): [[5]] §4.3 UDP Message Size
+6. [RouterOS CLI Reference — ip/dns](https://manual.mikrotik.com/docs/cli-reference/ip/dns/): [[6]] ip/dns
 
 [1a]: https://www.rfc-editor.org/rfc/rfc1034.html#section-2.4 "Domain Names: Concepts and Facilities, §2.4, §3.1, §3.6 › §2.4 Elements of the DNS"
 [1b]: https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1 "Domain Names: Concepts and Facilities, §2.4, §3.1, §3.6 › §3.1 Name space specifications and terminology"
@@ -136,6 +138,8 @@ Each citation number opens the exact section of the source.
 [3c]: https://manual.mikrotik.com/docs/network-management/dns/#check-and-troubleshoot "DNS › Check and troubleshoot"
 [3d]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
 [4]: https://manual.mikrotik.com/docs/network-management/dhcp/client/ "DHCP Client › top of the page"
+[5]: https://www.rfc-editor.org/rfc/rfc6891.html#section-4.3 "Extension Mechanisms for DNS (EDNS(0)) › §4.3 UDP Message Size"
+[6]: https://manual.mikrotik.com/docs/cli-reference/ip/dns/#ip-dns "ip/dns › ip/dns"
 
 ---
 
