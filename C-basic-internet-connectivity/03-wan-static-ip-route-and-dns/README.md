@@ -60,6 +60,14 @@ The ISP gives the address, prefix, gateway, and DNS servers. In this lab the "pr
 
 With a static default route, RouterOS keeps using it even if the gateway stops answering, unless `check-gateway` is set. With `check-gateway` the router verifies the gateway with ARP, ICMP, or BFD and stops using the route when it fails. [2] Chapter N builds failover on this.
 
+### How it connects
+
+```text
+Builds on   C.02 WAN via DHCP Client · B.07 Gateway and Default Route · B.08 DNS Concepts
+This topic  C.03 WAN via Static IP, Route, and DNS
+Leads to    C.04 WAN via PPPoE Client
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -211,6 +219,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [C.02 — WAN via DHCP Client](../02-wan-dhcp-client/README.md) · **Next:** C.04 — WAN via PPPoE Client
+**Previous:** [C.02 — WAN via DHCP Client](../02-wan-dhcp-client/README.md) · **Next:** [C.04 — WAN via PPPoE Client](../04-wan-pppoe-client/README.md)
 
 [Back to the main learning journal](../../README.md)
