@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -129,6 +129,33 @@ On a single router this keeps it the root; in a multi-switch network it makes th
 | Loop cable connected | One port not forwarding |
 | LAN during the loop | Still works (laptop pings 192.168.88.1) |
 | After priority change | The other port blocks |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/interface/bridge/port/set [find interface=ether4] priority=0x80
+/interface/bridge/set bridge priority=0x8000
+```
+
+Unplug the loop cable.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Check STP settings
+
+**Bridge → bridge → STP** tab: Protocol Mode `RSTP`, Priority.
+
+### Step 2 — Create the loop and watch the ports
+
+Connect ether3 to ether4. **Bridge → Ports**: add the Role and Status columns.
+
+### Step 3 — Change the port priority
+
+Open ether4 in **Bridge → Ports → STP** and set Priority `70`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 
 ## 📖 References
 
