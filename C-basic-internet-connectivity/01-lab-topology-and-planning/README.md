@@ -43,7 +43,7 @@ The official First Time Configuration guide walks through the same pieces this c
 
 ### WAN and LAN interface lists
 
-RouterOS interface lists group interfaces so that firewall and NAT rules can refer to a role such as `WAN` instead of a port name. [3] The official firewall guide creates the two lists like this:
+RouterOS interface lists group interfaces so that firewall and NAT rules can refer to a role such as `WAN` instead of a port name. [[3]] The official firewall guide creates the two lists like this:
 
 ```routeros
 /interface/list add name=WAN
@@ -52,7 +52,7 @@ RouterOS interface lists group interfaces so that firewall and NAT rules can ref
 /interface/list/member add list=LAN interface=bridge
 ```
 
-Source: [4]
+Source: [[4]]
 
 Adding a bridge to a list is not the same as adding all its ports. [5] When the WAN changes, for example from ether1 to wlan1 or to a PPPoE interface, only the list membership changes; the NAT and firewall rules stay the same. [6]
 
@@ -106,7 +106,7 @@ C.01 plan ──► C.02–C.04 WAN ──► C.05 LAN ──► C.06 NAT ──
 
 | Item | Meaning |
 | --- | --- |
-| WAN / LAN lists | Roles that NAT and firewall rules refer to [3][4] |
+| WAN / LAN lists | Roles that NAT and firewall rules refer to [[3]][[4]] |
 | Empty start | `reset-configuration no-defaults=yes`, then MAC login [7][8] |
 | Build order | WAN, DNS, LAN, NAT, verify [[1b]] |
 | LAN plan | `192.168.88.1/24`, pool excluding the router [9] |
@@ -123,8 +123,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[1a]] Configuring the Internet Connection (WAN) · [[1b]] Verify Internet Connectivity
 2. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[2]] AP router
-3. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/)
-4. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
+3. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/): [[3]] interface/list
+4. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[4]] Build an IPv4 firewall
 5. [RouterOS CLI Reference — interface/list/member](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/)
 6. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/)
 7. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/)
@@ -134,6 +134,8 @@ Each citation number opens the exact section of the source.
 [1a]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#configuring-the-internet-connection-wan "First Time Configuration › Configuring the Internet Connection (WAN)"
 [1b]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#verify-internet-connectivity "First Time Configuration › Verify Internet Connectivity"
 [2]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
+[3]: https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list "interface/list › interface/list"
+[4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv4-firewall "Filter › Build an IPv4 firewall"
 
 ---
 
