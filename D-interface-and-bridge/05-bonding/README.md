@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -53,6 +53,73 @@ Bonding joins Ethernet-like interfaces into one virtual interface. [1] The membe
 ```text
 D.05 bonding ──► N.03 VRRP (redundant router) ──► N.01 redundant uplink
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Routers | Two CHRs in GNS3 (or the hAP lite and a CHR) |
+| Links | ether1↔ether1 and ether2↔ether2, both removed from any bridge |
+| Addresses | `172.16.0.1/24` and `172.16.0.2/24` on the bond (from the manual) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    R1["Router 1<br/>bond 172.16.0.1/24"]
+    R1 ---|"ether1 to ether1"| R2["Router 2<br/>bond 172.16.0.2/24"]
+    R1 ---|"ether2 to ether2"| R2
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Create the bond on both routers
+
+```routeros
+/interface/bonding/add name=bond1 slaves=ether1,ether2 mode=active-backup primary=ether1
+```
+
+Source: [1]
+
+Router 1 address:
+
+```routeros
+/ip/address/add address=172.16.0.1/24 interface=bond1
+```
+
+Router 2: the same bond, address `172.16.0.2/24`. [1]
+
+### Step 2 — Check the bond
+
+```routeros
+/interface/bonding/monitor bond1
+/ping 172.16.0.2
+```
+
+Source: [1]
+
+`active-ports` shows ether1.
+
+### Step 3 — Pull a cable
+
+Run a continuous ping, then disconnect the ether1 cable. The monitor shows ether2 active and the ping continues after a short pause.
+
+### Step 4 — Try balance-rr
+
+```routeros
+/interface/bonding/set bond1 mode=balance-rr
+```
+
+Source: [1]
+
+Repeat on both routers and compare with a bandwidth test (Q.06).
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Ping over the bond | Works |
+| ether1 unplugged | ether2 active, ping continues |
 
 ## 📖 References
 
