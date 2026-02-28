@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -143,6 +143,35 @@ on both routers.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Bond up, no traffic | Address left on a member port | Addresses belong on the bond. [1] |
+| Failover not detected | ARP monitoring with direct links in active-backup | Use MII. [1] |
+| LACP never forms | Switch not configured for LACP | `802.3ad` needs LACP on both ends. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- ARP monitoring does not work correctly in `active-backup` between two directly connected routers.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/interface/bonding/add slaves= mode=` | Create a bond [1] |
+| `active-backup` + `primary=` | Redundancy [1] |
+| `802.3ad` | LACP to a switch [1] |
+| `link-monitoring=mii` | Default detection [1] |
+| `/interface/bonding/monitor` | Active and inactive ports [1] |
+
+## 💡 Key Takeaways
+
+- Bonding is mainly about redundancy; one connection rarely gets faster.
+- Put the address on the bond, never on its members.
 
 ## 📖 References
 
