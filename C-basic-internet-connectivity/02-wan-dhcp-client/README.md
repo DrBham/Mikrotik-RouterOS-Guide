@@ -38,14 +38,14 @@ The DHCP client on the WAN interface asks the upstream network for an address. W
 | --- | --- | --- |
 | `add-default-route` | `yes` | Adds a default route through the received gateway (option 3), or the classless routes (option 121) if the server sends them. [[2b]] |
 | `default-route-distance` | `1` | Distance of that route (B.07). [[2c]] |
-| `use-peer-dns` | `yes` | Received DNS servers become the router's dynamic DNS servers. [[2a]][3] |
+| `use-peer-dns` | `yes` | Received DNS servers become the router's dynamic DNS servers. [[2a]][[3a]] |
 | `use-peer-ntp` | | Received NTP servers go to the NTP client. [[2a]] |
 
-The status moves through `searching...` and `requesting...` to `bound`. [4]
+The status moves through `searching...` and `requesting...` to `bound`. [[4]]
 
 ### The router's own DNS
 
-The router resolves names for itself using its DNS servers; static `servers` are tried before dynamic ones. [3] Serving DNS to the LAN (`allow-remote-requests`) is a separate setting used in C.05. [3]
+The router resolves names for itself using its DNS servers; static `servers` are tried before dynamic ones. [[3a]] Serving DNS to the LAN (`allow-remote-requests`) is a separate setting used in C.05. [[3b]]
 
 ### Marking the WAN
 
@@ -131,7 +131,7 @@ Source: [6]
 /ip/dns/print
 ```
 
-Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP flag and distance 1, and dynamic DNS servers. [[2c]][3][10]
+Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP flag and distance 1, and dynamic DNS servers. [[2c]][[3a]][10]
 
 ### Step 7 — Test from the router
 
@@ -148,7 +148,7 @@ Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP f
 | --- | --- |
 | DHCP client | `bound` [[2c]] |
 | Default route | `0.0.0.0/0`, distance 1 [[2b]] |
-| DNS | Dynamic servers listed [3] |
+| DNS | Dynamic servers listed [[3a]] |
 | Ping 8.8.8.8 and google.com | Replies |
 
 ## 🔄 Reset Before Method B
@@ -189,9 +189,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Status stays `searching...` | No link, wrong interface, or no DHCP server upstream [4] | Check the cable or the wlan1 registration table. |
+| Status stays `searching...` | No link, wrong interface, or no DHCP server upstream [[4]] | Check the cable or the wlan1 registration table. |
 | `bound` but no default route | `add-default-route=no` | Set it to `yes`. [[2b]] |
-| Ping 8.8.8.8 works, google.com fails | No DNS servers | `use-peer-dns=yes`, or set static `servers`. [[2a]][3] |
+| Ping 8.8.8.8 works, google.com fails | No DNS servers | `use-peer-dns=yes`, or set static `servers`. [[2a]][[3a]] |
 | WAN address is in `192.168.88.0/24` | Upstream uses the planned LAN subnet | Change the LAN plan (C.01). |
 
 ## 🚧 Limitations
@@ -205,9 +205,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Item | Meaning |
 | --- | --- |
 | `/ip/dhcp-client/add interface=ether1` | WAN by DHCP [[2c]] |
-| `bound` | Lease received [4] |
+| `bound` | Lease received [[4]] |
 | `add-default-route=yes`, distance 1 | Default route from DHCP [[2b]] |
-| `use-peer-dns=yes` | Router uses upstream DNS [[2a]][3] |
+| `use-peer-dns=yes` | Router uses upstream DNS [[2a]][[3a]] |
 | `WAN` list member | Role used by NAT and firewall [6] |
 
 ## 💡 Key Takeaways
@@ -222,8 +222,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[1a]] DHCP / Dynamic IP (most common) · [[1b]] Verify Internet Connectivity
 2. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[2a]] top of the page · [[2b]] Routes from the lease · [[2c]] Simple DHCP client
-3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
-4. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/)
+3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[3a]] Upstream servers · [[3b]] Use the router as the DNS server for your network
+4. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/): [[4]] ip/dhcp-client
 5. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/)
 6. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
 7. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/)
@@ -237,6 +237,9 @@ Each citation number opens the exact section of the source.
 [2a]: https://manual.mikrotik.com/docs/network-management/dhcp/client/ "DHCP Client › top of the page"
 [2b]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#routes-from-the-lease "DHCP Client › Routes from the lease"
 [2c]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#simple-dhcp-client "DHCP Client › Simple DHCP client"
+[3a]: https://manual.mikrotik.com/docs/network-management/dns/#upstream-servers "DNS › Upstream servers"
+[3b]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
+[4]: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client "ip/dhcp-client › ip/dhcp-client"
 
 ---
 
