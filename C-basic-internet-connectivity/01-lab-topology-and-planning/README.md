@@ -58,7 +58,7 @@ Adding a bridge to a list is not the same as adding all its ports. [[5]] When th
 
 ### Why start from an empty configuration
 
-After `/system/reset-configuration no-defaults=yes`, nothing is configured. [7] Every entry you see afterwards is one you added, so you know exactly what each command did. Access is through a MAC WinBox connection until the LAN has an IP address. [8]
+After `/system/reset-configuration no-defaults=yes`, nothing is configured. [[7]] Every entry you see afterwards is one you added, so you know exactly what each command did. Access is through a MAC WinBox connection until the LAN has an IP address. [[8]]
 
 ## 🧭 The Chapter C plan
 
@@ -107,9 +107,9 @@ C.01 plan ──► C.02–C.04 WAN ──► C.05 LAN ──► C.06 NAT ──
 | Item | Meaning |
 | --- | --- |
 | WAN / LAN lists | Roles that NAT and firewall rules refer to [[3]][[4]] |
-| Empty start | `reset-configuration no-defaults=yes`, then MAC login [7][8] |
+| Empty start | `reset-configuration no-defaults=yes`, then MAC login [[7]][[8]] |
 | Build order | WAN, DNS, LAN, NAT, verify [[1b]] |
-| LAN plan | `192.168.88.1/24`, pool excluding the router [9] |
+| LAN plan | `192.168.88.1/24`, pool excluding the router [[9]] |
 
 ## 💡 Key Takeaways
 
@@ -127,9 +127,9 @@ Each citation number opens the exact section of the source.
 4. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[4]] Build an IPv4 firewall
 5. [RouterOS CLI Reference — interface/list/member](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/): [[5]] interface/list/member
 6. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/): [[6]] Connect to an internet provider
-7. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/)
+7. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/): [[7]] Reset the configuration
 8. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/)
-9. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
+9. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[9]] Manual configuration
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#configuring-the-internet-connection-wan "First Time Configuration › Configuring the Internet Connection (WAN)"
 [1b]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#verify-internet-connectivity "First Time Configuration › Verify Internet Connectivity"
@@ -138,6 +138,9 @@ Each citation number opens the exact section of the source.
 [4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv4-firewall "Filter › Build an IPv4 firewall"
 [5]: https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member "interface/list/member › interface/list/member"
 [6]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#connect-to-an-internet-provider "PPPoE › Connect to an internet provider"
+[7]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#reset-the-configuration "Configuration Management › Reset the configuration"
+[8]: https://manual.mikrotik.com/docs/management-tools/mac-server/ "MAC server › top of the page"
+[9]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#manual-configuration "DHCP Server › Manual configuration"
 
 ---
 
