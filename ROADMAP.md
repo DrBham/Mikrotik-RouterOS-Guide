@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 26 lessons with their level and type. The [main page](README.md) explains how to start.
+All 31 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -57,7 +57,13 @@ Turn an empty router into an internet gateway, step by step.
 
 Work with ports, MTU, bridges, spanning tree, port mirroring, and bonding.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [Ethernet Interfaces and MTU](D-interface-and-bridge/01-ethernet-interfaces-and-mtu/README.md) | Beginner | Practice |
+| 02 | [Bridge Ports and Host Table](D-interface-and-bridge/02-bridge-ports-and-host-table/README.md) | Beginner | Practice |
+| 03 | [Spanning Tree Protocol](D-interface-and-bridge/03-spanning-tree-protocol/README.md) | Intermediate | Theory + Practice |
+| 04 | [Port Mirroring with the Switch Chip](D-interface-and-bridge/04-port-mirroring-with-the-switch-chip/README.md) | Intermediate | Practice |
+| 05 | [Bonding](D-interface-and-bridge/05-bonding/README.md) | Intermediate | Theory + Practice |
 
 ## E — DHCP & Network Services
 

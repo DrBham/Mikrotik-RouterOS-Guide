@@ -5,7 +5,7 @@
 **Step-by-step MikroTik RouterOS lessons, from the first login to VPN and dynamic routing. Every lab is shown twice: in the CLI and in WinBox.**
 
 ![RouterOS](https://img.shields.io/badge/MikroTik-RouterOS%20v7-293239?style=flat-square&logo=mikrotik&logoColor=white)
-![Lessons](https://img.shields.io/badge/Lessons-26-2563EB?style=flat-square)
+![Lessons](https://img.shields.io/badge/Lessons-31-2563EB?style=flat-square)
 ![License](https://img.shields.io/badge/License-CC%20BY%204.0-64748B?style=flat-square)
 
 [Start here](#-start-here) · [Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md)
@@ -28,6 +28,7 @@ It is written for networking students, candidates for the MTCNA certificate, IT 
 | --- | --- |
 | A MikroTik router with RouterOS v7, **or** a virtual one | Every lab. See [Lab environment](#-lab-environment). |
 | A computer with [WinBox](https://mikrotik.com/download/winbox) | Management. The commands for the computer are written for PowerShell on Windows. |
+| [Wireshark](https://www.wireshark.org/) | The lessons that capture packets: [D.04](D-interface-and-bridge/04-port-mirroring-with-the-switch-chip/README.md) |
 
 **First steps**
 
@@ -68,14 +69,14 @@ The labs use two kinds of routers:
 
 ## 🧭 Lessons
 
-26 lessons in 3 chapters. 12 explain theory only, 14 have a lab.
+31 lessons in 4 chapters. 12 explain theory only, 19 have a lab.
 
 | Chapter | Lessons | You learn to |
 | :--- | :---: | :--- |
 | [A — MikroTik Fundamentals](ROADMAP.md#a--mikrotik-fundamentals) | 8 | Log in, use the command line, secure, back up, reset, and upgrade a router |
 | [B — Network Fundamentals & IP Addressing](ROADMAP.md#b--network-fundamentals--ip-addressing) | 11 | Understand addresses, subnets, gateways, ARP, DNS, DHCP, and NAT |
 | [C — Basic Internet Connectivity](ROADMAP.md#c--basic-internet-connectivity) | 7 | Turn an empty router into an internet gateway, step by step |
-| D — Interface & Bridge | planned | Work with ports, MTU, bridges, spanning tree, port mirroring, and bonding |
+| [D — Interface & Bridge](ROADMAP.md#d--interface--bridge) | 5 | Work with ports, MTU, bridges, spanning tree, port mirroring, and bonding |
 | E — DHCP & Network Services | planned | Give fixed addresses, relay DHCP, run DNS, keep the time, and automate tasks |
 | F — Wireless Networking | planned | Build an access point, secure it, and add a guest network |
 | G — Routing Fundamentals | planned | Send traffic to other networks, also by source |
@@ -125,7 +126,7 @@ Mikrotik-RouterOS-Guide/
 │   │   └── README.md
 │   └── ...
 ├── B-network-fundamentals/
-└── ...                     chapters C to C
+└── ...                     chapters C to D
 ```
 
 ## 🚧 Limitations
