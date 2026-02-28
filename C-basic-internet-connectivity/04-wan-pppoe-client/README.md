@@ -31,23 +31,23 @@ When a provider's modem is set to bridge mode, the MikroTik must dial PPPoE itse
 
 ### PPP over Ethernet
 
-PPPoE carries PPP sessions over Ethernet (RFC 2516), and RouterOS has both a client and a server. [1] A session starts with a discovery phase (PADI, PADO, PADR, PADS) and then runs PPP: LCP, authentication with PAP, CHAP, or MS-CHAP, and IPCP to get an address. [1]
+PPPoE carries PPP sessions over Ethernet (RFC 2516), and RouterOS has both a client and a server. [[1a]] A session starts with a discovery phase (PADI, PADO, PADR, PADS) and then runs PPP: LCP, authentication with PAP, CHAP, or MS-CHAP, and IPCP to get an address. [[1c]]
 
 ### The client
 
 | Property | Effect |
 | --- | --- |
-| `interface` | The Ethernet port facing the provider. [2] |
-| `user`, `password` | The account from the provider. [2] |
-| `add-default-route=yes` | Install a default route over the session. [1][2] |
-| `use-peer-dns=yes` | Use the provider's DNS servers. [1][2] |
-| `service-name` | Blank connects to any server. [2] |
+| `interface` | The Ethernet port facing the provider. [[2]] |
+| `user`, `password` | The account from the provider. [[2]] |
+| `add-default-route=yes` | Install a default route over the session. [[1d]][[2]] |
+| `use-peer-dns=yes` | Use the provider's DNS servers. [[1d]][[2]] |
+| `service-name` | Blank connects to any server. [[2]] |
 
-The PPPoE session is its own interface (for example `pppoe-out1`), and that interface, not ether1, goes into the `WAN` list so NAT and the firewall use it. [1]
+The PPPoE session is its own interface (for example `pppoe-out1`), and that interface, not ether1, goes into the `WAN` list so NAT and the firewall use it. [[1d]]
 
 ### MTU 1492
 
-PPPoE uses 6 bytes of each Ethernet frame and PPP another 2, so a PPPoE link has an MTU of 1492 bytes. [1] The client's `max-mtu` and `max-mru` set to `auto` give 1492 on a 1500-byte Ethernet link. [2] Slow web pages while ping still works is a typical MTU symptom; MSS clamping in the PPP profiles is the fix the manual describes. [1]
+PPPoE uses 6 bytes of each Ethernet frame and PPP another 2, so a PPPoE link has an MTU of 1492 bytes. [[1e]] The client's `max-mtu` and `max-mru` set to `auto` give 1492 on a 1500-byte Ethernet link. [[2]] Slow web pages while ping still works is a typical MTU symptom; MSS clamping in the PPP profiles is the fix the manual describes. [[1e]]
 
 ### How it connects
 
@@ -77,7 +77,7 @@ flowchart LR
 
 ### ISP side (CHR)
 
-These are the manual's server commands. [1]
+These are the manual's server commands. [[1f]]
 
 ```routeros
 /ip/pool/add name=pppoe-pool ranges=10.0.0.10-10.0.0.100
@@ -86,7 +86,7 @@ These are the manual's server commands. [1]
 /interface/pppoe-server/server/add service-name=internet interface=ether3 default-profile=subscribers disabled=no
 ```
 
-Do not give the server interface an IP address or a DHCP server. [1]
+Do not give the server interface an IP address or a DHCP server. [[1f]]
 
 ## 💻 Method A — CLI
 
@@ -96,7 +96,7 @@ Do not give the server interface an IP address or a DHCP server. [1]
 /interface/pppoe-client/scan ether1 duration=5
 ```
 
-Source: [1]
+Source: [[1d]]
 
 The `internet` service from the CHR should appear.
 
@@ -106,7 +106,7 @@ The `internet` service from the CHR should appear.
 /interface/pppoe-client/add name=pppoe-out1 interface=ether1 user=alice password=Example-pass-1 add-default-route=yes use-peer-dns=yes disabled=no
 ```
 
-Source: [1]
+Source: [[1d]]
 
 ### Step 3 — Check the session
 
@@ -114,7 +114,7 @@ Source: [1]
 /interface/pppoe-client/monitor pppoe-out1 once
 ```
 
-Expect `status: connected` and `mtu: 1492`. [1]
+Expect `status: connected` and `mtu: 1492`. [[1d]]
 
 ### Step 4 — Make it the WAN
 
@@ -124,7 +124,7 @@ Expect `status: connected` and `mtu: 1492`. [1]
 /ip/route/print
 ```
 
-Source: [1]
+Source: [[1d]]
 
 The address from the pool and a default route via `pppoe-out1` appear.
 
@@ -132,7 +132,7 @@ The address from the pool and a default route via `pppoe-out1` appear.
 
 | Check | Expected result |
 | --- | --- |
-| Monitor | `connected`, MTU 1492 [1] |
+| Monitor | `connected`, MTU 1492 [[1d]] |
 | Address | From `10.0.0.10–100` |
 | Default route | Via `pppoe-out1` |
 | Ping CHR `10.0.0.1` | Replies |
@@ -166,10 +166,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Client stays disconnected | No server reachable on that port | Run the scan. [1] |
+| Client stays disconnected | No server reachable on that port | Run the scan. [[1g]] |
 | Authentication fails | Wrong user or password | Check `/ppp/secret` on the server. |
-| Ping works, some websites hang | MTU 1492 | MSS clamping (`change-tcp-mss`) in the PPP profile. [1] |
-| LAN has no internet after switching to PPPoE | NAT still points at ether1 | Put `pppoe-out1` in the `WAN` list. [1] |
+| Ping works, some websites hang | MTU 1492 | MSS clamping (`change-tcp-mss`) in the PPP profile. [[1e]] |
+| LAN has no internet after switching to PPPoE | NAT still points at ether1 | Put `pppoe-out1` in the `WAN` list. [[1d]] |
 
 ## 🚧 Limitations
 
@@ -181,11 +181,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/interface/pppoe-client/add …` | Dial PPPoE [1] |
-| `monitor … once` | Status and MTU [1] |
-| MTU 1492 | 1500 minus PPPoE 6 and PPP 2 [1] |
-| WAN list | `pppoe-out1`, not ether1 [1] |
-| `scan` | Find PPPoE servers [1] |
+| `/interface/pppoe-client/add …` | Dial PPPoE [[1d]] |
+| `monitor … once` | Status and MTU [[1d]] |
+| MTU 1492 | 1500 minus PPPoE 6 and PPP 2 [[1e]] |
+| WAN list | `pppoe-out1`, not ether1 [[1d]] |
+| `scan` | Find PPPoE servers [[1d]] |
 
 ## 💡 Key Takeaways
 
@@ -195,8 +195,18 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/)
-2. [RouterOS CLI Reference — interface/pppoe-client](https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/): [[1a]] top of the page · [[1c]] Session · [[1d]] Connect to an internet provider · [[1e]] Send full-size packets · [[1f]] Run a PPPoE server · [[1g]] Troubleshoot
+2. [RouterOS CLI Reference — interface/pppoe-client](https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/): [[2]] interface/pppoe-client
+
+[1a]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/ "PPPoE › top of the page"
+[1c]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#session "PPPoE › Session"
+[1d]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#connect-to-an-internet-provider "PPPoE › Connect to an internet provider"
+[1e]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#send-full-size-packets "PPPoE › Send full-size packets"
+[1f]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#run-a-pppoe-server "PPPoE › Run a PPPoE server"
+[1g]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#troubleshoot "PPPoE › Troubleshoot"
+[2]: https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/#interface-pppoe-client "interface/pppoe-client › interface/pppoe-client"
 
 ---
 
