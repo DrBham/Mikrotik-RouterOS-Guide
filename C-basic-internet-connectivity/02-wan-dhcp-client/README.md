@@ -18,7 +18,7 @@ Starting from an empty configuration, this topic connects the router itself to t
 
 ## 🎯 Why This Matters
 
-Most home and office uplinks hand out addresses by DHCP: a home router, a phone hotspot, most cable and fibre modems in router mode. This is the most common WAN type and the one the default configuration uses on ether1. [1]
+Most home and office uplinks hand out addresses by DHCP: a home router, a phone hotspot, most cable and fibre modems in router mode. This is the most common WAN type and the one the default configuration uses on ether1. [[1a]]
 
 ## 📋 Prerequisites
 
@@ -32,14 +32,14 @@ Most home and office uplinks hand out addresses by DHCP: a home router, a phone 
 
 ### What the DHCP client does
 
-The DHCP client on the WAN interface asks the upstream network for an address. When it gets a lease, RouterOS adds the address to the interface as a dynamic address and removes it when the lease is lost or the client is disabled. [2]
+The DHCP client on the WAN interface asks the upstream network for an address. When it gets a lease, RouterOS adds the address to the interface as a dynamic address and removes it when the lease is lost or the client is disabled. [[2a]]
 
 | Property | Default | Effect |
 | --- | --- | --- |
-| `add-default-route` | `yes` | Adds a default route through the received gateway (option 3), or the classless routes (option 121) if the server sends them. [2] |
-| `default-route-distance` | `1` | Distance of that route (B.07). [2] |
-| `use-peer-dns` | `yes` | Received DNS servers become the router's dynamic DNS servers. [2][3] |
-| `use-peer-ntp` | | Received NTP servers go to the NTP client. [2] |
+| `add-default-route` | `yes` | Adds a default route through the received gateway (option 3), or the classless routes (option 121) if the server sends them. [[2b]] |
+| `default-route-distance` | `1` | Distance of that route (B.07). [[2c]] |
+| `use-peer-dns` | `yes` | Received DNS servers become the router's dynamic DNS servers. [[2a]][3] |
+| `use-peer-ntp` | | Received NTP servers go to the NTP client. [[2a]] |
 
 The status moves through `searching...` and `requesting...` to `bound`. [4]
 
@@ -111,9 +111,9 @@ Source: [6]
 /ip/dhcp-client/print detail
 ```
 
-Source: [2]
+Source: [[2c]]
 
-Use `interface=wlan1` if that is your WAN. Wait for `status=bound`. [2]
+Use `interface=wlan1` if that is your WAN. Wait for `status=bound`. [[2c]]
 
 ### Step 5 — Put the WAN interface in the WAN list
 
@@ -131,7 +131,7 @@ Source: [6]
 /ip/dns/print
 ```
 
-Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP flag and distance 1, and dynamic DNS servers. [2][3][10]
+Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP flag and distance 1, and dynamic DNS servers. [[2c]][3][10]
 
 ### Step 7 — Test from the router
 
@@ -140,14 +140,14 @@ Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP f
 /ping google.com count=3
 ```
 
-[11][1]
+[11][[1b]]
 
 ### Verify (CLI)
 
 | Check | Expected result |
 | --- | --- |
-| DHCP client | `bound` [2] |
-| Default route | `0.0.0.0/0`, distance 1 [2] |
+| DHCP client | `bound` [[2c]] |
+| Default route | `0.0.0.0/0`, distance 1 [[2b]] |
 | DNS | Dynamic servers listed [3] |
 | Ping 8.8.8.8 and google.com | Replies |
 
@@ -167,7 +167,7 @@ Reconnect by MAC. For wlan1, repeat the station steps first.
 
 ### Step 2 — Add the DHCP client
 
-**IP → DHCP Client → +**: Interface `ether1` (or `wlan1`). Leave **Use Peer DNS** and **Add Default Route** on. Click **OK** and wait for **Bound**. [2]
+**IP → DHCP Client → +**: Interface `ether1` (or `wlan1`). Leave **Use Peer DNS** and **Add Default Route** on. Click **OK** and wait for **Bound**. [[2c]]
 
 ### Step 3 — Put the WAN interface in the WAN list
 
@@ -190,8 +190,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Status stays `searching...` | No link, wrong interface, or no DHCP server upstream [4] | Check the cable or the wlan1 registration table. |
-| `bound` but no default route | `add-default-route=no` | Set it to `yes`. [2] |
-| Ping 8.8.8.8 works, google.com fails | No DNS servers | `use-peer-dns=yes`, or set static `servers`. [2][3] |
+| `bound` but no default route | `add-default-route=no` | Set it to `yes`. [[2b]] |
+| Ping 8.8.8.8 works, google.com fails | No DNS servers | `use-peer-dns=yes`, or set static `servers`. [[2a]][3] |
 | WAN address is in `192.168.88.0/24` | Upstream uses the planned LAN subnet | Change the LAN plan (C.01). |
 
 ## 🚧 Limitations
@@ -204,10 +204,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/ip/dhcp-client/add interface=ether1` | WAN by DHCP [2] |
+| `/ip/dhcp-client/add interface=ether1` | WAN by DHCP [[2c]] |
 | `bound` | Lease received [4] |
-| `add-default-route=yes`, distance 1 | Default route from DHCP [2] |
-| `use-peer-dns=yes` | Router uses upstream DNS [2][3] |
+| `add-default-route=yes`, distance 1 | Default route from DHCP [[2b]] |
+| `use-peer-dns=yes` | Router uses upstream DNS [[2a]][3] |
 | `WAN` list member | Role used by NAT and firewall [6] |
 
 ## 💡 Key Takeaways
@@ -218,8 +218,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
-2. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[1a]] DHCP / Dynamic IP (most common) · [[1b]] Verify Internet Connectivity
+2. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[2a]] top of the page · [[2b]] Routes from the lease · [[2c]] Simple DHCP client
 3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
 4. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/)
 5. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/)
@@ -229,6 +231,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 9. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/)
 10. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
 11. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/)
+
+[1a]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#dhcp--dynamic-ip-most-common "First Time Configuration › DHCP / Dynamic IP (most common)"
+[1b]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#verify-internet-connectivity "First Time Configuration › Verify Internet Connectivity"
+[2a]: https://manual.mikrotik.com/docs/network-management/dhcp/client/ "DHCP Client › top of the page"
+[2b]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#routes-from-the-lease "DHCP Client › Routes from the lease"
+[2c]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#simple-dhcp-client "DHCP Client › Simple DHCP client"
 
 ---
 
