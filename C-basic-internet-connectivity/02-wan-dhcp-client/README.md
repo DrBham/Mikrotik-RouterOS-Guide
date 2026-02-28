@@ -49,7 +49,7 @@ The router resolves names for itself using its DNS servers; static `servers` are
 
 ### Marking the WAN
 
-The interface that faces the internet goes into the `WAN` interface list, so C.06's NAT rule and Chapter H's firewall can refer to it by role. [5][6]
+The interface that faces the internet goes into the `WAN` interface list, so C.06's NAT rule and Chapter H's firewall can refer to it by role. [[5]][[6]]
 
 ### How it connects
 
@@ -96,7 +96,7 @@ After the reboot, connect with WinBox by MAC address and open **New Terminal**. 
 /interface/list add name=LAN
 ```
 
-Source: [6]
+Source: [[6]]
 
 ### Step 3 — Prepare the WAN interface
 
@@ -121,7 +121,7 @@ Use `interface=wlan1` if that is your WAN. Wait for `status=bound`. [[2c]]
 /interface/list/member add list=WAN interface=ether1
 ```
 
-Source: [6]
+Source: [[6]]
 
 ### Step 6 — Check address, route, and DNS
 
@@ -208,7 +208,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `bound` | Lease received [[4]] |
 | `add-default-route=yes`, distance 1 | Default route from DHCP [[2b]] |
 | `use-peer-dns=yes` | Router uses upstream DNS [[2a]][[3a]] |
-| `WAN` list member | Role used by NAT and firewall [6] |
+| `WAN` list member | Role used by NAT and firewall [[6]] |
 
 ## 💡 Key Takeaways
 
@@ -224,8 +224,8 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[2a]] top of the page · [[2b]] Routes from the lease · [[2c]] Simple DHCP client
 3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[3a]] Upstream servers · [[3b]] Use the router as the DNS server for your network
 4. [RouterOS CLI Reference — ip/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/): [[4]] ip/dhcp-client
-5. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/)
-6. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
+5. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/): [[5]] interface/list
+6. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[6]] Build an IPv4 firewall
 7. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/)
 8. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/)
 9. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/)
@@ -240,6 +240,8 @@ Each citation number opens the exact section of the source.
 [3a]: https://manual.mikrotik.com/docs/network-management/dns/#upstream-servers "DNS › Upstream servers"
 [3b]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
 [4]: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client "ip/dhcp-client › ip/dhcp-client"
+[5]: https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list "interface/list › interface/list"
+[6]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv4-firewall "Filter › Build an IPv4 firewall"
 
 ---
 
