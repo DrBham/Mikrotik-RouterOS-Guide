@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -120,6 +120,29 @@ Repeat on both routers and compare with a bandwidth test (Q.06).
 | --- | --- |
 | Ping over the bond | Works |
 | ether1 unplugged | ether2 active, ping continues |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/address/remove [find interface=bond1]
+/interface/bonding/remove bond1
+```
+
+on both routers.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Bonding interface
+
+**Interfaces → + → Bonding**: Slaves `ether1`, `ether2`; Mode `active backup`; Primary `ether1`.
+
+### Step 2 — Address and status
+
+**IP → Addresses** on `bond1`; open the bond's **Status** tab while unplugging a cable.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
