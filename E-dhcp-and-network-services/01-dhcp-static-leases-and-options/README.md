@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -50,6 +50,74 @@ A static lease can carry a `rate-limit`, which limits that client's speed. [1] (
 ```text
 E.01 fixed address ──► Chapter I port forwarding target ──► Chapter K per-device limits
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | Default configuration (or C.05) + A.03 internet |
+| Client | Laptop on ether2, DHCP |
+| Fixed address | `192.168.88.50` |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>static lease 192.168.88.50"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Find the laptop's lease
+
+```routeros
+/ip/dhcp-server/lease/print
+```
+
+Source: [1]
+
+### Step 2 — Make it static and change the address
+
+The manual's commands, with the documentation MAC replaced by your laptop's MAC: [1]
+
+```routeros
+/ip/dhcp-server/lease/make-static [find mac-address=00:00:5E:00:53:10]
+/ip/dhcp-server/lease/set [find mac-address=00:00:5E:00:53:10] address=192.168.88.50
+```
+
+### Step 3 — Renew on the laptop
+
+```powershell
+ipconfig /release
+ipconfig /renew
+ipconfig
+```
+
+The laptop now has `192.168.88.50`.
+
+### Step 4 — Limit the client's speed
+
+```routeros
+/ip/dhcp-server/lease/set [find address=192.168.88.50] rate-limit=10M/10M
+```
+
+Source: [1]
+
+Run a speed test before and after.
+
+> [!NOTE]
+> The default FastTrack rule can bypass queues. If the limit does not apply, see Chapter K. [4]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Lease | Static, `192.168.88.50` [1] |
+| Laptop address | `192.168.88.50` after renew |
+| Speed | About 10 Mbps |
 
 ## 📖 References
 
