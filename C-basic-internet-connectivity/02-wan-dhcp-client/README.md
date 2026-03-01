@@ -87,7 +87,7 @@ flowchart LR
 
 Source: [[7]]
 
-After the reboot, connect with WinBox by MAC address and open **New Terminal**. [8]
+After the reboot, connect with WinBox by MAC address and open **New Terminal**. [[8]]
 
 ### Step 2 — Create the interface lists
 
@@ -131,7 +131,7 @@ Source: [[6]]
 /ip/dns/print
 ```
 
-Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP flag and distance 1, and dynamic DNS servers. [[2c]][[3a]][10]
+Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP flag and distance 1, and dynamic DNS servers. [[2c]][[3a]][[10]]
 
 ### Step 7 — Test from the router
 
@@ -140,7 +140,7 @@ Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP f
 /ping google.com count=3
 ```
 
-[11][[1b]]
+[[11]][[1b]]
 
 ### Verify (CLI)
 
@@ -229,8 +229,8 @@ Each citation number opens the exact section of the source.
 7. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/): [[7]] Reset the configuration
 8. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/)
 9. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/): [[9]] Security profiles
-10. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
-11. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/)
+10. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[10]] Default route
+11. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/): [[11]] Check that a host is reachable
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#dhcp--dynamic-ip-most-common "First Time Configuration › DHCP / Dynamic IP (most common)"
 [1b]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#verify-internet-connectivity "First Time Configuration › Verify Internet Connectivity"
@@ -243,7 +243,10 @@ Each citation number opens the exact section of the source.
 [5]: https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list "interface/list › interface/list"
 [6]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv4-firewall "Filter › Build an IPv4 firewall"
 [7]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#reset-the-configuration "Configuration Management › Reset the configuration"
+[8]: https://manual.mikrotik.com/docs/management-tools/mac-server/ "MAC server › top of the page"
 [9]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#security-profiles "Wireless Interface › Security profiles"
+[10]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#default-route "Routing decision › Default route"
+[11]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#check-that-a-host-is-reachable "Ping › Check that a host is reachable"
 
 ---
 
