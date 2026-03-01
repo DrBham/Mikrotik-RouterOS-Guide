@@ -49,6 +49,8 @@ ether3 must leave the LAN bridge first: a port that is a bridge member belongs t
 
 The router's NAT rule from the default configuration translates traffic going out of the WAN interface list. [[4]] It does not care which LAN subnet the packet came from unless the rule limits `src-address`, so traffic from `10.10.10.0/24` should also be translated. Check your rule in Step 1.
 
+The firewall is a different matter. The default rules drop every connection to the router that does not come from the interface list `LAN`, and that list only contains `bridge`. [[8a]] When ether3 leaves the bridge, the router still answers a ping from it, because ICMP is accepted first, but it no longer answers DNS or WinBox. That is why Step 3 also adds ether3 to `LAN`.
+
 ### How it connects
 
 ```text
@@ -100,7 +102,9 @@ flowchart LR
 
 ```routeros
 /ip/address/add address=10.10.10.1/24 interface=ether3 comment="B.11 static subnet"
+/interface/list/member/add list=LAN interface=ether3 comment="B.11 static subnet"
 /ip/address/print
+/interface/list/member/print
 ```
 
 Source: [[1]]
@@ -144,6 +148,7 @@ On the router:
 | Check | Expected result |
 | --- | --- |
 | Connected route | `10.10.10.0/24` on ether3 [[2]] |
+| Interface list | ether3 is a member of `LAN` |
 | ARP entry | Laptop address on ether3 [[7]] |
 | Laptop pings | All three succeed |
 
@@ -153,6 +158,7 @@ Undo Method A so Method B starts from the same point:
 
 ```routeros
 /ip/address/remove [find comment="B.11 static subnet"]
+/interface/list/member/remove [find comment="B.11 static subnet"]
 /interface/bridge/port/add bridge=bridge interface=ether3
 ```
 
@@ -168,7 +174,7 @@ The AP Router default configuration names the LAN bridge `bridge`. [[8b]] Your d
 
 ### Step 2 — Add the address
 
-**IP → Addresses → +**: Address `10.10.10.1/24`, Interface `ether3`.
+**IP → Addresses → +**: Address `10.10.10.1/24`, Interface `ether3`. Then **Interfaces → Interface List → +**: List `LAN`, Interface `ether3`.
 
 ### Step 3 — Configure the laptop
 
@@ -188,7 +194,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | Cannot ping 10.10.10.1 | ether3 still in the bridge, or wrong laptop mask | Step 2; compare networks (B.04). |
 | Can ping 10.10.10.1 but not 8.8.8.8 | Wrong laptop gateway, or NAT limited to `192.168.88.0/24` | Check gateway; check NAT `src-address`. [[4]] |
-| Can ping 8.8.8.8 but not google.com | Laptop DNS not set | Set DNS to `10.10.10.1`. |
+| Can ping 8.8.8.8 but not google.com | Laptop DNS not set, or ether3 is not in the `LAN` list | Set DNS to `10.10.10.1`; check `/interface/list/member/print`. |
 | Lost WinBox access | Laptop moved before ether3 was configured | Move back to ether2. |
 
 ## 🚧 Limitations
@@ -223,7 +229,7 @@ Each citation number opens the exact section of the source.
 5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/): [[5]] interface/bridge/port
 6. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[6]] Item Numbers
 7. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/): [[7]] ip/arp
-8. [RouterOS Manual — Default configurations, AP Router configuration preview (RouterMode.txt)](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[8b]] top of the page
+8. [RouterOS Manual — Default configurations, AP Router configuration preview (RouterMode.txt)](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[8a]] defconf: drop all not coming from LAN · [[8b]] top of the page
 
 [1]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
 [2]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
@@ -233,6 +239,7 @@ Each citation number opens the exact section of the source.
 [5]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port "interface/bridge/port › interface/bridge/port"
 [6]: https://manual.mikrotik.com/docs/management-tools/console/#item-numbers "Console › Item Numbers"
 [7]: https://manual.mikrotik.com/docs/cli-reference/ip/arp/#ip-arp "ip/arp › ip/arp"
+[8a]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20drop%20all%20not%20coming%20from%20LAN "Default configurations, AP Router configuration preview (RouterMode.txt) › defconf: drop all not coming from LAN"
 [8b]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt "Default configurations, AP Router configuration preview (RouterMode.txt) › top of the page"
 
 ---
