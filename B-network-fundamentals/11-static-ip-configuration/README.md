@@ -43,7 +43,7 @@ An address is entered as address plus prefix, for example `192.168.88.1/24`, and
 | Laptop gateway | `10.10.10.1` | The router address on this subnet (B.07) |
 | Laptop DNS | `10.10.10.1` | The router's resolver (B.08) |
 
-ether3 must leave the LAN bridge first: a port that is a bridge member belongs to the bridge's network. [[3a]]
+ether3 must leave the LAN bridge first. An address on a bridge port gets the `S` (slave) flag, and the router adds no route for its network, so the address is useless there. [[9]]
 
 ### Will it reach the internet?
 
@@ -230,6 +230,7 @@ Each citation number opens the exact section of the source.
 6. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[6]] Item Numbers
 7. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/): [[7]] ip/arp
 8. [RouterOS Manual — Default configurations, AP Router configuration preview (RouterMode.txt)](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[8a]] defconf: drop all not coming from LAN · [[8b]] top of the page
+9. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[9]] IP Networking
 
 [1]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
 [2]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
@@ -241,6 +242,7 @@ Each citation number opens the exact section of the source.
 [7]: https://manual.mikrotik.com/docs/cli-reference/ip/arp/#ip-arp "ip/arp › ip/arp"
 [8a]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20drop%20all%20not%20coming%20from%20LAN "Default configurations, AP Router configuration preview (RouterMode.txt) › defconf: drop all not coming from LAN"
 [8b]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt "Default configurations, AP Router configuration preview (RouterMode.txt) › top of the page"
+[9]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#ip-networking "Networking Fundamentals › IP Networking"
 
 ---
 
