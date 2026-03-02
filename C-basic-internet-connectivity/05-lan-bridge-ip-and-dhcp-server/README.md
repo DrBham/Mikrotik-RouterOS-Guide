@@ -46,11 +46,11 @@ The `setup` command builds all three at once, but needs the IP address on the in
 
 ### DNS for the LAN
 
-Clients will be told to use `192.168.88.1` as their DNS server. For the router to answer them, `allow-remote-requests=yes` must be set; it makes the router answer on port 53 on all its addresses. [3] That is why C.06/Chapter H must block DNS from the WAN. [3]
+Clients will be told to use `192.168.88.1` as their DNS server. For the router to answer them, `allow-remote-requests=yes` must be set; it makes the router answer on port 53 on all its addresses. [[3a]] That is why C.06/Chapter H must block DNS from the WAN. [[3a]]
 
 ### Marking the LAN
 
-The bridge joins the `LAN` interface list. Adding a bridge to a list is not the same as adding its ports. [4]
+The bridge joins the `LAN` interface list. Adding a bridge to a list is not the same as adding its ports. [[4]]
 
 ### How it connects
 
@@ -121,7 +121,7 @@ Alternatively, run `/ip/dhcp-server/setup` and answer its prompts. [[2b]]
 /ip/dns/set allow-remote-requests=yes
 ```
 
-Source: [3]
+Source: [[3a]]
 
 ### Step 5 — Test from the laptop
 
@@ -148,7 +148,7 @@ The laptop should have an address from `.10–.254`, gateway and DNS `192.168.88
 | --- | --- |
 | Laptop IP | `192.168.88.10–254`, gateway `.1` |
 | Lease | `bound` in the lease list [[2d]] |
-| `nslookup` via 192.168.88.1 | Answer returned [3] |
+| `nslookup` via 192.168.88.1 | Answer returned [[3b]] |
 | `ping 8.8.8.8` from laptop | Fails (no NAT yet) |
 
 ## 🔄 Reset Before Method B
@@ -183,7 +183,7 @@ Removing the bridge also removes its ports. Reconnect by MAC if needed.
 
 ### Step 4 — DNS
 
-**IP → DNS**: tick **Allow Remote Requests**. [3]
+**IP → DNS**: tick **Allow Remote Requests**. [[3a]]
 
 ### Step 5 — Test
 
@@ -199,7 +199,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | Laptop gets `169.254.x.x` | DHCP server not on the bridge, or laptop port not in the bridge | Check `/interface/bridge/port/print` and the server interface. [[2c]] |
 | DHCP server shows an error on the bridge | No bridge port receiving packets | Make sure the laptop port is a running bridge member. [[2c]] |
-| `nslookup` times out | `allow-remote-requests=no` | Step 4. [3] |
+| `nslookup` times out | `allow-remote-requests=no` | Step 4. [[3b]] |
 | Address conflict reported | Pool includes a static address | Keep the router and static devices outside the pool. [[2a]] |
 
 ## 🚧 Limitations
@@ -215,8 +215,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `/interface/bridge/add`, `/port/add` | Join LAN ports [[1c]][5] |
 | Address on the bridge | LAN gateway `192.168.88.1/24` [[2a]] |
 | Pool, network, server | DHCP server parts [[2a]] |
-| `allow-remote-requests=yes` | Router answers LAN DNS [3] |
-| `LAN` list member | The bridge, not each port [4] |
+| `allow-remote-requests=yes` | Router answers LAN DNS [[3a]] |
+| `LAN` list member | The bridge, not each port [[4]] |
 
 ## 💡 Key Takeaways
 
@@ -230,8 +230,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[1a]] Bridge interface setup · [[1b]] Hosts table · [[1c]] Add ports to a bridge
 2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[2a]] Manual configuration · [[2b]] Setup · [[2c]] top of the page · [[2d]] Leases
-3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
-4. [RouterOS CLI Reference — interface/list/member](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/)
+3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[3a]] Use the router as the DNS server for your network · [[3b]] Check and troubleshoot
+4. [RouterOS CLI Reference — interface/list/member](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/): [[4]] interface/list/member
 5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/)
 6. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
 
@@ -242,6 +242,9 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#setup "DHCP Server › Setup"
 [2c]: https://manual.mikrotik.com/docs/network-management/dhcp/server/ "DHCP Server › top of the page"
 [2d]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#leases "DHCP Server › Leases"
+[3a]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
+[3b]: https://manual.mikrotik.com/docs/network-management/dns/#check-and-troubleshoot "DNS › Check and troubleshoot"
+[4]: https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member "interface/list/member › interface/list/member"
 
 ---
 
