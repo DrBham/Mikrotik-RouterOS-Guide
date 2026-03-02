@@ -72,7 +72,7 @@ A NAT rule only matches the first packet of a connection. Connection tracking re
 
 ### Limits
 
-Inbound connections cannot reach an inside host unless a `dstnat` rule maps them. If the ISP itself uses carrier-grade NAT (`100.64.0.0/10`, B.06), your router has no public address of its own, so port forwarding at home cannot work. [[5]]
+Inbound connections cannot reach an inside host unless a `dstnat` rule maps them. If the ISP itself uses carrier-grade NAT, your WAN address comes from `100.64.0.0/10` [[5]] and you share a public address with other customers. Port forwarding at home cannot work then. [[3e]]
 
 ### How it connects
 
@@ -108,7 +108,7 @@ The manual's general form of a masquerade rule is:
 | `srcnat` / `dstnat` | Outgoing source / incoming destination [[3a]] |
 | `masquerade` | srcnat for a changing WAN address [[3b]] |
 | First packet only | Conntrack applies the rest [[3d]][[4a]] |
-| CGN | No public address at home, no port forwarding [[5]] |
+| CGN | No public address at home, no port forwarding [[3e]] |
 
 ## 💡 Key Takeaways
 
@@ -122,7 +122,7 @@ Each citation number opens the exact section of the source.
 
 1. [RFC 2663 — IP Network Address Translator Terminology and Considerations, §1–§3](https://www.rfc-editor.org/rfc/rfc2663.html): [[1a]] §1 Introduction and Overview · [[1b]] §3 What is NAT? · [[1c]] §2.3 Session flow vs. Packet flow
 2. [RFC 3022 — Traditional IP Network Address Translator, §2.1–§2.2](https://www.rfc-editor.org/rfc/rfc3022.html): [[2a]] §2.1 Overview of Basic NAT · [[2b]] §2.2 Overview of NAPT
-3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3a]] Types of NAT and chains · [[3b]] Masquerade · [[3c]] Source NAT to a fixed address · [[3d]] top of the page
+3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3a]] Types of NAT and chains · [[3b]] Masquerade · [[3c]] Source NAT to a fixed address · [[3d]] top of the page · [[3e]] CGNAT (NAT444)
 4. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[4a]] Features that need connection tracking · [[4b]] View the connections
 5. [RFC 6598 — IANA-Reserved IPv4 Prefix for Shared Address Space](https://www.rfc-editor.org/rfc/rfc6598.html): [[5]] §7 IANA Considerations
 
@@ -135,6 +135,7 @@ Each citation number opens the exact section of the source.
 [3b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
 [3c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#source-nat-to-a-fixed-address "NAT › Source NAT to a fixed address"
 [3d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/ "NAT › top of the page"
+[3e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#cgnat-nat444 "NAT › CGNAT (NAT444)"
 [4a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#features-that-need-connection-tracking "Connection tracking › Features that need connection tracking"
 [4b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#view-the-connections "Connection tracking › View the connections"
 [5]: https://www.rfc-editor.org/rfc/rfc6598.html#section-7 "IANA-Reserved IPv4 Prefix for Shared Address Space › §7 IANA Considerations"
