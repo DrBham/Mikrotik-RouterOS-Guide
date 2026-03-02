@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -118,6 +118,32 @@ Run a speed test before and after.
 | Lease | Static, `192.168.88.50` [1] |
 | Laptop address | `192.168.88.50` after renew |
 | Speed | About 10 Mbps |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/dhcp-server/lease/remove [find address=192.168.88.50]
+```
+
+Renew the laptop's address so it gets a dynamic lease again.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Make the lease static
+
+**IP → DHCP Server → Leases**, select the laptop, **Make Static**.
+
+### Step 2 — Change the address and rate limit
+
+Open the lease: Address `192.168.88.50`, Rate Limit `10M/10M`.
+
+### Step 3 — Renew and test
+
+Same as Method A Step 3.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
