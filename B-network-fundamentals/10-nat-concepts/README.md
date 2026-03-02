@@ -35,10 +35,10 @@ NAT is needed when a network's internal addresses cannot be used outside it, eit
 
 ### Basic NAT and NAPT
 
-| Type | How it works [[2c]] |
+| Type | How it works |
 | --- | --- |
-| Basic NAT | Private addresses are mapped to a set of global addresses. Only as many inside hosts as there are global addresses can be outside at the same time. |
-| NAPT (network address and port translation) | Each (private address, port) pair is mapped to (registered address, assigned port). Many hosts share one registered address. |
+| Basic NAT | Private addresses are mapped to a set of global addresses. Only as many inside hosts as there are global addresses can be outside at the same time. [[2a]] |
+| NAPT (network address and port translation) | Each (private address, port) pair is mapped to (registered address, assigned port). Many hosts share one registered address. [[2b]] |
 
 RFC 3022 describes the home and small-office case directly: the router has one address from the provider, and NAPT lets every node on the private network use it at the same time. [[2b]] The same model allows inbound access by statically mapping a port of the registered address to an inside host. [[2b]]
 
@@ -61,10 +61,10 @@ RouterOS names the two directions by chain [[3a]]:
 
 ### Masquerade and src-nat
 
-| Action | When to use [[3b]] |
+| Action | When to use |
 | --- | --- |
-| `masquerade` | The WAN address changes (DHCP, PPPoE). Connections are removed when the interface goes down. |
-| `src-nat` with `to-addresses` | The WAN address is fixed. |
+| `masquerade` | The WAN address changes (DHCP, PPPoE). Connections are removed when the interface goes down. [[3b]] |
+| `src-nat` with `to-addresses` | The WAN address is fixed. [[3c]] |
 
 ### NAT and connection tracking
 
@@ -121,18 +121,19 @@ The manual's general form of a masquerade rule is:
 Each citation number opens the exact section of the source.
 
 1. [RFC 2663 — IP Network Address Translator Terminology and Considerations, §1–§3](https://www.rfc-editor.org/rfc/rfc2663.html): [[1a]] §1 Introduction and Overview · [[1b]] §3 What is NAT? · [[1c]] §2.3 Session flow vs. Packet flow
-2. [RFC 3022 — Traditional IP Network Address Translator, §2.1–§2.2](https://www.rfc-editor.org/rfc/rfc3022.html): [[2b]] §2.2 Overview of NAPT · [[2c]] §2 Overview of traditional NAT
-3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3a]] Types of NAT and chains · [[3b]] Masquerade · [[3d]] top of the page
+2. [RFC 3022 — Traditional IP Network Address Translator, §2.1–§2.2](https://www.rfc-editor.org/rfc/rfc3022.html): [[2a]] §2.1 Overview of Basic NAT · [[2b]] §2.2 Overview of NAPT
+3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3a]] Types of NAT and chains · [[3b]] Masquerade · [[3c]] Source NAT to a fixed address · [[3d]] top of the page
 4. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[4a]] Features that need connection tracking · [[4b]] View the connections
 5. [RFC 6598 — IANA-Reserved IPv4 Prefix for Shared Address Space](https://www.rfc-editor.org/rfc/rfc6598.html): [[5]] §7 IANA Considerations
 
 [1a]: https://www.rfc-editor.org/rfc/rfc2663.html#section-1 "IP Network Address Translator Terminology and Considerations, §1–§3 › §1 Introduction and Overview"
 [1b]: https://www.rfc-editor.org/rfc/rfc2663.html#section-3 "IP Network Address Translator Terminology and Considerations, §1–§3 › §3 What is NAT?"
 [1c]: https://www.rfc-editor.org/rfc/rfc2663.html#section-2.3 "IP Network Address Translator Terminology and Considerations, §1–§3 › §2.3 Session flow vs. Packet flow"
+[2a]: https://www.rfc-editor.org/rfc/rfc3022.html#section-2.1 "Traditional IP Network Address Translator, §2.1–§2.2 › §2.1 Overview of Basic NAT"
 [2b]: https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2 "Traditional IP Network Address Translator, §2.1–§2.2 › §2.2 Overview of NAPT"
-[2c]: https://www.rfc-editor.org/rfc/rfc3022.html#section-2 "Traditional IP Network Address Translator, §2.1–§2.2 › §2 Overview of traditional NAT"
 [3a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#types-of-nat-and-chains "NAT › Types of NAT and chains"
 [3b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
+[3c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#source-nat-to-a-fixed-address "NAT › Source NAT to a fixed address"
 [3d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/ "NAT › top of the page"
 [4a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#features-that-need-connection-tracking "Connection tracking › Features that need connection tracking"
 [4b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#view-the-connections "Connection tracking › View the connections"
