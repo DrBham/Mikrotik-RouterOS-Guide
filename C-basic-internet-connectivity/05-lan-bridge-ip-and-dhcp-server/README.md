@@ -92,7 +92,7 @@ flowchart LR
 /interface/bridge/port/print
 ```
 
-[[1c]][5]
+[[1c]][[5]]
 
 ### Step 2 — Add the LAN address and list membership
 
@@ -101,7 +101,7 @@ flowchart LR
 /interface/list/member/add list=LAN interface=bridge-lan
 ```
 
-[[2a]][6]
+[[2a]][[6]]
 
 ### Step 3 — Create the DHCP server
 
@@ -212,7 +212,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/interface/bridge/add`, `/port/add` | Join LAN ports [[1c]][5] |
+| `/interface/bridge/add`, `/port/add` | Join LAN ports [[1c]][[5]] |
 | Address on the bridge | LAN gateway `192.168.88.1/24` [[2a]] |
 | Pool, network, server | DHCP server parts [[2a]] |
 | `allow-remote-requests=yes` | Router answers LAN DNS [[3a]] |
@@ -232,8 +232,8 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[2a]] Manual configuration · [[2b]] Setup · [[2c]] top of the page · [[2d]] Leases
 3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[3a]] Use the router as the DNS server for your network · [[3b]] Check and troubleshoot
 4. [RouterOS CLI Reference — interface/list/member](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/): [[4]] interface/list/member
-5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/)
-6. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
+5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/): [[5]] interface/bridge/port
+6. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[6]] Build an IPv4 firewall
 
 [1a]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-interface-setup "Bridging and Switching › Bridge interface setup"
 [1b]: https://manual.mikrotik.com/docs/bridging-and-switching/#hosts-table "Bridging and Switching › Hosts table"
@@ -245,6 +245,8 @@ Each citation number opens the exact section of the source.
 [3a]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
 [3b]: https://manual.mikrotik.com/docs/network-management/dns/#check-and-troubleshoot "DNS › Check and troubleshoot"
 [4]: https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member "interface/list/member › interface/list/member"
+[5]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port "interface/bridge/port › interface/bridge/port"
+[6]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv4-firewall "Filter › Build an IPv4 firewall"
 
 ---
 
