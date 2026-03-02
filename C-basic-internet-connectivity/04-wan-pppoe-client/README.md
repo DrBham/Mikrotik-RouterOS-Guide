@@ -50,6 +50,14 @@ The PPPoE session is its own interface (for example `pppoe-out1`), and that inte
 
 PPPoE uses 6 bytes of each Ethernet frame and PPP another 2, so a PPPoE link has an MTU of 1492 bytes. [1] The client's `max-mtu` and `max-mru` set to `auto` give 1492 on a 1500-byte Ethernet link. [2] Slow web pages while ping still works is a typical MTU symptom; MSS clamping in the PPP profiles is the fix the manual describes. [1]
 
+### How it connects
+
+```text
+Builds on   C.02 WAN via DHCP Client · B.03 Ethernet, MAC Addresses, and ARP
+This topic  C.04 WAN via PPPoE Client
+Leads to    L.01 PPPoE Server, Profiles, and Secrets
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -201,6 +209,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [C.03 — WAN via Static IP, Route, and DNS](../03-wan-static-ip-route-and-dns/README.md) · **Next:** C.05 — LAN Bridge, IP, and DHCP Server
+**Previous:** [C.03 — WAN via Static IP, Route, and DNS](../03-wan-static-ip-route-and-dns/README.md) · **Next:** [C.05 — LAN Bridge, IP, and DHCP Server](../05-lan-bridge-ip-and-dhcp-server/README.md)
 
 [Back to the main learning journal](../../README.md)
