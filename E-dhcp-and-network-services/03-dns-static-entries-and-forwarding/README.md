@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -128,6 +128,32 @@ Source: [1]
 | `files.lan` | CNAME to `nas.lan` |
 | Reverse `192.168.88.20` | `nas.lan` |
 | `tracker.example.com` | Non-existent domain |
+
+## 🔄 Reset Before Method B
+
+Remove only the entries this topic added:
+
+```routeros
+/ip/dns/static/remove [find name=nas.lan]
+/ip/dns/static/remove [find name=files.lan]
+/ip/dns/static/remove [find name=tracker.example.com]
+/ip/dns/static/remove [find name=example.org]
+/ip/dns/cache/flush
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Static entries
+
+**IP → DNS → Static → +**: Name `nas.lan`, Address `192.168.88.20`. Add the CNAME, NXDOMAIN, and FWD entries with the **Type** field.
+
+### Step 2 — Cache
+
+**IP → DNS → Cache**, then **Flush Cache**.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
