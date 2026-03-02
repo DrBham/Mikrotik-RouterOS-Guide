@@ -128,7 +128,7 @@ The gateway is on the connected network, so this works without any route. [[4]]
 /ping google.com count=3
 ```
 
-[[1]][5]
+[[1]][[5a]]
 
 ### Verify (CLI)
 
@@ -175,7 +175,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | Gateway does not answer | Wrong prefix or address, or link down | Compare with the upstream subnet (B.04). |
 | Gateway answers, 8.8.8.8 does not | No default route, or gateway typo | `/ip/route/print`. [[2a]] |
-| 8.8.8.8 answers, names fail | No DNS server | `/ip/dns/print`. [5] |
+| 8.8.8.8 answers, names fail | No DNS server | `/ip/dns/print`. [[5b]] |
 | Works for a while, then another device loses access | Static address inside upstream DHCP pool | Choose an address outside the pool. |
 
 ## 🚧 Limitations
@@ -191,7 +191,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- |
 | `/ip/address/add address=a/p interface=wan` | Static WAN address [[1]] |
 | `/ip/route/add gateway=g` | Default route [[1]][[2a]] |
-| `/ip/dns/set servers=d` | Router DNS [[1]][5] |
+| `/ip/dns/set servers=d` | Router DNS [[1]][[5a]] |
 | `check-gateway` | Stop using a dead gateway [[2b]] |
 
 ## 💡 Key Takeaways
@@ -208,13 +208,15 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[2a]] Default route · [[2b]] Nexthop lookup
 3. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/): [[3]] ip/address
 4. [RFC 1122 — Requirements for Internet Hosts, §3.3.1](https://www.rfc-editor.org/rfc/rfc1122.html): [[4]] §3.3.1.1 Local/Remote Decision
-5. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
+5. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[5a]] Upstream servers · [[5b]] Check and troubleshoot
 
 [1]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#static-ip "First Time Configuration › Static IP"
 [2a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#default-route "Routing decision › Default route"
 [2b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#nexthop-lookup "Routing decision › Nexthop lookup"
 [3]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
 [4]: https://www.rfc-editor.org/rfc/rfc1122.html#page-47 "Requirements for Internet Hosts, §3.3.1 › §3.3.1.1 Local/Remote Decision"
+[5a]: https://manual.mikrotik.com/docs/network-management/dns/#upstream-servers "DNS › Upstream servers"
+[5b]: https://manual.mikrotik.com/docs/network-management/dns/#check-and-troubleshoot "DNS › Check and troubleshoot"
 
 ---
 
