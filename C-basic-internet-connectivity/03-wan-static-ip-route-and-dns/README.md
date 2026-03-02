@@ -101,7 +101,7 @@ Reset to an empty configuration, create the lists, prepare wlan1 if used, and ad
 /ip/address/print
 ```
 
-[[1]][3]
+[[1]][[3]]
 
 ### Step 3 — Test the gateway before routing
 
@@ -109,7 +109,7 @@ Reset to an empty configuration, create the lists, prepare wlan1 if used, and ad
 /ping 192.168.1.1 count=3
 ```
 
-The gateway is on the connected network, so this works without any route. [4]
+The gateway is on the connected network, so this works without any route. [[4]]
 
 ### Step 4 — Add the default route
 
@@ -206,13 +206,15 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[1]] Static IP
 2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[2a]] Default route · [[2b]] Nexthop lookup
-3. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/)
-4. [RFC 1122 — Requirements for Internet Hosts, §3.3.1](https://www.rfc-editor.org/rfc/rfc1122)
+3. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/): [[3]] ip/address
+4. [RFC 1122 — Requirements for Internet Hosts, §3.3.1](https://www.rfc-editor.org/rfc/rfc1122.html): [[4]] §3.3.1.1 Local/Remote Decision
 5. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
 
 [1]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#static-ip "First Time Configuration › Static IP"
 [2a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#default-route "Routing decision › Default route"
 [2b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#nexthop-lookup "Routing decision › Nexthop lookup"
+[3]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
+[4]: https://www.rfc-editor.org/rfc/rfc1122.html#page-47 "Requirements for Internet Hosts, §3.3.1 › §3.3.1.1 Local/Remote Decision"
 
 ---
 
