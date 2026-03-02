@@ -32,7 +32,7 @@ Business lines, data-centre uplinks, and links between routers often use static 
 
 ### The three pieces
 
-The official guide configures a static WAN with three commands [1]:
+The official guide configures a static WAN with three commands [[1]]:
 
 ```routeros
 /ip/address/add address=1.2.3.100/24 interface=ether1
@@ -46,7 +46,7 @@ The official guide configures a static WAN with three commands [1]:
 | `/ip/route/add gateway=…` | `add-default-route` | B.07 |
 | `/ip/dns/set servers=…` | `use-peer-dns` | B.08 |
 
-A route added with only a `gateway` uses the default destination `0.0.0.0/0`, as the manual's example `add gateway=10.155.125.1` shows. [2]
+A route added with only a `gateway` uses the default destination `0.0.0.0/0`, as the manual's example `add gateway=10.155.125.1` shows. [[2a]]
 
 ### Values come from the provider
 
@@ -57,7 +57,7 @@ The ISP gives the address, prefix, gateway, and DNS servers. In this lab the "pr
 
 ### Watching the gateway
 
-With a static default route, RouterOS keeps using it even if the gateway stops answering, unless `check-gateway` is set. With `check-gateway` the router verifies the gateway with ARP, ICMP, or BFD and stops using the route when it fails. [2] Chapter N builds failover on this.
+With a static default route, RouterOS keeps using it even if the gateway stops answering, unless `check-gateway` is set. With `check-gateway` the router verifies the gateway with ARP, ICMP, or BFD and stops using the route when it fails. [[2b]] Chapter N builds failover on this.
 
 ### How it connects
 
@@ -101,7 +101,7 @@ Reset to an empty configuration, create the lists, prepare wlan1 if used, and ad
 /ip/address/print
 ```
 
-[1][3]
+[[1]][3]
 
 ### Step 3 — Test the gateway before routing
 
@@ -119,7 +119,7 @@ The gateway is on the connected network, so this works without any route. [4]
 /ping 8.8.8.8 count=3
 ```
 
-[1][2]
+[[1]][[2a]]
 
 ### Step 5 — Set DNS
 
@@ -128,7 +128,7 @@ The gateway is on the connected network, so this works without any route. [4]
 /ping google.com count=3
 ```
 
-[1][5]
+[[1]][5]
 
 ### Verify (CLI)
 
@@ -174,7 +174,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Gateway does not answer | Wrong prefix or address, or link down | Compare with the upstream subnet (B.04). |
-| Gateway answers, 8.8.8.8 does not | No default route, or gateway typo | `/ip/route/print`. [2] |
+| Gateway answers, 8.8.8.8 does not | No default route, or gateway typo | `/ip/route/print`. [[2a]] |
 | 8.8.8.8 answers, names fail | No DNS server | `/ip/dns/print`. [5] |
 | Works for a while, then another device loses access | Static address inside upstream DHCP pool | Choose an address outside the pool. |
 
@@ -189,10 +189,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/ip/address/add address=a/p interface=wan` | Static WAN address [1] |
-| `/ip/route/add gateway=g` | Default route [1][2] |
-| `/ip/dns/set servers=d` | Router DNS [1][5] |
-| `check-gateway` | Stop using a dead gateway [2] |
+| `/ip/address/add address=a/p interface=wan` | Static WAN address [[1]] |
+| `/ip/route/add gateway=g` | Default route [[1]][[2a]] |
+| `/ip/dns/set servers=d` | Router DNS [[1]][5] |
+| `check-gateway` | Stop using a dead gateway [[2b]] |
 
 ## 💡 Key Takeaways
 
@@ -202,11 +202,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
-2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[1]] Static IP
+2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[2a]] Default route · [[2b]] Nexthop lookup
 3. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/)
 4. [RFC 1122 — Requirements for Internet Hosts, §3.3.1](https://www.rfc-editor.org/rfc/rfc1122)
 5. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
+
+[1]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#static-ip "First Time Configuration › Static IP"
+[2a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#default-route "Routing decision › Default route"
+[2b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#nexthop-lookup "Routing decision › Nexthop lookup"
 
 ---
 
