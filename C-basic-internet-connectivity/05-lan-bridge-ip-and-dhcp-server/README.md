@@ -32,17 +32,17 @@ This is the half of the default configuration that every client depends on. With
 
 ### The bridge
 
-To combine several ports into one network, RouterOS creates a bridge interface and adds the ports to it. [1] The bridge learns which MAC address is behind which port (B.03). [1] The LAN address goes on the bridge, as the manual's DHCP example does with `interface=bridge1`. [2]
+To combine several ports into one network, RouterOS creates a bridge interface and adds the ports to it. [[1a]] The bridge learns which MAC address is behind which port (B.03). [[1b]] The LAN address goes on the bridge, as the manual's DHCP example does with `interface=bridge1`. [[2a]]
 
 ### The DHCP server's three parts
 
-| Part | Holds | Command menu [2] |
+| Part | Holds | Command menu [[2a]] |
 | --- | --- | --- |
 | Pool | The range of addresses to lease | `/ip/pool` |
 | Network | Gateway and DNS server sent to clients (options 3 and 6) | `/ip/dhcp-server/network` |
 | Server | Which interface it answers on, and which pool it uses | `/ip/dhcp-server` |
 
-The `setup` command builds all three at once, but needs the IP address on the interface first. [2] The pool must not contain the router's own address. [2] On a bridge, the server needs at least one real port that receives packets. [2]
+The `setup` command builds all three at once, but needs the IP address on the interface first. [[2b]] The pool must not contain the router's own address. [[2a]] On a bridge, the server needs at least one real port that receives packets. [[2c]]
 
 ### DNS for the LAN
 
@@ -92,7 +92,7 @@ flowchart LR
 /interface/bridge/port/print
 ```
 
-[1][5]
+[[1c]][5]
 
 ### Step 2 — Add the LAN address and list membership
 
@@ -101,11 +101,11 @@ flowchart LR
 /interface/list/member/add list=LAN interface=bridge-lan
 ```
 
-[2][6]
+[[2a]][6]
 
 ### Step 3 — Create the DHCP server
 
-The manual's manual-build commands, adapted to this lab's names and pool: [2]
+The manual's manual-build commands, adapted to this lab's names and pool: [[2a]]
 
 ```routeros
 /ip/pool/add name=pool-lan ranges=192.168.88.10-192.168.88.254
@@ -113,7 +113,7 @@ The manual's manual-build commands, adapted to this lab's names and pool: [2]
 /ip/dhcp-server/add address-pool=pool-lan interface=bridge-lan name=dhcp-lan
 ```
 
-Alternatively, run `/ip/dhcp-server/setup` and answer its prompts. [2]
+Alternatively, run `/ip/dhcp-server/setup` and answer its prompts. [[2b]]
 
 ### Step 4 — Let the router answer DNS for the LAN
 
@@ -138,7 +138,7 @@ And on the router:
 /ip/dhcp-server/lease/print
 ```
 
-Source: [2]
+Source: [[2a]]
 
 The laptop should have an address from `.10–.254`, gateway and DNS `192.168.88.1`. It cannot reach the internet yet: NAT comes in C.06.
 
@@ -147,7 +147,7 @@ The laptop should have an address from `.10–.254`, gateway and DNS `192.168.88
 | Check | Expected result |
 | --- | --- |
 | Laptop IP | `192.168.88.10–254`, gateway `.1` |
-| Lease | `bound` in the lease list [2] |
+| Lease | `bound` in the lease list [[2d]] |
 | `nslookup` via 192.168.88.1 | Answer returned [3] |
 | `ping 8.8.8.8` from laptop | Fails (no NAT yet) |
 
@@ -179,7 +179,7 @@ Removing the bridge also removes its ports. Reconnect by MAC if needed.
 
 ### Step 3 — DHCP server
 
-**IP → DHCP Server → DHCP Setup**: interface `bridge-lan`, address space `192.168.88.0/24`, gateway `192.168.88.1`, pool `192.168.88.10-192.168.88.254`, DNS `192.168.88.1`. [2]
+**IP → DHCP Server → DHCP Setup**: interface `bridge-lan`, address space `192.168.88.0/24`, gateway `192.168.88.1`, pool `192.168.88.10-192.168.88.254`, DNS `192.168.88.1`. [[2b]]
 
 ### Step 4 — DNS
 
@@ -197,10 +197,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Laptop gets `169.254.x.x` | DHCP server not on the bridge, or laptop port not in the bridge | Check `/interface/bridge/port/print` and the server interface. [2] |
-| DHCP server shows an error on the bridge | No bridge port receiving packets | Make sure the laptop port is a running bridge member. [2] |
+| Laptop gets `169.254.x.x` | DHCP server not on the bridge, or laptop port not in the bridge | Check `/interface/bridge/port/print` and the server interface. [[2c]] |
+| DHCP server shows an error on the bridge | No bridge port receiving packets | Make sure the laptop port is a running bridge member. [[2c]] |
 | `nslookup` times out | `allow-remote-requests=no` | Step 4. [3] |
-| Address conflict reported | Pool includes a static address | Keep the router and static devices outside the pool. [2] |
+| Address conflict reported | Pool includes a static address | Keep the router and static devices outside the pool. [[2a]] |
 
 ## 🚧 Limitations
 
@@ -212,9 +212,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/interface/bridge/add`, `/port/add` | Join LAN ports [1][5] |
-| Address on the bridge | LAN gateway `192.168.88.1/24` [2] |
-| Pool, network, server | DHCP server parts [2] |
+| `/interface/bridge/add`, `/port/add` | Join LAN ports [[1c]][5] |
+| Address on the bridge | LAN gateway `192.168.88.1/24` [[2a]] |
+| Pool, network, server | DHCP server parts [[2a]] |
 | `allow-remote-requests=yes` | Router answers LAN DNS [3] |
 | `LAN` list member | The bridge, not each port [4] |
 
@@ -226,12 +226,22 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/)
-2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[1a]] Bridge interface setup · [[1b]] Hosts table · [[1c]] Add ports to a bridge
+2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[2a]] Manual configuration · [[2b]] Setup · [[2c]] top of the page · [[2d]] Leases
 3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
 4. [RouterOS CLI Reference — interface/list/member](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/)
 5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/)
 6. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
+
+[1a]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-interface-setup "Bridging and Switching › Bridge interface setup"
+[1b]: https://manual.mikrotik.com/docs/bridging-and-switching/#hosts-table "Bridging and Switching › Hosts table"
+[1c]: https://manual.mikrotik.com/docs/bridging-and-switching/#add-ports-to-a-bridge "Bridging and Switching › Add ports to a bridge"
+[2a]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#manual-configuration "DHCP Server › Manual configuration"
+[2b]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#setup "DHCP Server › Setup"
+[2c]: https://manual.mikrotik.com/docs/network-management/dhcp/server/ "DHCP Server › top of the page"
+[2d]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#leases "DHCP Server › Leases"
 
 ---
 
