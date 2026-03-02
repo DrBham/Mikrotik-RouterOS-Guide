@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -149,6 +149,33 @@ Remove the relay on the hAP lite and the server on the CHR:
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| No address on the laptop | Relay still disabled | `disabled=no`. [1] |
+| Server ignores relayed requests | `relay=` missing or wrong on the server | Must equal the relay's `local-address`. [1] |
+| Offer sent but never arrives | Server has no route back to the relay network | Add the route. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The DHCP server runs on a CHR; how it connects to the hAP lite is still to be documented.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/ip/dhcp-relay/add … dhcp-server= local-address=` | Forward DHCP to another network [1] |
+| `relay=` on the server | Match relayed requests [1] |
+| `giaddr` | Relay address written into the request [1] |
+
+## 💡 Key Takeaways
+
+- A relay turns a local broadcast into a routed unicast to a central server.
+- The server matches the relay by its `local-address`.
 
 ## 📖 References
 
