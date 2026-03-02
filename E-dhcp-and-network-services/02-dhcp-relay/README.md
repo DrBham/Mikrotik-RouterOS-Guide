@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -56,6 +56,73 @@ The relay can also add option 82 (relay information) with `add-relay-info=yes`. 
 ```text
 Client ── broadcast ──► Relay (hAP lite) ── unicast ──► Central DHCP server (CHR)
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Relay | hAP lite, LAN `192.168.1.1/24` on ether3 (laptop) |
+| Server | CHR in GNS3/VirtualBox, `192.168.0.1/24`, reachable from the hAP lite |
+| Link | hAP lite ether4 `192.168.0.2/24` ↔ CHR |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    PC["Laptop<br/>DHCP client"] ---|"ether3<br/>192.168.1.1/24"| R["hAP lite<br/>DHCP relay"]
+    R ---|"ether4 192.168.0.2/24"| S["CHR<br/>DHCP server 192.168.0.1/24"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Addresses
+
+On the hAP lite (remove ether3 and ether4 from the bridge first, as in B.11):
+
+```routeros
+/ip/address/add address=192.168.1.1/24 interface=ether3
+/ip/address/add address=192.168.0.2/24 interface=ether4
+```
+
+On the CHR:
+
+```routeros
+/ip/address/add address=192.168.0.1/24 interface=ether1
+/ip/route/add dst-address=192.168.1.0/24 gateway=192.168.0.2
+```
+
+### Step 2 — DHCP server on the CHR
+
+```routeros
+/ip/pool/add name=Local1-Pool ranges=192.168.1.11-192.168.1.100
+/ip/dhcp-server/network/add address=192.168.1.0/24 gateway=192.168.1.1 dns-server=192.168.1.1
+/ip/dhcp-server/add interface=ether1 relay=192.168.1.1 address-pool=Local1-Pool name=DHCP-1
+```
+
+[1][2]
+
+### Step 3 — Relay on the hAP lite
+
+```routeros
+/ip/dhcp-relay/add name=Local1-Relay interface=ether3 dhcp-server=192.168.0.1 local-address=192.168.1.1 disabled=no
+```
+
+Source: [1]
+
+### Step 4 — Test
+
+Renew the laptop on ether3. On the CHR:
+
+```routeros
+/ip/dhcp-server/lease/print
+```
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Laptop address | From `192.168.1.11–100` |
+| Lease shown on | CHR, not hAP lite |
 
 ## 📖 References
 
