@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -123,6 +123,32 @@ Renew the laptop on ether3. On the CHR:
 | --- | --- |
 | Laptop address | From `192.168.1.11–100` |
 | Lease shown on | CHR, not hAP lite |
+
+## 🔄 Reset Before Method B
+
+Remove the relay on the hAP lite and the server on the CHR:
+
+```routeros
+/ip/dhcp-relay/remove Local1-Relay
+```
+
+```routeros
+/ip/dhcp-server/remove DHCP-1
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Server on the CHR
+
+**IP → DHCP Server → +**: Interface `ether1`, Relay `192.168.1.1`, Address Pool `Local1-Pool`.
+
+### Step 2 — Relay on the hAP lite
+
+**IP → DHCP Relay → +**: Interface `ether3`, DHCP Server `192.168.0.1`, Local Address `192.168.1.1`, enabled.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
