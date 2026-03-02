@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -51,6 +51,83 @@ Clients only use these entries if they use the router as their DNS server and `a
 E.03 local names ──► Chapter I hairpin NAT is often avoided with a static DNS entry
                  ──► Chapter M VPN: forward the office domain to the office DNS server
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | Default configuration + A.03 internet |
+| Laptop | ether2, DNS `192.168.88.1` from DHCP |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>DNS 192.168.88.1"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Add local names
+
+```routeros
+/ip/dns/static/add name=nas.lan address=192.168.88.20
+/ip/dns/static/add name=files.lan type=CNAME cname=nas.lan
+/ip/dns/static/print
+```
+
+Source: [1]
+
+### Step 2 — Test from the laptop
+
+```powershell
+nslookup nas.lan 192.168.88.1
+nslookup files.lan 192.168.88.1
+nslookup 192.168.88.20 192.168.88.1
+```
+
+The last line tests the reverse lookup. [1]
+
+### Step 3 — Block a name
+
+```routeros
+/ip/dns/static/add name=tracker.example.com type=NXDOMAIN
+```
+
+Source: [1]
+
+`nslookup tracker.example.com 192.168.88.1` now returns "non-existent domain".
+
+### Step 4 — Forward one domain
+
+```routeros
+/ip/dns/static/add name=example.org type=FWD forward-to=9.9.9.9 match-subdomain=yes
+```
+
+Source: [1]
+
+Queries for `example.org` and its subdomains now go to `9.9.9.9`.
+
+### Step 5 — Inspect and flush the cache
+
+```routeros
+/ip/dns/cache/print
+/ip/dns/cache/flush
+```
+
+Source: [1]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| `nas.lan` | `192.168.88.20` |
+| `files.lan` | CNAME to `nas.lan` |
+| Reverse `192.168.88.20` | `nas.lan` |
+| `tracker.example.com` | Non-existent domain |
 
 ## 📖 References
 
