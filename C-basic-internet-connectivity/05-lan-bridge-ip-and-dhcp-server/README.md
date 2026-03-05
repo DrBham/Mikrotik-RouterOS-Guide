@@ -53,6 +53,14 @@ Clients will be told to use `192.168.88.1` as their DNS server. For the router t
 
 The bridge joins the `LAN` interface list. Adding a bridge to a list is not the same as adding its ports. [4]
 
+### How it connects
+
+```text
+Builds on   C.02 WAN via DHCP Client · B.03 Ethernet, MAC Addresses, and ARP · B.09 DHCP Concepts
+This topic  C.05 LAN Bridge, IP, and DHCP Server
+Leads to    C.06 NAT Masquerade · D.02 Bridge Ports and Host Table · E.01 DHCP Static Leases and Options · F.04 Virtual AP Guest Network · J.02 VLAN Interfaces on a Router
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -240,6 +248,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [C.04 — WAN via PPPoE Client](../04-wan-pppoe-client/README.md) · **Next:** C.06 — NAT Masquerade
+**Previous:** [C.04 — WAN via PPPoE Client](../04-wan-pppoe-client/README.md) · **Next:** [C.06 — NAT Masquerade](../06-nat-masquerade/README.md)
 
 [Back to the main learning journal](../../README.md)
