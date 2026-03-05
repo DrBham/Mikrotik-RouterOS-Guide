@@ -60,6 +60,9 @@ Adding a bridge to a list is not the same as adding all its ports. [[5]] When th
 
 After `/system/reset-configuration no-defaults=yes`, nothing is configured. [[7]] Every entry you see afterwards is one you added, so you know exactly what each command did. Access is through a MAC WinBox connection until the LAN has an IP address. [[8]]
 
+> [!WARNING]
+> An empty configuration also has no firewall, and `admin` gets its default password back: none, or the one on the device sticker. [[7]] Set a password at the first login, and keep the WAN port behind your home router until Chapter H adds the firewall rules.
+
 ## 🧭 The Chapter C plan
 
 ```text
