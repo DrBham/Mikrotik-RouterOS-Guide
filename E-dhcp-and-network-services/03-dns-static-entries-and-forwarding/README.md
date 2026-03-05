@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -154,6 +154,34 @@ Remove only the entries this topic added:
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Local name not found | Laptop uses another DNS server | `ipconfig /all` DNS must be `192.168.88.1`. |
+| Old answer still returned | Cache on the router or laptop | `/ip/dns/cache/flush`; `ipconfig /flushdns`. [1] |
+| LAN cannot use the router's DNS | `allow-remote-requests=no` | Enable it. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Static DNS entries only affect clients that use the router as their DNS server.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/ip/dns/static/add name= address=` | Local A/AAAA + PTR [1] |
+| `type=CNAME`, `NXDOMAIN`, `FWD` | Alias, block, forward [1] |
+| `match-subdomain=yes` | Also answer names below [1] |
+| `/ip/dns/cache/flush` | Clear cached answers [1] |
+
+## 💡 Key Takeaways
+
+- Static entries give LAN devices names without a separate DNS server.
+- FWD entries split DNS by domain.
 
 ## 📖 References
 
