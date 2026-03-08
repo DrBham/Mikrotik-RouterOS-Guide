@@ -52,6 +52,14 @@ The rule matches only the first packet of each connection; connection tracking a
 
 C.05 enabled `allow-remote-requests`, so the router answers DNS on every address, including the WAN. The DNS manual says to drop DNS from the WAN when you write your own firewall, or the router becomes an open resolver. [5] Its rules are added here; the rest of the firewall comes in Chapter H.
 
+### How it connects
+
+```text
+Builds on   C.05 LAN Bridge, IP, and DHCP Server · B.10 NAT Concepts
+This topic  C.06 NAT Masquerade
+Leads to    C.07 Verify and Troubleshoot Connectivity · G.02 Policy Routing · H.01 Firewall Concepts and Packet Flow · H.02 Protecting the Router · N.01 WAN Failover
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -192,6 +200,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [C.05 — LAN Bridge, IP, and DHCP Server](../05-lan-bridge-ip-and-dhcp-server/README.md) · **Next:** C.07 — Verify and Troubleshoot Connectivity
+**Previous:** [C.05 — LAN Bridge, IP, and DHCP Server](../05-lan-bridge-ip-and-dhcp-server/README.md) · **Next:** [C.07 — Verify and Troubleshoot Connectivity](../07-verify-and-troubleshoot-connectivity/README.md)
 
 [Back to the main learning journal](../../README.md)
