@@ -35,8 +35,8 @@ Business lines, data-centre uplinks, and links between routers often use static 
 The official guide configures a static WAN with three commands [[1]]:
 
 ```routeros
-/ip/address/add address=1.2.3.100/24 interface=ether1
-/ip/route/add gateway=1.2.3.1
+/ip/address/add address=203.0.113.100/24 interface=ether1
+/ip/route/add gateway=203.0.113.1
 /ip/dns/set servers=8.8.8.8
 ```
 
@@ -46,7 +46,9 @@ The official guide configures a static WAN with three commands [[1]]:
 | `/ip/route/add gateway=…` | `add-default-route` | B.07 |
 | `/ip/dns/set servers=…` | `use-peer-dns` | B.08 |
 
-A route added with only a `gateway` uses the default destination `0.0.0.0/0`, as the manual's example `add gateway=10.155.125.1` shows. [[2a]]
+A route added with only a `gateway` is a default route: the manual adds it with `/ip/route/add gateway=203.0.113.1` and no destination. [[1]] Written in full, the destination is `dst-address=0.0.0.0/0`. [[2a]]
+
+On a router with the default configuration, disable the DHCP client on ether1 first. Otherwise it adds an address and a default route of its own. [[1]]
 
 ### Values come from the provider
 
