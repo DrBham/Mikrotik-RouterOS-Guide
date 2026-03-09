@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -118,6 +118,33 @@ On Windows, `w32tm /stripchart /computer:192.168.88.1 /samples:3` queries it.
 | Prompt | `[admin@LAB-hAP-lite]` [1] |
 | NTP client | `synchronized` [4] |
 | `/system/clock/print` | Correct local time |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/system/ntp/server/set enabled=no
+/system/ntp/client/set enabled=no
+/system/identity/set name=MikroTik
+/system/clock/set time-zone-autodetect=yes
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Identity
+
+**System → Identity**.
+
+### Step 2 — Clock
+
+**System → Clock**: untick autodetect, choose the time zone.
+
+### Step 3 — NTP client and server
+
+**System → NTP Client**: enable, add a server. **System → NTP Server**: enable.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
