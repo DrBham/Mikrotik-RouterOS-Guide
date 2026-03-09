@@ -31,7 +31,7 @@ This is the last piece of a working home gateway. It also shows clearly that "th
 
 ### Why the laptop has no internet yet
 
-The laptop sends packets from `192.168.88.x`, a private address (B.06). The router forwards them out of the WAN, but the upstream network has no route back to `192.168.88.0/24`, so replies never return. Source NAT replaces the private source address with the router's WAN address. [1][2]
+The laptop sends packets from `192.168.88.x`, a private address (B.06). The router forwards them out of the WAN, but the upstream network has no route back to `192.168.88.0/24`, so replies never return. Source NAT replaces the private source address with the router's WAN address. [[1a]][[2]]
 
 ### The rule
 
@@ -41,13 +41,13 @@ The manual's masquerade rule:
 /ip/firewall/nat add chain=srcnat action=masquerade src-address=10.0.0.0/24 out-interface-list=WAN comment="Masquerade the local network"
 ```
 
-Source: [1]
+Source: [[1b]]
 
-`masquerade` suits a WAN whose address can change (DHCP, PPPoE), and its connections are cleared when the interface goes down. [1] `out-interface-list=WAN` means the rule follows whatever interface is in the `WAN` list, whether ether1, wlan1, or `pppoe-out1`. [1][3]
+`masquerade` suits a WAN whose address can change (DHCP, PPPoE), and its connections are cleared when the interface goes down. [[1b]] `out-interface-list=WAN` means the rule follows whatever interface is in the `WAN` list, whether ether1, wlan1, or `pppoe-out1`. [[1b]][3]
 
 ### Only the first packet
 
-The rule matches only the first packet of each connection; connection tracking applies the translation to the rest. [1][4]
+The rule matches only the first packet of each connection; connection tracking applies the translation to the rest. [[1d]][4]
 
 ### DNS from the WAN
 
@@ -97,7 +97,7 @@ The first works, the second fails.
 /ip/firewall/nat/print
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### Step 3 — Test and watch the translations
 
@@ -111,7 +111,7 @@ ping google.com
 /ip/firewall/connection/print count-only
 ```
 
-[1][4] The rule's packet counter grows only with new connections.
+[[1c]][4] The rule's packet counter grows only with new connections.
 
 ### Step 4 — Drop DNS requests from the WAN
 
@@ -128,7 +128,7 @@ Source: [5]
 | --- | --- |
 | Laptop ping 8.8.8.8 / google.com | Replies |
 | Browser | This guide opens |
-| NAT stats | Counters increase [1] |
+| NAT stats | Counters increase [[1c]] |
 | DNS drop rules | Present, input chain |
 
 ## 🔄 Reset Before Method B
@@ -174,9 +174,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `chain=srcnat action=masquerade out-interface-list=WAN` | LAN to internet [1] |
+| `chain=srcnat action=masquerade out-interface-list=WAN` | LAN to internet [[1b]] |
 | `src-address=192.168.88.0/24` | Translate only the LAN |
-| `print stats` | Rule counters [1] |
+| `print stats` | Rule counters [[1c]] |
 | Drop UDP/TCP 53 from WAN | No open resolver [5] |
 
 ## 💡 Key Takeaways
@@ -187,11 +187,19 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
-2. [RFC 3022 — Traditional IP Network Address Translator, §2.2](https://www.rfc-editor.org/rfc/rfc3022)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Types of NAT and chains · [[1b]] Masquerade · [[1c]] Source NAT to a fixed address · [[1d]] top of the page
+2. [RFC 3022 — Traditional IP Network Address Translator, §2.2](https://www.rfc-editor.org/rfc/rfc3022.html): [[2]] §2.2 Overview of NAPT
 3. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/)
 4. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
 5. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#types-of-nat-and-chains "NAT › Types of NAT and chains"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
+[1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#source-nat-to-a-fixed-address "NAT › Source NAT to a fixed address"
+[1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/ "NAT › top of the page"
+[2]: https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2 "Traditional IP Network Address Translator, §2.2 › §2.2 Overview of NAPT"
 
 ---
 
