@@ -58,6 +58,17 @@ The PPPoE session is its own interface (for example `pppoe-out1`), and that inte
 
 PPPoE uses 6 bytes of each Ethernet frame and PPP another 2, so a PPPoE link has an MTU of 1492 bytes. [[1e]] The client's `max-mtu` and `max-mru` set to `auto` give 1492 on a 1500-byte Ethernet link. [[2]] Slow web pages while ping still works is a typical MTU symptom; MSS clamping in the PPP profiles is the fix the manual describes. [[1e]]
 
+### Prove the MTU
+
+Once the session is up, two pings from the client show the limit. `size` is the whole IP packet, and `do-not-fragment` forbids splitting it [[3]]:
+
+```routeros
+/ping 10.0.0.1 size=1492 do-not-fragment count=2
+/ping 10.0.0.1 size=1500 do-not-fragment count=2
+```
+
+The first gets replies. The second fails with `packet too large and cannot be fragmented`, because the packet is larger than the MTU of the outgoing interface. [[3]]
+
 ### How it connects
 
 ```text
@@ -208,6 +219,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/): [[1a]] top of the page · [[1b]] Discovery · [[1c]] Session · [[1d]] Connect to an internet provider · [[1e]] Send full-size packets · [[1f]] Run a PPPoE server · [[1g]] Troubleshoot
 2. [RouterOS CLI Reference — interface/pppoe-client](https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/): [[2]] interface/pppoe-client
+3. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/): [[3]] Find the path MTU
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/ "PPPoE › top of the page"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#discovery "PPPoE › Discovery"
@@ -217,6 +229,7 @@ Each citation number opens the exact section of the source.
 [1f]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#run-a-pppoe-server "PPPoE › Run a PPPoE server"
 [1g]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#troubleshoot "PPPoE › Troubleshoot"
 [2]: https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/#interface-pppoe-client "interface/pppoe-client › interface/pppoe-client"
+[3]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#find-the-path-mtu "Ping › Find the path MTU"
 
 ---
 
