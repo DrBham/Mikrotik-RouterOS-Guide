@@ -162,10 +162,11 @@ Remove what Method A added, keeping the WAN from C.02:
 /ip/dns/set allow-remote-requests=no
 /interface/list/member/remove [find interface=bridge-lan]
 /ip/address/remove [find interface=bridge-lan]
+/interface/bridge/port/remove [find bridge=bridge-lan]
 /interface/bridge/remove bridge-lan
 ```
 
-Removing the bridge also removes its ports. Reconnect by MAC if needed.
+The ports are removed before the bridge, so no entry points to a bridge that no longer exists. Reconnect by MAC if needed.
 
 ## 🪟 Method B — WinBox (GUI)
 
