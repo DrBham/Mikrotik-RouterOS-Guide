@@ -43,11 +43,11 @@ The manual's masquerade rule:
 
 Source: [[1b]]
 
-`masquerade` suits a WAN whose address can change (DHCP, PPPoE), and its connections are cleared when the interface goes down. [[1b]] `out-interface-list=WAN` means the rule follows whatever interface is in the `WAN` list, whether ether1, wlan1, or `pppoe-out1`. [[1b]][3]
+`masquerade` suits a WAN whose address can change (DHCP, PPPoE), and its connections are cleared when the interface goes down. [[1b]] `out-interface-list=WAN` means the rule follows whatever interface is in the `WAN` list, whether ether1, wlan1, or `pppoe-out1`. [[1b]][[3]]
 
 ### Only the first packet
 
-The rule matches only the first packet of each connection; connection tracking applies the translation to the rest. [[1d]][4]
+The rule matches only the first packet of each connection; connection tracking applies the translation to the rest. [[1d]][[4a]]
 
 ### DNS from the WAN
 
@@ -111,7 +111,7 @@ ping google.com
 /ip/firewall/connection/print count-only
 ```
 
-[[1c]][4] The rule's packet counter grows only with new connections.
+[[1c]][[4b]] The rule's packet counter grows only with new connections.
 
 ### Step 4 — Drop DNS requests from the WAN
 
@@ -160,10 +160,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Rule counters stay at 0 | WAN interface not in the `WAN` list | `/interface/list/member/print`. [3] |
-| Works with ether1 WAN, not after switching to wlan1 or PPPoE | New WAN interface not in the list | Add it to `WAN`. [3] |
+| Rule counters stay at 0 | WAN interface not in the `WAN` list | `/interface/list/member/print`. [[3]] |
+| Works with ether1 WAN, not after switching to wlan1 or PPPoE | New WAN interface not in the list | Add it to `WAN`. [[3]] |
 | Ping by IP works, browser does not | DNS (C.05 Step 4) or MTU with PPPoE (C.04) | Check each. |
-| Old connections still use a removed rule | Conntrack keeps existing translations [4] | `/ip/firewall/connection/remove [find]`. [4] |
+| Old connections still use a removed rule | Conntrack keeps existing translations [[4a]] | `/ip/firewall/connection/remove [find]`. [[4c]] |
 
 ## 🚧 Limitations
 
@@ -191,8 +191,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Types of NAT and chains · [[1b]] Masquerade · [[1c]] Source NAT to a fixed address · [[1d]] top of the page
 2. [RFC 3022 — Traditional IP Network Address Translator, §2.2](https://www.rfc-editor.org/rfc/rfc3022.html): [[2]] §2.2 Overview of NAPT
-3. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/)
-4. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
+3. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/): [[3]] interface/list
+4. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[4a]] top of the page · [[4b]] View the connections · [[4c]] Remove connections
 5. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#types-of-nat-and-chains "NAT › Types of NAT and chains"
@@ -200,6 +200,10 @@ Each citation number opens the exact section of the source.
 [1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#source-nat-to-a-fixed-address "NAT › Source NAT to a fixed address"
 [1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/ "NAT › top of the page"
 [2]: https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2 "Traditional IP Network Address Translator, §2.2 › §2.2 Overview of NAPT"
+[3]: https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list "interface/list › interface/list"
+[4a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/ "Connection tracking › top of the page"
+[4b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#view-the-connections "Connection tracking › View the connections"
+[4c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#remove-connections "Connection tracking › Remove connections"
 
 ---
 
