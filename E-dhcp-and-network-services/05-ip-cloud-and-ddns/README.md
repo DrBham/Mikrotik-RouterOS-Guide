@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -48,6 +48,60 @@ If the ISP uses carrier-grade NAT (B.06), the public address the cloud sees belo
 ```text
 E.05 DDNS name ──► Chapter M WireGuard endpoint ──► Chapter I port forwarding
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | Default configuration + A.03 internet |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+    UP --- CLOUD(("MikroTik IP Cloud<br/>DDNS name"))
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Check the current state
+
+```routeros
+/ip/cloud/print
+```
+
+Source: [1]
+
+### Step 2 — Enable DDNS
+
+```routeros
+/ip/cloud/set ddns-enabled=yes
+/ip/cloud/print
+```
+
+Source: [1]
+
+Wait for `status: updated`.
+
+### Step 3 — Resolve the name
+
+```routeros
+:put [:resolve [/ip/cloud/get dns-name]]
+```
+
+Compare with `public-address` in `/ip/cloud/print`. In the A.03 lab, both show your home connection's public address. [1]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| `dns-name` | `<serial>.sn.mynetname.net` [1] |
+| `status` | `updated` |
+| Resolved address | Equals `public-address` |
 
 ## 📖 References
 
