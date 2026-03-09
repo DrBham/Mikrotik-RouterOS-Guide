@@ -31,7 +31,16 @@ When a provider's modem is set to bridge mode, the MikroTik must dial PPPoE itse
 
 ### PPP over Ethernet
 
-PPPoE carries PPP sessions over Ethernet (RFC 2516), and RouterOS has both a client and a server. [[1a]] A session starts with a discovery phase (PADI, PADO, PADR, PADS) and then runs PPP: LCP, authentication with PAP, CHAP, or MS-CHAP, and IPCP to get an address. [[1c]]
+PPPoE carries PPP sessions over Ethernet (RFC 2516), and RouterOS has both a client and a server. [[1a]] A session has two phases. In the discovery phase the client finds a server [[1b]]:
+
+| Packet | Sent by | Purpose |
+| --- | --- | --- |
+| PADI | Client, as a broadcast | Asks which servers are there, with the service name if one is set |
+| PADO | Server | Offers its service |
+| PADR | Client | Requests a session from one server |
+| PADS | Server | Confirms and gives the session ID |
+
+The session phase then runs PPP: LCP negotiates the link, the client authenticates with PAP, CHAP, or MS-CHAP, and IPCP gives it an IP address. [[1c]] A client that stays in discovery has a cabling, VLAN, or service-name problem; a client that fails later usually has a wrong password.
 
 ### The client
 
@@ -197,10 +206,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/): [[1a]] top of the page · [[1c]] Session · [[1d]] Connect to an internet provider · [[1e]] Send full-size packets · [[1f]] Run a PPPoE server · [[1g]] Troubleshoot
+1. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/): [[1a]] top of the page · [[1b]] Discovery · [[1c]] Session · [[1d]] Connect to an internet provider · [[1e]] Send full-size packets · [[1f]] Run a PPPoE server · [[1g]] Troubleshoot
 2. [RouterOS CLI Reference — interface/pppoe-client](https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/): [[2]] interface/pppoe-client
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/ "PPPoE › top of the page"
+[1b]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#discovery "PPPoE › Discovery"
 [1c]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#session "PPPoE › Session"
 [1d]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#connect-to-an-internet-provider "PPPoE › Connect to an internet provider"
 [1e]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#send-full-size-packets "PPPoE › Send full-size packets"
