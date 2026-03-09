@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -45,6 +45,79 @@ RouterOS includes an NTP client and server; both are disabled by default. [4] Th
 ```text
 E.04 correct time ──► Chapter Q logs and graphs ──► Chapter M IPsec ──► certificates
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | Default configuration + A.03 internet |
+| Time zone | `Asia/Jakarta` (change to yours) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["LAN clients<br/>NTP from the router"]
+    UP --- NTP(("NTP servers"))
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Set the identity
+
+```routeros
+/system/identity/set name=LAB-hAP-lite
+/system/identity/print
+```
+
+Source: [1]
+
+The prompt changes to the new name.
+
+### Step 2 — Check and set the clock
+
+```routeros
+/system/clock/print
+/system/clock/set time-zone-autodetect=no time-zone-name=Asia/Jakarta
+```
+
+Source: [2]
+
+Use Tab after `time-zone-name=` to find yours.
+
+### Step 3 — Enable the NTP client
+
+```routeros
+/system/ntp/client/set enabled=yes servers=0.pool.ntp.org,1.pool.ntp.org
+/system/ntp/client/print
+```
+
+Source: [4]
+
+Wait until `status: synchronized`.
+
+`pool.ntp.org` is the NTP Pool project, a large virtual cluster of public time servers run by volunteers. [5] A lookup of `pool.ntp.org` usually returns servers in or close to your country, and the project's setup examples use the numbered names `0.pool.ntp.org` to `3.pool.ntp.org`. [6]
+
+### Step 4 — Serve time to the LAN
+
+```routeros
+/system/ntp/server/set enabled=yes
+```
+
+Source: [4]
+
+On Windows, `w32tm /stripchart /computer:192.168.88.1 /samples:3` queries it.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Prompt | `[admin@LAB-hAP-lite]` [1] |
+| NTP client | `synchronized` [4] |
+| `/system/clock/print` | Correct local time |
 
 ## 📖 References
 
