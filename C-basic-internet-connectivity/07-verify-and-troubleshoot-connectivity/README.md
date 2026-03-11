@@ -31,11 +31,11 @@ The gateway from C.02–C.06 works. This topic teaches how to prove it, and how 
 
 ### Ping
 
-Ping sends ICMP echo requests and shows each reply with its sequence number, size, TTL, and time, then a summary of sent, received, loss, and round-trip times. [1] The status column reports errors such as timeout, net unreachable, host unreachable, and TTL exceeded. [1] Useful options: `count`, `size`, `do-not-fragment`, `src-address`, `interface`, and `arp-ping=yes` to test layer 2 reachability. [1]
+Ping sends ICMP echo requests and shows each reply with its sequence number, size, TTL, and time, then a summary of sent, received, loss, and round-trip times. [[1a]] The status column reports errors such as timeout, net unreachable, host unreachable, and TTL exceeded. [[1b]] Useful options: `count`, `size`, `do-not-fragment`, `src-address`, `interface`, and `arp-ping=yes` to test layer 2 reachability. [[1c]]
 
 ### Traceroute
 
-Traceroute lists the routers on the path, with loss and round-trip times per hop. [2] It sends probes with TTL 1, 2, 3, and so on; each router that drops a probe at TTL zero returns ICMP time exceeded. [2] RouterOS uses ICMP probes by default and stops at 30 hops. [2] The status column shows errors such as host or network unreachable, packet filtered, or fragmentation needed. [2]
+Traceroute lists the routers on the path, with loss and round-trip times per hop. [[2a]] It sends probes with TTL 1, 2, 3, and so on; each router that drops a probe at TTL zero returns ICMP time exceeded. [[2b]] RouterOS uses ICMP probes by default and stops at 30 hops. [[2c]] The status column shows errors such as host or network unreachable, packet filtered, or fragmentation needed. [[2d]]
 
 ### Torch
 
@@ -91,7 +91,7 @@ Run the seven tests from the table. On the router:
 /tool/traceroute 8.8.8.8 count=1
 ```
 
-[1][2]
+[[1a]][[2a]]
 
 ### Step 2 — Watch traffic with torch
 
@@ -169,8 +169,8 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Ping shows `timeout` everywhere | Link or address problem | Tests 1–3 first. [1] |
-| Traceroute stops at hop 1 with "packet filtered" | Firewall on the first router | Check its filter rules. [2] |
+| Ping shows `timeout` everywhere | Link or address problem | Tests 1–3 first. [[1b]] |
+| Traceroute stops at hop 1 with "packet filtered" | Firewall on the first router | Check its filter rules. [[2d]] |
 | Torch shows traffic in but nothing out | Firewall drop or no route | Torch sees packets before the firewall. [3] |
 
 ## 🚧 Limitations
@@ -183,8 +183,8 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 
 | Tool | Shows |
 | --- | --- |
-| `/ping x count=3` | Reachability, loss, RTT, error status [1] |
-| `/tool/traceroute x` | Each hop on the path [2] |
+| `/ping x count=3` | Reachability, loss, RTT, error status [[1a]] |
+| `/tool/traceroute x` | Each hop on the path [[2a]] |
 | `/tool/torch iface` | Live flows on one interface [3] |
 | Seven tests | Local, gateway, route, DNS, NAT, LAN DNS |
 
@@ -196,13 +196,23 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 
 ## 📖 References
 
-1. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/)
-2. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/): [[1a]] Check that a host is reachable · [[1b]] Read the status column · [[1c]] Ping from a specific address, interface or VRF
+2. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/): [[2a]] Trace the path to a host · [[2b]] top of the page · [[2c]] Probes · [[2d]] A router rejects the traffic
 3. [RouterOS Manual — Torch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/)
 4. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
 5. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
 6. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
 7. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
+
+[1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#check-that-a-host-is-reachable "Ping › Check that a host is reachable"
+[1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#read-the-status-column "Ping › Read the status column"
+[1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#ping-from-a-specific-address-interface-or-vrf "Ping › Ping from a specific address, interface or VRF"
+[2a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#trace-the-path-to-a-host "Traceroute › Trace the path to a host"
+[2b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/ "Traceroute › top of the page"
+[2c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#probes "Traceroute › Probes"
+[2d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#a-router-rejects-the-traffic "Traceroute › A router rejects the traffic"
 
 ---
 
