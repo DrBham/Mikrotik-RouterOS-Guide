@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -120,6 +120,33 @@ Turning DDNS off asks the cloud to delete the name. [1]
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). Disable DDNS afterwards unless you need it.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Status never updates | UDP 15252 blocked or no internet [1] | Check internet; check upstream firewall. |
+| Name resolves but nothing reachable | CGN, or the firewall blocks WAN access (by design) | See B.06 and Chapter H. |
+| `force-update` does nothing | DDNS is off [1] | Enable it first. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Behind the home router's NAT or carrier-grade NAT, the DDNS name resolves but inbound connections cannot reach the router.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/ip/cloud/set ddns-enabled=yes` | Get a `.sn.mynetname.net` name [1] |
+| TTL 60 s, update each minute behind NAT | Follows address changes [1] |
+| Serial in the name | Privacy consideration [1] |
+
+## 💡 Key Takeaways
+
+- IP Cloud gives a stable name for a changing address.
+- The name reveals the serial number and public address; treat it as private.
 
 ## 📖 References
 
