@@ -51,7 +51,7 @@ The rule matches only the first packet of each connection; connection tracking a
 
 ### DNS from the WAN
 
-C.05 enabled `allow-remote-requests`, so the router answers DNS on every address, including the WAN. The DNS manual says to drop DNS from the WAN when you write your own firewall, or the router becomes an open resolver. [5] Its rules are added here; the rest of the firewall comes in Chapter H.
+C.05 enabled `allow-remote-requests`, so the router answers DNS on every address, including the WAN. The DNS manual says to drop DNS from the WAN when you write your own firewall, or the router becomes an open resolver. [[5]] Its rules are added here; the rest of the firewall comes in Chapter H.
 
 ### How it connects
 
@@ -120,7 +120,7 @@ ping google.com
 /ip/firewall/filter/add chain=input in-interface-list=WAN protocol=tcp dst-port=53 action=drop comment="drop DNS from WAN"
 ```
 
-Source: [5]
+Source: [[5]]
 
 ### Verify (CLI)
 
@@ -177,7 +177,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `chain=srcnat action=masquerade out-interface-list=WAN` | LAN to internet [[1b]] |
 | `src-address=192.168.88.0/24` | Translate only the LAN |
 | `print stats` | Rule counters [[1c]] |
-| Drop UDP/TCP 53 from WAN | No open resolver [5] |
+| Drop UDP/TCP 53 from WAN | No open resolver [[5]] |
 
 ## 💡 Key Takeaways
 
@@ -193,7 +193,7 @@ Each citation number opens the exact section of the source.
 2. [RFC 3022 — Traditional IP Network Address Translator, §2.2](https://www.rfc-editor.org/rfc/rfc3022.html): [[2]] §2.2 Overview of NAPT
 3. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/): [[3]] interface/list
 4. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[4a]] top of the page · [[4b]] View the connections · [[4c]] Remove connections
-5. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
+5. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[5]] Use the router as the DNS server for your network
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#types-of-nat-and-chains "NAT › Types of NAT and chains"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
@@ -204,6 +204,7 @@ Each citation number opens the exact section of the source.
 [4a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/ "Connection tracking › top of the page"
 [4b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#view-the-connections "Connection tracking › View the connections"
 [4c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#remove-connections "Connection tracking › Remove connections"
+[5]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
 
 ---
 
