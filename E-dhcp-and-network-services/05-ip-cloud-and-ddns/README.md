@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -102,6 +102,24 @@ Compare with `public-address` in `/ip/cloud/print`. In the A.03 lab, both show y
 | `dns-name` | `<serial>.sn.mynetname.net` [1] |
 | `status` | `updated` |
 | Resolved address | Equals `public-address` |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/cloud/set ddns-enabled=no
+```
+
+Turning DDNS off asks the cloud to delete the name. [1]
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Enable DDNS
+
+**IP → Cloud**: tick **DDNS Enabled**, **Apply**. Wait for Status `updated`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli). Disable DDNS afterwards unless you need it.
 
 ## 📖 References
 
