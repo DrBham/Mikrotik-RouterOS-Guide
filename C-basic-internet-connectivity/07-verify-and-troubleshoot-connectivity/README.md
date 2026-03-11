@@ -56,6 +56,14 @@ Torch shows live traffic on one interface, grouped by addresses, protocol, and p
 
 The first failing test names the broken layer.
 
+### How it connects
+
+```text
+Builds on   C.06 NAT Masquerade · B.07 Gateway and Default Route
+This topic  C.07 Verify and Troubleshoot Connectivity
+Leads to    D.01 Ethernet Interfaces and MTU · Q.04 Traffic Flow
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -208,6 +216,6 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 
 ---
 
-**Previous:** [C.06 — NAT Masquerade](../06-nat-masquerade/README.md) · **Next:** Chapter D — Interface & Bridge
+**Previous:** [C.06 — NAT Masquerade](../06-nat-masquerade/README.md) · **Next:** [D.01 — Ethernet Interfaces and MTU](../../D-interface-and-bridge/01-ethernet-interfaces-and-mtu/README.md)
 
 [Back to the main learning journal](../../README.md)
