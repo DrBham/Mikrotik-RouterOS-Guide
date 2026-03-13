@@ -120,7 +120,7 @@ Re-run tests 5–7: 5 and 6 pass, 7 fails. Restore with `allow-remote-requests=y
 /ip/firewall/connection/remove [find]
 ```
 
-Tests 1–5 pass, 6 fails. Torch on the WAN now shows the laptop's private source address leaving the router. Re-enable the rule. [5][6]
+Tests 1–5 pass, 6 fails. Torch on the WAN now shows the laptop's private source address leaving the router. Re-enable the rule. [[5]][[6]]
 
 ### Step 5 — Break the default route
 
@@ -202,8 +202,8 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/): [[2a]] Trace the path to a host · [[2b]] top of the page · [[2c]] Probes · [[2d]] A router rejects the traffic
 3. [RouterOS Manual — Torch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/): [[3a]] top of the page · [[3b]] See traffic that the firewall drops · [[3c]] See what passes an interface
 4. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[4]] Use the router as the DNS server for your network
-5. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
-6. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
+5. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[5]] Masquerade
+6. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[6]] Remove connections
 7. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#check-that-a-host-is-reachable "Ping › Check that a host is reachable"
@@ -217,6 +217,8 @@ Each citation number opens the exact section of the source.
 [3b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/#see-traffic-that-the-firewall-drops "Torch › See traffic that the firewall drops"
 [3c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/#see-what-passes-an-interface "Torch › See what passes an interface"
 [4]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
+[5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
+[6]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#remove-connections "Connection tracking › Remove connections"
 
 ---
 
