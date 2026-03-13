@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -123,6 +123,28 @@ Wait two minutes and check `run-count` and the log, then set it back to `start-t
 | Files | `nightly.backup`, `nightly.rsc` |
 | Log | "nightly backup done" |
 | Scheduler run-count | Increases |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/system/scheduler/remove nightly-backup
+/system/script/remove nightly-backup
+/file/remove [find name~"nightly"]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Script
+
+**System → Scripts → +**: Name `nightly-backup`, Source as in Method A. **Run Script** to test.
+
+### Step 2 — Scheduler
+
+**System → Scheduler → +**: Name `nightly-backup`, Start Time `03:00:00`, Interval `1d`, On Event `nightly-backup`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
