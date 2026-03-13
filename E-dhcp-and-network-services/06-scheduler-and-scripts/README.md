@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -55,6 +55,74 @@ The manual's example: a script that saves a backup and an export, scheduled dail
 ```text
 E.06 scripts ──► Chapter N Netwatch up/down scripts ──► Chapter Q logging
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | E.04 done (NTP synchronised) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>receives backup files"]
+```
+
+> [!WARNING]
+> The hAP lite has 16 MB of flash. Nightly files overwrite the same names, so they do not accumulate; do not add dates to the file names on this device.
+
+## 💻 Method A — CLI
+
+### Step 1 — Create the script
+
+```routeros
+/system/script/add name=nightly-backup source={
+    /system/backup/save name=nightly
+    /export file=nightly
+    :log info "nightly backup done"
+}
+```
+
+[1][2] The backup is saved without a password here; add `password=` for a real router (A.07).
+
+### Step 2 — Run it once by hand
+
+```routeros
+/system/script/run nightly-backup
+/file/print
+/log/print where message~"nightly"
+```
+
+Source: [2]
+
+### Step 3 — Schedule it
+
+```routeros
+/system/scheduler/add name=nightly-backup start-time=03:00:00 interval=1d on-event=nightly-backup
+/system/scheduler/print detail
+```
+
+Source: [2]
+
+### Step 4 — Test with a short interval
+
+```routeros
+/system/scheduler/set nightly-backup interval=2m start-time=startup
+```
+
+Wait two minutes and check `run-count` and the log, then set it back to `start-time=03:00:00 interval=1d`.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Files | `nightly.backup`, `nightly.rsc` |
+| Log | "nightly backup done" |
+| Scheduler run-count | Increases |
 
 ## 📖 References
 
