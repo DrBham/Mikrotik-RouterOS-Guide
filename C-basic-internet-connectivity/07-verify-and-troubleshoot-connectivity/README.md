@@ -130,7 +130,7 @@ For a DHCP WAN:
 /ip/dhcp-client/set [find] add-default-route=no
 ```
 
-Test 3 passes, test 4 fails with no reply or network unreachable. Set it back to `yes`. [7]
+Test 3 passes, test 4 fails with no reply or network unreachable. Set it back to `yes`. [[7]]
 
 ### Verify (CLI)
 
@@ -204,7 +204,7 @@ Each citation number opens the exact section of the source.
 4. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[4]] Use the router as the DNS server for your network
 5. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[5]] Masquerade
 6. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[6]] Remove connections
-7. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
+7. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[7]] Routes from the lease
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#check-that-a-host-is-reachable "Ping › Check that a host is reachable"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#read-the-status-column "Ping › Read the status column"
@@ -219,6 +219,7 @@ Each citation number opens the exact section of the source.
 [4]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
 [5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
 [6]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#remove-connections "Connection tracking › Remove connections"
+[7]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#routes-from-the-lease "DHCP Client › Routes from the lease"
 
 ---
 
