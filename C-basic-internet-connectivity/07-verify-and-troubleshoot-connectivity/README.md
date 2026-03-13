@@ -39,7 +39,7 @@ Traceroute lists the routers on the path, with loss and round-trip times per hop
 
 ### Torch
 
-Torch shows live traffic on one interface, grouped by addresses, protocol, and ports, with transmit and receive rates. [3] It sees packets before the firewall, so traffic that the firewall drops still appears on the interface where it arrived. [3]
+Torch shows live traffic on one interface, grouped by addresses, protocol, and ports, with transmit and receive rates. [[3a]] It sees packets before the firewall, so traffic that the firewall drops still appears on the interface where it arrived. [[3b]]
 
 ### A test order that follows the layers
 
@@ -101,7 +101,7 @@ While the laptop pings `8.8.8.8` continuously (`ping -t 8.8.8.8`):
 /tool/torch bridge-lan
 ```
 
-Source: [3]
+Source: [[3c]]
 
 Stop with Ctrl+C. Then run it on the WAN interface and compare the source address: on the WAN side it is the router's address, because of NAT.
 
@@ -111,7 +111,7 @@ Stop with Ctrl+C. Then run it on the WAN interface and compare the source addres
 /ip/dns/set allow-remote-requests=no
 ```
 
-Re-run tests 5–7: 5 and 6 pass, 7 fails. Restore with `allow-remote-requests=yes`. [4]
+Re-run tests 5–7: 5 and 6 pass, 7 fails. Restore with `allow-remote-requests=yes`. [[4]]
 
 ### Step 4 — Break NAT
 
@@ -171,7 +171,7 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 | --- | --- | --- |
 | Ping shows `timeout` everywhere | Link or address problem | Tests 1–3 first. [[1b]] |
 | Traceroute stops at hop 1 with "packet filtered" | Firewall on the first router | Check its filter rules. [[2d]] |
-| Torch shows traffic in but nothing out | Firewall drop or no route | Torch sees packets before the firewall. [3] |
+| Torch shows traffic in but nothing out | Firewall drop or no route | Torch sees packets before the firewall. [[3b]] |
 
 ## 🚧 Limitations
 
@@ -185,7 +185,7 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 | --- | --- |
 | `/ping x count=3` | Reachability, loss, RTT, error status [[1a]] |
 | `/tool/traceroute x` | Each hop on the path [[2a]] |
-| `/tool/torch iface` | Live flows on one interface [3] |
+| `/tool/torch iface` | Live flows on one interface [[3c]] |
 | Seven tests | Local, gateway, route, DNS, NAT, LAN DNS |
 
 ## 💡 Key Takeaways
@@ -200,8 +200,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/): [[1a]] Check that a host is reachable · [[1b]] Read the status column · [[1c]] Ping from a specific address, interface or VRF
 2. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/): [[2a]] Trace the path to a host · [[2b]] top of the page · [[2c]] Probes · [[2d]] A router rejects the traffic
-3. [RouterOS Manual — Torch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/)
-4. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
+3. [RouterOS Manual — Torch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/): [[3a]] top of the page · [[3b]] See traffic that the firewall drops · [[3c]] See what passes an interface
+4. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[4]] Use the router as the DNS server for your network
 5. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
 6. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
 7. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
@@ -213,6 +213,10 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/ "Traceroute › top of the page"
 [2c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#probes "Traceroute › Probes"
 [2d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#a-router-rejects-the-traffic "Traceroute › A router rejects the traffic"
+[3a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/ "Torch › top of the page"
+[3b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/#see-traffic-that-the-firewall-drops "Torch › See traffic that the firewall drops"
+[3c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/#see-what-passes-an-interface "Torch › See what passes an interface"
+[4]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
 
 ---
 
