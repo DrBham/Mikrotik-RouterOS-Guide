@@ -206,6 +206,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [C.07 — Verify and Troubleshoot Connectivity](../../C-basic-internet-connectivity/07-verify-and-troubleshoot-connectivity/README.md) · **Next:** D.02 — Bridge Ports and Host Table
+**Previous:** [C.07 — Verify and Troubleshoot Connectivity](../../C-basic-internet-connectivity/07-verify-and-troubleshoot-connectivity/README.md) · **Next:** [D.02 — Bridge Ports and Host Table](../02-bridge-ports-and-host-table/README.md)
 
 [Back to the main learning journal](../../README.md)
