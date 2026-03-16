@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -160,6 +160,36 @@ Watch memory with `/system/resource/print`. If the import stops, remove the list
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| "max cache size reached" in the log | Cache too small | Raise it, then remove and re-add the list. [1] |
+| Some devices still see ads | They use another DNS server | I.03 redirect; check DHCP DNS. [1] |
+| Subdomains not blocked | Only exact names are blocked [1] | Add those names. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Large public lists may not fit in the hAP lite's memory, so the lesson starts with a small file-based list.
+- Up to 64 adlists are supported, names must be lower case, and wildcards are not supported.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `cache-size` first | ~75 bytes per name [1] |
+| `/ip/dns/adlist/add url=` / `file=` | Add a list [1] |
+| Blocked → `0.0.0.0` / `::` | Behaviour [1] |
+| FWD static entry | Allow a name [1] |
+| `pause`, `reload` | Maintenance [1] |
+
+## 💡 Key Takeaways
+
+- Size the cache before adding a list, especially on small devices.
+- Router-level blocking only works for devices that use the router's DNS.
 
 ## 📖 References
 
