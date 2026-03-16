@@ -6,25 +6,27 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 Not every IPv4 address can be used on the internet. Some ranges are set aside for private networks, some for carrier networks, some for documentation, and some for special purposes inside a host or link. This topic lists the ranges a network technician meets every day and what each one means.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 The MikroTik LAN `192.168.88.0/24` is a private range, which is exactly why the router needs NAT (B.10) to reach the internet. Recognising `169.254.x.x` on a laptop tells you DHCP failed; recognising `100.64.x.x` on the WAN tells you the ISP uses carrier-grade NAT and you cannot accept incoming connections directly.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.05 — Subnetting and CIDR](../05-subnetting-and-cidr/README.md) | Reading prefixes like `/12` and `/16`. |
 
-## Theory
+## 📚 Theory
 
 ### Private address space
 
@@ -74,7 +76,7 @@ Laptop 192.168.88.x (RFC 1918)
             └─ ISP ─► internet (public addresses only)
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 ```routeros
 /ip/address/print
@@ -86,13 +88,13 @@ Classify each address: the LAN bridge (`192.168.88.1/24`) and the wlan1 address 
 > [!CAUTION]
 > **Privacy:** if any address shown is public, cover it. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Address classes](images/cli/01-address-classes.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-address-classes.png`
 
 On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with the Ethernet adapter still enabled. If Windows assigns a `169.254.x.x` address, that is the link-local fallback. [6]
 
-`TODO` ![Link-local](images/cli/02-link-local.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-link-local.png`
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Range | Meaning |
 | --- | --- |
@@ -102,13 +104,13 @@ On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with t
 | 169.254/16 | Link local; "no DHCP answer" on a laptop [3][6] |
 | 192.0.2/24, 198.51.100/24, 203.0.113/24 | Documentation [5] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Private addresses need NAT to reach the internet.
 - `169.254.x.x` on a client points to a DHCP problem.
 - `100.64.x.x` on the WAN means the ISP does NAT for you; port forwarding at home will not work through it.
 
-## References
+## 📖 References
 
 1. [RFC 1918 — Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918)
 2. [RFC 6598 — IANA-Reserved IPv4 Prefix for Shared Address Space](https://www.rfc-editor.org/rfc/rfc6598)
@@ -122,4 +124,4 @@ On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with t
 
 **Previous:** [B.05 — Subnetting and CIDR](../05-subnetting-and-cidr/README.md) · **Next:** [B.07 — Gateway and Default Route](../07-gateway-and-default-route/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
