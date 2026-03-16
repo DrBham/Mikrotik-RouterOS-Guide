@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -136,6 +136,33 @@ This removes the interface, addresses, rules, and all users.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can also set up and share access; the first setup must be done from the router's LAN. [1]
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Option missing or rejected | Unsupported CPU or RouterOS < 7.12 [1] | Check Step 1. |
+| Connected but LAN unreachable | `allow-lan=no` (default) [1] | Create the user with `allow-lan=yes`. |
+| Slow connection | Traffic goes through the relay [1] | Expected without a public address. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Back To Home needs an ARM, ARM64, or TILE CPU and RouterOS 7.12 or later; the hAP lite (SMIPS) and CHR on x86 cannot run it.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| ARM/ARM64/TILE, RouterOS ≥ 7.12 | Requirements [1] |
+| `back-to-home-vpn=enabled` | Turn on [1] |
+| `/ip/cloud/back-to-home-user/add` | Give access [1] |
+| `revoked-and-disabled` | Remove everything [1] |
+
+## 💡 Key Takeaways
+
+- Back To Home is the easy VPN for routers without a public address, on supported hardware.
+- Revoking deletes every user; plan before you turn it off.
 
 ## 📖 References
 
