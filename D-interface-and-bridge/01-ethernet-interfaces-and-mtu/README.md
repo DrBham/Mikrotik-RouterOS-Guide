@@ -48,7 +48,7 @@ A port at the wrong speed, a damaged cable, or a mismatched MTU produce symptoms
 | `mtu` | 3 | Largest IP packet the interface sends; default 1500. [[5]][[2a]] |
 | `l2mtu` | 2 | Largest frame without the MAC header; room for VLAN tags and other layer-2 headers. [[2b]] |
 
-The maximum supported values appear as read-only `max-l2mtu`. [[2b]] Changing the L2MTU reloads all interfaces, which drops every link for a moment. [[2b]] A mismatch shows up as large packets failing while small ones work; ping with `do-not-fragment` and increasing `size` finds the limit. [3]
+The maximum supported values appear as read-only `max-l2mtu`. [[2b]] Changing the L2MTU reloads all interfaces, which drops every link for a moment. [[2b]] A mismatch shows up as large packets failing while small ones work; ping with `do-not-fragment` and increasing `size` finds the limit. [[3]]
 
 ### How it connects
 
@@ -120,7 +120,7 @@ Repeat on an empty port to see the difference.
 /ping 8.8.8.8 size=1400 do-not-fragment count=2
 ```
 
-Source: [3]
+Source: [[3]]
 
 Increase or decrease `size` until you find the largest size that passes.
 
@@ -129,10 +129,10 @@ Increase or decrease `size` until you find the largest size that passes.
 | Check | Expected result |
 | --- | --- |
 | ether2 status | `link-ok`, negotiation `done` [[1c]] |
-| ether2 rate | `100Mbps` (hAP lite ports are 10/100 [4]) |
+| ether2 rate | `100Mbps` (hAP lite ports are 10/100 [[4]]) |
 | FCS errors | 0 or not increasing |
 
-The hAP lite has four 10/100 Ethernet ports, so 100 Mbps is the highest rate a port can show. [4]
+The hAP lite has four 10/100 Ethernet ports, so 100 Mbps is the highest rate a port can show. [[4]]
 
 ## 🔄 Reset Before Method B
 
@@ -167,7 +167,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `no-link` | Cable, port, or far end off | Cable test. [[1e]] |
 | Link at 10 Mbps instead of 100 | Bad cable pair or forced speed | Cable test; keep auto-negotiation on both ends. [[1a]] |
 | FCS errors increasing | Damaged cable or interference | Replace the cable. [[1d]] |
-| Small pings work, large fail | MTU too small somewhere | Path MTU test. [3] |
+| Small pings work, large fail | MTU too small somewhere | Path MTU test. [[3]] |
 
 ## 🚧 Limitations
 
@@ -183,7 +183,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `print stats` | Error counters [[1d]] |
 | `cable-test` | Copper pair test [[1e]] |
 | `mtu` / `l2mtu` | L3 packet / L2 frame size [[2b]] |
-| `do-not-fragment size=` | Find the path MTU [3] |
+| `do-not-fragment size=` | Find the path MTU [[3]] |
 
 ## 💡 Key Takeaways
 
@@ -197,7 +197,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Ethernet](https://manual.mikrotik.com/docs/wired-connections/ethernet/): [[1a]] Forced mode · [[1b]] Advertise · [[1c]] Monitor · [[1d]] Stats · [[1e]] Detect cable problems
 2. [RouterOS Manual — MTU in RouterOS](https://manual.mikrotik.com/docs/hardware/mtu-in-routeros/): [[2a]] IP/Layer-3/L3 MTU · [[2b]] MAC/Layer-2/L2 MTU
-3. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/)
+3. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/): [[3]] Find the path MTU
 4. [MikroTik — hAP lite (RB941-2nD) product page](https://mikrotik.com/product/RB941-2nD)
 5. [RouterOS CLI Reference — interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/): [[5]] interface/ethernet
 
@@ -208,6 +208,8 @@ Each citation number opens the exact section of the source.
 [1e]: https://manual.mikrotik.com/docs/wired-connections/ethernet/#detect-cable-problems "Ethernet › Detect cable problems"
 [2a]: https://manual.mikrotik.com/docs/hardware/mtu-in-routeros/#iplayer-3l3-mtu "MTU in RouterOS › IP/Layer-3/L3 MTU"
 [2b]: https://manual.mikrotik.com/docs/hardware/mtu-in-routeros/#maclayer-2l2-mtu "MTU in RouterOS › MAC/Layer-2/L2 MTU"
+[3]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#find-the-path-mtu "Ping › Find the path MTU"
+[4]: https://mikrotik.com/product/RB941-2nD "hAP lite (RB941-2nD) product page › top of the page"
 [5]: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/#interface-ethernet "interface/ethernet › interface/ethernet"
 
 ---
