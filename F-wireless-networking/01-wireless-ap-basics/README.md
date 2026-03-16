@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -66,6 +66,70 @@ The SSID defaults to the router identity. `hide-ssid=yes` removes it from beacon
 ```text
 F.01 radio ──► F.02 security ──► F.03 who may connect ──► F.04 guest network
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD), 2.4 GHz 802.11b/g/n [4] |
+| Starting state | Default configuration (wlan1 as AP in the LAN bridge) |
+| Client | Phone |
+| Uplink | ether1 to the home router (wlan1 cannot be AP and A.03 station at once) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Home router"] ---|"ether1"| R["hAP lite"]
+    R -.-|"wlan1 AP, 2.4 GHz"| PH["Phone"]
+    R ---|"ether2"| PC["Laptop<br/>WinBox"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Read the current settings
+
+```routeros
+/interface/wireless/print detail
+```
+
+Source: [3]
+
+### Step 2 — Survey the air
+
+```routeros
+/interface/wireless/scan wlan1 rounds=1
+```
+
+Source: [3]
+
+Note which frequencies nearby networks use. The scan briefly disconnects clients.
+
+### Step 3 — Configure the AP
+
+```routeros
+/interface/wireless/set wlan1 mode=ap-bridge band=2ghz-b/g/n channel-width=20mhz frequency=2437 country=indonesia ssid=LAB-AP disabled=no
+```
+
+Source: [3]
+
+Choose the least busy frequency from Step 2 and your own country (press Tab after `country=` for the list).
+
+### Step 4 — Connect a phone and read the registration table
+
+```routeros
+/interface/wireless/registration-table/print
+```
+
+Source: [3]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Phone sees `LAB-AP` | Yes |
+| Registration table | Phone listed with signal |
+| Phone gets `192.168.88.x` | Yes (wlan1 is in the LAN bridge) |
 
 ## 📖 References
 
