@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -53,6 +53,65 @@ Users are created under `/ip/cloud/back-to-home-user`. `allow-lan=no` is the def
 ```text
 E.08 Back To Home (behind CGN) ──► M.03 manual WireGuard (with a public address)
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Router | An ARM/ARM64 MikroTik device, RouterOS ≥ 7.12 [1] |
+| Client | Laptop with the WireGuard app, on a different network (phone hotspot) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    R["ARM/ARM64 MikroTik<br/>Back To Home"] --- NET(("Internet"))
+    NET --- RELAY["MikroTik relay"]
+    NET --- PC["Laptop, WireGuard app<br/>on a phone hotspot"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Check support
+
+```routeros
+/system/resource/print
+```
+
+`architecture-name` must be ARM, ARM64, or TILE. [1]
+
+### Step 2 — Enable
+
+```routeros
+/ip/cloud/set back-to-home-vpn=enabled
+/ip/cloud/print
+```
+
+Source: [1]
+
+Wait for `vpn-status: running`.
+
+### Step 3 — Create a user and export its config
+
+```routeros
+/ip/cloud/back-to-home-user/add name=laptop allow-lan=yes
+/ip/cloud/back-to-home-user/show-client-config [find name=laptop]
+```
+
+Source: [1]
+
+Import the configuration into the laptop's WireGuard app.
+
+### Step 4 — Test from outside
+
+Connect the laptop to a phone hotspot, activate the tunnel, and open the router's LAN address.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| `vpn-status` | `running` [1] |
+| Laptop on hotspot | Reaches the home LAN (`allow-lan=yes`) |
 
 ## 📖 References
 
