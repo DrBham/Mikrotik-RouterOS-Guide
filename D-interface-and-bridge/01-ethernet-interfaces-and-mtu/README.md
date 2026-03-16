@@ -31,24 +31,24 @@ A port at the wrong speed, a damaged cable, or a mismatched MTU produce symptoms
 
 ### Auto-negotiation and speed
 
-`auto-negotiation` is on by default. The manual warns against disabling it on only one end of a link, and gigabit and faster copper links cannot work with it disabled. [1] `advertise` limits which link modes are offered during negotiation; `speed` sets a fixed link mode and only applies when negotiation is off. [1] Since RouterOS 7.12, link modes include duplex, so there is no separate duplex setting. [1]
+`auto-negotiation` is on by default. The manual warns against disabling it on only one end of a link, and gigabit and faster copper links cannot work with it disabled. [[1a]] `advertise` limits which link modes are offered during negotiation; `speed` sets a fixed link mode and only applies when negotiation is off. [[1b]] Since RouterOS 7.12, link modes include duplex, so there is no separate duplex setting. [[1b]]
 
 ### Monitoring a port
 
-`/interface/ethernet/monitor` shows the link `status` (`link-ok`, `no-link`, `unknown`), the negotiation result, the `rate`, duplex, and what both ends advertised. [1] The statistics include error counters such as `rx-fcs-error` and `rx-too-long`. [1] A growing FCS error counter points to a bad cable or connector.
+`/interface/ethernet/monitor` shows the link `status` (`link-ok`, `no-link`, `unknown`), the negotiation result, the `rate`, duplex, and what both ends advertised. [[1c]] The statistics include error counters such as `rx-fcs-error` and `rx-too-long`. [[1d]] A growing FCS error counter points to a bad cable or connector.
 
 ### Cable test
 
-`cable-test` checks the copper pairs of a port. [1]
+`cable-test` checks the copper pairs of a port. [[1e]]
 
 ### MTU and L2MTU
 
 | Setting | Layer | Meaning |
 | --- | --- | --- |
-| `mtu` | 3 | Largest IP packet the interface sends; default 1500. [1][2] |
-| `l2mtu` | 2 | Largest frame without the MAC header; room for VLAN tags and other layer-2 headers. [2] |
+| `mtu` | 3 | Largest IP packet the interface sends; default 1500. [[5]][[2a]] |
+| `l2mtu` | 2 | Largest frame without the MAC header; room for VLAN tags and other layer-2 headers. [[2b]] |
 
-The maximum supported values appear as read-only `max-l2mtu`. [2] Changing the L2MTU reloads all interfaces, which drops every link for a moment. [2] A mismatch shows up as large packets failing while small ones work; ping with `do-not-fragment` and increasing `size` finds the limit. [3]
+The maximum supported values appear as read-only `max-l2mtu`. [[2b]] Changing the L2MTU reloads all interfaces, which drops every link for a moment. [[2b]] A mismatch shows up as large packets failing while small ones work; ping with `do-not-fragment` and increasing `size` finds the limit. [3]
 
 ### How it connects
 
@@ -83,7 +83,7 @@ flowchart LR
 /interface/ethernet/print
 ```
 
-Note `mtu`, `l2mtu`, and `max-l2mtu` on ether2. [2]
+Note `mtu`, `l2mtu`, and `max-l2mtu` on ether2. [[2b]]
 
 ### Step 2 — Monitor the laptop port
 
@@ -91,7 +91,7 @@ Note `mtu`, `l2mtu`, and `max-l2mtu` on ether2. [2]
 /interface/ethernet/monitor ether2
 ```
 
-Source: [1]
+Source: [[1c]]
 
 Record `status`, `auto-negotiation`, and `rate`. Press Ctrl+C to stop.
 
@@ -101,7 +101,7 @@ Record `status`, `auto-negotiation`, and `rate`. Press Ctrl+C to stop.
 /interface/ethernet/print stats
 ```
 
-Source: [1]
+Source: [[1d]]
 
 ### Step 4 — Test the cable
 
@@ -109,7 +109,7 @@ Source: [1]
 /interface/ethernet/cable-test ether2
 ```
 
-Source: [1]
+Source: [[1e]]
 
 Repeat on an empty port to see the difference.
 
@@ -128,7 +128,7 @@ Increase or decrease `size` until you find the largest size that passes.
 
 | Check | Expected result |
 | --- | --- |
-| ether2 status | `link-ok`, negotiation `done` [1] |
+| ether2 status | `link-ok`, negotiation `done` [[1c]] |
 | ether2 rate | `100Mbps` (hAP lite ports are 10/100 [4]) |
 | FCS errors | 0 or not increasing |
 
@@ -164,9 +164,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| `no-link` | Cable, port, or far end off | Cable test. [1] |
-| Link at 10 Mbps instead of 100 | Bad cable pair or forced speed | Cable test; keep auto-negotiation on both ends. [1] |
-| FCS errors increasing | Damaged cable or interference | Replace the cable. [1] |
+| `no-link` | Cable, port, or far end off | Cable test. [[1e]] |
+| Link at 10 Mbps instead of 100 | Bad cable pair or forced speed | Cable test; keep auto-negotiation on both ends. [[1a]] |
+| FCS errors increasing | Damaged cable or interference | Replace the cable. [[1d]] |
 | Small pings work, large fail | MTU too small somewhere | Path MTU test. [3] |
 
 ## 🚧 Limitations
@@ -179,10 +179,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/interface/ethernet/monitor ether2` | Link, negotiation, rate [1] |
-| `print stats` | Error counters [1] |
-| `cable-test` | Copper pair test [1] |
-| `mtu` / `l2mtu` | L3 packet / L2 frame size [2] |
+| `/interface/ethernet/monitor ether2` | Link, negotiation, rate [[1c]] |
+| `print stats` | Error counters [[1d]] |
+| `cable-test` | Copper pair test [[1e]] |
+| `mtu` / `l2mtu` | L3 packet / L2 frame size [[2b]] |
 | `do-not-fragment size=` | Find the path MTU [3] |
 
 ## 💡 Key Takeaways
@@ -193,10 +193,22 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Ethernet](https://manual.mikrotik.com/docs/wired-connections/ethernet/)
-2. [RouterOS Manual — MTU in RouterOS](https://manual.mikrotik.com/docs/hardware/mtu-in-routeros/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Ethernet](https://manual.mikrotik.com/docs/wired-connections/ethernet/): [[1a]] Forced mode · [[1b]] Advertise · [[1c]] Monitor · [[1d]] Stats · [[1e]] Detect cable problems
+2. [RouterOS Manual — MTU in RouterOS](https://manual.mikrotik.com/docs/hardware/mtu-in-routeros/): [[2a]] IP/Layer-3/L3 MTU · [[2b]] MAC/Layer-2/L2 MTU
 3. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/)
 4. [MikroTik — hAP lite (RB941-2nD) product page](https://mikrotik.com/product/RB941-2nD)
+5. [RouterOS CLI Reference — interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/): [[5]] interface/ethernet
+
+[1a]: https://manual.mikrotik.com/docs/wired-connections/ethernet/#forced-mode "Ethernet › Forced mode"
+[1b]: https://manual.mikrotik.com/docs/wired-connections/ethernet/#advertise "Ethernet › Advertise"
+[1c]: https://manual.mikrotik.com/docs/wired-connections/ethernet/#monitor "Ethernet › Monitor"
+[1d]: https://manual.mikrotik.com/docs/wired-connections/ethernet/#stats "Ethernet › Stats"
+[1e]: https://manual.mikrotik.com/docs/wired-connections/ethernet/#detect-cable-problems "Ethernet › Detect cable problems"
+[2a]: https://manual.mikrotik.com/docs/hardware/mtu-in-routeros/#iplayer-3l3-mtu "MTU in RouterOS › IP/Layer-3/L3 MTU"
+[2b]: https://manual.mikrotik.com/docs/hardware/mtu-in-routeros/#maclayer-2l2-mtu "MTU in RouterOS › MAC/Layer-2/L2 MTU"
+[5]: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/#interface-ethernet "interface/ethernet › interface/ethernet"
 
 ---
 
