@@ -31,11 +31,11 @@ Most LAN problems on a MikroTik involve the bridge: a port that is not a member,
 
 ### What a bridge does
 
-MAC bridges join Ethernet-like networks so that hosts on separate segments act as one LAN. Bridges are transparent: they do not appear in traceroute. [1] To combine ports, RouterOS creates a bridge interface and adds the ports to it. [1]
+MAC bridges join Ethernet-like networks so that hosts on separate segments act as one LAN. Bridges are transparent: they do not appear in traceroute. [[1a]] To combine ports, RouterOS creates a bridge interface and adds the ports to it. [[1b]]
 
 ### Bridge defaults
 
-| Setting | Default [1][2] |
+| Setting | Default [[1c]][[2a]] |
 | --- | --- |
 | `protocol-mode` | `rstp` |
 | `priority` | `0x8000` (32768) |
@@ -45,18 +45,18 @@ MAC bridges join Ethernet-like networks so that hosts on separate segments act a
 
 ### The host table
 
-The bridge keeps a table of learned MAC addresses and the port each was seen on, under `/interface/bridge/host`. [1] Entries that are not seen again are removed after `ageing-time`. [1]
+The bridge keeps a table of learned MAC addresses and the port each was seen on, under `/interface/bridge/host`. [[1d]] Entries that are not seen again are removed after `ageing-time`. [[3]]
 
 ### Fast paths
 
-Fast Forward is a faster path for a bridge with exactly two running ports, with hardware offloading, VLAN filtering, and DHCP snooping off. It also disables MAC learning. [1] Fast Forward is disabled when hardware offloading is enabled, because the switch chip then forwards the traffic itself. [1]
+Fast Forward is a faster path for a bridge with exactly two running ports, with hardware offloading, VLAN filtering, and DHCP snooping off. It also disables MAC learning. [[1e]] Fast Forward is disabled when hardware offloading is enabled, because the switch chip then forwards the traffic itself. [[1e]]
 
 > [!WARNING]
-> Changing `fast-forward`, `vlan-filtering`, `protocol-mode`, or `igmp-snooping` temporarily disables all bridge ports. [1]
+> Changing `fast-forward`, `vlan-filtering`, `protocol-mode`, or `igmp-snooping` temporarily disables all bridge ports. [[1b]]
 
 ### Bridged traffic and the IP firewall
 
-Traffic between two ports of the same bridge only passes the bridge firewall. To filter it with `/ip/firewall/filter` as well, set `use-ip-firewall=yes` in `/interface/bridge/settings`. [1]
+Traffic between two ports of the same bridge only passes the bridge firewall. To filter it with `/ip/firewall/filter` as well, set `use-ip-firewall=yes` in `/interface/bridge/settings`. [[1i]]
 
 ### How it connects
 
@@ -92,7 +92,7 @@ flowchart LR
 /interface/bridge/monitor bridge-lan
 ```
 
-[1][2] Use your bridge's name (`bridge` in the default configuration).
+[[1j]][[2b]] Use your bridge's name (`bridge` in the default configuration).
 
 ### Step 2 — Inspect the ports
 
@@ -101,7 +101,7 @@ flowchart LR
 /interface/bridge/port/monitor [find]
 ```
 
-Source: [1]
+Source: [[1k]]
 
 ### Step 3 — Read the host table
 
@@ -109,7 +109,7 @@ Source: [1]
 /interface/bridge/host/print
 ```
 
-Source: [1]
+Source: [[1l]]
 
 Find the laptop's MAC on ether2. Move the laptop cable to ether3, wait, and print again.
 
@@ -119,13 +119,13 @@ Find the laptop's MAC on ether2. Move the laptop cable to ether3, wait, and prin
 /interface/bridge/settings/print
 ```
 
-Source: [1]
+Source: [[1e]]
 
 ### Verify (CLI)
 
 | Check | Expected result |
 | --- | --- |
-| Laptop MAC | Learned on ether2, then on ether3 after moving [1] |
+| Laptop MAC | Learned on ether2, then on ether3 after moving [[1d]] |
 | Port roles | All ports listed with their status |
 
 ## 🔄 Reset Before Method B
@@ -154,9 +154,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Device on a port gets no DHCP address | Port not a bridge member | `/interface/bridge/port/print`. [1] |
-| Firewall rule does not match LAN-to-LAN traffic | Bridged traffic skips the IP firewall | `use-ip-firewall=yes`, or use the bridge filter. [1] |
-| All LAN ports dropped briefly | A bridge setting that restarts ports was changed [1] | Expected; avoid changing it remotely. |
+| Device on a port gets no DHCP address | Port not a bridge member | `/interface/bridge/port/print`. [[1m]] |
+| Firewall rule does not match LAN-to-LAN traffic | Bridged traffic skips the IP firewall | `use-ip-firewall=yes`, or use the bridge filter. [[1i]] |
+| All LAN ports dropped briefly | A bridge setting that restarts ports was changed [[1b]] | Expected; avoid changing it remotely. |
 
 ## 🚧 Limitations
 
@@ -168,10 +168,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/interface/bridge/host/print` | Which MAC is on which port [1] |
-| `ageing-time` 5 min | How long hosts are remembered [1] |
-| Fast Forward | Two-port fast path; off with hardware offload [1] |
-| `use-ip-firewall=yes` | Send bridged traffic through the IP firewall [1] |
+| `/interface/bridge/host/print` | Which MAC is on which port [[1l]] |
+| `ageing-time` 5 min | How long hosts are remembered [[3]] |
+| Fast Forward | Two-port fast path; off with hardware offload [[1e]] |
+| `use-ip-firewall=yes` | Send bridged traffic through the IP firewall [[1i]] |
 
 ## 💡 Key Takeaways
 
@@ -181,8 +181,25 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/)
-2. [RouterOS Manual — Spanning Tree Protocol](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[1a]] top of the page · [[1b]] Bridge interface setup · [[1c]] Create a bridge · [[1d]] Hosts table · [[1e]] Fast Forward · [[1i]] Bridge firewall · [[1j]] Monitor the bridge · [[1k]] Bridge port monitoring · [[1l]] Print the hosts table · [[1m]] Add ports to a bridge
+2. [RouterOS Manual — Spanning Tree Protocol](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/): [[2a]] Default values · [[2b]] Check the STP status
+3. [RouterOS CLI Reference — interface/bridge](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/): [[3]] interface/bridge
+
+[1a]: https://manual.mikrotik.com/docs/bridging-and-switching/ "Bridging and Switching › top of the page"
+[1b]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-interface-setup "Bridging and Switching › Bridge interface setup"
+[1c]: https://manual.mikrotik.com/docs/bridging-and-switching/#create-a-bridge "Bridging and Switching › Create a bridge"
+[1d]: https://manual.mikrotik.com/docs/bridging-and-switching/#hosts-table "Bridging and Switching › Hosts table"
+[1e]: https://manual.mikrotik.com/docs/bridging-and-switching/#fast-forward "Bridging and Switching › Fast Forward"
+[1i]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-firewall "Bridging and Switching › Bridge firewall"
+[1j]: https://manual.mikrotik.com/docs/bridging-and-switching/#monitor-the-bridge "Bridging and Switching › Monitor the bridge"
+[1k]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-port-monitoring "Bridging and Switching › Bridge port monitoring"
+[1l]: https://manual.mikrotik.com/docs/bridging-and-switching/#print-the-hosts-table "Bridging and Switching › Print the hosts table"
+[1m]: https://manual.mikrotik.com/docs/bridging-and-switching/#add-ports-to-a-bridge "Bridging and Switching › Add ports to a bridge"
+[2a]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#default-values "Spanning Tree Protocol › Default values"
+[2b]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#check-the-stp-status "Spanning Tree Protocol › Check the STP status"
+[3]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge "interface/bridge › interface/bridge"
 
 ---
 
