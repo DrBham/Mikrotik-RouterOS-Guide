@@ -31,11 +31,11 @@ A single cable between a router and a core switch is a single point of failure. 
 
 ### What a bond is
 
-Bonding joins Ethernet-like interfaces into one virtual interface. [1] The member interfaces (slaves) must not have IP addresses of their own; the address goes on the bond. [1] The manual warns that in most modes a bond is not faster than one link for a single connection. [1]
+Bonding joins Ethernet-like interfaces into one virtual interface. [[1a]] The member interfaces (slaves) must not have IP addresses of their own; the address goes on the bond. [[1b]] The manual warns that in most modes a bond is not faster than one link for a single connection. [[1a]]
 
 ### Modes
 
-| Mode | Behaviour [1] |
+| Mode | Behaviour [[1c]] |
 | --- | --- |
 | `balance-rr` | Default. The only mode that spreads one connection's packets over several links. |
 | `active-backup` | One link active, the others wait; `primary=` chooses the active one. |
@@ -46,7 +46,7 @@ Bonding joins Ethernet-like interfaces into one virtual interface. [1] The membe
 
 ### Link monitoring
 
-`link-monitoring` decides how a failed member is detected: `mii` (default, every 100 ms) watches the link state; `arp` sends ARP requests to `arp-ip-targets`; `none` turns both off. [1] The manual notes that ARP monitoring does not work correctly in `active-backup` between two directly connected routers, and should not be used with `802.3ad`. [1] With ARP monitoring, give several targets, because one failed target looks like all links failing. [1]
+`link-monitoring` decides how a failed member is detected: `mii` (default, every 100 ms) watches the link state; `arp` sends ARP requests to `arp-ip-targets`; `none` turns both off. [[1g]] The manual notes that ARP monitoring does not work correctly in `active-backup` between two directly connected routers, and should not be used with `802.3ad`. [[1e]] With ARP monitoring, give several targets, because one failed target looks like all links failing. [[1h]]
 
 ### How it connects
 
@@ -79,7 +79,7 @@ flowchart LR
 /interface/bonding/add name=bond1 slaves=ether1,ether2 mode=active-backup primary=ether1
 ```
 
-Source: [1]
+Source: [[1e]]
 
 Router 1 address:
 
@@ -87,7 +87,7 @@ Router 1 address:
 /ip/address/add address=172.16.0.1/24 interface=bond1
 ```
 
-Router 2: the same bond, address `172.16.0.2/24`. [1]
+Router 2: the same bond, address `172.16.0.2/24`. [[1b]]
 
 ### Step 2 — Check the bond
 
@@ -96,7 +96,7 @@ Router 2: the same bond, address `172.16.0.2/24`. [1]
 /ping 172.16.0.2
 ```
 
-Source: [1]
+Source: [[1b]]
 
 `active-ports` shows ether1.
 
@@ -110,7 +110,7 @@ Run a continuous ping, then disconnect the ether1 cable. The monitor shows ether
 /interface/bonding/set bond1 mode=balance-rr
 ```
 
-Source: [1]
+Source: [[1f]]
 
 Repeat on both routers and compare with a bandwidth test (Q.06).
 
@@ -148,9 +148,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Bond up, no traffic | Address left on a member port | Addresses belong on the bond. [1] |
-| Failover not detected | ARP monitoring with direct links in active-backup | Use MII. [1] |
-| LACP never forms | Switch not configured for LACP | `802.3ad` needs LACP on both ends. [1] |
+| Bond up, no traffic | Address left on a member port | Addresses belong on the bond. [[1b]] |
+| Failover not detected | ARP monitoring with direct links in active-backup | Use MII. [[1e]] |
+| LACP never forms | Switch not configured for LACP | `802.3ad` needs LACP on both ends. [[1d]] |
 
 ## 🚧 Limitations
 
@@ -162,11 +162,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/interface/bonding/add slaves= mode=` | Create a bond [1] |
-| `active-backup` + `primary=` | Redundancy [1] |
-| `802.3ad` | LACP to a switch [1] |
-| `link-monitoring=mii` | Default detection [1] |
-| `/interface/bonding/monitor` | Active and inactive ports [1] |
+| `/interface/bonding/add slaves= mode=` | Create a bond [[1b]] |
+| `active-backup` + `primary=` | Redundancy [[1e]] |
+| `802.3ad` | LACP to a switch [[1d]] |
+| `link-monitoring=mii` | Default detection [[1i]] |
+| `/interface/bonding/monitor` | Active and inactive ports [[1j]] |
 
 ## 💡 Key Takeaways
 
@@ -175,7 +175,20 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Bonding](https://manual.mikrotik.com/docs/high-availability-solutions/bonding/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Bonding](https://manual.mikrotik.com/docs/high-availability-solutions/bonding/): [[1a]] top of the page · [[1b]] Join two links between two routers · [[1c]] Bonding modes · [[1d]] 802.3ad · [[1e]] active-backup · [[1f]] balance-rr · [[1g]] Monitor the links · [[1h]] ARP monitoring · [[1i]] MII monitoring · [[1j]] Check the state of a bond
+
+[1a]: https://manual.mikrotik.com/docs/high-availability-solutions/bonding/ "Bonding › top of the page"
+[1b]: https://manual.mikrotik.com/docs/high-availability-solutions/bonding/#join-two-links-between-two-routers "Bonding › Join two links between two routers"
+[1c]: https://manual.mikrotik.com/docs/high-availability-solutions/bonding/#bonding-modes "Bonding › Bonding modes"
+[1d]: https://manual.mikrotik.com/docs/high-availability-solutions/bonding/#8023ad "Bonding › 802.3ad"
+[1e]: https://manual.mikrotik.com/docs/high-availability-solutions/bonding/#active-backup "Bonding › active-backup"
+[1f]: https://manual.mikrotik.com/docs/high-availability-solutions/bonding/#balance-rr "Bonding › balance-rr"
+[1g]: https://manual.mikrotik.com/docs/high-availability-solutions/bonding/#monitor-the-links "Bonding › Monitor the links"
+[1h]: https://manual.mikrotik.com/docs/high-availability-solutions/bonding/#arp-monitoring "Bonding › ARP monitoring"
+[1i]: https://manual.mikrotik.com/docs/high-availability-solutions/bonding/#mii-monitoring "Bonding › MII monitoring"
+[1j]: https://manual.mikrotik.com/docs/high-availability-solutions/bonding/#check-the-state-of-a-bond "Bonding › Check the state of a bond"
 
 ---
 
