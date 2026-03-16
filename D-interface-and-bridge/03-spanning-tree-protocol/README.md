@@ -30,20 +30,20 @@ Someone will eventually plug both ends of a cable into the same switch. With RST
 
 ### Why loops are a problem
 
-Bridges exchange BPDUs to discover redundant paths and block them so that no loop exists. [1][2] The bridge with the lowest bridge ID becomes the root bridge. [1]
+Bridges exchange BPDUs to discover redundant paths and block them so that no loop exists. [[1a]][[2a]] The bridge with the lowest bridge ID becomes the root bridge. [[1a]]
 
 ### Electing the root
 
-| Choice | Decided by [2] |
+| Choice | Decided by [[2b]] |
 | --- | --- |
 | Root bridge | Lowest bridge priority, then lowest bridge MAC |
 | Root port (on every other bridge) | Lowest path cost to the root, then lowest bridge ID, then lowest port ID |
 
-Bridge priority should be set in steps of 4096 (`0x1000`), from 0 to 61440. RouterOS accepts any value up to 65535, but the manual warns about compatibility. [2] The manual recommends setting each bridge's priority manually rather than relying on MAC addresses. [2]
+Bridge priority should be set in steps of 4096 (`0x1000`), from 0 to 61440. RouterOS accepts any value up to 65535, but the manual warns about compatibility. [[2b]] The manual recommends setting each bridge's priority manually rather than relying on MAC addresses. [[2b]]
 
 ### Port settings
 
-| Setting | Default | Meaning [2] |
+| Setting | Default | Meaning [[2c]] |
 | --- | --- | --- |
 | Port `priority` | `0x80` | Tie-breaker between ports, in steps of 16 |
 | `path-cost` | Depends on speed | Cost toward the root |
@@ -52,7 +52,7 @@ Bridge priority should be set in steps of 4096 (`0x1000`), from 0 to 61440. Rout
 
 ### RSTP is the default
 
-New RouterOS bridges use `protocol-mode=rstp`. [1] MSTP adds separate trees per group of VLANs (Chapter J). [2] For STP to work through bridge filter rules, frames to `01:80:C2:00:00:00` must be allowed. [2]
+New RouterOS bridges use `protocol-mode=rstp`. [[1b]] MSTP adds separate trees per group of VLANs (Chapter J). [[2d]] For STP to work through bridge filter rules, frames to `01:80:C2:00:00:00` must be allowed. [[2c]]
 
 ### How it connects
 
@@ -89,7 +89,7 @@ flowchart LR
 /interface/bridge/monitor bridge
 ```
 
-[1][2] `protocol-mode` should be `rstp`. The monitor shows whether this bridge is the root.
+[[1e]][[2f]] `protocol-mode` should be `rstp`. The monitor shows whether this bridge is the root.
 
 ### Step 2 — Create a loop
 
@@ -99,7 +99,7 @@ Connect a cable from ether3 to ether4. Both are ports of the same bridge, so fra
 /interface/bridge/port/monitor [find]
 ```
 
-Source: [1]
+Source: [[1f]]
 
 One of the two ports should become an alternate or backup port and stop forwarding.
 
@@ -110,7 +110,7 @@ One of the two ports should become an alternate or backup port and stop forwardi
 /interface/bridge/port/monitor [find]
 ```
 
-A lower port priority wins the tie. [2] Watch which port now forwards.
+A lower port priority wins the tie. [[2g]] Watch which port now forwards.
 
 ### Step 4 — Set the bridge priority
 
@@ -118,7 +118,7 @@ A lower port priority wins the tie. [2] Watch which port now forwards.
 /interface/bridge/set bridge priority=0x1000
 ```
 
-Source: [2]
+Source: [[2b]]
 
 On a single router this keeps it the root; in a multi-switch network it makes this device the root on purpose.
 
@@ -161,9 +161,9 @@ Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| LAN freezes when a loop cable is connected | `protocol-mode=none` | Set `rstp`. [1] |
-| Unexpected device becomes root | Priorities left at default; lowest MAC wins [2] | Set priorities manually. [2] |
-| STP does not work through a bridge filter | BPDUs blocked | Allow `01:80:C2:00:00:00`. [2] |
+| LAN freezes when a loop cable is connected | `protocol-mode=none` | Set `rstp`. [[1b]] |
+| Unexpected device becomes root | Priorities left at default; lowest MAC wins [[2b]] | Set priorities manually. [[2g]] |
+| STP does not work through a bridge filter | BPDUs blocked | Allow `01:80:C2:00:00:00`. [[2c]] |
 
 ## 🚧 Limitations
 
@@ -175,10 +175,10 @@ Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 
 | Item | Meaning |
 | --- | --- |
-| Root bridge | Lowest priority, then lowest MAC [2] |
-| Priority steps | 4096 (`0x1000`) [2] |
-| Port priority | `0x80` default, lower wins [2] |
-| `protocol-mode=rstp` | Default on new bridges [1] |
+| Root bridge | Lowest priority, then lowest MAC [[2b]] |
+| Priority steps | 4096 (`0x1000`) [[2b]] |
+| Port priority | `0x80` default, lower wins [[2c]] |
+| `protocol-mode=rstp` | Default on new bridges [[1b]] |
 
 ## 💡 Key Takeaways
 
@@ -188,8 +188,21 @@ Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 
 ## 📖 References
 
-1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/)
-2. [RouterOS Manual — Spanning Tree Protocol](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[1a]] top of the page · [[1b]] Spanning Tree Protocol · [[1e]] Monitor the bridge · [[1f]] Bridge port monitoring
+2. [RouterOS Manual — Spanning Tree Protocol](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/): [[2a]] top of the page · [[2b]] Election process · [[2c]] Default values · [[2d]] Multiple Spanning Tree Protocol · [[2f]] Check the STP status · [[2g]] STP example
+
+[1a]: https://manual.mikrotik.com/docs/bridging-and-switching/ "Bridging and Switching › top of the page"
+[1b]: https://manual.mikrotik.com/docs/bridging-and-switching/#spanning-tree-protocol "Bridging and Switching › Spanning Tree Protocol"
+[1e]: https://manual.mikrotik.com/docs/bridging-and-switching/#monitor-the-bridge "Bridging and Switching › Monitor the bridge"
+[1f]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-port-monitoring "Bridging and Switching › Bridge port monitoring"
+[2a]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/ "Spanning Tree Protocol › top of the page"
+[2b]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#election-process "Spanning Tree Protocol › Election process"
+[2c]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#default-values "Spanning Tree Protocol › Default values"
+[2d]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#multiple-spanning-tree-protocol "Spanning Tree Protocol › Multiple Spanning Tree Protocol"
+[2f]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#check-the-stp-status "Spanning Tree Protocol › Check the STP status"
+[2g]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#stp-example "Spanning Tree Protocol › STP example"
 
 ---
 
