@@ -30,27 +30,27 @@ Some problems can only be solved by looking at the packets. Mirroring lets you c
 
 ### The switch chip
 
-RouterOS documents the built-in switch chips of RouterBOARD devices and their features: port switching, port mirroring, TX/RX limits, host table, VLAN table, rule table, port isolation, and CPU flow control. Which features exist depends on the chip model. [1] The switch is managed under `/interface/ethernet/switch`. [1]
+RouterOS documents the built-in switch chips of RouterBOARD devices and their features: port switching, port mirroring, TX/RX limits, host table, VLAN table, rule table, port isolation, and CPU flow control. Which features exist depends on the chip model. [[1a]] The switch is managed under `/interface/ethernet/switch`. [[1b]]
 
 ### Port mirroring
 
-Mirroring copies frames from a `mirror-source` port to a `mirror-target` port. [1] The manual's example:
+Mirroring copies frames from a `mirror-source` port to a `mirror-target` port. [[1c]] The manual's example:
 
 ```routeros
 /interface/ethernet/switch set switch1 mirror-source=ether2 mirror-target=ether3
 ```
 
-Source: [1]
+Source: [[1c]]
 
-The manual warns that a mirror setup involving two switch chips can create a loop and make the device unreachable. [1]
+The manual warns that a mirror setup involving two switch chips can create a loop and make the device unreachable. [[1c]]
 
 ### The hAP lite switch chip
 
-The manual's device table lists the RB941-2nD (hAP lite) with an Atheros8227 switch chip on ether1 to ether4. [1] The feature table marks Port Mirroring as supported on the Atheros8227. [1] The product page names the switch chip model as QCA9533-BL3A. [3] Step 1 shows which type RouterOS reports on your device.
+The manual's device table lists the RB941-2nD (hAP lite) with an Atheros8227 switch chip on ether1 to ether4. [[1a]] The feature table marks Port Mirroring as supported on the Atheros8227. [[1a]] The product page names the switch chip model as QCA9533-BL3A. [[3]] Step 1 shows which type RouterOS reports on your device.
 
 ### Capturing on the laptop
 
-The laptop on the target port receives copies of the source port's traffic and can capture them with Wireshark. RouterOS can also capture and stream packets itself with its packet sniffer (Chapter Q). [2]
+The laptop on the target port receives copies of the source port's traffic and can capture them with Wireshark. RouterOS can also capture and stream packets itself with its packet sniffer (Chapter Q). [[2]]
 
 ### How it connects
 
@@ -84,7 +84,7 @@ flowchart LR
 /interface/ethernet/switch/print
 ```
 
-Source: [1]
+Source: [[1a]]
 
 ### Step 2 — Mirror a port
 
@@ -92,7 +92,7 @@ Source: [1]
 /interface/ethernet/switch set switch1 mirror-source=ether2 mirror-target=ether3
 ```
 
-Source: [1]
+Source: [[1c]]
 
 Use the switch name from Step 1.
 
@@ -113,7 +113,7 @@ Start Wireshark on the laptop's Ethernet adapter. Generate traffic from the ethe
 /interface/ethernet/switch set switch1 mirror-source=none mirror-target=none
 ```
 
-`none` is a valid value and the default for both `mirror-source` and `mirror-target`, so this returns the switch to its starting state. [1]
+`none` is a valid value and the default for both `mirror-source` and `mirror-target`, so this returns the switch to its starting state. [[4]]
 
 ## 🪟 Method B — WinBox (GUI)
 
@@ -137,8 +137,8 @@ Same checks as [Verify (CLI)](#verify-cli). Disable mirroring afterwards.
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| No mirrored frames | Ports on different switch chips, or chip without mirroring [1] | Check the chip table. |
-| Device unreachable after mirroring | Loop through mirrored ports [1] | Remove the mirror locally or reset. |
+| No mirrored frames | Ports on different switch chips, or chip without mirroring [[1c]] | Check the chip table. |
+| Device unreachable after mirroring | Loop through mirrored ports [[1c]] | Remove the mirror locally or reset. |
 
 ## 🚧 Limitations
 
@@ -150,9 +150,9 @@ Same checks as [Verify (CLI)](#verify-cli). Disable mirroring afterwards.
 
 | Item | Meaning |
 | --- | --- |
-| `/interface/ethernet/switch/print` | Switch chips [1] |
-| `mirror-source`, `mirror-target` | Copy traffic to a capture port [1] |
-| Chip features vary | Check the chip table [1] |
+| `/interface/ethernet/switch/print` | Switch chips [[1a]] |
+| `mirror-source`, `mirror-target` | Copy traffic to a capture port [[1c]] |
+| Chip features vary | Check the chip table [[1a]] |
 
 ## 💡 Key Takeaways
 
@@ -161,9 +161,19 @@ Same checks as [Verify (CLI)](#verify-cli). Disable mirroring afterwards.
 
 ## 📖 References
 
-1. [RouterOS Manual — Switch Chip Features](https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Switch Chip Features](https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/): [[1a]] top of the page · [[1b]] Features · [[1c]] Port mirroring
 2. [RouterOS Manual — Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/)
 3. [MikroTik — hAP lite (RB941-2nD) product page](https://mikrotik.com/product/RB941-2nD)
+4. [RouterOS CLI Reference — interface/ethernet/switch](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/): [[4]] interface/ethernet/switch
+
+[1a]: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/ "Switch Chip Features › top of the page"
+[1b]: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/#features "Switch Chip Features › Features"
+[1c]: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/#port-mirroring "Switch Chip Features › Port mirroring"
+[2]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/ "Packet Sniffer › top of the page"
+[3]: https://mikrotik.com/product/RB941-2nD "hAP lite (RB941-2nD) product page › top of the page"
+[4]: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/#interface-ethernet-switch-rbswitch "interface/ethernet/switch › interface/ethernet/switch"
 
 ---
 
