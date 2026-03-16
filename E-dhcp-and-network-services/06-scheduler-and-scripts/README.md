@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -145,6 +145,34 @@ Wait two minutes and check `run-count` and the log, then set it back to `start-t
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Script runs by hand, not from the scheduler | Scheduler user lacks permissions [2] | Add it as a full-rights user. |
+| Runs at the wrong time | Clock or time zone wrong | E.04. |
+| Not available | Device mode `home` [2] | Check device mode. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The hAP lite has 16 MB of flash, so the nightly files keep fixed names instead of dated ones.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/system/script/add name= source={…}` | Stored commands [1][2] |
+| `/system/script/run` | Run now [2] |
+| `/system/scheduler/add start-time= interval= on-event=` | Run later or repeatedly [2] |
+| `start-time=startup` | Run at boot [2] |
+
+## 💡 Key Takeaways
+
+- Schedule backups instead of remembering them.
+- Test a schedule with a short interval, then set the real one.
 
 ## 📖 References
 
