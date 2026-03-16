@@ -5,7 +5,7 @@
 **Step-by-step MikroTik RouterOS lessons, from the first login to VPN and dynamic routing. Every lab is shown twice: in the CLI and in WinBox.**
 
 ![RouterOS](https://img.shields.io/badge/MikroTik-RouterOS%20v7-293239?style=flat-square&logo=mikrotik&logoColor=white)
-![Lessons](https://img.shields.io/badge/Lessons-31-2563EB?style=flat-square)
+![Lessons](https://img.shields.io/badge/Lessons-39-2563EB?style=flat-square)
 ![License](https://img.shields.io/badge/License-CC%20BY%204.0-64748B?style=flat-square)
 
 [Start here](#-start-here) · [Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md)
@@ -69,7 +69,7 @@ The labs use two kinds of routers:
 
 ## 🧭 Lessons
 
-31 lessons in 4 chapters. 12 explain theory only, 19 have a lab.
+39 lessons in 5 chapters. 12 explain theory only, 27 have a lab.
 
 | Chapter | Lessons | You learn to |
 | :--- | :---: | :--- |
@@ -77,7 +77,7 @@ The labs use two kinds of routers:
 | [B — Network Fundamentals & IP Addressing](ROADMAP.md#b--network-fundamentals--ip-addressing) | 11 | Understand addresses, subnets, gateways, ARP, DNS, DHCP, and NAT |
 | [C — Basic Internet Connectivity](ROADMAP.md#c--basic-internet-connectivity) | 7 | Turn an empty router into an internet gateway, step by step |
 | [D — Interface & Bridge](ROADMAP.md#d--interface--bridge) | 5 | Work with ports, MTU, bridges, spanning tree, port mirroring, and bonding |
-| E — DHCP & Network Services | planned | Give fixed addresses, relay DHCP, run DNS, keep the time, and automate tasks |
+| [E — DHCP & Network Services](ROADMAP.md#e--dhcp--network-services) | 8 | Give fixed addresses, relay DHCP, run DNS, keep the time, and automate tasks |
 | F — Wireless Networking | planned | Build an access point, secure it, and add a guest network |
 | G — Routing Fundamentals | planned | Send traffic to other networks, also by source |
 | H — Firewall & Network Security | planned | Read the packet flow and write rules that protect the router and the LAN |
@@ -126,7 +126,7 @@ Mikrotik-RouterOS-Guide/
 │   │   └── README.md
 │   └── ...
 ├── B-network-fundamentals/
-└── ...                     chapters C to D
+└── ...                     chapters C to E
 ```
 
 ## 🚧 Limitations

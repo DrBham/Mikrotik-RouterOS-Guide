@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 31 lessons with their level and type. The [main page](README.md) explains how to start.
+All 39 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -69,7 +69,16 @@ Work with ports, MTU, bridges, spanning tree, port mirroring, and bonding.
 
 Give fixed addresses, relay DHCP, run DNS, keep the time, and automate tasks.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [DHCP Static Leases and Options](E-dhcp-and-network-services/01-dhcp-static-leases-and-options/README.md) | Beginner | Practice |
+| 02 | [DHCP Relay](E-dhcp-and-network-services/02-dhcp-relay/README.md) | Intermediate | Theory + Practice |
+| 03 | [DNS Static Entries and Forwarding](E-dhcp-and-network-services/03-dns-static-entries-and-forwarding/README.md) | Beginner | Practice |
+| 04 | [NTP, Clock, and Identity](E-dhcp-and-network-services/04-ntp-clock-and-identity/README.md) | Beginner | Practice |
+| 05 | [IP Cloud and DDNS](E-dhcp-and-network-services/05-ip-cloud-and-ddns/README.md) | Beginner | Practice |
+| 06 | [Scheduler and Scripts](E-dhcp-and-network-services/06-scheduler-and-scripts/README.md) | Intermediate | Practice |
+| 07 | [DNS Adlist](E-dhcp-and-network-services/07-dns-adlist/README.md) | Beginner | Practice |
+| 08 | [Back To Home](E-dhcp-and-network-services/08-back-to-home/README.md) | Beginner | Theory + Practice |
 
 ## F — Wireless Networking
 
