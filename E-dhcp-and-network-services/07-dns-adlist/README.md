@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -56,6 +56,84 @@ Builds on   E.03 DNS Static Entries and Forwarding · I.03 Redirect, Netmap, and
 This topic  E.07 DNS Adlist
 Leads to    E.08 Back To Home
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite, default configuration + A.03 |
+| Client | Laptop using `192.168.88.1` for DNS |
+| List | A small file-based list first (Step 2), then a URL list if memory allows |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>DNS 192.168.88.1"]
+    UP --- LIST(("Public block list"))
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Raise the cache
+
+```routeros
+/system/resource/print
+/ip/dns/set cache-size=16384
+```
+
+Source: [1]
+
+Check free memory first and record it.
+
+### Step 2 — A small test list from a file
+
+```routeros
+/file/add name=adlist.txt contents="0.0.0.0 ads.example.net\ntracker.example.net\n"
+/ip/dns/adlist/add file=adlist.txt
+/ip/dns/adlist/print
+```
+
+Source: [1]
+
+### Step 3 — Test
+
+```powershell
+nslookup ads.example.net 192.168.88.1
+```
+
+The answer is `0.0.0.0`. [1]
+
+### Step 4 — Allow one name
+
+```routeros
+/ip/dns/static/add name=ads.example.net type=FWD
+```
+
+Source: [1]
+
+The name now resolves normally.
+
+### Step 5 — A public list (optional)
+
+```routeros
+/ip/dns/adlist/add url=https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+/ip/dns/adlist/print
+```
+
+Source: [1]
+
+Watch memory with `/system/resource/print`. If the import stops, remove the list; it is too large for this device.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| `ads.example.net` | `0.0.0.0` |
+| After FWD entry | Normal answer |
+| `match-count` | Increases with blocked queries [1] |
 
 ## 📖 References
 
