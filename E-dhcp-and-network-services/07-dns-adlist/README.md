@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -134,6 +134,32 @@ Watch memory with `/system/resource/print`. If the import stops, remove the list
 | `ads.example.net` | `0.0.0.0` |
 | After FWD entry | Normal answer |
 | `match-count` | Increases with blocked queries [1] |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/dns/adlist/remove [find]
+/ip/dns/static/remove [find name=ads.example.net]
+/file/remove adlist.txt
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Cache size
+
+**IP → DNS**: Cache Size `16384`.
+
+### Step 2 — Adlist
+
+**IP → DNS → Adlist → +**: File or URL.
+
+### Step 3 — Allow a name
+
+**IP → DNS → Static → +**: Name, Type `FWD`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
