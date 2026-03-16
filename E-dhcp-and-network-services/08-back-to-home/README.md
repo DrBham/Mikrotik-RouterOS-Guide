@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -112,6 +112,30 @@ Connect the laptop to a phone hotspot, activate the tunnel, and open the router'
 | --- | --- |
 | `vpn-status` | `running` [1] |
 | Laptop on hotspot | Reaches the home LAN (`allow-lan=yes`) |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/cloud/set back-to-home-vpn=revoked-and-disabled
+```
+
+Source: [1]
+
+This removes the interface, addresses, rules, and all users.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Enable
+
+**IP → Cloud**: Back To Home VPN `enabled`.
+
+### Step 2 — Users
+
+**IP → Cloud → Back To Home Users → +**: Name, Allow LAN.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can also set up and share access; the first setup must be done from the router's LAN. [1]
 
 ## 📖 References
 
