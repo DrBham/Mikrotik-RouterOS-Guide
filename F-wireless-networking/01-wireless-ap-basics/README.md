@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -152,6 +152,35 @@ Mode `ap bridge`, Band `2GHz-B/G/N`, Channel Width `20MHz`, Frequency, SSID, Cou
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Frequency not accepted | Not allowed in the selected country [3] | Pick another channel. |
+| Slow, unstable Wi-Fi | Crowded channel or 40 MHz width | Scan; use 20 MHz on a quieter channel. [1][3] |
+| Phone connects but gets no address | wlan1 not in the LAN bridge | Check bridge ports (D.02). |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The legacy `wireless` package has no WPA3 or fast roaming; those need the newer `wifi` package and hardware.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `mode=ap-bridge` | Access point [3] |
+| `band`, `channel-width`, `frequency` | Radio settings [3] |
+| `country` | Legal channels and power [3] |
+| `registration-table` | Connected clients [3] |
+| `hide-ssid` | Not a security feature [3] |
+
+## 💡 Key Takeaways
+
+- Scan before choosing a channel; on 2.4 GHz prefer 20 MHz.
+- Set the correct country so the radio follows local rules.
 
 ## 📖 References
 
