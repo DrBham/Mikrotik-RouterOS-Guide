@@ -55,6 +55,17 @@ Torch shows live traffic on one interface, grouped by addresses, protocol, and p
 
 The first failing test names the broken layer.
 
+### When every test passes but pages hang
+
+Small pings pass, while large packets are lost: that is the sign of a link with a smaller MTU, such as PPPoE or a tunnel. [[1f]] Test the size instead of the reachability:
+
+```routeros
+/ping 8.8.8.8 size=1500 do-not-fragment count=2
+/ping 8.8.8.8 size=1492 do-not-fragment count=2
+```
+
+Lower `size` until replies arrive. The largest size that gets replies is the path MTU. `size` counts the whole IP packet, so `size=1500` matches `ping -l 1472 -f` on Windows, which counts only the data. [[1f]]
+
 ### How it connects
 
 ```text
@@ -198,7 +209,7 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/): [[1a]] Check that a host is reachable · [[1b]] Read the status column · [[1c]] Ping from a specific address, interface or VRF
+1. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/): [[1a]] Check that a host is reachable · [[1b]] Read the status column · [[1c]] Ping from a specific address, interface or VRF · [[1f]] Find the path MTU
 2. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/): [[2a]] Trace the path to a host · [[2b]] top of the page · [[2c]] Probes · [[2d]] A router rejects the traffic
 3. [RouterOS Manual — Torch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/): [[3a]] top of the page · [[3b]] See traffic that the firewall drops · [[3c]] See what passes an interface
 4. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[4]] Use the router as the DNS server for your network
@@ -209,6 +220,7 @@ Each citation number opens the exact section of the source.
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#check-that-a-host-is-reachable "Ping › Check that a host is reachable"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#read-the-status-column "Ping › Read the status column"
 [1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#ping-from-a-specific-address-interface-or-vrf "Ping › Ping from a specific address, interface or VRF"
+[1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#find-the-path-mtu "Ping › Find the path MTU"
 [2a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#trace-the-path-to-a-host "Traceroute › Trace the path to a host"
 [2b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/ "Traceroute › top of the page"
 [2c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#probes "Traceroute › Probes"
