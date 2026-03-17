@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -130,6 +130,28 @@ Source: [3]
 | Phone sees `LAB-AP` | Yes |
 | Registration table | Phone listed with signal |
 | Phone gets `192.168.88.x` | Yes (wlan1 is in the LAN bridge) |
+
+## 🔄 Reset Before Method B
+
+Reset to the default configuration (A.05) so the radio returns to its defaults.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Scan
+
+**Wireless → wlan1 → Scan**.
+
+### Step 2 — Wireless tab
+
+Mode `ap bridge`, Band `2GHz-B/G/N`, Channel Width `20MHz`, Frequency, SSID, Country.
+
+### Step 3 — Registration
+
+**Wireless → Registration**.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
