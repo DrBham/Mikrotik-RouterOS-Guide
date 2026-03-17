@@ -190,6 +190,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [D.01 — Ethernet Interfaces and MTU](../01-ethernet-interfaces-and-mtu/README.md) · **Next:** D.03 — Spanning Tree Protocol
+**Previous:** [D.01 — Ethernet Interfaces and MTU](../01-ethernet-interfaces-and-mtu/README.md) · **Next:** [D.03 — Spanning Tree Protocol](../03-spanning-tree-protocol/README.md)
 
 [Back to the main learning journal](../../README.md)
