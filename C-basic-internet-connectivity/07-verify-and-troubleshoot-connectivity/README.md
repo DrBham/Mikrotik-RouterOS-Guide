@@ -66,6 +66,21 @@ Small pings pass, while large packets are lost: that is the sign of a link with 
 
 Lower `size` until replies arrive. The largest size that gets replies is the path MTU. `size` counts the whole IP packet, so `size=1500` matches `ping -l 1472 -f` on Windows, which counts only the data. [[1f]]
 
+### Find a device with IP Scan
+
+When you do not know the address of a printer or a camera, let the router search for it: [[8a]]
+
+```routeros
+/tool/ip-scan address-range=192.168.88.0/24 duration=30s
+```
+
+The list shows the address, the MAC address, the response time, and a name if the device has one. The router asks with ARP first, so a device that ignores ping appears too, only without a time. [[8b]]
+
+You can also check whether an address is free before you use it: scan only this address. A device that is switched off does not answer either. [[8c]]
+
+> [!NOTE]
+> IP Scan does not exist on routers with the SMIPS architecture, and the hAP lite is one of them. [[8d]] Use it on a CHR. On the hAP lite, `/ip/arp/print` and `/ip/dhcp-server/lease/print` show the devices that the router already knows.
+
 ### How it connects
 
 ```text
@@ -216,6 +231,7 @@ Each citation number opens the exact section of the source.
 5. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[5]] Masquerade
 6. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[6]] Remove connections
 7. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[7]] Routes from the lease
+8. [RouterOS Manual — IP Scan](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ip-scan/): [[8a]] Find the devices on your LAN · [[8b]] Technical details · [[8c]] Check that an address is free · [[8d]] top of the page
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#check-that-a-host-is-reachable "Ping › Check that a host is reachable"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#read-the-status-column "Ping › Read the status column"
@@ -232,6 +248,10 @@ Each citation number opens the exact section of the source.
 [5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
 [6]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#remove-connections "Connection tracking › Remove connections"
 [7]: https://manual.mikrotik.com/docs/network-management/dhcp/client/#routes-from-the-lease "DHCP Client › Routes from the lease"
+[8a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ip-scan/#find-the-devices-on-your-lan "IP Scan › Find the devices on your LAN"
+[8b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ip-scan/#technical-details "IP Scan › Technical details"
+[8c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ip-scan/#check-that-an-address-is-free "IP Scan › Check that an address is free"
+[8d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ip-scan/ "IP Scan › top of the page"
 
 ---
 
