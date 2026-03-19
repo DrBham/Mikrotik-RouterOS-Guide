@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 This topic makes a MikroTik behave as a VLAN switch: one trunk port, two access ports in different VLANs, and a management VLAN to reach the device itself. It follows MikroTik's basic VLAN switching guide.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Bridge VLAN filtering is the recommended way to do layer-2 VLANs on RouterOS. [1] It is also the easiest place to lock yourself out of a router, so the order of the steps is part of the lesson.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [J.01 — VLAN Concepts](../01-vlan-concepts/README.md) | PVID, tagged, untagged. |
 | [A.04 — RouterOS CLI Basics](../../A-mikrotik-fundamentals/04-routeros-cli-basics/README.md) | Safe mode. |
 
-## Theory
+## 📚 Theory
 
 ### The manual's configuration
 
@@ -71,7 +73,7 @@ This topic  J.03 Bridge VLAN Filtering
 Leads to    J.04 Inter-VLAN Routing and Isolation
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -82,13 +84,13 @@ Leads to    J.04 Inter-VLAN Routing and Isolation
 > [!WARNING]
 > Use safe mode (Ctrl+X). Keep a MAC WinBox session open from a port that you will not change.
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Bridge and ports
 
 Enter the first four commands. [2]
 
-`TODO` ![Step 1](images/cli/01-bridge-ports.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-bridge-ports.png`
 
 ### Step 2 — VLAN table
 
@@ -100,13 +102,13 @@ Enter the three `/interface/bridge/vlan` commands, then:
 
 [2] The access ports appear as dynamic untagged members.
 
-`TODO` ![Step 2](images/cli/02-vlan-table.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-vlan-table.png`
 
 ### Step 3 — Management VLAN
 
 Enter the MGMT VLAN interface and address commands. [2]
 
-`TODO` ![Step 3](images/cli/03-mgmt.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-mgmt.png`
 
 ### Step 4 — Enable filtering
 
@@ -116,7 +118,7 @@ Enter the MGMT VLAN interface and address commands. [2]
 
 [2] Connect to `192.168.99.1` from a device tagged in VLAN 99 on the trunk (R1 from J.02 with a VLAN 99 interface).
 
-`TODO` ![Step 4](images/cli/04-filtering-on.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-filtering-on.png`
 
 ### Verify (CLI)
 
@@ -126,11 +128,11 @@ Enter the MGMT VLAN interface and address commands. [2]
 | ether2 ↔ ether3 | No direct layer-2 traffic | `TODO` |
 | `192.168.99.1` | Reachable only via VLAN 99 | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Reset to an empty configuration (A.05) and reconnect by MAC.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -139,25 +141,25 @@ Reset to an empty configuration (A.05) and reconnect by MAC.
 
 **Bridge → +** `bridge1` (VLAN tab: Frame Types `admit only VLAN tagged`, VLAN Filtering **off**). **Ports**: ether1 (admit only VLAN tagged), ether2 PVID 20 and ether3 PVID 30 (admit only untagged and priority tagged).
 
-`TODO` ![Step 1](images/gui/01-bridge-ports.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-bridge-ports.png`
 
 ### Step 2 — VLANs
 
 **Bridge → VLANs → +**: 20 tagged ether1; 30 tagged ether1; 99 tagged ether1, bridge1.
 
-`TODO` ![Step 2](images/gui/02-vlans.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-vlans.png`
 
 ### Step 3 — Management, then filtering
 
 **Interfaces → + VLAN** `MGMT` 99 on bridge1, address `192.168.99.1/24`. Last: tick **VLAN Filtering** on bridge1.
 
-`TODO` ![Step 3](images/gui/03-mgmt-filter.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-mgmt-filter.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -165,7 +167,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Access ports see each other's traffic | Several VLAN IDs in one access entry | One entry per access VLAN. [3] |
 | PVID seems ignored | Filtering not enabled yet | PVID only works with filtering on. [3] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -174,12 +176,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `tagged=…,bridge1` | Lets the router itself use the VLAN [2] |
 | `vlan-filtering=yes` last | Avoid lockout [3] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Build management access before turning on filtering.
 - One VLAN per access port; trunks carry many.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/)
 2. [RouterOS Manual — Basic VLAN switching](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching/)
@@ -190,4 +192,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [J.02 — VLAN Interfaces on a Router](../02-vlan-interfaces-on-a-router/README.md) · **Next:** [J.04 — Inter-VLAN Routing and Isolation](../04-inter-vlan-routing-and-isolation/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
