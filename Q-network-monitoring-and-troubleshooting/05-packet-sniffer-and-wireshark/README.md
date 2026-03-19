@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 When logs and counters cannot explain a problem, look at the packets. RouterOS has a built-in packet sniffer that can show packets live, save them to a file, or stream them to Wireshark on the laptop. This topic captures a DHCP exchange three ways.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Seeing the actual DORA exchange (B.09), a failing TCP handshake, or a missing DNS reply ends guessing. Capturing on the router also sees traffic of devices you cannot install Wireshark on.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.09 — DHCP Concepts](../../B-network-fundamentals/09-dhcp-concepts/README.md) | What to look for in the capture. |
 | [D.04 — Port Mirroring with the Switch Chip](../../D-interface-and-bridge/04-port-mirroring-with-the-switch-chip/README.md) | The hardware alternative. |
 
-## Theory
+## 📚 Theory
 
 ### Three ways to capture
 
@@ -56,14 +58,14 @@ This topic  Q.05 Packet Sniffer and Wireshark
 Leads to    Q.06 Bandwidth Test
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite, `TODO` version, default configuration |
 | Laptop | `192.168.88.50` with Wireshark |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Live view of DHCP
 
@@ -76,7 +78,7 @@ Leads to    Q.06 Bandwidth Test
 > [!CAUTION]
 > **Privacy:** cover MAC addresses and host names. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 1](images/cli/01-quick.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-quick.png`
 
 ### Step 2 — Save to a file
 
@@ -88,7 +90,7 @@ Leads to    Q.06 Bandwidth Test
 
 [1] Download `capture.pcap` (A.07) and open it in Wireshark.
 
-`TODO` ![Step 2](images/cli/02-file.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-file.png`
 
 ### Step 3 — Stream to Wireshark
 
@@ -99,7 +101,7 @@ Leads to    Q.06 Bandwidth Test
 
 [1] In Wireshark, capture on the laptop's Ethernet with filter `udp.port==37008`. Stop with `/tool/sniffer/stop`.
 
-`TODO` ![Step 3](images/cli/03-stream.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-stream.png`
 
 ### Verify (CLI)
 
@@ -109,7 +111,7 @@ Leads to    Q.06 Bandwidth Test
 | Saved file | Opens in Wireshark | `TODO` |
 | Stream | Packets arrive in Wireshark | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /tool/sniffer/stop
@@ -117,7 +119,7 @@ Leads to    Q.06 Bandwidth Test
 /file/remove capture.pcap
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -126,19 +128,19 @@ Leads to    Q.06 Bandwidth Test
 
 **Tools → Packet Sniffer**: General (file name), Streaming (server), Filter (interface, address, port).
 
-`TODO` ![Step 1](images/gui/01-sniffer.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-sniffer.png`
 
 ### Step 2 — Start, stop, view
 
 **Start**, renew the laptop, **Stop**, then **Packets** to view or download the file from **Files**.
 
-`TODO` ![Step 2](images/gui/02-packets.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-packets.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -146,7 +148,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Wireshark shows nothing | Laptop firewall blocks UDP 37008, or wrong filter | Allow it; `udp.port==37008`. [1] |
 | Old Wireshark cannot open the file | pcapng from 7.20+ [1] | Update Wireshark. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -154,12 +156,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `start` / `stop` / `save` | Capture to file [1] |
 | `streaming-server=` | TZSP to Wireshark, UDP 37008 [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Packets settle arguments that logs cannot.
 - Capture briefly with filters; a small router feels the load.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/)
 
@@ -167,4 +169,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [Q.04 — Traffic Flow](../04-traffic-flow/README.md) · **Next:** [Q.06 — Bandwidth Test](../06-bandwidth-test/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
