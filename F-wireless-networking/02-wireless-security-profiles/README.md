@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -109,6 +109,27 @@ The phone disconnects and must enter the new key.
 | Phone shows WPA2 | Yes |
 | Wrong key | Rejected |
 | Registration table | Phone listed after correct key |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/interface/wireless/set wlan1 security-profile=default
+/interface/wireless/security-profiles/remove lab-wpa2
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — New profile
+
+**Wireless → Security Profiles → +**: Name `lab-wpa2`, Mode `dynamic keys`, tick `WPA2 PSK`, enter the key.
+
+### Step 2 — Apply
+
+**Wireless → wlan1 → Wireless** tab: Security Profile `lab-wpa2`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
