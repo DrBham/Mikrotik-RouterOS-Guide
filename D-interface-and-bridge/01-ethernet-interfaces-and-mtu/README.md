@@ -54,6 +54,10 @@ Example: `cable-pairs: open:4,open:4,open:4,open:4` on a port without link means
 
 The maximum supported values appear as read-only `max-l2mtu`. [[2b]] Changing the L2MTU reloads all interfaces, which drops every link for a moment. [[2b]] A mismatch shows up as large packets failing while small ones work; ping with `do-not-fragment` and increasing `size` finds the limit. [[3]]
 
+### Jumbo frames
+
+A frame larger than the Ethernet standard is a jumbo (or giant) frame; one that is only slightly larger is a baby jumbo frame. [[2c]] Larger packets mean less protocol overhead and less work for the CPU. [[2c]] The condition is strict: every device on the path, switches included, must forward the larger frames. [[2c]] So leave `mtu` at 1500 on a normal LAN, and raise it only on links where you control both ends and the switch between them. On such a link, raise `l2mtu` first: an MTU above the L2MTU is not used. [[2b]]
+
 ### How it connects
 
 ```text
@@ -200,7 +204,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Ethernet](https://manual.mikrotik.com/docs/wired-connections/ethernet/): [[1a]] Forced mode · [[1b]] Advertise · [[1c]] Monitor · [[1d]] Stats · [[1e]] Detect cable problems
-2. [RouterOS Manual — MTU in RouterOS](https://manual.mikrotik.com/docs/hardware/mtu-in-routeros/): [[2a]] IP/Layer-3/L3 MTU · [[2b]] MAC/Layer-2/L2 MTU
+2. [RouterOS Manual — MTU in RouterOS](https://manual.mikrotik.com/docs/hardware/mtu-in-routeros/): [[2a]] IP/Layer-3/L3 MTU · [[2b]] MAC/Layer-2/L2 MTU · [[2c]] Introduction
 3. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/): [[3]] Find the path MTU
 4. [MikroTik — hAP lite (RB941-2nD) product page](https://mikrotik.com/product/RB941-2nD)
 5. [RouterOS CLI Reference — interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/): [[5]] interface/ethernet
@@ -212,6 +216,7 @@ Each citation number opens the exact section of the source.
 [1e]: https://manual.mikrotik.com/docs/wired-connections/ethernet/#detect-cable-problems "Ethernet › Detect cable problems"
 [2a]: https://manual.mikrotik.com/docs/hardware/mtu-in-routeros/#iplayer-3l3-mtu "MTU in RouterOS › IP/Layer-3/L3 MTU"
 [2b]: https://manual.mikrotik.com/docs/hardware/mtu-in-routeros/#maclayer-2l2-mtu "MTU in RouterOS › MAC/Layer-2/L2 MTU"
+[2c]: https://manual.mikrotik.com/docs/hardware/mtu-in-routeros/#introduction "MTU in RouterOS › Introduction"
 [3]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#find-the-path-mtu "Ping › Find the path MTU"
 [4]: https://mikrotik.com/product/RB941-2nD "hAP lite (RB941-2nD) product page › top of the page"
 [5]: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/#interface-ethernet "interface/ethernet › interface/ethernet"
