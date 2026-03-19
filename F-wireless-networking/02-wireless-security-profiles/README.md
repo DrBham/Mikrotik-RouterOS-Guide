@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -55,6 +55,60 @@ WPA3 and fast roaming are only available in the newer `wifi` menu. [3] The hAP l
 ```text
 F.02 who has the key ──► F.03 which devices are allowed ──► F.04 separate key for guests
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | F.01 Method A complete |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Home router"] ---|"ether1"| R["hAP lite"]
+    R -.-|"wlan1 AP, WPA2-PSK"| PH["Phone"]
+    R ---|"ether2"| PC["Laptop<br/>WinBox"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Look at the profiles
+
+```routeros
+/interface/wireless/security-profiles/print
+```
+
+Source: [1]
+
+### Step 2 — Create a WPA2 profile
+
+```routeros
+/interface/wireless/security-profiles add name=lab-wpa2 authentication-types=wpa2-psk mode=dynamic-keys wpa2-pre-shared-key="YOUR_STRONG_PASSWORD"
+```
+
+Source: [2]
+
+Use at least 12 random characters, as for router passwords (A.06).
+
+### Step 3 — Apply it to wlan1
+
+```routeros
+/interface/wireless/set wlan1 security-profile=lab-wpa2
+```
+
+Source: [1]
+
+The phone disconnects and must enter the new key.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Phone shows WPA2 | Yes |
+| Wrong key | Rejected |
+| Registration table | Phone listed after correct key |
 
 ## 📖 References
 
