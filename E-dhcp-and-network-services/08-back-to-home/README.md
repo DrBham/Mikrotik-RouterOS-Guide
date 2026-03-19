@@ -6,7 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
@@ -16,22 +18,22 @@
 > [!IMPORTANT]
 > Back To Home requires an ARM, ARM64, or TILE CPU and RouterOS 7.12 or later. [1] The hAP lite (SMIPS) and CHR on x86 do not qualify, so this topic needs a different MikroTik device. Check `architecture-name` in `/system/resource/print` first.
 
-## Overview
+## 📝 Overview
 
 Back To Home turns a MikroTik router into a WireGuard VPN server that phones and computers can reach even when the router has no public address, through a MikroTik relay. This topic explains how it works, what it changes on the router, and how to give and revoke access.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 M.03 needed a reachable public address and a port forward. Many homes are behind CGN (B.06), where that is impossible. Back To Home solves exactly that case without manual WireGuard configuration.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [E.05 — IP Cloud and DDNS](../05-ip-cloud-and-ddns/README.md) | MikroTik cloud services. |
 | [M.03 — WireGuard Road Warrior](../../M-vpn-and-network-tunneling/03-wireguard-road-warrior/README.md) | The manual alternative. |
 
-## Theory
+## 📚 Theory
 
 ### How it works
 
@@ -55,14 +57,14 @@ Users are created under `/ip/cloud/back-to-home-user`. `allow-lan=no` is the def
 E.08 Back To Home (behind CGN) ──► M.03 manual WireGuard (with a public address)
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
 | Router | `TODO` an ARM/ARM64 MikroTik device, RouterOS ≥ 7.12 [1] |
 | Client | Laptop with the WireGuard app, on a different network (phone hotspot) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Check support
 
@@ -72,7 +74,7 @@ E.08 Back To Home (behind CGN) ──► M.03 manual WireGuard (with a public ad
 
 `architecture-name` must be ARM, ARM64, or TILE. [1]
 
-`TODO` ![Step 1](images/cli/01-architecture.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-architecture.png`
 
 ### Step 2 — Enable
 
@@ -86,7 +88,7 @@ E.08 Back To Home (behind CGN) ──► M.03 manual WireGuard (with a public ad
 > [!CAUTION]
 > **Privacy:** `/ip/cloud/print` shows the DDNS name (serial number) and public address. Cover them. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 2](images/cli/02-enable.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-enable.png`
 
 ### Step 3 — Create a user and export its config
 
@@ -97,13 +99,13 @@ E.08 Back To Home (behind CGN) ──► M.03 manual WireGuard (with a public ad
 
 [1] Import the configuration into the laptop's WireGuard app.
 
-`TODO` ![Step 3](images/cli/03-user.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-user.png`
 
 ### Step 4 — Test from outside
 
 Connect the laptop to a phone hotspot, activate the tunnel, and open the router's LAN address.
 
-`TODO` ![Step 4](images/cli/04-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-test.png`
 
 ### Verify (CLI)
 
@@ -112,7 +114,7 @@ Connect the laptop to a phone hotspot, activate the tunnel, and open the router'
 | `vpn-status` | `running` [1] | `TODO` |
 | Laptop on hotspot | Reaches the home LAN (`allow-lan=yes`) | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/cloud/set back-to-home-vpn=revoked-and-disabled
@@ -120,7 +122,7 @@ Connect the laptop to a phone hotspot, activate the tunnel, and open the router'
 
 [1] This removes the interface, addresses, rules, and all users.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -129,19 +131,19 @@ Connect the laptop to a phone hotspot, activate the tunnel, and open the router'
 
 **IP → Cloud**: Back To Home VPN `enabled`.
 
-`TODO` ![Step 1](images/gui/01-enable.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-enable.png`
 
 ### Step 2 — Users
 
 **IP → Cloud → Back To Home Users → +**: Name, Allow LAN.
 
-`TODO` ![Step 2](images/gui/02-users.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-users.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can also set up and share access; the first setup must be done from the router's LAN. [1]
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -149,7 +151,7 @@ Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can a
 | Connected but LAN unreachable | `allow-lan=no` (default) [1] | Create the user with `allow-lan=yes`. |
 | Slow connection | Traffic goes through the relay [1] | Expected without a public address. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -158,12 +160,12 @@ Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can a
 | `/ip/cloud/back-to-home-user/add` | Give access [1] |
 | `revoked-and-disabled` | Remove everything [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Back To Home is the easy VPN for routers without a public address, on supported hardware.
 - Revoking deletes every user; plan before you turn it off.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Back To Home](https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/)
 
@@ -171,4 +173,4 @@ Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can a
 
 **Previous:** [E.07 — DNS Adlist](../07-dns-adlist/README.md) · **Next:** [Chapter F — Wireless Networking](../../F-wireless-networking/01-wireless-ap-basics/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
