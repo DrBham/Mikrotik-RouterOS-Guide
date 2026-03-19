@@ -31,11 +31,13 @@ A port at the wrong speed, a damaged cable, or a mismatched MTU produce symptoms
 
 ### Auto-negotiation and speed
 
-`auto-negotiation` is on by default. The manual warns against disabling it on only one end of a link, and gigabit and faster copper links cannot work with it disabled. [[1a]] `advertise` limits which link modes are offered during negotiation; `speed` sets a fixed link mode and only applies when negotiation is off. [[1b]] Since RouterOS 7.12, link modes include duplex, so there is no separate duplex setting. [[1b]]
+`auto-negotiation` is on by default. The manual warns against disabling it on only one end of a link, and gigabit and faster copper links cannot work with it disabled. [[1a]] `advertise` limits which link modes are offered during negotiation; `speed` sets a fixed link mode and only applies when negotiation is off. [[1b]] Each link mode includes the duplex mode, for example `100M-baseT-full`, so there is no separate duplex setting. [[1b]]
+
+When only one end is forced to 100 Mbps full duplex, the link still comes up, but the other end runs in half duplex. [[1a]] The port looks healthy and the link is slow, so check `full-duplex` in the monitor output as well as `rate`.
 
 ### Monitoring a port
 
-`/interface/ethernet/monitor` shows the link `status` (`link-ok`, `no-link`, `unknown`), the negotiation result, the `rate`, duplex, and what both ends advertised. [[1c]] The statistics include error counters such as `rx-fcs-error` and `rx-too-long`. [[1d]] A growing FCS error counter points to a bad cable or connector.
+`/interface/ethernet/monitor` shows the link `status` (`link-ok`, `no-link`, `unknown`), the negotiation result, the `rate`, duplex, and what both ends advertised. [[1c]] The statistics include error counters such as `rx-fcs-error` and `rx-too-long`. [[1d]] `rx-fcs-error` counts received frames with an incorrect checksum. [[5]] A counter that keeps growing means that frames are damaged on the way, so test the cable and the connectors first.
 
 ### Cable test
 
