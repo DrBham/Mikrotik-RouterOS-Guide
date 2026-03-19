@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -130,6 +130,32 @@ The phone disconnects and must enter the new key.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Phone says "authentication problem" | Wrong key or old saved network | Forget the network on the phone and reconnect. |
+| Old devices cannot join | They do not support WPA2 | Replace them; do not weaken the AP. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- WPA2 with a long random key is the strongest option on this device, because WPA3 is not available.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `security-profiles add … wpa2-psk dynamic-keys` | WPA2 personal [1][2] |
+| `security-profile=` on the interface | Which profile applies [1] |
+| WPA3 | Only in the `wifi` menu, not on hAP lite [3] |
+
+## 💡 Key Takeaways
+
+- WPA2 with a long random key is the strongest option on the hAP lite.
+- Keep one profile per network so keys can be changed independently.
 
 ## 📖 References
 
