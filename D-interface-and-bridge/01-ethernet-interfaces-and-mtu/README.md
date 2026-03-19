@@ -41,7 +41,9 @@ When only one end is forced to 100 Mbps full duplex, the link still comes up, bu
 
 ### Cable test
 
-`cable-test` checks the copper pairs of a port. [[1e]]
+`cable-test` checks the copper pairs of a port. It names the damaged pair, the distance to the fault, and whether the pair is open or shorted. The manual's device list includes the RB941-2nD (hAP lite). [[1e]]
+
+Example: `cable-pairs: open:4,open:4,open:4,open:4` on a port without link means that all pairs end after 4 metres. The far end is unplugged, or the whole cable is cut there. [[1e]]
 
 ### MTU and L2MTU
 
