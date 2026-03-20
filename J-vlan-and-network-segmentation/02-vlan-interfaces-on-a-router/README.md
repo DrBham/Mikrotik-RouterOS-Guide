@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 The simplest VLAN setup puts VLAN interfaces on one router port, which connects as a trunk to a managed switch. Each VLAN interface gets its own address, so the router routes between VLANs. This topic builds two VLANs on one port.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 This "router on a stick" design is how a small office with one MikroTik and one managed switch separates its networks. It also shows that a VLAN interface on RouterOS behaves like any other interface: it can have addresses, DHCP, and firewall rules.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [J.01 — VLAN Concepts](../01-vlan-concepts/README.md) | Tags, trunks, access ports. |
 | [C.05 — LAN Bridge, IP, and DHCP Server](../../C-basic-internet-connectivity/05-lan-bridge-ip-and-dhcp-server/README.md) | DHCP per network. |
 
-## Theory
+## 📚 Theory
 
 ### VLAN interfaces
 
@@ -55,7 +57,7 @@ A second MikroTik device or a CHR can act as the "switch" side and carry the VLA
 J.02 VLAN on a router port ──► J.03 the switch side with bridge VLAN filtering ──► J.04 firewall between VLANs
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 ```text
 [PC-20] ── R2 (switch role) ether2 access VLAN 20
@@ -68,7 +70,7 @@ R2 ether1 trunk (20, 30) ─────── ether1 R1 (router role)
 | R1, R2 | MikroTik CHR in GNS3, `TODO` version |
 | R2 switch config | From J.03 (or any VLAN-aware switch) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 On R1.
 
@@ -81,7 +83,7 @@ On R1.
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-vlan-interfaces.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-vlan-interfaces.png`
 
 ### Step 2 — Addresses
 
@@ -92,7 +94,7 @@ On R1.
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-addresses.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-addresses.png`
 
 ### Step 3 — DHCP per VLAN
 
@@ -102,13 +104,13 @@ On R1.
 
 Run it once for `VLAN20` and once for `VLAN30`. [2]
 
-`TODO` ![Step 3](images/cli/03-dhcp.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-dhcp.png`
 
 ### Step 4 — Test
 
 PC-20 gets `10.10.20.x`, PC-30 gets `10.10.30.x`, and each can ping the other through R1.
 
-`TODO` ![Step 4](images/cli/04-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-test.png`
 
 ### Verify (CLI)
 
@@ -118,7 +120,7 @@ PC-20 gets `10.10.20.x`, PC-30 gets `10.10.30.x`, and each can ping the other th
 | PC addresses | One per subnet | `TODO` |
 | PC-20 → PC-30 | Routed via R1 | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/dhcp-server/remove [find]
@@ -128,7 +130,7 @@ PC-20 gets `10.10.20.x`, PC-30 gets `10.10.30.x`, and each can ping the other th
 /interface/vlan/remove [find]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -137,19 +139,19 @@ PC-20 gets `10.10.20.x`, PC-30 gets `10.10.30.x`, and each can ping the other th
 
 **Interfaces → + → VLAN**: Name `VLAN20`, VLAN ID `20`, Interface `ether1`. Repeat for 30.
 
-`TODO` ![Step 1](images/gui/01-vlan.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-vlan.png`
 
 ### Step 2 — Addresses and DHCP
 
 **IP → Addresses** for each VLAN, then **IP → DHCP Server → DHCP Setup** for each.
 
-`TODO` ![Step 2](images/gui/02-address-dhcp.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-address-dhcp.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -157,7 +159,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | PCs get no address | Switch side not tagging the VLAN on the trunk | Check J.03 on R2. |
 | PCs reach each other but you wanted isolation | Inter-VLAN routing is on by default | J.04 firewall. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -165,12 +167,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Address per VLAN | Router is the gateway of each VLAN [1] |
 | Inter-VLAN routing | Automatic between VLAN interfaces [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - A VLAN interface is a normal interface for IP, DHCP, and firewall purposes.
 - Routing between VLANs is on unless the firewall says otherwise.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/)
 2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
@@ -179,4 +181,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [J.01 — VLAN Concepts](../01-vlan-concepts/README.md) · **Next:** [J.03 — Bridge VLAN Filtering](../03-bridge-vlan-filtering/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
