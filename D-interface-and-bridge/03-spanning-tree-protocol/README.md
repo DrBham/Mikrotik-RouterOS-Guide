@@ -193,6 +193,6 @@ Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 
 ---
 
-**Previous:** [D.02 — Bridge Ports and Host Table](../02-bridge-ports-and-host-table/README.md) · **Next:** D.04 — Port Mirroring with the Switch Chip
+**Previous:** [D.02 — Bridge Ports and Host Table](../02-bridge-ports-and-host-table/README.md) · **Next:** [D.04 — Port Mirroring with the Switch Chip](../04-port-mirroring-with-the-switch-chip/README.md)
 
 [Back to the main learning journal](../../README.md)
