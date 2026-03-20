@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Kid Control is RouterOS's parental control: a profile sets the hours when a person's devices may use the internet and how fast. This topic creates a profile, assigns a device, and pauses and resumes it.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 It is a common home request, and it shows in a friendly way how RouterOS combines firewall rules and queues (Chapters H and K) automatically.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [K.02 — Simple Queues](../02-simple-queues/README.md) | Rate limits become queues. |
 | [E.04 — NTP, Clock, and Identity](../../E-dhcp-and-network-services/04-ntp-clock-and-identity/README.md) | Schedules depend on the clock. |
 
-## Theory
+## 📚 Theory
 
 ### Profiles and devices
 
@@ -66,14 +68,14 @@ This topic  K.05 Kid Control
 Leads to    L.01 PPPoE Server, Profiles, and Secrets
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite, `TODO` version, A.03, NTP synchronised (E.04) |
 | Client | Phone with MAC randomisation off for this network |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Profile
 
@@ -83,7 +85,7 @@ Leads to    L.01 PPPoE Server, Profiles, and Secrets
 
 [1] Adjust today's hours so the phone is currently outside them, for the test.
 
-`TODO` ![Step 1](images/cli/01-profile.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-profile.png`
 
 ### Step 2 — Device
 
@@ -97,7 +99,7 @@ Leads to    L.01 PPPoE Server, Profiles, and Secrets
 > [!CAUTION]
 > **Privacy:** cover real MAC addresses. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 2](images/cli/02-device.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-device.png`
 
 ### Step 3 — Observe blocking and limits
 
@@ -111,7 +113,7 @@ Outside the hours, the phone has no internet. Change today's hours to include no
 
 [1]
 
-`TODO` ![Step 3](images/cli/03-enforced.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-enforced.png`
 
 ### Step 4 — Pause and resume
 
@@ -122,7 +124,7 @@ Outside the hours, the phone has no internet. Change today's hours to include no
 
 [1]
 
-`TODO` ![Step 4](images/cli/04-pause.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-pause.png`
 
 ### Verify (CLI)
 
@@ -132,7 +134,7 @@ Outside the hours, the phone has no internet. Change today's hours to include no
 | Inside hours | ~5 Mbps | `TODO` |
 | Paused | Blocked until resume [1] | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/kid-control/device/remove [find user=Lab]
@@ -141,7 +143,7 @@ Outside the hours, the phone has no internet. Change today's hours to include no
 
 [1]
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -150,19 +152,19 @@ Outside the hours, the phone has no internet. Change today's hours to include no
 
 **IP → Kid Control → Kids → +** (hours, rate limit), **Devices → +** (MAC, user).
 
-`TODO` ![Step 1](images/gui/01-kid-control.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-kid-control.png`
 
 ### Step 2 — Pause
 
 Select the profile and use **Pause** / **Resume**.
 
-`TODO` ![Step 2](images/gui/02-pause.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-pause.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -170,7 +172,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Wrong hours | Router clock or time zone [1] | E.04. |
 | Limit ignored | FastTrack bypassing queues | Chapter K. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -179,12 +181,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `pause` / `resume` | Block now / restore [1] |
 | IPv4 only, MAC-based | Limits [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Kid Control is a friendly front end to firewall rules and queues.
 - MAC randomisation and a wrong clock are the usual reasons it seems not to work.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Kid Control](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/)
 
@@ -192,4 +194,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [K.04 — Queue Tree with Mangle](../04-queue-tree-with-mangle/README.md) · **Next:** [Chapter L — PPP & Hotspot](../../L-ppp-and-hotspot/01-pppoe-server-profiles-and-secrets/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
