@@ -6,25 +6,27 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 Queues decide how much bandwidth each user or kind of traffic gets, and what happens when the link is full. This topic explains limit-at and max-limit, shaping versus scheduling, the queue tree and simple queue menus, and HTB, the algorithm under all of them.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Without queues, one large download can make video calls unusable for everyone. With queues, the network still slows down under load, but fairly and predictably.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [H.01 — Firewall Concepts and Packet Flow](../../H-firewall-and-network-security/01-firewall-concepts-and-packet-flow/README.md) | Where queues sit in the packet flow; FastTrack. |
 
-## Theory
+## 📚 Theory
 
 ### Two limits
 
@@ -61,7 +63,7 @@ Mangle rules do not see FastTracked packets, and the default configuration FastT
 K.01 HTB, CIR/MIR ──► K.02 simple queues ──► K.03 PCQ fair sharing ──► K.04 queue tree with mangle marks
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 ```routeros
 /queue/interface/print
@@ -72,9 +74,9 @@ K.01 HTB, CIR/MIR ──► K.02 simple queues ──► K.03 PCQ fair sharing �
 
 [1][6] `/queue/interface/print` shows the default queue of each interface.
 
-`TODO` ![Queues](images/cli/01-queues.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-queues.png`
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -83,12 +85,12 @@ K.01 HTB, CIR/MIR ──► K.02 simple queues ──► K.03 PCQ fair sharing �
 | Priority 1–8 | Leaf queues with max-limit only [3] |
 | FastTrack | Bypasses simple queues and `parent=global` trees [4][5] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Guarantee with `limit-at`, cap with `max-limit`.
 - Decide on FastTrack before building queues.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Queues](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/)
 2. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/)
@@ -101,4 +103,4 @@ K.01 HTB, CIR/MIR ──► K.02 simple queues ──► K.03 PCQ fair sharing �
 
 **Previous:** [J.04 — Inter-VLAN Routing and Isolation](../../J-vlan-and-network-segmentation/04-inter-vlan-routing-and-isolation/README.md) · **Next:** [K.02 — Simple Queues](../02-simple-queues/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
