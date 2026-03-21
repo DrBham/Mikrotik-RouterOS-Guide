@@ -6,28 +6,30 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 A HotSpot becomes useful once users have limits: speed, time, data, and how many devices may share an account. This topic creates a guest profile, a day-pass user, a device that bypasses the login, and a trial login.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Voucher Wi-Fi is exactly this: accounts with a time or data limit and a speed profile. The same features let a printer or TV work on a HotSpot network without a browser.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [L.02 — HotSpot Setup](../02-hotspot-setup/README.md) | A working HotSpot. |
 
-## Theory
+## 📚 Theory
 
 ### User profiles
 
@@ -76,14 +78,14 @@ This topic  L.03 HotSpot Users and Profiles
 Leads to    M.01 VPN and Tunnel Concepts
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite, `TODO` version, L.02 complete |
 | Clients | Two phones |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Guest profile
 
@@ -93,7 +95,7 @@ Leads to    M.01 VPN and Tunnel Concepts
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-profile.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-profile.png`
 
 ### Step 2 — Users
 
@@ -104,13 +106,13 @@ Leads to    M.01 VPN and Tunnel Concepts
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-users.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-users.png`
 
 ### Step 3 — Test shared-users
 
 Log in as `guest1` on phone 1, then on phone 2. The second login fails because only one session is allowed. [1]
 
-`TODO` ![Step 3](images/cli/03-shared-users.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-shared-users.png`
 
 ### Step 4 — Bypass a device
 
@@ -123,7 +125,7 @@ Log in as `guest1` on phone 1, then on phone 2. The second login fails because o
 > [!CAUTION]
 > **Privacy:** cover real MAC addresses. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 4](images/cli/04-bypass.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-bypass.png`
 
 ### Step 5 — Trial login
 
@@ -133,7 +135,7 @@ Log in as `guest1` on phone 1, then on phone 2. The second login fails because o
 
 [1] The login page now offers a free 30-minute trial.
 
-`TODO` ![Step 5](images/cli/05-trial.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-trial.png`
 
 ### Verify (CLI)
 
@@ -144,7 +146,7 @@ Log in as `guest1` on phone 1, then on phone 2. The second login fails because o
 | Bypassed phone | No login needed | `TODO` |
 | Trial | 30 minutes | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/hotspot/ip-binding/remove [find comment="lab bypass"]
@@ -154,7 +156,7 @@ Log in as `guest1` on phone 1, then on phone 2. The second login fails because o
 /ip/hotspot/profile set hsprof1 login-by=cookie,http-chap
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -163,25 +165,25 @@ Log in as `guest1` on phone 1, then on phone 2. The second login fails because o
 
 **IP → Hotspot → User Profiles → +**: Name `guest`, Rate Limit `512k/2M`, Session Timeout `1h`, Shared Users `1`.
 
-`TODO` ![Step 1](images/gui/01-profile.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-profile.png`
 
 ### Step 2 — Users
 
 **IP → Hotspot → Users → +**: the two users with their limits.
 
-`TODO` ![Step 2](images/gui/02-users.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-users.png`
 
 ### Step 3 — IP binding and trial
 
 **IP → Hotspot → IP Bindings → +** (Type `bypassed`); **Server Profiles → hsprof1 → Login**: tick Trial.
 
-`TODO` ![Step 3](images/gui/03-binding-trial.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-binding-trial.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -189,7 +191,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Rate limit ignored | FastTrack [1] | Chapter K. |
 | Phone keeps asking to log in | Randomised MAC changed | Disable MAC randomisation for that network. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -198,12 +200,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `login-by` | Login methods incl. `mac`, `trial` [1] |
 | IP binding `bypassed` | No login for a device [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Profiles set the rules, users carry the totals.
 - MAC-based access is convenient but easy to spoof.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/)
 
@@ -211,4 +213,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [L.02 — HotSpot Setup](../02-hotspot-setup/README.md) · **Next:** [M.01 — VPN and Tunnel Concepts](../../M-vpn-and-network-tunneling/01-vpn-and-tunnel-concepts/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
