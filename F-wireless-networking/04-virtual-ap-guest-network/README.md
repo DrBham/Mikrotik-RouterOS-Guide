@@ -6,22 +6,24 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 One radio can broadcast more than one network. This topic creates a second SSID for guests on a virtual AP, gives it its own subnet and DHCP server, and stops guests from reaching the main LAN.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Guests, smart TVs, and IoT devices should reach the internet without seeing your computers. A separate SSID with its own subnet is the simplest way to do that on a single router, and it previews the segmentation ideas of Chapter J.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
@@ -29,7 +31,7 @@ Guests, smart TVs, and IoT devices should reach the internet without seeing your
 | [C.05 — LAN Bridge, IP, and DHCP Server](../../C-basic-internet-connectivity/05-lan-bridge-ip-and-dhcp-server/README.md) | Building a subnet with DHCP. |
 | [B.11 — Static IP Configuration](../../B-network-fundamentals/11-static-ip-configuration/README.md) | A second subnet on the router. |
 
-## Theory
+## 📚 Theory
 
 ### Virtual AP
 
@@ -51,7 +53,7 @@ The guest interface gets its own address and DHCP server, outside the LAN bridge
 F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Chapter J VLANs for wired guests
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -60,7 +62,7 @@ F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Ch
 | Starting state | F.02 complete, ether1 uplink, default firewall and NAT |
 | Guest subnet | `192.168.99.1/24` |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Guest security profile
 
@@ -70,7 +72,7 @@ F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Ch
 
 [3]
 
-`TODO` ![Step 1](images/cli/01-guest-profile.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-guest-profile.png`
 
 ### Step 2 — Virtual AP
 
@@ -80,7 +82,7 @@ F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Ch
 
 [1] This is the manual's form with a `name` added. `disabled=no` is a general `add` parameter that sets whether the new item starts enabled. [5]
 
-`TODO` ![Step 2](images/cli/02-virtual-ap.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-virtual-ap.png`
 
 ### Step 3 — Address and DHCP
 
@@ -93,7 +95,7 @@ F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Ch
 
 [4]
 
-`TODO` ![Step 3](images/cli/03-guest-dhcp.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-guest-dhcp.png`
 
 ### Step 4 — Block guests from the LAN
 
@@ -103,7 +105,7 @@ F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Ch
 
 [2] Check that the NAT masquerade rule does not limit `src-address` to `192.168.88.0/24` (C.06); if it does, add a second rule for the guest subnet.
 
-`TODO` ![Step 4](images/cli/04-guest-isolation.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-guest-isolation.png`
 
 ### Verify (CLI)
 
@@ -113,7 +115,7 @@ F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Ch
 | Guest browses | Works | `TODO` |
 | Guest pings `192.168.88.1` or a LAN PC | Fails | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/firewall/filter/remove [find comment="guests to LAN"]
@@ -125,7 +127,7 @@ F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Ch
 /interface/wireless/security-profiles/remove guests
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -134,25 +136,25 @@ F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Ch
 
 **Wireless → + → Virtual**: Master Interface `wlan1`, Mode `ap bridge`, SSID `LAB-Guest`, Security Profile `guests`.
 
-`TODO` ![Step 1](images/gui/01-virtual-ap.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-virtual-ap.png`
 
 ### Step 2 — Address and DHCP
 
 **IP → Addresses → +** on `wlan-guest`, then **IP → DHCP Server → DHCP Setup** on `wlan-guest`.
 
-`TODO` ![Step 2](images/gui/02-dhcp.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-dhcp.png`
 
 ### Step 3 — Firewall rule
 
 **IP → Firewall → Filter Rules → +**: Chain `forward`, Src. Address `192.168.99.0/24`, Dst. Address `192.168.88.0/24`, Action `drop`. Move it to the top.
 
-`TODO` ![Step 3](images/gui/03-filter.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-filter.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -160,7 +162,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Guest has no internet | NAT limited to the LAN subnet | Add NAT for `192.168.99.0/24`. |
 | Guest can still reach the LAN | Drop rule below an accept rule | Move it up; first match wins. [2] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -168,12 +170,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Own subnet + DHCP | Guests separated at layer 3 |
 | `forward` drop guest→LAN | Isolation [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - A virtual AP gives a second SSID without a second radio.
 - Separation comes from the subnet plus a forward-chain drop rule.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/)
 2. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
@@ -185,4 +187,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [F.03 — Access List and Connect List](../03-access-list-and-connect-list/README.md) · **Next:** [F.05 — CAPsMAN (Legacy Wireless)](../05-capsman-legacy/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
