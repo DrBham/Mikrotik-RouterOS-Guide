@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -117,6 +117,36 @@ Check that the NAT masquerade rule does not limit `src-address` to `192.168.88.0
 | Phone on `LAB-Guest` | `192.168.99.x` |
 | Guest browses | Works |
 | Guest pings `192.168.88.1` or a LAN PC | Fails |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/firewall/filter/remove [find comment="guests to LAN"]
+/ip/dhcp-server/remove dhcp-guest
+/ip/dhcp-server/network/remove [find address=192.168.99.0/24]
+/ip/pool/remove pool-guest
+/ip/address/remove [find interface=wlan-guest]
+/interface/wireless/remove wlan-guest
+/interface/wireless/security-profiles/remove guests
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Virtual AP
+
+**Wireless → + → Virtual**: Master Interface `wlan1`, Mode `ap bridge`, SSID `LAB-Guest`, Security Profile `guests`.
+
+### Step 2 — Address and DHCP
+
+**IP → Addresses → +** on `wlan-guest`, then **IP → DHCP Server → DHCP Setup** on `wlan-guest`.
+
+### Step 3 — Firewall rule
+
+**IP → Firewall → Filter Rules → +**: Chain `forward`, Src. Address `192.168.99.0/24`, Dst. Address `192.168.88.0/24`, Action `drop`. Move it to the top.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
