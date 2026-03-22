@@ -31,19 +31,19 @@ Typing `nas.lan` is easier than remembering `192.168.88.20`, and a small office 
 
 ### Static entries
 
-Static entries answer queries from the router's clients without asking any upstream server. [1] An IPv4 address creates an A record and an IPv6 address an AAAA record, and the router also answers the matching reverse (PTR) query. [1] `match-subdomain=yes` makes an entry answer for all names below it as well. [1] Other types include CNAME, MX, TXT, and NXDOMAIN (answer "no such name"). [1]
+Static entries answer queries from the router's clients without asking any upstream server. [[1a]] An IPv4 address creates an A record and an IPv6 address an AAAA record, and the router also answers the matching reverse (PTR) query. [[1b]] `match-subdomain=yes` makes an entry answer for all names below it as well. [[1b]] Other types include CNAME, MX, TXT, and NXDOMAIN (answer "no such name"). [[1c]]
 
 ### Forwarding (FWD)
 
-A `type=FWD` entry sends queries for one domain to a chosen server instead of the normal upstream servers. [1] A named forwarder is a group of servers that the router queries in turn. [1]
+A `type=FWD` entry sends queries for one domain to a chosen server instead of the normal upstream servers. [[1d]] A named forwarder is a group of servers that the router queries in turn. [[1d]]
 
 ### The cache
 
-`/ip/dns/cache/print` shows what the router has cached and `/ip/dns/cache/flush` empties it, which is useful after changing an entry. [1] Static entries have a default TTL of one day. [1]
+`/ip/dns/cache/print` shows what the router has cached and `/ip/dns/cache/flush` empties it, which is useful after changing an entry. [[1e]] Static entries have a default TTL of one day. [[1f]]
 
 ### Prerequisite: serving the LAN
 
-Clients only use these entries if they use the router as their DNS server and `allow-remote-requests=yes` is set (C.05). [1]
+Clients only use these entries if they use the router as their DNS server and `allow-remote-requests=yes` is set (C.05). [[1h]]
 
 ### How it connects
 
@@ -79,7 +79,7 @@ flowchart LR
 /ip/dns/static/print
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### Step 2 — Test from the laptop
 
@@ -89,7 +89,7 @@ nslookup files.lan 192.168.88.1
 nslookup 192.168.88.20 192.168.88.1
 ```
 
-The last line tests the reverse lookup. [1]
+The last line tests the reverse lookup. [[1b]]
 
 ### Step 3 — Block a name
 
@@ -97,7 +97,7 @@ The last line tests the reverse lookup. [1]
 /ip/dns/static/add name=tracker.example.com type=NXDOMAIN
 ```
 
-Source: [1]
+Source: [[1c]]
 
 `nslookup tracker.example.com 192.168.88.1` now returns "non-existent domain".
 
@@ -107,7 +107,7 @@ Source: [1]
 /ip/dns/static/add name=example.org type=FWD forward-to=9.9.9.9 match-subdomain=yes
 ```
 
-Source: [1]
+Source: [[1d]]
 
 Queries for `example.org` and its subdomains now go to `9.9.9.9`.
 
@@ -118,7 +118,7 @@ Queries for `example.org` and its subdomains now go to `9.9.9.9`.
 /ip/dns/cache/flush
 ```
 
-Source: [1]
+Source: [[1e]]
 
 ### Verify (CLI)
 
@@ -160,8 +160,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Local name not found | Laptop uses another DNS server | `ipconfig /all` DNS must be `192.168.88.1`. |
-| Old answer still returned | Cache on the router or laptop | `/ip/dns/cache/flush`; `ipconfig /flushdns`. [1] |
-| LAN cannot use the router's DNS | `allow-remote-requests=no` | Enable it. [1] |
+| Old answer still returned | Cache on the router or laptop | `/ip/dns/cache/flush`; `ipconfig /flushdns`. [[1e]] |
+| LAN cannot use the router's DNS | `allow-remote-requests=no` | Enable it. [[1h]] |
 
 ## 🚧 Limitations
 
@@ -173,10 +173,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/ip/dns/static/add name= address=` | Local A/AAAA + PTR [1] |
-| `type=CNAME`, `NXDOMAIN`, `FWD` | Alias, block, forward [1] |
-| `match-subdomain=yes` | Also answer names below [1] |
-| `/ip/dns/cache/flush` | Clear cached answers [1] |
+| `/ip/dns/static/add name= address=` | Local A/AAAA + PTR [[1b]] |
+| `type=CNAME`, `NXDOMAIN`, `FWD` | Alias, block, forward [[1c]] |
+| `match-subdomain=yes` | Also answer names below [[1b]] |
+| `/ip/dns/cache/flush` | Clear cached answers [[1e]] |
 
 ## 💡 Key Takeaways
 
@@ -185,7 +185,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[1a]] How the router answers a query · [[1b]] Local names · [[1c]] More record types and regular expressions · [[1d]] Send a domain to another DNS server · [[1e]] Check and troubleshoot · [[1f]] Cache · [[1h]] Use the router as the DNS server for your network
+
+[1a]: https://manual.mikrotik.com/docs/network-management/dns/#how-the-router-answers-a-query "DNS › How the router answers a query"
+[1b]: https://manual.mikrotik.com/docs/network-management/dns/#local-names "DNS › Local names"
+[1c]: https://manual.mikrotik.com/docs/network-management/dns/#more-record-types-and-regular-expressions "DNS › More record types and regular expressions"
+[1d]: https://manual.mikrotik.com/docs/network-management/dns/#send-a-domain-to-another-dns-server "DNS › Send a domain to another DNS server"
+[1e]: https://manual.mikrotik.com/docs/network-management/dns/#check-and-troubleshoot "DNS › Check and troubleshoot"
+[1f]: https://manual.mikrotik.com/docs/network-management/dns/#cache "DNS › Cache"
+[1h]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
 
 ---
 
