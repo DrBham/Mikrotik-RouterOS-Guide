@@ -31,25 +31,25 @@ Larger networks keep one DHCP server for many subnets or branches instead of one
 
 ### How the relay works
 
-The relay forwards requests to every DHCP server in its list and writes its own `local-address` into the request (the `giaddr` field). [1] The server uses that address to know which network the client is on, and it must be configured with `relay=` set to that address. [1] New relays are created disabled, so add `disabled=no`. [1]
+The relay forwards requests to every DHCP server in its list and writes its own `local-address` into the request (the `giaddr` field). [[1a]] The server uses that address to know which network the client is on, and it must be configured with `relay=` set to that address. [[1a]] New relays are created disabled, so add `disabled=no`. [[1a]]
 
 ### The manual's example
 
-Relay router, two LANs, one central server `192.168.0.1` [1]:
+Relay router, two LANs, one central server `192.168.0.1` [[1b]]:
 
 ```routeros
 /ip/dhcp-relay/add name=Local1-Relay interface=Local1 dhcp-server=192.168.0.1 local-address=192.168.1.1 disabled=no
 /ip/dhcp-relay/add name=Local2-Relay interface=Local2 dhcp-server=192.168.0.1 local-address=192.168.2.1 disabled=no
 ```
 
-Server side, one pool per relayed network [1]:
+Server side, one pool per relayed network [[1c]]:
 
 ```routeros
 /ip/pool/add name=Local1-Pool ranges=192.168.1.11-192.168.1.100
 /ip/dhcp-server/add interface=To-DHCP-Relay relay=192.168.1.1 address-pool=Local1-Pool name=DHCP-1
 ```
 
-The relay can also add option 82 (relay information) with `add-relay-info=yes`. [1]
+The relay can also add option 82 (relay information) with `add-relay-info=yes`. [[1d]]
 
 ### How it connects
 
@@ -99,7 +99,7 @@ On the CHR:
 /ip/dhcp-server/add interface=ether1 relay=192.168.1.1 address-pool=Local1-Pool name=DHCP-1
 ```
 
-[1][2]
+[[1c]][[2]]
 
 ### Step 3 — Relay on the hAP lite
 
@@ -107,7 +107,7 @@ On the CHR:
 /ip/dhcp-relay/add name=Local1-Relay interface=ether3 dhcp-server=192.168.0.1 local-address=192.168.1.1 disabled=no
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### Step 4 — Test
 
@@ -154,8 +154,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| No address on the laptop | Relay still disabled | `disabled=no`. [1] |
-| Server ignores relayed requests | `relay=` missing or wrong on the server | Must equal the relay's `local-address`. [1] |
+| No address on the laptop | Relay still disabled | `disabled=no`. [[1b]] |
+| Server ignores relayed requests | `relay=` missing or wrong on the server | Must equal the relay's `local-address`. [[1c]] |
 | Offer sent but never arrives | Server has no route back to the relay network | Add the route. |
 
 ## 🚧 Limitations
@@ -168,9 +168,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/ip/dhcp-relay/add … dhcp-server= local-address=` | Forward DHCP to another network [1] |
-| `relay=` on the server | Match relayed requests [1] |
-| `giaddr` | Relay address written into the request [1] |
+| `/ip/dhcp-relay/add … dhcp-server= local-address=` | Forward DHCP to another network [[1b]] |
+| `relay=` on the server | Match relayed requests [[1c]] |
+| `giaddr` | Relay address written into the request [[1a]] |
 
 ## 💡 Key Takeaways
 
@@ -179,8 +179,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — DHCP Relay](https://manual.mikrotik.com/docs/network-management/dhcp/relay/)
-2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — DHCP Relay](https://manual.mikrotik.com/docs/network-management/dhcp/relay/): [[1a]] DHCPv4 Relay · [[1b]] DHCP relay setup · [[1c]] DHCP server setup · [[1d]] Relay agent information (option 82)
+2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[2]] Manual configuration
+
+[1a]: https://manual.mikrotik.com/docs/network-management/dhcp/relay/#dhcpv4-relay "DHCP Relay › DHCPv4 Relay"
+[1b]: https://manual.mikrotik.com/docs/network-management/dhcp/relay/#dhcp-relay-setup "DHCP Relay › DHCP relay setup"
+[1c]: https://manual.mikrotik.com/docs/network-management/dhcp/relay/#dhcp-server-setup "DHCP Relay › DHCP server setup"
+[1d]: https://manual.mikrotik.com/docs/network-management/dhcp/relay/#relay-agent-information-option-82 "DHCP Relay › Relay agent information (option 82)"
+[2]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#manual-configuration "DHCP Server › Manual configuration"
 
 ---
 
