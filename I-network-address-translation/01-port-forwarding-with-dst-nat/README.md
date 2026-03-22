@@ -6,22 +6,24 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Source NAT (C.06) lets the LAN out. Destination NAT lets selected connections in: a connection to a port on the router's WAN address is rewritten to a server inside the LAN. This topic publishes a web server running on the laptop.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Game servers, CCTV recorders, home NAS boxes, and remote desktops are often reached this way. It is also the most common way people open their network to the internet by mistake, so it is worth doing carefully.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
@@ -29,7 +31,7 @@ Game servers, CCTV recorders, home NAS boxes, and remote desktops are often reac
 | [E.01 — DHCP Static Leases and Options](../../E-dhcp-and-network-services/01-dhcp-static-leases-and-options/README.md) | The server needs a fixed address. |
 | [H.03 — Protecting the LAN](../../H-firewall-and-network-security/03-protecting-the-lan/README.md) | The forward chain lets dstnat traffic in. |
 
-## Theory
+## 📚 Theory
 
 ### dst-nat
 
@@ -66,7 +68,7 @@ The hAP lite's WAN is behind your home router's NAT, so a test from the real int
 I.01 dst-nat ──► I.02 hairpin NAT (reach the forward from inside) ──► E.05 DDNS name for the WAN address
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -76,7 +78,7 @@ I.01 dst-nat ──► I.02 hairpin NAT (reach the forward from inside) ──�
 
 Start a simple web server on the laptop, for example with Python: `python -m http.server 80` in an empty folder.
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Find the WAN address
 
@@ -86,7 +88,7 @@ Start a simple web server on the laptop, for example with Python: `python -m htt
 
 Use `ether1` if that is your WAN.
 
-`TODO` ![Step 1](images/cli/01-wan-address.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-wan-address.png`
 
 ### Step 2 — Add the port forward
 
@@ -96,13 +98,13 @@ Use `ether1` if that is your WAN.
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-dst-nat.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-dst-nat.png`
 
 ### Step 3 — Test from the upstream network
 
 On the tester, open `http://<hAP-lite-WAN-address>:8080`. The laptop's directory listing appears.
 
-`TODO` ![Step 3](images/cli/03-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-test.png`
 
 ### Step 4 — Restrict the source (optional)
 
@@ -112,7 +114,7 @@ On the tester, open `http://<hAP-lite-WAN-address>:8080`. The laptop's directory
 
 [1] Only the tester can connect now.
 
-`TODO` ![Step 4](images/cli/04-restrict.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-restrict.png`
 
 ### Verify (CLI)
 
@@ -122,13 +124,13 @@ On the tester, open `http://<hAP-lite-WAN-address>:8080`. The laptop's directory
 | Rule counters | Increase | `TODO` |
 | Other device (after Step 4) | Blocked | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/firewall/nat/remove [find comment="Lab web server"]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -137,7 +139,7 @@ On the tester, open `http://<hAP-lite-WAN-address>:8080`. The laptop's directory
 
 **IP → Firewall → NAT → +**. General: Chain `dstnat`, Protocol `tcp`, Dst. Port `8080`, In. Interface List `WAN`. Advanced: Dst. Address Type `local`. Action: `dst-nat`, To Addresses `192.168.88.50`, To Ports `80`.
 
-`TODO` ![Step 1](images/gui/01-dst-nat.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-dst-nat.png`
 
 ### Step 2 — Test
 
@@ -147,7 +149,7 @@ Same as Method A Step 3.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -155,7 +157,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Works from outside, not from inside the LAN | Needs hairpin NAT | I.02. |
 | Counter increases, page does not load | Laptop firewall blocks port 80 | Allow it in Windows Defender Firewall. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -164,12 +166,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Default firewall accepts dstnat traffic | No extra filter rule [1] |
 | Opens the service to everyone | Restrict the source [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Give the server a static lease before forwarding to it.
 - Forward the minimum, restrict the source when possible.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
 
@@ -177,4 +179,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [H.05 — Brute-Force Protection](../../H-firewall-and-network-security/05-brute-force-protection/README.md) · **Next:** [I.02 — Hairpin NAT](../02-hairpin-nat/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
