@@ -48,6 +48,16 @@ The manual warns that a mirror setup involving two switch chips can create a loo
 
 The manual's device table lists the RB941-2nD (hAP lite) with an Atheros8227 switch chip on ether1 to ether4. [[1a]] The feature table marks Port Mirroring as supported on the Atheros8227. [[1a]] The product page names the switch chip model as QCA9533-BL3A. [[3]] Step 1 shows which type RouterOS reports on your device.
 
+### Port isolation
+
+The same chip can also stop two ports from talking to each other, for example two tenants who both need the internet. There are three places to do it:
+
+| Where | Setting | Remember |
+| --- | --- | --- |
+| Switch chip | `forwarding-override` in `/interface/ethernet/switch/port-isolation`: the only ports this port may send to [[1d]] | All switch chips support it, but only between ports of the same chip. [[1d]] |
+| Bridge | `horizon`: ports with the same number do not forward traffic to each other [[5]] | Not offloaded on the Atheros8227, so the CPU does the work. [[6a]] |
+| Access point | Client isolation | For Wi-Fi clients; see F.04. |
+
 ### Capturing on the laptop
 
 The laptop on the target port receives copies of the source port's traffic and can capture them with Wireshark. RouterOS can also capture and stream packets itself with its packet sniffer (Chapter Q). [[2]]
@@ -163,17 +173,22 @@ Same checks as [Verify (CLI)](#verify-cli). Disable mirroring afterwards.
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Switch Chip Features](https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/): [[1a]] top of the page · [[1b]] Features · [[1c]] Port mirroring
+1. [RouterOS Manual — Switch Chip Features](https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/): [[1a]] top of the page · [[1b]] Features · [[1c]] Port mirroring · [[1d]] Port isolation
 2. [RouterOS Manual — Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/)
 3. [MikroTik — hAP lite (RB941-2nD) product page](https://mikrotik.com/product/RB941-2nD)
 4. [RouterOS CLI Reference — interface/ethernet/switch](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/): [[4]] interface/ethernet/switch
+5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/): [[5]] interface/bridge/port
+6. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[6a]] Atheros8227, Atheros7240
 
 [1a]: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/ "Switch Chip Features › top of the page"
 [1b]: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/#features "Switch Chip Features › Features"
 [1c]: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/#port-mirroring "Switch Chip Features › Port mirroring"
+[1d]: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/#port-isolation "Switch Chip Features › Port isolation"
 [2]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/ "Packet Sniffer › top of the page"
 [3]: https://mikrotik.com/product/RB941-2nD "hAP lite (RB941-2nD) product page › top of the page"
 [4]: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/#interface-ethernet-switch-rbswitch "interface/ethernet/switch › interface/ethernet/switch"
+[5]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port "interface/bridge/port › interface/bridge/port"
+[6a]: https://manual.mikrotik.com/docs/bridging-and-switching/#atheros8227-atheros7240 "Bridging and Switching › Atheros8227, Atheros7240"
 
 ---
 
