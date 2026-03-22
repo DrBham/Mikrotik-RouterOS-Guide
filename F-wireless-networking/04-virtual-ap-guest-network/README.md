@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -147,6 +147,33 @@ Check that the NAT masquerade rule does not limit `src-address` to `192.168.88.0
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Guest gets no address | DHCP server not on `wlan-guest` | Check the server interface. |
+| Guest has no internet | NAT limited to the LAN subnet | Add NAT for `192.168.99.0/24`. |
+| Guest can still reach the LAN | Drop rule below an accept rule | Move it up; first match wins. [2] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The guest network shares the one 2.4 GHz radio with the main network, so both share its airtime.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `master-interface=wlan1` | Virtual AP on the same radio [1] |
+| Own subnet + DHCP | Guests separated at layer 3 |
+| `forward` drop guest→LAN | Isolation [2] |
+
+## 💡 Key Takeaways
+
+- A virtual AP gives a second SSID without a second radio.
+- Separation comes from the subnet plus a forward-chain drop rule.
 
 ## 📖 References
 
