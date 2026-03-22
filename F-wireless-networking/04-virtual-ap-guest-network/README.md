@@ -1,0 +1,67 @@
+<div align="center">
+
+# Virtual AP Guest Network
+
+*Chapter F — Wireless Networking | Topic F.04*
+
+![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
+
+[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+
+**Status:** theory; the lab comes next
+
+</div>
+
+## 📝 Overview
+
+One radio can broadcast more than one network. This topic creates a second SSID for guests on a virtual AP, gives it its own subnet and DHCP server, and stops guests from reaching the main LAN.
+
+## 🎯 Why This Matters
+
+Guests, smart TVs, and IoT devices should reach the internet without seeing your computers. A separate SSID with its own subnet is the simplest way to do that on a single router, and it previews the segmentation ideas of Chapter J.
+
+## 📋 Prerequisites
+
+| Topic | Why it is needed |
+| --- | --- |
+| [F.02 — Wireless Security Profiles](../02-wireless-security-profiles/README.md) | One profile per network. |
+| [C.05 — LAN Bridge, IP, and DHCP Server](../../C-basic-internet-connectivity/05-lan-bridge-ip-and-dhcp-server/README.md) | Building a subnet with DHCP. |
+| [B.11 — Static IP Configuration](../../B-network-fundamentals/11-static-ip-configuration/README.md) | A second subnet on the router. |
+
+## 📚 Theory
+
+### Virtual AP
+
+A virtual wireless interface is created with `master-interface` set to a physical radio; it shares the radio but has its own SSID and settings. [1] The master must be in `ap-bridge`, `bridge`, `station`, or `wds-slave` mode. [1] The manual's Virtual AP example:
+
+```routeros
+/interface wireless add mode=ap-bridge master-interface=wlan1 ssid=guests security-profile=guests
+```
+
+Source: [1]
+
+The guest network uses the same channel as the main one, because it is the same radio.
+
+### Keeping guests apart
+
+The guest interface gets its own address and DHCP server, outside the LAN bridge (B.11, C.05). It can reach the internet through the same NAT rule if the rule matches it. To stop guests from reaching the LAN, a firewall filter rule in the `forward` chain drops traffic from the guest subnet to the LAN subnet. Filter rules are checked top to bottom and the first match decides. [2]
+
+### How it connects
+
+```text
+F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Chapter J VLANs for wired guests
+```
+
+## 📖 References
+
+1. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/)
+2. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
+3. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
+4. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
+5. [MikroTik Help — Command Line Interface (general `add` parameters)](https://help.mikrotik.com/docs/spaces/ROS/pages/328134/Command+Line+Interface)
+
+---
+
+**Previous:** [F.03 — Access List and Connect List](../03-access-list-and-connect-list/README.md) · **Next:** [F.05 — CAPsMAN (Legacy Wireless)](../05-capsman-legacy/README.md)
+
+[Back to the RouterOS Field Manual index](../../README.md)
