@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -51,6 +51,72 @@ The guest interface gets its own address and DHCP server, outside the LAN bridge
 ```text
 F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Chapter J VLANs for wired guests
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | F.02 complete, ether1 uplink, default firewall and NAT |
+| Guest subnet | `192.168.99.1/24` |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Home router"] ---|"ether1"| R["hAP lite"]
+    R -.-|"wlan1, main SSID<br/>192.168.88.0/24"| PH["Phone"]
+    R -.-|"virtual AP, guest SSID<br/>192.168.99.1/24"| G["Guest phone"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Guest security profile
+
+```routeros
+/interface/wireless/security-profiles add name=guests authentication-types=wpa2-psk mode=dynamic-keys wpa2-pre-shared-key="GUEST_PASSWORD"
+```
+
+Source: [3]
+
+### Step 2 — Virtual AP
+
+```routeros
+/interface/wireless add name=wlan-guest mode=ap-bridge master-interface=wlan1 ssid=LAB-Guest security-profile=guests disabled=no
+```
+
+Source: [1]
+
+This is the manual's form with a `name` added. `disabled=no` is a general `add` parameter that sets whether the new item starts enabled. [5]
+
+### Step 3 — Address and DHCP
+
+```routeros
+/ip/address/add address=192.168.99.1/24 interface=wlan-guest
+/ip/pool/add name=pool-guest ranges=192.168.99.10-192.168.99.254
+/ip/dhcp-server/network/add address=192.168.99.0/24 gateway=192.168.99.1 dns-server=192.168.99.1
+/ip/dhcp-server/add address-pool=pool-guest interface=wlan-guest name=dhcp-guest
+```
+
+Source: [4]
+
+### Step 4 — Block guests from the LAN
+
+```routeros
+/ip/firewall/filter add chain=forward action=drop src-address=192.168.99.0/24 dst-address=192.168.88.0/24 comment="guests to LAN" place-before=0
+```
+
+Source: [2]
+
+Check that the NAT masquerade rule does not limit `src-address` to `192.168.88.0/24` (C.06); if it does, add a second rule for the guest subnet.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Phone on `LAB-Guest` | `192.168.99.x` |
+| Guest browses | Works |
+| Guest pings `192.168.88.1` or a LAN PC | Fails |
 
 ## 📖 References
 
