@@ -68,6 +68,18 @@ STP can take up to 50 seconds to react to a change; RSTP needs a few seconds or 
 
 `/interface/bridge/port/monitor` shows the state in the fields `learning` and `forwarding`, and the reason in `role`. [[2f]]
 
+### Protecting access ports
+
+STP needs BPDUs from both ends. Three functions cover the other cases:
+
+| Function | Reacts to | Result |
+| --- | --- | --- |
+| `edge=yes` with `bpdu-guard=yes` on the port | A BPDU on a port where only end devices belong | The port is disabled until you enable it again. [[1c]] |
+| Root guard | A better root bridge behind this port | The port may not become the root port. [[1d]] |
+| `loop-protect=on` on the Ethernet interface | A loop protect packet that the router sent itself | The port is disabled for 5 minutes, and the log names both ports. [[3a]] |
+
+Loop protect also finds a loop behind a cheap switch that knows nothing about STP. Enable it on every port where a loop can return, because only ports with loop protect listen for the packets. [[3a]]
+
 ### How it connects
 
 ```text
@@ -204,11 +216,14 @@ Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[1a]] top of the page · [[1b]] Spanning Tree Protocol · [[1e]] Monitor the bridge · [[1f]] Bridge port monitoring
+1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[1a]] top of the page · [[1b]] Spanning Tree Protocol · [[1c]] Create edge ports and enable BPDU guard · [[1d]] Enable root guard · [[1e]] Monitor the bridge · [[1f]] Bridge port monitoring
 2. [RouterOS Manual — Spanning Tree Protocol](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/): [[2a]] top of the page · [[2b]] Election process · [[2c]] Default values · [[2d]] Multiple Spanning Tree Protocol · [[2e]] STP and RSTP · [[2f]] Check the STP status · [[2g]] STP example
+3. [RouterOS Manual — Loop Protect](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect/): [[3a]] Enable loop protect on access ports
 
 [1a]: https://manual.mikrotik.com/docs/bridging-and-switching/ "Bridging and Switching › top of the page"
 [1b]: https://manual.mikrotik.com/docs/bridging-and-switching/#spanning-tree-protocol "Bridging and Switching › Spanning Tree Protocol"
+[1c]: https://manual.mikrotik.com/docs/bridging-and-switching/#create-edge-ports-and-enable-bpdu-guard "Bridging and Switching › Create edge ports and enable BPDU guard"
+[1d]: https://manual.mikrotik.com/docs/bridging-and-switching/#enable-root-guard "Bridging and Switching › Enable root guard"
 [1e]: https://manual.mikrotik.com/docs/bridging-and-switching/#monitor-the-bridge "Bridging and Switching › Monitor the bridge"
 [1f]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-port-monitoring "Bridging and Switching › Bridge port monitoring"
 [2a]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/ "Spanning Tree Protocol › top of the page"
@@ -218,6 +233,7 @@ Each citation number opens the exact section of the source.
 [2e]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#stp-and-rstp "Spanning Tree Protocol › STP and RSTP"
 [2f]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#check-the-stp-status "Spanning Tree Protocol › Check the STP status"
 [2g]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#stp-example "Spanning Tree Protocol › STP example"
+[3a]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect/#enable-loop-protect-on-access-ports "Loop Protect › Enable loop protect on access ports"
 
 ---
 
