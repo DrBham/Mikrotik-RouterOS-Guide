@@ -54,6 +54,22 @@ Fast Forward is a faster path for a bridge with exactly two running ports, with 
 > [!WARNING]
 > Changing `fast-forward`, `vlan-filtering`, `protocol-mode`, or `igmp-snooping` temporarily disables all bridge ports. [[1b]]
 
+### Hardware offloading
+
+A bridge is a software function that uses the CPU. When the router has a switch chip, the chip can forward the frames between the ports instead, at wire speed. RouterOS then no longer sees these frames, only their statistics. [[1f]] `/interface/bridge/port/print` shows the flag `H` on ports that are offloaded. [[1g]]
+
+Each chip supports only some bridge features. On the Atheros8227 of the hAP lite [[1h]]:
+
+| Bridge feature | Stays in hardware |
+| --- | --- |
+| STP, RSTP | Yes |
+| MSTP | No |
+| VLAN filtering | No |
+| IGMP snooping, DHCP snooping | No |
+| Bonding, horizon | No |
+
+Turn on a feature from the "No" rows and the CPU forwards all frames of the bridge. That is fine for a test, but it costs speed on a small router.
+
 ### Bridged traffic and the IP firewall
 
 Traffic between two ports of the same bridge only passes the bridge firewall. To filter it with `/ip/firewall/filter` as well, set `use-ip-firewall=yes` in `/interface/bridge/settings`. [[1i]]
@@ -183,7 +199,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[1a]] top of the page · [[1b]] Bridge interface setup · [[1c]] Create a bridge · [[1d]] Hosts table · [[1e]] Fast Forward · [[1i]] Bridge firewall · [[1j]] Monitor the bridge · [[1k]] Bridge port monitoring · [[1l]] Print the hosts table · [[1m]] Add ports to a bridge
+1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[1a]] top of the page · [[1b]] Bridge interface setup · [[1c]] Create a bridge · [[1d]] Hosts table · [[1e]] Fast Forward · [[1f]] Bridge hardware offloading · [[1g]] Switch ports with hardware offloading · [[1h]] Atheros8227, Atheros7240 · [[1i]] Bridge firewall · [[1j]] Monitor the bridge · [[1k]] Bridge port monitoring · [[1l]] Print the hosts table · [[1m]] Add ports to a bridge
 2. [RouterOS Manual — Spanning Tree Protocol](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/): [[2a]] Default values · [[2b]] Check the STP status
 3. [RouterOS CLI Reference — interface/bridge](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/): [[3]] interface/bridge
 
@@ -192,6 +208,9 @@ Each citation number opens the exact section of the source.
 [1c]: https://manual.mikrotik.com/docs/bridging-and-switching/#create-a-bridge "Bridging and Switching › Create a bridge"
 [1d]: https://manual.mikrotik.com/docs/bridging-and-switching/#hosts-table "Bridging and Switching › Hosts table"
 [1e]: https://manual.mikrotik.com/docs/bridging-and-switching/#fast-forward "Bridging and Switching › Fast Forward"
+[1f]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-hardware-offloading "Bridging and Switching › Bridge hardware offloading"
+[1g]: https://manual.mikrotik.com/docs/bridging-and-switching/#switch-ports-with-hardware-offloading "Bridging and Switching › Switch ports with hardware offloading"
+[1h]: https://manual.mikrotik.com/docs/bridging-and-switching/#atheros8227-atheros7240 "Bridging and Switching › Atheros8227, Atheros7240"
 [1i]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-firewall "Bridging and Switching › Bridge firewall"
 [1j]: https://manual.mikrotik.com/docs/bridging-and-switching/#monitor-the-bridge "Bridging and Switching › Monitor the bridge"
 [1k]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-port-monitoring "Bridging and Switching › Bridge port monitoring"
