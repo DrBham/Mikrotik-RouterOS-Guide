@@ -35,7 +35,7 @@ Dynamic leases disappear when they expire or are released; static leases stay. [
 
 ### Lease time
 
-The default lease time is 30 minutes, and clients renew at 50% and rebind at 87.5% of it. [[2]][3]
+The default lease time is 30 minutes, and clients renew at 50% and rebind at 87.5% of it. [[2]][[3]]
 
 ### Options
 
@@ -109,7 +109,7 @@ Source: [[1c]]
 Run a speed test before and after.
 
 > [!NOTE]
-> The default FastTrack rule can bypass queues. If the limit does not apply, see Chapter K. [4]
+> The default FastTrack rule can bypass queues. If the limit does not apply, see Chapter K. [[4]]
 
 ### Verify (CLI)
 
@@ -151,7 +151,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | Laptop keeps the old address | Old lease not released | `ipconfig /release`, then `/renew`. |
 | Two devices with one address | Static address inside the pool given to another device | Use addresses outside the pool; static addresses are not conflict-checked. [[1a]] |
-| Rate limit has no effect | FastTrack bypass | See Chapter K. [4] |
+| Rate limit has no effect | FastTrack bypass | See Chapter K. [[4]] |
 
 ## 🚧 Limitations
 
@@ -179,14 +179,16 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[1a]] Leases · [[1b]] DHCP Options · [[1c]] Rate limiting · [[1f]] Give a device a fixed address
 2. [RouterOS Manual — DHCP](https://manual.mikrotik.com/docs/network-management/dhcp/): [[2]] Leases and renewal
-3. [RFC 2131 — Dynamic Host Configuration Protocol, §4.4.5](https://www.rfc-editor.org/rfc/rfc2131)
-4. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/)
+3. [RFC 2131 — Dynamic Host Configuration Protocol, §4.4.5](https://www.rfc-editor.org/rfc/rfc2131.html): [[3]] §4.4.5 Reacquisition and expiration
+4. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[4]] Before you start: FastTrack
 
 [1a]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#leases "DHCP Server › Leases"
 [1b]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#dhcp-options "DHCP Server › DHCP Options"
 [1c]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#rate-limiting "DHCP Server › Rate limiting"
 [1f]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#give-a-device-a-fixed-address "DHCP Server › Give a device a fixed address"
 [2]: https://manual.mikrotik.com/docs/network-management/dhcp/#leases-and-renewal "DHCP › Leases and renewal"
+[3]: https://www.rfc-editor.org/rfc/rfc2131.html#section-4.4.5 "Dynamic Host Configuration Protocol, §4.4.5 › §4.4.5 Reacquisition and expiration"
+[4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#before-you-start-fasttrack "Simple Queue › Before you start: FastTrack"
 
 ---
 
