@@ -6,23 +6,25 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 Chapter A taught how to operate a MikroTik router. Chapter B explains what the router is actually doing. This first topic defines the pieces every later topic talks about: hosts, routers, networks, and the packets that travel between them.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 When you configured A.03, the hAP lite joined two networks: your home Wi-Fi and your laptop's cable. Understanding why that needs a router, an address on each side, and NAT starts with knowing what a host, a network, and a router are.
 
-## Prerequisites
+## 📋 Prerequisites
 
 None. This is the first theory topic.
 
-## Theory
+## 📚 Theory
 
 ### Hosts
 
@@ -55,7 +57,7 @@ B.01 hosts, routers, networks
             └─► B.08–B.10 the services that make the internet usable (DNS, DHCP, NAT)
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 The A.03 lab is a small internet in itself:
 
@@ -74,9 +76,9 @@ RouterOS automatically creates a connected route for each IP network on an enabl
 
 [4] Expect one connected route for the LAN bridge and one for wlan1.
 
-`TODO` ![Connected routes](images/cli/01-connected-routes.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-connected-routes.png`
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Term | Meaning |
 | --- | --- |
@@ -86,13 +88,13 @@ RouterOS automatically creates a connected route for each IP network on an enabl
 | Datagram | Independent unit of data; IP does not guarantee delivery [3] |
 | Connected route | Created by RouterOS for each IP network on an interface [4] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - A router is what lets a host on one network reach hosts on another.
 - Routers forward each packet on its own; reliability is the hosts' job.
 - Every IP network a MikroTik is attached to appears as a connected route.
 
-## References
+## 📖 References
 
 1. [RFC 1122 — Requirements for Internet Hosts, §1.1.1–1.1.2](https://www.rfc-editor.org/rfc/rfc1122)
 2. [RFC 1812 — Requirements for IP Version 4 Routers, §1](https://www.rfc-editor.org/rfc/rfc1812)
@@ -103,4 +105,4 @@ RouterOS automatically creates a connected route for each IP network on an enabl
 
 **Previous:** [A.08 — Upgrading RouterOS and Packages](../../A-mikrotik-fundamentals/08-upgrading-routeros-and-packages/README.md) · **Next:** [B.02 — OSI and TCP/IP Models](../02-osi-and-tcp-ip-models/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
