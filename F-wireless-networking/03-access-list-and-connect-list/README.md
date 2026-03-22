@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -121,6 +121,28 @@ Use your upstream AP's MAC from the scan.
 | Weak phone | Disconnected below −75 dBm |
 | Blocked phone | Cannot join |
 | Station | Joins only the listed AP |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/interface/wireless/access-list/remove [find]
+/interface/wireless/connect-list/remove [find]
+/interface/wireless/set wlan1 default-authentication=yes
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Access list
+
+**Wireless → Access List → +**: Interface `wlan1`, Signal Strength Range `-75..0`, Authentication and Forwarding ticked. Untick **Default Authenticate** on wlan1.
+
+### Step 2 — Block a device
+
+Add a rule with the MAC, Authentication unticked, and move it to the top.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
