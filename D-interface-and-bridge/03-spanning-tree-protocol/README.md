@@ -39,7 +39,9 @@ Bridges exchange BPDUs to discover redundant paths and block them so that no loo
 | Root bridge | Lowest bridge priority, then lowest bridge MAC |
 | Root port (on every other bridge) | Lowest path cost to the root, then lowest bridge ID, then lowest port ID |
 
-Bridge priority should be set in steps of 4096 (`0x1000`), from 0 to 61440. RouterOS accepts any value up to 65535, but the manual warns about compatibility. [[2b]] The manual recommends setting each bridge's priority manually rather than relying on MAC addresses. [[2b]]
+Bridge priority should be set in steps of 4096 (`0x1000`), from 0 to 61440. RouterOS stores any value up to 65535 but ignores the 12 lowest bits: `0x1400` and `0x1800` both count as `0x1000`, and then the MAC address decides. [[2b]]
+
+Do not leave the choice to the MAC address. With default values, the failure of one bridge can leave the whole network unreachable, so set the bridge priorities, path costs, and port priorities yourself. [[1b]]
 
 ### Port settings
 
