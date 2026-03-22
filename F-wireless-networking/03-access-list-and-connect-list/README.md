@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -143,6 +143,33 @@ Add a rule with the MAC, Authentication unticked, and move it to the top.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| No client can connect | `default-authentication=no` and no matching allow rule | Check rule order. [1] |
+| Blocked phone still connects | Phone uses a random (private) MAC | Disable MAC randomisation for that network on the phone. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- A MAC address can be copied, so the access list is not a security control on its own.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `access-list` | Which clients an AP accepts; first match wins [1] |
+| `connect-list` | Which APs a station joins [1] |
+| `default-authentication` | Fallback when nothing matches [1] |
+| MAC filters | Easy to copy, not security [2] |
+
+## 💡 Key Takeaways
+
+- Use signal ranges to keep edge clients from slowing the AP.
+- Rules are checked in order; put specific blocks first.
 
 ## 📖 References
 
