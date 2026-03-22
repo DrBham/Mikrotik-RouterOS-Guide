@@ -56,6 +56,18 @@ Do not leave the choice to the MAC address. With default values, the failure of 
 
 New RouterOS bridges use `protocol-mode=rstp`. [[1b]] MSTP adds separate trees per group of VLANs (Chapter J). [[2d]] For STP to work through bridge filter rules, frames to `01:80:C2:00:00:00` must be allowed. [[2c]]
 
+### STP and RSTP port states
+
+STP can take up to 50 seconds to react to a change; RSTP needs a few seconds or less and still works with STP bridges. [[2e]] One reason is the smaller number of port states [[2e]]:
+
+| STP state | RSTP state | Forwards traffic | Learns MAC addresses |
+| --- | --- | --- | --- |
+| Disabled, blocking, listening | Discarding | No | No |
+| Learning | Learning | No | Yes |
+| Forwarding | Forwarding | Yes | Yes |
+
+`/interface/bridge/port/monitor` shows the state in the fields `learning` and `forwarding`, and the reason in `role`. [[2f]]
+
 ### How it connects
 
 ```text
@@ -193,7 +205,7 @@ Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[1a]] top of the page · [[1b]] Spanning Tree Protocol · [[1e]] Monitor the bridge · [[1f]] Bridge port monitoring
-2. [RouterOS Manual — Spanning Tree Protocol](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/): [[2a]] top of the page · [[2b]] Election process · [[2c]] Default values · [[2d]] Multiple Spanning Tree Protocol · [[2f]] Check the STP status · [[2g]] STP example
+2. [RouterOS Manual — Spanning Tree Protocol](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/): [[2a]] top of the page · [[2b]] Election process · [[2c]] Default values · [[2d]] Multiple Spanning Tree Protocol · [[2e]] STP and RSTP · [[2f]] Check the STP status · [[2g]] STP example
 
 [1a]: https://manual.mikrotik.com/docs/bridging-and-switching/ "Bridging and Switching › top of the page"
 [1b]: https://manual.mikrotik.com/docs/bridging-and-switching/#spanning-tree-protocol "Bridging and Switching › Spanning Tree Protocol"
@@ -203,6 +215,7 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#election-process "Spanning Tree Protocol › Election process"
 [2c]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#default-values "Spanning Tree Protocol › Default values"
 [2d]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#multiple-spanning-tree-protocol "Spanning Tree Protocol › Multiple Spanning Tree Protocol"
+[2e]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#stp-and-rstp "Spanning Tree Protocol › STP and RSTP"
 [2f]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#check-the-stp-status "Spanning Tree Protocol › Check the STP status"
 [2g]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#stp-example "Spanning Tree Protocol › STP example"
 
