@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -61,6 +61,66 @@ A MAC address can be copied, so the manual's HotSpot guide warns to use MAC-base
 ```text
 F.03 access list ──► Chapter L HotSpot IP bindings use the same "allow by MAC" idea, with the same caveat
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | F.02 Method A complete |
+| Clients | Two phones (or a phone and a laptop) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Home router"] ---|"ether1"| R["hAP lite<br/>access list"]
+    R -.-|"wlan1 AP"| P1["Client 1"]
+    R -.-|"wlan1 AP"| P2["Client 2"]
+    R ---|"ether2"| PC["Laptop<br/>WinBox"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Reject weak clients
+
+```routeros
+/interface/wireless/access-list add interface=wlan1 signal-range=-75..0 authentication=yes forwarding=yes comment="good signal"
+/interface/wireless/set wlan1 default-authentication=no
+```
+
+Source: [1]
+
+Walk away with a phone until its signal drops below −75 dBm and watch it disconnect.
+
+### Step 2 — Block one device
+
+```routeros
+/interface/wireless/access-list add interface=wlan1 mac-address=00:00:5E:00:53:20 authentication=no place-before=0 comment="blocked device"
+```
+
+[1][3] `place-before=0` puts the new rule above the "good signal" rule, so it is checked first. [3] Use the second phone's MAC (the example is a documentation address). It can no longer join.
+
+### Step 3 — Pin a station to one AP (optional)
+
+On a router running the A.03 station uplink:
+
+```routeros
+/interface/wireless/connect-list/add interface=wlan1 connect=yes mac-address=00:00:5E:00:53:01
+/interface/wireless/set wlan1 default-authentication=no
+```
+
+Source: [1]
+
+Use your upstream AP's MAC from the scan.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Weak phone | Disconnected below −75 dBm |
+| Blocked phone | Cannot join |
+| Station | Joins only the listed AP |
 
 ## 📖 References
 
