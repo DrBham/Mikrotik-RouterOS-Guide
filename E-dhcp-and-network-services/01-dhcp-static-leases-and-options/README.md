@@ -31,19 +31,19 @@ Printers, servers, cameras, and port-forwarding targets (Chapter I) need address
 
 ### Dynamic and static leases
 
-Dynamic leases disappear when they expire or are released; static leases stay. [1] A client with a static lease always receives its address. The static address does not have to be inside the pool, and static addresses are not conflict-checked. [1] Keeping static addresses outside the pool avoids handing the same address to another device.
+Dynamic leases disappear when they expire or are released; static leases stay. [[1a]] A client with a static lease always receives its address. The static address does not have to be inside the pool, and static addresses are not conflict-checked. [[1a]] Keeping static addresses outside the pool avoids handing the same address to another device.
 
 ### Lease time
 
-The default lease time is 30 minutes, and clients renew at 50% and rebind at 87.5% of it. [2][3]
+The default lease time is 30 minutes, and clients renew at 50% and rebind at 87.5% of it. [[2]][3]
 
 ### Options
 
-DHCP options (B.09) can be added beyond gateway and DNS. Where an option is defined decides which one wins: RADIUS first, then the lease, then the server, then the network entry. [1] The server only sends an option the client asks for, unless the option has `force=yes`. [1]
+DHCP options (B.09) can be added beyond gateway and DNS. Where an option is defined decides which one wins: RADIUS first, then the lease, then the server, then the network entry. [[1b]] The server only sends an option the client asks for, unless the option has `force=yes`. [[1b]]
 
 ### Per-client rate limit
 
-A static lease can carry a `rate-limit`, which limits that client's speed. [1] (Chapter K covers queues in general.)
+A static lease can carry a `rate-limit`, which limits that client's speed. [[1c]] (Chapter K covers queues in general.)
 
 ### How it connects
 
@@ -77,11 +77,11 @@ flowchart LR
 /ip/dhcp-server/lease/print
 ```
 
-Source: [1]
+Source: [[1a]]
 
 ### Step 2 — Make it static and change the address
 
-The manual's commands, with the documentation MAC replaced by your laptop's MAC: [1]
+The manual's commands, with the documentation MAC replaced by your laptop's MAC: [[1f]]
 
 ```routeros
 /ip/dhcp-server/lease/make-static [find mac-address=00:00:5E:00:53:10]
@@ -104,7 +104,7 @@ The laptop now has `192.168.88.50`.
 /ip/dhcp-server/lease/set [find address=192.168.88.50] rate-limit=10M/10M
 ```
 
-Source: [1]
+Source: [[1c]]
 
 Run a speed test before and after.
 
@@ -115,7 +115,7 @@ Run a speed test before and after.
 
 | Check | Expected result |
 | --- | --- |
-| Lease | Static, `192.168.88.50` [1] |
+| Lease | Static, `192.168.88.50` [[1f]] |
 | Laptop address | `192.168.88.50` after renew |
 | Speed | About 10 Mbps |
 
@@ -150,7 +150,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Laptop keeps the old address | Old lease not released | `ipconfig /release`, then `/renew`. |
-| Two devices with one address | Static address inside the pool given to another device | Use addresses outside the pool; static addresses are not conflict-checked. [1] |
+| Two devices with one address | Static address inside the pool given to another device | Use addresses outside the pool; static addresses are not conflict-checked. [[1a]] |
 | Rate limit has no effect | FastTrack bypass | See Chapter K. [4] |
 
 ## 🚧 Limitations
@@ -163,10 +163,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `lease/make-static` | Keep a lease permanently [1] |
-| `lease/set … address=` | Fixed address for that MAC [1] |
-| `rate-limit=` on a lease | Per-client speed limit [1] |
-| Option precedence | RADIUS, lease, server, network [1] |
+| `lease/make-static` | Keep a lease permanently [[1f]] |
+| `lease/set … address=` | Fixed address for that MAC [[1f]] |
+| `rate-limit=` on a lease | Per-client speed limit [[1c]] |
+| Option precedence | RADIUS, lease, server, network [[1b]] |
 
 ## 💡 Key Takeaways
 
@@ -175,10 +175,18 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
-2. [RouterOS Manual — DHCP](https://manual.mikrotik.com/docs/network-management/dhcp/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[1a]] Leases · [[1b]] DHCP Options · [[1c]] Rate limiting · [[1f]] Give a device a fixed address
+2. [RouterOS Manual — DHCP](https://manual.mikrotik.com/docs/network-management/dhcp/): [[2]] Leases and renewal
 3. [RFC 2131 — Dynamic Host Configuration Protocol, §4.4.5](https://www.rfc-editor.org/rfc/rfc2131)
 4. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/)
+
+[1a]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#leases "DHCP Server › Leases"
+[1b]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#dhcp-options "DHCP Server › DHCP Options"
+[1c]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#rate-limiting "DHCP Server › Rate limiting"
+[1f]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#give-a-device-a-fixed-address "DHCP Server › Give a device a fixed address"
+[2]: https://manual.mikrotik.com/docs/network-management/dhcp/#leases-and-renewal "DHCP › Leases and renewal"
 
 ---
 
