@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Besides masquerade and dst-nat, RouterOS has NAT actions for special jobs. This topic uses `redirect` to force every LAN device to use the router's DNS, explains `netmap` for 1:1 mapping of a whole subnet, and shows the NAT helpers that fix protocols which carry addresses inside their data.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Devices with hard-coded DNS servers ignore DHCP and bypass the router's local names and filtering (E.03). Redirect brings them back. Netmap and helpers appear in office networks with public subnets, VoIP, and FTP.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [I.01 — Port Forwarding with dst-nat](../01-port-forwarding-with-dst-nat/README.md) | dstnat basics. |
 | [E.03 — DNS Static Entries and Forwarding](../../E-dhcp-and-network-services/03-dns-static-entries-and-forwarding/README.md) | The local DNS to redirect to. |
 
-## Theory
+## 📚 Theory
 
 ### Redirect
 
@@ -62,20 +64,20 @@ Some protocols send addresses and ports inside their data, which plain NAT does 
 I.03 redirect ──► E.03 local DNS for every device ──► Chapter K, L HotSpot also redirects DNS and HTTP
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite, `TODO` version, default configuration + A.03 |
 | Laptop | DNS set manually to `8.8.8.8` to simulate a hard-coded device |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Show the bypass
 
 Set the laptop's DNS to `8.8.8.8` manually. Run `nslookup nas.lan` (the E.03 entry, re-add it if needed): it fails, because the router is bypassed.
 
-`TODO` ![Step 1](images/cli/01-bypass.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-bypass.png`
 
 ### Step 2 — Redirect DNS
 
@@ -86,13 +88,13 @@ Set the laptop's DNS to `8.8.8.8` manually. Run `nslookup nas.lan` (the E.03 ent
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-redirect.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-redirect.png`
 
 ### Step 3 — Test
 
 `nslookup nas.lan` now answers, even though the laptop still asks `8.8.8.8`.
 
-`TODO` ![Step 3](images/cli/03-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-test.png`
 
 ### Step 4 — Look at the NAT helpers
 
@@ -102,7 +104,7 @@ Set the laptop's DNS to `8.8.8.8` manually. Run `nslookup nas.lan` (the E.03 ent
 
 [1]
 
-`TODO` ![Step 4](images/cli/04-service-ports.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-service-ports.png`
 
 ### Verify (CLI)
 
@@ -111,13 +113,13 @@ Set the laptop's DNS to `8.8.8.8` manually. Run `nslookup nas.lan` (the E.03 ent
 | `nas.lan` with DNS `8.8.8.8` | Answered by the router | `TODO` |
 | Redirect counters | Increase | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/firewall/nat/remove [find comment="DNS to the router"]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -126,19 +128,19 @@ Set the laptop's DNS to `8.8.8.8` manually. Run `nslookup nas.lan` (the E.03 ent
 
 **IP → Firewall → NAT → +**: Chain `dstnat`, Protocol `udp`, Dst. Port `53`, In. Interface List `LAN`, Action `redirect`, To Ports `53`. Repeat for `tcp`.
 
-`TODO` ![Step 1](images/gui/01-redirect.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-redirect.png`
 
 ### Step 2 — Service ports
 
 **IP → Firewall → Service Ports**.
 
-`TODO` ![Step 2](images/gui/02-service-ports.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-service-ports.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic.
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -146,7 +148,7 @@ Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic
 | Some apps still bypass | They use DNS over HTTPS, not port 53 | Redirect cannot catch encrypted DNS. |
 | VoIP one-way audio | SIP helper behaviour | Check `/ip/firewall/service-port` sip settings. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -154,12 +156,12 @@ Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic
 | `action=netmap` | 1:1 mapping of a subnet [1] |
 | `/ip/firewall/service-port` | NAT helpers for FTP, SIP, etc. [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Redirect enforces the router's DNS for devices that ignore DHCP.
 - Netmap exposes every port of the mapped hosts; filter it.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
 
@@ -167,4 +169,4 @@ Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic
 
 **Previous:** [I.02 — Hairpin NAT](../02-hairpin-nat/README.md) · **Next:** [J.01 — VLAN Concepts](../../J-vlan-and-network-segmentation/01-vlan-concepts/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
