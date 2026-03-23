@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 RouterOS is updated regularly, and its features come in packages. This topic checks the installed version and packages, upgrades RouterOS from the internet, and upgrades the RouterBOOT firmware afterwards.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Upgrading RouterOS is the first item in MikroTik's hardening guide. [5] The examples in this guide follow the current manual, so an old version can also explain why a command or menu looks different. On a small device like the hAP lite, it also matters which packages are installed, because each one uses flash storage.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [A.03 — Lab Internet Access](../03-lab-internet-access/README.md) | The router downloads the update itself. |
 | [A.07 — Backup, Export, and Restore](../07-backup-export-and-restore/README.md) | Take a backup before upgrading. |
 
-## Theory
+## 📚 Theory
 
 ### Release channels
 
@@ -70,7 +72,7 @@ RouterOS version numbers are not decimals: the manual notes that the dot does no
 A.07 backup ──► A.08 upgrade ──► every later topic runs on a current RouterOS
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -82,7 +84,7 @@ A.07 backup ──► A.08 upgrade ──► every later topic runs on a current
 > [!WARNING]
 > Do not power off the router during an upgrade. Make a backup (A.07) first.
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Record the current state
 
@@ -97,7 +99,7 @@ Note `version`, `architecture-name`, and the free storage, the installed package
 > [!CAUTION]
 > **Privacy:** `/system/routerboard/print` shows the serial number. Cover it. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 1](images/cli/01-current-state.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-current-state.png`
 
 ### Step 2 — Back up
 
@@ -107,7 +109,7 @@ Note `version`, `architecture-name`, and the free storage, the installed package
 
 [4]
 
-`TODO` ![Step 2](images/cli/02-backup.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-backup.png`
 
 ### Step 3 — Check for updates
 
@@ -118,7 +120,7 @@ Note `version`, `architecture-name`, and the free storage, the installed package
 
 The status says either that a new version is available or that the system is up to date. [1]
 
-`TODO` ![Step 3](images/cli/03-check-for-updates.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-check-for-updates.png`
 
 ### Step 4 — Install
 
@@ -128,7 +130,7 @@ The status says either that a new version is available or that the system is up 
 
 The router downloads the packages and reboots. [1] Log in again after a few minutes.
 
-`TODO` ![Step 4](images/cli/04-install.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-install.png`
 
 ### Step 5 — Upgrade RouterBOOT
 
@@ -139,7 +141,7 @@ The router downloads the packages and reboots. [1] Log in again after a few minu
 
 [1]
 
-`TODO` ![Step 5](images/cli/05-routerboard-upgrade.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-routerboard-upgrade.png`
 
 ### Step 6 — Confirm
 
@@ -149,7 +151,7 @@ The router downloads the packages and reboots. [1] Log in again after a few minu
 /log/print where message~"install"
 ```
 
-`TODO` ![Step 6](images/cli/06-confirm.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/06-confirm.png`
 
 ### Verify (CLI)
 
@@ -159,11 +161,11 @@ The router downloads the packages and reboots. [1] Log in again after a few minu
 | RouterBOOT | current-firmware equals upgrade-firmware | `TODO` |
 | Configuration | Users, services, A.03 internet unchanged | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 An upgrade cannot be repeated on the same version. For Method B, either wait for the next release or downgrade first by switching the channel to `long-term` and installing, which the manual describes as the way to move to an older version. [1] Otherwise follow Method B as a check-only walkthrough.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -172,31 +174,31 @@ An upgrade cannot be repeated on the same version. For Method B, either wait for
 
 Open **System → Resources** and **System → Packages**.
 
-`TODO` ![Step 1](images/gui/01-resources-packages.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-resources-packages.png`
 
 ### Step 2 — Check for updates
 
 In **System → Packages**, click **Check For Updates**, choose the **stable** channel, and check. The manual describes this button as the way to upgrade from WinBox. [5]
 
-`TODO` ![Step 2](images/gui/02-check-for-updates.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-check-for-updates.png`
 
 ### Step 3 — Download and install
 
 Click **Download & Install**. The router reboots.
 
-`TODO` ![Step 3](images/gui/03-download-install.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-download-install.png`
 
 ### Step 4 — Upgrade RouterBOOT
 
 Open **System → RouterBOARD**, click **Upgrade**, then **System → Reboot**. [1]
 
-`TODO` ![Step 4](images/gui/04-routerboard-upgrade.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/04-routerboard-upgrade.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and **System → RouterBOARD**.
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -205,7 +207,7 @@ Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and *
 | Package uploaded but nothing happened | Router not rebooted, or wrong architecture | Reboot; check `architecture-name`. [1][2] |
 | Wireless disappeared after upgrade | `wireless` package missing | Check `/system/package/print`; install `wireless`. [2][3] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -216,13 +218,13 @@ Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and *
 | `/system/package/print` | Installed packages [2] |
 | `architecture-name` | Which `.npk` files fit [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Back up, upgrade RouterOS, then upgrade RouterBOOT.
 - The hAP lite uses the `wireless` package and has little flash; keep extra packages to a minimum.
 - 7.10 is newer than 7.9: RouterOS versions are not decimals.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Upgrade](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/)
 2. [RouterOS Manual — Packages](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/)
@@ -234,4 +236,4 @@ Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and *
 
 **Previous:** [A.07 — Backup, Export, and Restore](../07-backup-export-and-restore/README.md) · **Next:** [Chapter B — Network Fundamentals](../../B-network-fundamentals/01-what-is-a-computer-network/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
