@@ -44,6 +44,16 @@ Bonding joins Ethernet-like interfaces into one virtual interface. [[1a]] The me
 | `balance-tlb`, `balance-alb` | Balance outgoing traffic; `alb` also balances incoming IPv4 using ARP. |
 | `broadcast` | Sends everything on all links. |
 
+### Which mode for which job
+
+| Situation | Mode | Reason |
+| --- | --- | --- |
+| Managed switch with LACP at the other end | `802.3ad` | Both ends agree on the links automatically. [[1d]] |
+| Two switches, one cable to each | `active-backup` | The MAC address of the bond is on one port only, so the switches are not confused. [[1e]] |
+| Two routers, connected directly, one large transfer | `balance-rr` | The only mode that spreads one connection over several links; packets can arrive out of order. [[1f]] |
+
+If you leave `mode` out, RouterOS uses `balance-rr`. [[1b]]
+
 ### Link monitoring
 
 `link-monitoring` decides how a failed member is detected: `mii` (default, every 100 ms) watches the link state; `arp` sends ARP requests to `arp-ip-targets`; `none` turns both off. [[1g]] The manual notes that ARP monitoring does not work correctly in `active-backup` between two directly connected routers, and should not be used with `802.3ad`. [[1e]] With ARP monitoring, give several targets, because one failed target looks like all links failing. [[1h]]
