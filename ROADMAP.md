@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 39 lessons with their level and type. The [main page](README.md) explains how to start.
+All 44 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -84,7 +84,13 @@ Give fixed addresses, relay DHCP, run DNS, keep the time, and automate tasks.
 
 Build an access point, secure it, and add a guest network.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [Wireless AP Basics](F-wireless-networking/01-wireless-ap-basics/README.md) | Beginner | Theory + Practice |
+| 02 | [Wireless Security Profiles](F-wireless-networking/02-wireless-security-profiles/README.md) | Beginner | Practice |
+| 03 | [Access List and Connect List](F-wireless-networking/03-access-list-and-connect-list/README.md) | Intermediate | Practice |
+| 04 | [Virtual AP Guest Network](F-wireless-networking/04-virtual-ap-guest-network/README.md) | Intermediate | Practice |
+| 05 | [CAPsMAN (Legacy Wireless)](F-wireless-networking/05-capsman-legacy/README.md) | Advanced | Theory + Practice |
 
 ## G — Routing Fundamentals
 
