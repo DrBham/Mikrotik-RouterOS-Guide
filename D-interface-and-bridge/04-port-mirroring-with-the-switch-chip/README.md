@@ -166,6 +166,6 @@ Same checks as [Verify (CLI)](#verify-cli). Disable mirroring afterwards.
 
 ---
 
-**Previous:** [D.03 — Spanning Tree Protocol](../03-spanning-tree-protocol/README.md) · **Next:** Chapter E — DHCP & Network Services
+**Previous:** [D.03 — Spanning Tree Protocol](../03-spanning-tree-protocol/README.md) · **Next:** [D.05 — Bonding](../05-bonding/README.md)
 
 [Back to the main learning journal](../../README.md)
