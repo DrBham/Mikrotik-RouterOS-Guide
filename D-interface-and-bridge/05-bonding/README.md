@@ -104,6 +104,15 @@ Source: [[1b]]
 
 Run a continuous ping, then disconnect the ether1 cable. The monitor shows ether2 active and the ping continues after a short pause.
 
+On CHRs in GNS3, first check that the bond notices the failure. MII monitoring looks only at the link state of the local interface; if the driver does not report it, the link always looks up. [[1i]] When ether1 stays in `active-ports` after you suspend the link, disable ether1 on **both** routers instead:
+
+```routeros
+/interface/ethernet/disable ether1
+/interface/ethernet/enable ether1
+```
+
+The second command ends the test.
+
 ### Step 4 — Try balance-rr
 
 ```routeros
