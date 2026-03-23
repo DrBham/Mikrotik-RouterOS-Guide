@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -137,6 +137,24 @@ The hAP lite's radio appears and is bound (`B` flag).
 | --- | --- |
 | CAP radio on manager | Listed, bound [1] |
 | Phone connects to the managed SSID | Yes |
+
+## 🔄 Reset Before Method B
+
+Disable the CAP on the hAP lite and remove the provisioning, configuration, and security entries on the manager; then `/caps-man/manager set enabled=no`. Reset the hAP lite (A.05) to get its local wireless settings back.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Manager
+
+**CAPsMAN → Manager**: Enabled. Add Security, Configuration, and Provisioning entries.
+
+### Step 2 — CAP
+
+On the hAP lite: **Wireless → CAP**: Enabled, Interfaces `wlan1`, Discovery Interfaces `bridge`, as in Method A Step 3.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
