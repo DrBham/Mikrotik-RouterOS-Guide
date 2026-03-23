@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -68,6 +68,75 @@ Builds on   F.01 Wireless AP Basics · F.02 Wireless Security Profiles
 This topic  F.05 CAPsMAN (Legacy Wireless)
 Leads to    G.01 Static Routes
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Manager | CHR or any RouterOS device on the LAN |
+| CAP | hAP lite |
+| Network | Both on the same LAN segment |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    M["CAPsMAN manager<br/>CHR or RouterOS device"] ---|"same LAN segment"| C["CAP: hAP lite"]
+    C -.-|"radio managed by CAPsMAN"| PH["Wireless clients"]
+```
+
+> [!NOTE]
+> A 2.4 GHz configuration is needed for the hAP lite. Valid `channel.band` values include `2ghz-b/g/n`. [2] If `channel.frequency` is left blank, CAPsMAN picks the least occupied frequency itself. [2]
+
+## 💻 Method A — CLI
+
+### Step 1 — Manager
+
+```routeros
+/caps-man/manager set enabled=yes
+```
+
+[1][2] `enabled` (`yes` or `no`, default `no`) is the manager property that turns CAPsMAN on or off. [1]
+
+### Step 2 — Security, configuration, provisioning
+
+Enter the three commands from the theory section with a 2.4 GHz band and your own passphrase. The configuration line becomes:
+
+```routeros
+/caps-man/configuration add name=master-cfg ssid=master security=wpa2psk security.passphrase=YOUR_STRONG_PASSWORD channel.width=20 channel.band=2ghz-b/g/n
+```
+
+Source: [2]
+
+`channel.frequency` is left out so CAPsMAN chooses it. [2]
+
+### Step 3 — Make the hAP lite a CAP
+
+```routeros
+/interface/wireless/cap/set enabled=yes interfaces=wlan1 discovery-interfaces=bridge
+```
+
+[2][3] CAP settings live in `/interface/wireless/cap`. `enabled` turns the CAP feature on, `interfaces` lists the wireless interfaces the manager controls, and `discovery-interfaces` lists the interfaces used to find the manager. [2][3]
+
+> [!NOTE]
+> The manual shows these properties and their print output, but no full `set` line for the manager or the CAP. The Step 1 and Step 3 commands are built from those documented properties and still need a lab check.
+
+### Step 4 — Check on the manager
+
+```routeros
+/caps-man/interface/print
+```
+
+Source: [1]
+
+The hAP lite's radio appears and is bound (`B` flag).
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| CAP radio on manager | Listed, bound [1] |
+| Phone connects to the managed SSID | Yes |
 
 ## 📖 References
 
