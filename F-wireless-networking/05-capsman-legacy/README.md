@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -155,6 +155,34 @@ On the hAP lite: **Wireless → CAP**: Enabled, Interfaces `wlan1`, Discovery In
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| CAP never appears | Manager disabled, or wrong discovery interface | Check both sides. [1] |
+| CAP joins but no SSID | No provisioning rule match | Add a rule. [1] |
+| A newer AP cannot join | It runs `wifi`, not `wireless` [1] | Use WiFi CAPsMAN for it. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Legacy CAPsMAN manages only devices with the `wireless` package; WiFi CAPsMAN devices cannot join it.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| Legacy vs WiFi CAPsMAN | Separate; match the package [1] |
+| `/caps-man/manager` | Controller on/off [1] |
+| configuration + provisioning | What each CAP radio gets [1] |
+| CAP | Level 4 license or higher [2] |
+
+## 💡 Key Takeaways
+
+- Configure once on the manager, apply to every AP.
+- The hAP lite can only join legacy CAPsMAN.
 
 ## 📖 References
 
