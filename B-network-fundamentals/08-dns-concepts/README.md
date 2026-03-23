@@ -6,26 +6,28 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 People type names like `mikrotik.com`; IP needs addresses. The Domain Name System (DNS) turns one into the other. This topic covers the parts of DNS, the common record types, caching, and how a MikroTik router acts as a DNS resolver for its LAN.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 "I can ping 8.8.8.8 but not google.com" is a DNS problem, and you met that exact test in A.03. The default MikroTik configuration also makes the router a DNS server for the LAN, which is useful but dangerous if the WAN side can reach it.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.02 — OSI and TCP/IP Models](../02-osi-and-tcp-ip-models/README.md) | DNS is an application-layer protocol over UDP and TCP. |
 | [B.07 — Gateway and Default Route](../07-gateway-and-default-route/README.md) | DNS servers are usually on another network. |
 
-## Theory
+## 📚 Theory
 
 ### Three parts of DNS
 
@@ -73,7 +75,7 @@ B.08 DNS ──► B.09 DHCP hands out the DNS server address
          ──► Chapter H drop DNS requests from the WAN
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 The router has its own caching DNS resolver, and the default configuration already works. [3] Upstream servers come from static `servers` or from `dynamic-servers` learned, for example, by a DHCP client with `use-peer-dns=yes`; static servers are tried first. [3][4]
 
@@ -94,9 +96,9 @@ From the laptop:
 nslookup mikrotik.com 192.168.88.1
 ```
 
-`TODO` ![DNS in RouterOS](images/cli/01-dns.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-dns.png`
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -107,13 +109,13 @@ nslookup mikrotik.com 192.168.88.1
 | `/ip/dns` | RouterOS caching resolver [3] |
 | `allow-remote-requests` | Serve the LAN; block from the WAN [3] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Ping by address works but by name fails: check DNS.
 - The MikroTik caches answers for its LAN and learns upstream servers from DHCP or PPP.
 - Never let the WAN side query the router's DNS.
 
-## References
+## 📖 References
 
 1. [RFC 1034 — Domain Names: Concepts and Facilities, §2.4, §3.1, §3.6](https://www.rfc-editor.org/rfc/rfc1034)
 2. [RFC 1035 — Domain Names: Implementation and Specification, §3.2.2, §4.2](https://www.rfc-editor.org/rfc/rfc1035)
@@ -124,4 +126,4 @@ nslookup mikrotik.com 192.168.88.1
 
 **Previous:** [B.07 — Gateway and Default Route](../07-gateway-and-default-route/README.md) · **Next:** [B.09 — DHCP Concepts](../09-dhcp-concepts/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
