@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -139,6 +139,32 @@ Add a second link `10.0.21.0/30` between R1 ether3 (`.1`) and R2 ether3 (`.2`), 
 | PC-A ↔ PC-B | Ping works after Step 3 |
 | Traceroute | Via `10.0.12.2` |
 | Primary link down | Distance-2 route active within ~20 s [3] |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/route/remove [find dst-address=10.2.2.0/24]
+```
+
+and on R2:
+
+```routeros
+/ip/route/remove [find dst-address=10.1.1.0/24]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Add the routes
+
+**IP → Routes → +**: Dst. Address `10.2.2.0/24`, Gateway `10.0.12.2` on R1; the mirror on R2.
+
+### Step 2 — Backup route
+
+Add the distance-2 route and set **Check Gateway** `ping` on the primary.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
