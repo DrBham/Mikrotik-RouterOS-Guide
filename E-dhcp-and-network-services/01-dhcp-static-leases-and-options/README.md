@@ -185,6 +185,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [D.04 — Port Mirroring with the Switch Chip](../../D-interface-and-bridge/04-port-mirroring-with-the-switch-chip/README.md) · **Next:** E.02 — DHCP Relay
+**Previous:** [D.05 — Bonding](../../D-interface-and-bridge/05-bonding/README.md) · **Next:** [E.02 — DHCP Relay](../02-dhcp-relay/README.md)
 
 [Back to the main learning journal](../../README.md)
