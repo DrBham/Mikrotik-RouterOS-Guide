@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -50,6 +50,95 @@ Router A needs a route to router B's LAN, and router B needs a route back to rou
 ```text
 G.01 static routes ──► G.02 policy routing ──► Chapter N failover ──► Chapter O OSPF replaces manual routes
 ```
+
+## 🧪 Lab Environment
+
+```text
+LAN-A 10.1.1.0/24          Transit 10.0.12.0/30           LAN-B 10.2.2.0/24
+[PC-A] ── ether2 [R1] ether1 ──────────── ether1 [R2] ether2 ── [PC-B]
+          10.1.1.1     10.0.12.1        10.0.12.2      10.2.2.1
+```
+
+| Item | Value |
+| --- | --- |
+| R1, R2 | MikroTik CHR in GNS3 |
+| PC-A, PC-B | GNS3 VPCS or Linux hosts |
+
+## 💻 Method A — CLI
+
+### Step 1 — Addresses
+
+R1:
+
+```routeros
+/ip/address/add address=10.0.12.1/30 interface=ether1
+/ip/address/add address=10.1.1.1/24 interface=ether2
+```
+
+R2:
+
+```routeros
+/ip/address/add address=10.0.12.2/30 interface=ether1
+/ip/address/add address=10.2.2.1/24 interface=ether2
+```
+
+### Step 2 — Show the problem
+
+From PC-A, ping `10.2.2.10` (PC-B): it fails. R1's table has no route to `10.2.2.0/24`.
+
+```routeros
+/ip/route/print
+```
+
+### Step 3 — Add routes in both directions
+
+R1:
+
+```routeros
+/ip/route/add dst-address=10.2.2.0/24 gateway=10.0.12.2
+```
+
+R2:
+
+```routeros
+/ip/route/add dst-address=10.1.1.0/24 gateway=10.0.12.1
+```
+
+Source: [2]
+
+Ping again: it works.
+
+### Step 4 — Trace the path
+
+From R1:
+
+```routeros
+/tool/traceroute 10.2.2.10 count=1
+```
+
+Source: [4]
+
+Two hops: R2, then PC-B.
+
+### Step 5 — Add a backup route
+
+Add a second link `10.0.21.0/30` between R1 ether3 (`.1`) and R2 ether3 (`.2`), then on R1:
+
+```routeros
+/ip/route/set [find dst-address=10.2.2.0/24] check-gateway=ping
+/ip/route/add dst-address=10.2.2.0/24 gateway=10.0.21.2 distance=2
+/ip/route/print where dst-address=10.2.2.0/24
+```
+
+[1][3] Disable R2 ether1 and watch the distance-2 route become active. Add the mirror routes on R2.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| PC-A ↔ PC-B | Ping works after Step 3 |
+| Traceroute | Via `10.0.12.2` |
+| Primary link down | Distance-2 route active within ~20 s [3] |
 
 ## 📖 References
 
