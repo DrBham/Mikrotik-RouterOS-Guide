@@ -35,7 +35,7 @@ Dynamic leases disappear when they expire or are released; static leases stay. [
 
 ### Lease time
 
-The default lease time is 30 minutes, and clients renew at 50% and rebind at 87.5% of it. [[2]][[3]]
+The default lease time of a new server is 30 minutes. The server in the default configuration uses 10 minutes. [[5b]] Clients renew at 50% and rebind at 87.5% of the lease time. [[2]][[3]]
 
 ### Options
 
@@ -183,7 +183,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — DHCP](https://manual.mikrotik.com/docs/network-management/dhcp/): [[2]] Leases and renewal
 3. [RFC 2131 — Dynamic Host Configuration Protocol, §4.4.5](https://www.rfc-editor.org/rfc/rfc2131.html): [[3]] §4.4.5 Reacquisition and expiration
 4. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[4]] Before you start: FastTrack
-5. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[5a]] 192.168.88.10-192.168.88.254
+5. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[5a]] 192.168.88.10-192.168.88.254 · [[5b]] lease-time=10m
 
 [1a]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#leases "DHCP Server › Leases"
 [1b]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#dhcp-options "DHCP Server › DHCP Options"
@@ -193,6 +193,7 @@ Each citation number opens the exact section of the source.
 [3]: https://www.rfc-editor.org/rfc/rfc2131.html#section-4.4.5 "Dynamic Host Configuration Protocol, §4.4.5 › §4.4.5 Reacquisition and expiration"
 [4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#before-you-start-fasttrack "Simple Queue › Before you start: FastTrack"
 [5a]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=192.168.88.10-192.168.88.254 "default configuration script, router mode › 192.168.88.10-192.168.88.254"
+[5b]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=lease-time%3D10m "default configuration script, router mode › lease-time=10m"
 
 ---
 
