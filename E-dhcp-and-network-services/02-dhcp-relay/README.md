@@ -77,7 +77,7 @@ flowchart LR
 
 ### Step 1 — Addresses
 
-On the hAP lite (remove ether3 and ether4 from the bridge first, as in B.11):
+On the relay. If `ether3` and `ether4` are in a bridge, remove them first, as in B.11:
 
 ```routeros
 /ip/address/add address=192.168.1.1/24 interface=ether3
@@ -88,16 +88,16 @@ On the hAP lite (remove ether3 and ether4 from the bridge first, as in B.11):
 
 The two list entries are needed with the default firewall: it drops everything to the router that does not come from the `LAN` list [[3]], and only the bridge is in that list. Without them the laptop gets no DNS answers from `192.168.1.1`.
 
-On the CHR:
+On the server:
 
 ```routeros
 /ip/address/add address=192.168.0.1/24 interface=ether1
 /ip/route/add dst-address=192.168.1.0/24 gateway=192.168.0.2
 ```
 
-The route is only for your own tests, such as a ping from the CHR to the laptop. The DHCP server does not need it. [[1c]]
+The route is only for your own tests, such as a ping from the server to the laptop. The DHCP server does not need it. [[1c]]
 
-### Step 2 — DHCP server on the CHR
+### Step 2 — The DHCP server
 
 ```routeros
 /ip/pool/add name=Local1-Pool ranges=192.168.1.11-192.168.1.100
@@ -107,7 +107,7 @@ The route is only for your own tests, such as a ping from the CHR to the laptop.
 
 [[1c]][[2]]
 
-### Step 3 — Relay on the hAP lite
+### Step 3 — The relay
 
 ```routeros
 /ip/dhcp-relay/add name=Local1-Relay interface=ether3 dhcp-server=192.168.0.1 local-address=192.168.1.1 disabled=no
@@ -117,15 +117,15 @@ Source: [[1b]]
 
 ### Step 4 — Test
 
-Renew the laptop on ether3. On the CHR:
+Renew the laptop on `ether3`.
 
-On the hAP lite, watch the requests and replies pass [[1b]]:
+On the relay, watch the requests and replies pass [[1b]]:
 
 ```routeros
 /ip/dhcp-relay/monitor [find] once
 ```
 
-On the CHR, look at the lease:
+On the server, look at the lease:
 
 ```routeros
 /ip/dhcp-server/lease/print
@@ -136,11 +136,11 @@ On the CHR, look at the lease:
 | Check | Expected result |
 | --- | --- |
 | Laptop address | From `192.168.1.11–100` |
-| Lease shown on | CHR, not hAP lite |
+| Lease shown on | The server, not the relay |
 
 ## 🔄 Reset Before Method B
 
-Remove the relay on the hAP lite and the server on the CHR:
+Remove the relay and the server:
 
 ```routeros
 /ip/dhcp-relay/remove Local1-Relay
@@ -152,11 +152,11 @@ Remove the relay on the hAP lite and the server on the CHR:
 
 ## 🪟 Method B — WinBox (GUI)
 
-### Step 1 — Server on the CHR
+### Step 1 — The server
 
 **IP → DHCP Server → +**: Interface `ether1`, Relay `192.168.1.1`, Address Pool `Local1-Pool`.
 
-### Step 2 — Relay on the hAP lite
+### Step 2 — The relay
 
 **IP → DHCP Relay → +**: Interface `ether3`, DHCP Server `192.168.0.1`, Local Address `192.168.1.1`, enabled.
 
@@ -170,7 +170,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | No address on the laptop | Relay still disabled | `disabled=no`. [[1b]] |
 | Server ignores relayed requests | `relay=` missing or wrong on the server | Must equal the relay's `local-address`. [[1c]] |
-| Lease on the CHR stays `offered` | The reply does not reach the relay | Check `/ip/dhcp-relay/monitor` and the firewall of the relay. A route is not the reason: the server sends its replies back to the router the request came from. [[1c]] |
+| The lease on the server stays `offered` | The reply does not reach the relay | Check `/ip/dhcp-relay/monitor` and the firewall of the relay. A route is not the reason: the server sends its replies back to the router the request came from. [[1c]] |
 
 ## 🚧 Limitations
 
