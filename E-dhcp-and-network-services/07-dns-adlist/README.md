@@ -31,23 +31,23 @@ Blocking at the router covers phones, TVs, and other devices where installing an
 
 ### How blocking works
 
-For a name on an adlist, A queries are answered with `0.0.0.0` and AAAA queries with `::`; other record types still come from upstream. [1] Only the exact listed name is blocked, not names below it, and blocked answers have a 2-second TTL. [1]
+For a name on an adlist, A queries are answered with `0.0.0.0` and AAAA queries with `::`; other record types still come from upstream. [[1a]] Only the exact listed name is blocked, not names below it, and blocked answers have a 2-second TTL. [[1b]]
 
 ### Cache size first
 
-Adlist names are stored in the DNS cache, at roughly 75 bytes per name (about 6 MiB for 75,000 names), so the cache must be raised before adding a list. [1] If the cache is too small, the import stops with "adlist read: max cache size reached"; raising the size afterwards does not finish it, so remove and re-add the list. [1] On the 32 MB hAP lite, choose small lists. [2]
+Adlist names are stored in the DNS cache, at roughly 75 bytes per name (about 6 MiB for 75,000 names), so the cache must be raised before adding a list. [[1c]] If the cache is too small, the import stops with "adlist read: max cache size reached"; raising the size afterwards does not finish it, so remove and re-add the list. [[1d]] On the 32 MB hAP lite, choose small lists. [[2]]
 
 ### Sources and limits
 
-A list is an HTTPS URL or a file on the router, with one name per line in hosts format or plain. [1] Certificates are checked by default (`ssl-verify=yes`). [1] Up to 64 adlists are supported; names must be lower case and wildcards are not supported. [1] Devices that use another DNS server bypass the router's adlists. [1]
+A list is an HTTPS URL or a file on the router, with one name per line in hosts format or plain. [[1b]] Certificates are checked by default (`ssl-verify=yes`). [[1b]] Up to 64 adlists are supported; names must be lower case and wildcards are not supported. [[1b]] Devices that use another DNS server bypass the router's adlists. [[1e]]
 
 ### Allowing a name
 
-There is no allow list. A static FWD entry for the name makes the router resolve it upstream, because FWD entries do not apply adlists. [1]
+There is no allow list. A static FWD entry for the name makes the router resolve it upstream, because FWD entries do not apply adlists. [[1a]]
 
 ### Maintenance
 
-Lists are checked for changes every 4 hours; `reload` checks immediately and `pause` stops all adlists for a set time. [1] Disabling a list does not free its memory; only removing it does. [1]
+Lists are checked for changes every 4 hours; `reload` checks immediately and `pause` stops all adlists for a set time. [[1b]] Disabling a list does not free its memory; only removing it does. [[1b]]
 
 ### How it connects
 
@@ -84,7 +84,7 @@ flowchart LR
 /ip/dns/set cache-size=16384
 ```
 
-Source: [1]
+Source: [[1d]]
 
 Check free memory first and record it.
 
@@ -96,7 +96,7 @@ Check free memory first and record it.
 /ip/dns/adlist/print
 ```
 
-Source: [1]
+Source: [[1d]]
 
 ### Step 3 — Test
 
@@ -104,7 +104,7 @@ Source: [1]
 nslookup ads.example.net 192.168.88.1
 ```
 
-The answer is `0.0.0.0`. [1]
+The answer is `0.0.0.0`. [[1a]]
 
 ### Step 4 — Allow one name
 
@@ -112,7 +112,7 @@ The answer is `0.0.0.0`. [1]
 /ip/dns/static/add name=ads.example.net type=FWD
 ```
 
-Source: [1]
+Source: [[1d]]
 
 The name now resolves normally.
 
@@ -123,7 +123,7 @@ The name now resolves normally.
 /ip/dns/adlist/print
 ```
 
-Source: [1]
+Source: [[1d]]
 
 Watch memory with `/system/resource/print`. If the import stops, remove the list; it is too large for this device.
 
@@ -133,7 +133,7 @@ Watch memory with `/system/resource/print`. If the import stops, remove the list
 | --- | --- |
 | `ads.example.net` | `0.0.0.0` |
 | After FWD entry | Normal answer |
-| `match-count` | Increases with blocked queries [1] |
+| `match-count` | Increases with blocked queries [[1d]] |
 
 ## 🔄 Reset Before Method B
 
@@ -165,9 +165,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| "max cache size reached" in the log | Cache too small | Raise it, then remove and re-add the list. [1] |
-| Some devices still see ads | They use another DNS server | I.03 redirect; check DHCP DNS. [1] |
-| Subdomains not blocked | Only exact names are blocked [1] | Add those names. |
+| "max cache size reached" in the log | Cache too small | Raise it, then remove and re-add the list. [[1d]] |
+| Some devices still see ads | They use another DNS server | I.03 redirect; check DHCP DNS. [[1e]] |
+| Subdomains not blocked | Only exact names are blocked [[1b]] | Add those names. |
 
 ## 🚧 Limitations
 
@@ -180,11 +180,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `cache-size` first | ~75 bytes per name [1] |
-| `/ip/dns/adlist/add url=` / `file=` | Add a list [1] |
-| Blocked → `0.0.0.0` / `::` | Behaviour [1] |
-| FWD static entry | Allow a name [1] |
-| `pause`, `reload` | Maintenance [1] |
+| `cache-size` first | ~75 bytes per name [[1c]] |
+| `/ip/dns/adlist/add url=` / `file=` | Add a list [[1d]] |
+| Blocked → `0.0.0.0` / `::` | Behaviour [[1a]] |
+| FWD static entry | Allow a name [[1a]] |
+| `pause`, `reload` | Maintenance [[1b]] |
 
 ## 💡 Key Takeaways
 
@@ -193,8 +193,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[1a]] How the router answers a query · [[1b]] Adlists · [[1c]] Cache · [[1d]] Block ads with adlists · [[1e]] top of the page
 2. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
+
+[1a]: https://manual.mikrotik.com/docs/network-management/dns/#how-the-router-answers-a-query "DNS › How the router answers a query"
+[1b]: https://manual.mikrotik.com/docs/network-management/dns/#adlists "DNS › Adlists"
+[1c]: https://manual.mikrotik.com/docs/network-management/dns/#cache "DNS › Cache"
+[1d]: https://manual.mikrotik.com/docs/network-management/dns/#block-ads-with-adlists "DNS › Block ads with adlists"
+[1e]: https://manual.mikrotik.com/docs/network-management/dns/ "DNS › top of the page"
+[2]: https://mikrotik.com/product/RB941-2nD "hAP lite (RB941-2nD) › top of the page"
 
 ---
 
