@@ -91,6 +91,8 @@ On the CHR:
 /ip/route/add dst-address=192.168.1.0/24 gateway=192.168.0.2
 ```
 
+The route is only for your own tests, such as a ping from the CHR to the laptop. The DHCP server does not need it. [[1c]]
+
 ### Step 2 — DHCP server on the CHR
 
 ```routeros
@@ -156,7 +158,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | No address on the laptop | Relay still disabled | `disabled=no`. [[1b]] |
 | Server ignores relayed requests | `relay=` missing or wrong on the server | Must equal the relay's `local-address`. [[1c]] |
-| Offer sent but never arrives | Server has no route back to the relay network | Add the route. |
+| Lease on the CHR stays `offered` | The reply does not reach the relay | Check `/ip/dhcp-relay/monitor` and the firewall of the relay. A route is not the reason: the server sends its replies back to the router the request came from. [[1c]] |
 
 ## 🚧 Limitations
 
