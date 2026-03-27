@@ -85,6 +85,15 @@ Leads to    M.01 VPN and Tunnel Concepts
 | Device | MikroTik hAP lite, `TODO` version, L.02 complete |
 | Clients | Two phones |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream"] --- R["hAP lite<br/>HotSpot users and profiles"]
+    R -.-|"LAB-Guest"| P1["Phone 1"]
+    R -.-|"LAB-Guest"| P2["Phone 2"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Guest profile
@@ -183,6 +192,10 @@ Log in as `guest1` on phone 1, then on phone 2. The second login fails because o
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -190,6 +203,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | "no more sessions are allowed for user" | `shared-users` reached [1] | Expected; raise it if needed. |
 | Rate limit ignored | FastTrack [1] | Chapter K. |
 | Phone keeps asking to log in | Randomised MAC changed | Disable MAC randomisation for that network. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- MAC-based login is easy to spoof, so use it only for devices that cannot show a login page.
 
 ## ⚡ Quick Recap
 
