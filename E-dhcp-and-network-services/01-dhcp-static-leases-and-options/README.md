@@ -45,6 +45,16 @@ DHCP options (B.09) can be added beyond gateway and DNS. Where an option is defi
 
 A static lease can carry a `rate-limit`, which limits that client's speed. [[1c]] (Chapter K covers queues in general.)
 
+### A second DHCP server in the LAN
+
+When someone plugs a home router into the LAN, its DHCP server answers too, and clients can get their address, gateway, and DNS from that device. [[1d]] The DHCP alert watches an interface and logs every reply from a server that is not on its list [[1e]]:
+
+```routeros
+/ip/dhcp-server/alert/add interface=bridge valid-server=00:00:5E:00:53:01 disabled=no
+```
+
+`valid-server` holds the MAC address of your own server. The alert only reports, it does not block. [[1d]] Do not use it on an interface where the router is a DHCP client, because the alert sends DHCPDISCOVER messages itself. [[1e]]
+
 ### How it connects
 
 ```text
@@ -179,7 +189,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[1a]] Leases · [[1b]] DHCP Options · [[1c]] Rate limiting · [[1f]] Give a device a fixed address
+1. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[1a]] Leases · [[1b]] DHCP Options · [[1c]] Rate limiting · [[1d]] Detect a rogue DHCP server · [[1e]] Alerts · [[1f]] Give a device a fixed address
 2. [RouterOS Manual — DHCP](https://manual.mikrotik.com/docs/network-management/dhcp/): [[2]] Leases and renewal
 3. [RFC 2131 — Dynamic Host Configuration Protocol, §4.4.5](https://www.rfc-editor.org/rfc/rfc2131.html): [[3]] §4.4.5 Reacquisition and expiration
 4. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[4]] Before you start: FastTrack
@@ -188,6 +198,8 @@ Each citation number opens the exact section of the source.
 [1a]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#leases "DHCP Server › Leases"
 [1b]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#dhcp-options "DHCP Server › DHCP Options"
 [1c]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#rate-limiting "DHCP Server › Rate limiting"
+[1d]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#detect-a-rogue-dhcp-server "DHCP Server › Detect a rogue DHCP server"
+[1e]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#alerts "DHCP Server › Alerts"
 [1f]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#give-a-device-a-fixed-address "DHCP Server › Give a device a fixed address"
 [2]: https://manual.mikrotik.com/docs/network-management/dhcp/#leases-and-renewal "DHCP › Leases and renewal"
 [3]: https://www.rfc-editor.org/rfc/rfc2131.html#section-4.4.5 "Dynamic Host Configuration Protocol, §4.4.5 › §4.4.5 Reacquisition and expiration"
