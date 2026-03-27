@@ -11,11 +11,11 @@
 > [!NOTE]
 > **Planned project.** This page describes the project for future work. The full build (design, CLI and WinBox walkthroughs, verification, and lab evidence) will be added after the topics it depends on have their lab screenshots.
 
-## Goal
+## 🎯 Goal
 
 Use two internet connections together with PCC load balancing, fail over automatically when one breaks, send one server through a chosen line, and alert on outages.
 
-## Topics this project combines
+## 🧩 Topics this project combines
 
 | Topic | What it contributes |
 | --- | --- |
@@ -26,7 +26,7 @@ Use two internet connections together with PCC load balancing, fail over automat
 
 Every step of the build will reference these topics and their sources instead of repeating them.
 
-## Planned contents
+## 📑 Planned contents
 
 1. Requirements and the address plan, written as tables before any configuration.
 2. Topology diagram (`images/topology.svg`).
@@ -35,7 +35,7 @@ Every step of the build will reference these topics and their sources instead of
 5. Final verification and a troubleshooting table from real lab problems.
 6. `configuration.rsc` export with secrets removed.
 
-## Done when
+## ✅ Done when
 
 - [ ] Connections split across both lines
 - [ ] One line down: everything moves to the other
@@ -46,4 +46,4 @@ Every step of the build will reference these topics and their sources instead of
 
 **Previous:** [R.03](../03-community-wifi-hotspot/README.md) · **Next:** [R.05](../05-two-sites-with-dynamic-routing/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
