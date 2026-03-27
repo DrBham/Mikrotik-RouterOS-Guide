@@ -30,11 +30,11 @@ Logs with the wrong time are useless when you compare them with another device. 
 
 ### Identity
 
-The default identity is `MikroTik`, up to 64 characters. It is shown in the prompt and in neighbour discovery, and used as the SNMP system name and the DHCP client host name. [1]
+The default identity is `MikroTik`, up to 64 characters. It is shown in the prompt and in neighbour discovery, and used as the SNMP system name and the DHCP client host name. [[1a]]
 
 ### The clock and time zone
 
-Time zone autodetection is on by default and uses the location of the router's public address through MikroTik's cloud service. [2] At startup, the cloud can also set the time when NTP is disabled and `update-time` is enabled in `/ip/cloud`, but that time is only approximate. [2][3] A named time zone can be set manually; pressing Tab after `time-zone-name=` lists the names, which are case sensitive. [2]
+Time zone autodetection is on by default and uses the location of the router's public address through MikroTik's cloud service. [[2a]] At startup, the cloud can also set the time when NTP is disabled and `update-time` is enabled in `/ip/cloud`, but that time is only approximate. [[2b]][3] A named time zone can be set manually; pressing Tab after `time-zone-name=` lists the names, which are case sensitive. [[2c]]
 
 ### NTP
 
@@ -73,7 +73,7 @@ flowchart LR
 /system/identity/print
 ```
 
-Source: [1]
+Source: [[1b]]
 
 The prompt changes to the new name.
 
@@ -84,7 +84,7 @@ The prompt changes to the new name.
 /system/clock/set time-zone-autodetect=no time-zone-name=Asia/Jakarta
 ```
 
-Source: [2]
+Source: [[2c]]
 
 Use Tab after `time-zone-name=` to find yours.
 
@@ -115,7 +115,7 @@ On Windows, `w32tm /stripchart /computer:192.168.88.1 /samples:3` queries it.
 
 | Check | Expected result |
 | --- | --- |
-| Prompt | `[admin@LAB-hAP-lite]` [1] |
+| Prompt | `[admin@LAB-hAP-lite]` [[1b]] |
 | NTP client | `synchronized` [4] |
 | `/system/clock/print` | Correct local time |
 
@@ -151,7 +151,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | NTP stays `waiting` | No DNS or no internet, or UDP 123 blocked upstream | Ping the server name. |
-| Time off by hours | Wrong time zone | Set the name manually. [2] |
+| Time off by hours | Wrong time zone | Set the name manually. [[2d]] |
 | Log times wrong after reboot | NTP disabled, clock not kept | Enable the NTP client. [4] |
 
 ## 🚧 Limitations
@@ -164,8 +164,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/system/identity/set name=` | Router name [1] |
-| `time-zone-name=` | Manual time zone [2] |
+| `/system/identity/set name=` | Router name [[1b]] |
+| `time-zone-name=` | Manual time zone [[2c]] |
 | `/system/ntp/client/set enabled=yes servers=` | Sync time [4] |
 | `/system/ntp/server/set enabled=yes` | Serve time to the LAN [4] |
 
@@ -176,12 +176,21 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Identity](https://manual.mikrotik.com/docs/system-information-and-utilities/identity/)
-2. [RouterOS Manual — Clock](https://manual.mikrotik.com/docs/system-information-and-utilities/clock/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Identity](https://manual.mikrotik.com/docs/system-information-and-utilities/identity/): [[1a]] top of the page · [[1b]] Set the identity
+2. [RouterOS Manual — Clock](https://manual.mikrotik.com/docs/system-information-and-utilities/clock/): [[2a]] Automatic time zone detection · [[2b]] Set the time · [[2c]] Set the time zone · [[2d]] Check and troubleshoot
 3. [RouterOS Manual — Cloud](https://manual.mikrotik.com/docs/network-management/cloud/)
 4. [RouterOS Manual — NTP](https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/)
 5. [NTP Pool Project — pool.ntp.org: the internet cluster of ntp servers](https://www.ntppool.org/en/)
 6. [NTP Pool Project — How do I use pool.ntp.org?](https://www.ntppool.org/en/use.html)
+
+[1a]: https://manual.mikrotik.com/docs/system-information-and-utilities/identity/ "Identity › top of the page"
+[1b]: https://manual.mikrotik.com/docs/system-information-and-utilities/identity/#set-the-identity "Identity › Set the identity"
+[2a]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#automatic-time-zone-detection "Clock › Automatic time zone detection"
+[2b]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#set-the-time "Clock › Set the time"
+[2c]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#set-the-time-zone "Clock › Set the time zone"
+[2d]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#check-and-troubleshoot "Clock › Check and troubleshoot"
 
 ---
 
