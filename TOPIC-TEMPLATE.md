@@ -25,7 +25,7 @@ NN-topic-name/
 └── configuration.rsc           # (Practice only) final config, no secrets
 ```
 
-Screenshot names start with the step number they belong to, so `cli/03-…` and `gui/03-…` show the same step done two ways.
+Until a screenshot exists, write `` `TODO` 📷 *Screenshot pending:* `images/cli/01-….png` `` instead of an image link, so GitHub shows no broken images. Screenshot names start with the step number they belong to, so `cli/03-…` and `gui/03-…` show the same step done two ways.
 
 ## Screenshot & privacy checklist
 
@@ -53,39 +53,46 @@ When text needs an example MAC address, use the documentation range `00:00:5E:00
 
 *Chapter X — Chapter Name | Topic X.NN*
 
-![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED)
+![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
+
+**Tested on:** hAP lite (RB941-2nD), RouterOS 7.xx, WinBox 4.x · **Evidence:** recorded (YYYY-MM-DD)
 
 </div>
 
-## Overview
+## 📝 Overview
 What this topic covers, in two or three sentences, and what the reader can do afterwards.
 
-## Why This Matters
+## 🎯 Why This Matters
 The real problem this topic solves. Example: "A router without a default route
 cannot reach any network it is not directly connected to." Cite the source.
 
-## Prerequisites
+## 📋 Prerequisites
 | Topic | Why it is needed |
 | --- | --- |
 | [B.04 — IPv4 Addresses](../../B-network-fundamentals/04-…/README.md) | … |
 
-## Theory
+## 📚 Theory
 Concepts needed for this topic. Every factual statement ends with a reference
 number, e.g. "...on TCP port 8291. [2]". My own observations are labelled
 **Lab note:**, not cited as general fact.
 
-## How It Connects
-How this topic relates to earlier and later topics (one short paragraph or a diagram).
+### How it connects
+```text
+Builds on   (prerequisite topics)
+This topic  X.NN Topic Title
+Leads to    (topics that list this one as a prerequisite)
+```
 
-## Lab Environment            *(Practice only)*
+## 🧪 Lab Environment            *(Practice only)*
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite (RB941-2nD) |
 | RouterOS version | 7.xx (from `/system/resource/print`) |
 | WinBox version | 4.x |
-| Topology | ![Topology](images/topology.svg) |
 
-## Method A — CLI            *(Practice only)*
+**Topology** as a Mermaid `flowchart LR`: devices, interfaces, subnets.
+
+## 💻 Method A — CLI            *(Practice only)*
 ### Step 1 — …
 ```routeros
 /ip/address/add address=192.168.88.1/24 interface=ether2
@@ -96,12 +103,12 @@ What each parameter means.
 ### Verify (CLI)
 Expected result, then the actual output (screenshot).
 
-## Reset Before Method B      *(Practice only)*
+## 🔄 Reset Before Method B      *(Practice only)*
 Return the router to the same starting state used at the beginning of Method A,
 so the WinBox walkthrough starts clean. State exactly which reset was used
 (full reset, or removing only this topic's entries) and screenshot it.
 
-## Method B — WinBox (GUI)    *(Practice only)*
+## 🪟 Method B — WinBox (GUI)    *(Practice only)*
 ### Step 1 — …
 What to click and why.
 ![Step 1](images/gui/01-….png)
@@ -109,21 +116,29 @@ What to click and why.
 ### Verify (WinBox)
 Expected result, then the actual result (screenshot).
 
-## Troubleshooting           *(Practice only)*
+## 📊 Results                 *(Practice only)*
+Measured results with the RouterOS version and the lab date.
+
+## 🔧 Troubleshooting           *(Practice only)*
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 
-## Quick Recap
+## 🚧 Limitations             *(Practice only)*
+- Device or simulation limits, and what this lab cannot show.
+
+## ⚡ Quick Recap
 | Concept / Command | Meaning |
 | --- | --- |
 Short refresher for readers who already know the topic.
 
-## Key Takeaways
+## 💡 Key Takeaways
 - …
 
-## References
+## 📖 References
 1. [RouterOS Manual — Page title](https://manual.mikrotik.com/docs/…)
 
 ---
 **Previous:** … · **Next:** …
+
+[Back to the RouterOS Field Manual index](../../README.md)
 ````
