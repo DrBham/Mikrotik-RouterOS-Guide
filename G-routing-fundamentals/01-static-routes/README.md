@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -165,6 +165,33 @@ Add the distance-2 route and set **Check Gateway** `ping` on the primary.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Ping times out one way | Missing return route | Check both routers. |
+| Route shown but inactive | Gateway not on a connected network | Fix the gateway address. [1] |
+| Backup never takes over | No `check-gateway` and link stays up | Add `check-gateway=ping`. [3] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/ip/route/add dst-address= gateway=` | Static route [2] |
+| `distance=` | Lower wins; higher waits as backup [1] |
+| `check-gateway=ping` | Deactivate on dead gateway [3] |
+| Return route | Needed on the other router |
+
+## 💡 Key Takeaways
+
+- Every static route needs a matching route back.
+- Use distance and `check-gateway` for a simple backup path.
 
 ## 📖 References
 
