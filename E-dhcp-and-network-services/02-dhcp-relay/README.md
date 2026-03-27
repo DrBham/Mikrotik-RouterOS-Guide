@@ -82,7 +82,11 @@ On the hAP lite (remove ether3 and ether4 from the bridge first, as in B.11):
 ```routeros
 /ip/address/add address=192.168.1.1/24 interface=ether3
 /ip/address/add address=192.168.0.2/24 interface=ether4
+/interface/list/member/add list=LAN interface=ether3
+/interface/list/member/add list=LAN interface=ether4
 ```
+
+The two list entries are needed with the default firewall: it drops everything to the router that does not come from the `LAN` list [[3]], and only the bridge is in that list. Without them the laptop gets no DNS answers from `192.168.1.1`.
 
 On the CHR:
 
@@ -185,12 +189,14 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — DHCP Relay](https://manual.mikrotik.com/docs/network-management/dhcp/relay/): [[1a]] DHCPv4 Relay · [[1b]] DHCP relay setup · [[1c]] DHCP server setup · [[1d]] Relay agent information (option 82)
 2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[2]] Manual configuration
+3. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[3]] defconf: drop all not coming from LAN
 
 [1a]: https://manual.mikrotik.com/docs/network-management/dhcp/relay/#dhcpv4-relay "DHCP Relay › DHCPv4 Relay"
 [1b]: https://manual.mikrotik.com/docs/network-management/dhcp/relay/#dhcp-relay-setup "DHCP Relay › DHCP relay setup"
 [1c]: https://manual.mikrotik.com/docs/network-management/dhcp/relay/#dhcp-server-setup "DHCP Relay › DHCP server setup"
 [1d]: https://manual.mikrotik.com/docs/network-management/dhcp/relay/#relay-agent-information-option-82 "DHCP Relay › Relay agent information (option 82)"
 [2]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#manual-configuration "DHCP Server › Manual configuration"
+[3]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20drop%20all%20not%20coming%20from%20LAN "default configuration script, router mode › defconf: drop all not coming from LAN"
 
 ---
 
