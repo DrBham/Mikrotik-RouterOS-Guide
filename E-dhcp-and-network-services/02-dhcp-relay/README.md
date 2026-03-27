@@ -119,6 +119,14 @@ Source: [[1b]]
 
 Renew the laptop on ether3. On the CHR:
 
+On the hAP lite, watch the requests and replies pass [[1b]]:
+
+```routeros
+/ip/dhcp-relay/monitor [find] once
+```
+
+On the CHR, look at the lease:
+
 ```routeros
 /ip/dhcp-server/lease/print
 ```
