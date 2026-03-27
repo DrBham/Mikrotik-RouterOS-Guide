@@ -31,7 +31,7 @@ Printers, servers, cameras, and port-forwarding targets (Chapter I) need address
 
 ### Dynamic and static leases
 
-Dynamic leases disappear when they expire or are released; static leases stay. [[1a]] A client with a static lease always receives its address. The static address does not have to be inside the pool, and static addresses are not conflict-checked. [[1a]] Keeping static addresses outside the pool avoids handing the same address to another device.
+Dynamic leases disappear when they expire or are released; static leases stay. [[1a]] A client with a static lease always receives its address. The static address does not have to be inside the pool, and static addresses are not conflict-checked. [[1a]] Keep static addresses outside the pool, so that the server never offers the same address to another device. The default pool runs from `.10` to `.254` [[5a]], so this lab makes it smaller first.
 
 ### Lease time
 
@@ -81,9 +81,10 @@ Source: [[1a]]
 
 ### Step 2 — Make it static and change the address
 
-The manual's commands, with the documentation MAC replaced by your laptop's MAC: [[1f]]
+First shrink the pool to `.100` to `.254`. Then make the lease static, with the manual's commands and your laptop's MAC in place of the documentation MAC [[1f]]:
 
 ```routeros
+/ip/pool/set default-dhcp ranges=192.168.88.100-192.168.88.254
 /ip/dhcp-server/lease/make-static [find mac-address=00:00:5E:00:53:10]
 /ip/dhcp-server/lease/set [find mac-address=00:00:5E:00:53:10] address=192.168.88.50
 ```
@@ -123,6 +124,7 @@ Run a speed test before and after.
 
 ```routeros
 /ip/dhcp-server/lease/remove [find address=192.168.88.50]
+/ip/pool/set default-dhcp ranges=192.168.88.10-192.168.88.254
 ```
 
 Renew the laptop's address so it gets a dynamic lease again.
@@ -181,6 +183,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — DHCP](https://manual.mikrotik.com/docs/network-management/dhcp/): [[2]] Leases and renewal
 3. [RFC 2131 — Dynamic Host Configuration Protocol, §4.4.5](https://www.rfc-editor.org/rfc/rfc2131.html): [[3]] §4.4.5 Reacquisition and expiration
 4. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[4]] Before you start: FastTrack
+5. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[5a]] 192.168.88.10-192.168.88.254
 
 [1a]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#leases "DHCP Server › Leases"
 [1b]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#dhcp-options "DHCP Server › DHCP Options"
@@ -189,6 +192,7 @@ Each citation number opens the exact section of the source.
 [2]: https://manual.mikrotik.com/docs/network-management/dhcp/#leases-and-renewal "DHCP › Leases and renewal"
 [3]: https://www.rfc-editor.org/rfc/rfc2131.html#section-4.4.5 "Dynamic Host Configuration Protocol, §4.4.5 › §4.4.5 Reacquisition and expiration"
 [4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#before-you-start-fasttrack "Simple Queue › Before you start: FastTrack"
+[5a]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=192.168.88.10-192.168.88.254 "default configuration script, router mode › 192.168.88.10-192.168.88.254"
 
 ---
 
