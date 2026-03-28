@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Home and small-office connections often get a public address that changes. MikroTik's IP Cloud service gives every router a fixed DNS name that always points to its current public address. This topic enables it, reads the result, and explains what it exposes.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 A VPN client (Chapter M) or a port forward (Chapter I) needs a stable name to connect to. IP Cloud provides one at no cost. It also reveals information about the router, so it should be enabled knowingly, not by accident.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.06 — Public and Private IP Addresses](../../B-network-fundamentals/06-public-and-private-ip-addresses/README.md) | Public addresses and CGN. |
 | [B.08 — DNS Concepts](../../B-network-fundamentals/08-dns-concepts/README.md) | DNS names and TTL. |
 
-## Theory
+## 📚 Theory
 
 ### How IP Cloud DDNS works
 
@@ -53,7 +55,7 @@ If the ISP uses carrier-grade NAT (B.06), the public address the cloud sees belo
 E.05 DDNS name ──► Chapter M WireGuard endpoint ──► Chapter I port forwarding
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -61,7 +63,7 @@ E.05 DDNS name ──► Chapter M WireGuard endpoint ──► Chapter I port f
 | RouterOS version | `TODO` |
 | Starting state | Default configuration + A.03 internet |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Check the current state
 
@@ -71,7 +73,7 @@ E.05 DDNS name ──► Chapter M WireGuard endpoint ──► Chapter I port f
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-cloud-print.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-cloud-print.png`
 
 ### Step 2 — Enable DDNS
 
@@ -82,7 +84,7 @@ E.05 DDNS name ──► Chapter M WireGuard endpoint ──► Chapter I port f
 
 [1] Wait for `status: updated`.
 
-`TODO` ![Step 2](images/cli/02-ddns-enabled.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-ddns-enabled.png`
 
 ### Step 3 — Resolve the name
 
@@ -92,7 +94,7 @@ E.05 DDNS name ──► Chapter M WireGuard endpoint ──► Chapter I port f
 
 Compare with `public-address` in `/ip/cloud/print`. In the A.03 lab, both show your home connection's public address. [1]
 
-`TODO` ![Step 3](images/cli/03-resolve.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-resolve.png`
 
 ### Verify (CLI)
 
@@ -102,7 +104,7 @@ Compare with `public-address` in `/ip/cloud/print`. In the A.03 lab, both show y
 | `status` | `updated` | `TODO` |
 | Resolved address | Equals `public-address` | `TODO` (covered) |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/cloud/set ddns-enabled=no
@@ -110,7 +112,7 @@ Compare with `public-address` in `/ip/cloud/print`. In the A.03 lab, both show y
 
 Turning DDNS off asks the cloud to delete the name. [1]
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -119,13 +121,13 @@ Turning DDNS off asks the cloud to delete the name. [1]
 
 **IP → Cloud**: tick **DDNS Enabled**, **Apply**. Wait for Status `updated`.
 
-`TODO` ![Step 1](images/gui/01-cloud.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-cloud.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). Disable DDNS afterwards unless you need it.
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -133,7 +135,7 @@ Same checks as [Verify (CLI)](#verify-cli). Disable DDNS afterwards unless you n
 | Name resolves but nothing reachable | CGN, or the firewall blocks WAN access (by design) | See B.06 and Chapter H. |
 | `force-update` does nothing | DDNS is off [1] | Enable it first. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -141,12 +143,12 @@ Same checks as [Verify (CLI)](#verify-cli). Disable DDNS afterwards unless you n
 | TTL 60 s, update each minute behind NAT | Follows address changes [1] |
 | Serial in the name | Privacy consideration [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - IP Cloud gives a stable name for a changing address.
 - The name reveals the serial number and public address; treat it as private.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Cloud](https://manual.mikrotik.com/docs/network-management/cloud/)
 2. [RouterOS Manual — Clock](https://manual.mikrotik.com/docs/system-information-and-utilities/clock/)
@@ -155,4 +157,4 @@ Same checks as [Verify (CLI)](#verify-cli). Disable DDNS afterwards unless you n
 
 **Previous:** [E.04 — NTP, Clock, and Identity](../04-ntp-clock-and-identity/README.md) · **Next:** [E.06 — Scheduler and Scripts](../06-scheduler-and-scripts/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
