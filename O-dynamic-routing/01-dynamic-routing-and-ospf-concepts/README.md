@@ -6,26 +6,28 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 With static routes (G.01), every router must be told about every network by hand, and nothing adapts when a link fails. Dynamic routing protocols let routers tell each other which networks they know and recalculate paths automatically. This topic compares RIP, OSPF, and BGP and explains the OSPF ideas used in O.02 and O.03.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Beyond three or four routers, static routes become a maintenance problem and a source of mistakes. OSPF is the usual choice inside an organisation; BGP is how organisations and ISPs exchange routes.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [G.01 — Static Routes](../../G-routing-fundamentals/01-static-routes/README.md) | What dynamic routing replaces. |
 | [B.07 — Gateway and Default Route](../../B-network-fundamentals/07-gateway-and-default-route/README.md) | Distance and longest match. |
 
-## Theory
+## 📚 Theory
 
 ### Three protocols
 
@@ -60,7 +62,7 @@ Large networks are split into areas so that each router only holds detailed info
 O.01 concepts ──► O.02 single-area OSPF ──► O.03 areas and default route ──► O.04 BGP between ASes
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 | Protocol | Menus |
 | --- | --- |
@@ -76,9 +78,9 @@ O.01 concepts ──► O.02 single-area OSPF ──► O.03 areas and default r
 /ip/route/print
 ```
 
-`TODO` ![Routing menus](images/cli/01-routing-menus.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-routing-menus.png`
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -88,12 +90,12 @@ O.01 concepts ──► O.02 single-area OSPF ──► O.03 areas and default r
 | Area 0.0.0.0 | OSPF backbone [6] |
 | Hello 10 s / dead 40 s | OSPF neighbour timers [5] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Use OSPF inside your network, BGP between networks.
 - OSPF neighbours must agree on area, subnet, and timers.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — RIP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rip/)
 2. [RouterOS CLI Reference — routing/rip/instance](https://manual.mikrotik.com/docs/cli-reference/routing/rip/instance/)
@@ -107,4 +109,4 @@ O.01 concepts ──► O.02 single-area OSPF ──► O.03 areas and default r
 
 **Previous:** [N.04 — Netwatch](../../N-load-balancing-and-high-availability/04-netwatch/README.md) · **Next:** [O.02 — Single-Area OSPF](../02-single-area-ospf/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
