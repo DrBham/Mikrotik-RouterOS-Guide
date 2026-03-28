@@ -6,26 +6,28 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 A VLAN splits one physical network into several separate layer-2 networks. This topic explains the 802.1Q tag, VLAN IDs, tagged and untagged ports, access and trunk ports, and the PVID, before J.02–J.04 configure them.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Offices separate staff, guests, cameras, and phones without buying a switch for each. VLANs are how that separation is done on shared cables, and how one router port can serve several networks.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [D.02 — Bridge Ports and Host Table](../../D-interface-and-bridge/02-bridge-ports-and-host-table/README.md) | Bridges and ports. |
 | [F.04 — Virtual AP Guest Network](../../F-wireless-networking/04-virtual-ap-guest-network/README.md) | Separate subnets for separate groups. |
 
-## Theory
+## 📚 Theory
 
 ### The 802.1Q tag
 
@@ -59,7 +61,7 @@ The extra 4 bytes fit in the standard 1500-byte MTU on equipment that supports V
 J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bridge VLAN filtering ──► J.04 inter-VLAN routing and isolation
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 | Concept | RouterOS menu |
 | --- | --- |
@@ -73,9 +75,9 @@ J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bri
 /interface/bridge/vlan/print
 ```
 
-`TODO` ![VLAN menus](images/cli/01-vlan-menus.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-vlan-menus.png`
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -85,12 +87,12 @@ J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bri
 | PVID | VLAN for untagged ingress frames [2] |
 | Ingress filtering | Drop frames for non-member VLANs [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - One VLAN = one broadcast domain = usually one subnet.
 - Between VLANs, traffic must be routed, which is where the firewall applies.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/)
 2. [RouterOS Manual — Bridge VLAN Table](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/)
@@ -99,4 +101,4 @@ J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bri
 
 **Previous:** [I.03 — Redirect, Netmap, and NAT Helpers](../../I-network-address-translation/03-redirect-netmap-and-nat-helpers/README.md) · **Next:** [J.02 — VLAN Interfaces on a Router](../02-vlan-interfaces-on-a-router/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
