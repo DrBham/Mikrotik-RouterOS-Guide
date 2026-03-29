@@ -190,6 +190,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [E.01 — DHCP Static Leases and Options](../01-dhcp-static-leases-and-options/README.md) · **Next:** E.03 — DNS Static Entries and Forwarding
+**Previous:** [E.01 — DHCP Static Leases and Options](../01-dhcp-static-leases-and-options/README.md) · **Next:** [E.03 — DNS Static Entries and Forwarding](../03-dns-static-entries-and-forwarding/README.md)
 
 [Back to the main learning journal](../../README.md)
