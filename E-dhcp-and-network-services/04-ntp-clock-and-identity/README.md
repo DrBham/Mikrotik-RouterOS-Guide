@@ -34,11 +34,11 @@ The default identity is `MikroTik`, up to 64 characters. It is shown in the prom
 
 ### The clock and time zone
 
-Time zone autodetection is on by default and uses the location of the router's public address through MikroTik's cloud service. [[2a]] At startup, the cloud can also set the time when NTP is disabled and `update-time` is enabled in `/ip/cloud`, but that time is only approximate. [[2b]][3] A named time zone can be set manually; pressing Tab after `time-zone-name=` lists the names, which are case sensitive. [[2c]]
+Time zone autodetection is on by default and uses the location of the router's public address through MikroTik's cloud service. [[2a]] At startup, the cloud can also set the time when NTP is disabled and `update-time` is enabled in `/ip/cloud`, but that time is only approximate. [[2b]][[3a]] A named time zone can be set manually; pressing Tab after `time-zone-name=` lists the names, which are case sensitive. [[2c]]
 
 ### NTP
 
-RouterOS includes an NTP client and server; both are disabled by default. [4] The client status goes from `stopped` to `waiting` to `synchronized`. [4] Servers can be addresses or names, and servers learned from DHCP (`use-peer-ntp`) appear as dynamic entries. [4] The NTP server can serve the router's own time to the LAN. [4]
+RouterOS includes an NTP client and server; both are disabled by default. [[4a]] The client status goes from `stopped` to `waiting` to `synchronized`. [[4b]] Servers can be addresses or names, and servers learned from DHCP (`use-peer-ntp`) appear as dynamic entries. [[4b]] The NTP server can serve the router's own time to the LAN. [[4c]]
 
 ### How it connects
 
@@ -95,7 +95,7 @@ Use Tab after `time-zone-name=` to find yours.
 /system/ntp/client/print
 ```
 
-Source: [4]
+Source: [[4b]]
 
 Wait until `status: synchronized`.
 
@@ -107,7 +107,7 @@ Wait until `status: synchronized`.
 /system/ntp/server/set enabled=yes
 ```
 
-Source: [4]
+Source: [[4c]]
 
 On Windows, `w32tm /stripchart /computer:192.168.88.1 /samples:3` queries it.
 
@@ -116,7 +116,7 @@ On Windows, `w32tm /stripchart /computer:192.168.88.1 /samples:3` queries it.
 | Check | Expected result |
 | --- | --- |
 | Prompt | `[admin@LAB-hAP-lite]` [[1b]] |
-| NTP client | `synchronized` [4] |
+| NTP client | `synchronized` [[4b]] |
 | `/system/clock/print` | Correct local time |
 
 ## 🔄 Reset Before Method B
@@ -152,7 +152,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | NTP stays `waiting` | No DNS or no internet, or UDP 123 blocked upstream | Ping the server name. |
 | Time off by hours | Wrong time zone | Set the name manually. [[2d]] |
-| Log times wrong after reboot | NTP disabled, clock not kept | Enable the NTP client. [4] |
+| Log times wrong after reboot | NTP disabled, clock not kept | Enable the NTP client. [[4b]] |
 
 ## 🚧 Limitations
 
@@ -166,8 +166,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- |
 | `/system/identity/set name=` | Router name [[1b]] |
 | `time-zone-name=` | Manual time zone [[2c]] |
-| `/system/ntp/client/set enabled=yes servers=` | Sync time [4] |
-| `/system/ntp/server/set enabled=yes` | Serve time to the LAN [4] |
+| `/system/ntp/client/set enabled=yes servers=` | Sync time [[4b]] |
+| `/system/ntp/server/set enabled=yes` | Serve time to the LAN [[4c]] |
 
 ## 💡 Key Takeaways
 
@@ -180,8 +180,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Identity](https://manual.mikrotik.com/docs/system-information-and-utilities/identity/): [[1a]] top of the page · [[1b]] Set the identity
 2. [RouterOS Manual — Clock](https://manual.mikrotik.com/docs/system-information-and-utilities/clock/): [[2a]] Automatic time zone detection · [[2b]] Set the time · [[2c]] Set the time zone · [[2d]] Check and troubleshoot
-3. [RouterOS Manual — Cloud](https://manual.mikrotik.com/docs/network-management/cloud/)
-4. [RouterOS Manual — NTP](https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/)
+3. [RouterOS Manual — Cloud](https://manual.mikrotik.com/docs/network-management/cloud/): [[3a]] Time update
+4. [RouterOS Manual — NTP](https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/): [[4a]] top of the page · [[4b]] Synchronize the router's clock · [[4c]] Serve time to other devices
 5. [NTP Pool Project — pool.ntp.org: the internet cluster of ntp servers](https://www.ntppool.org/en/)
 6. [NTP Pool Project — How do I use pool.ntp.org?](https://www.ntppool.org/en/use.html)
 
@@ -191,6 +191,10 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#set-the-time "Clock › Set the time"
 [2c]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#set-the-time-zone "Clock › Set the time zone"
 [2d]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#check-and-troubleshoot "Clock › Check and troubleshoot"
+[3a]: https://manual.mikrotik.com/docs/network-management/cloud/#time-update "Cloud › Time update"
+[4a]: https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/ "NTP › top of the page"
+[4b]: https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/#synchronize-the-routers-clock "NTP › Synchronize the router's clock"
+[4c]: https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/#serve-time-to-other-devices "NTP › Serve time to other devices"
 
 ---
 
