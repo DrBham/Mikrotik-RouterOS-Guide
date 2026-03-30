@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -121,6 +121,33 @@ From `192.168.88.50` and from another LAN device, open a "what is my IP" page or
 | `.50` first hop | WAN2 gateway |
 | Other devices | WAN1 gateway |
 | WAN2 down | `.50` falls back to `main` (because of `action=lookup`) [1] |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/routing/rule/remove [find table=to-wan2]
+/ip/route/remove [find routing-table=to-wan2]
+/ip/firewall/nat/remove [find out-interface=ether2]
+/routing/table/remove [find name=to-wan2]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Table
+
+**Routing → Tables → +**: Name `to-wan2`, FIB ticked.
+
+### Step 2 — Route
+
+**IP → Routes → +**: Dst `0.0.0.0/0`, Gateway `10.20.0.1`, Routing Table `to-wan2`.
+
+### Step 3 — Rule and NAT
+
+**Routing → Rules → +**: Src. Address `192.168.88.50/32`, Action `lookup`, Table `to-wan2`. Then the NAT rule.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
