@@ -99,7 +99,7 @@ Source: [[4b]]
 
 Wait until `status: synchronized`.
 
-`pool.ntp.org` is the NTP Pool project, a large virtual cluster of public time servers run by volunteers. [5] A lookup of `pool.ntp.org` usually returns servers in or close to your country, and the project's setup examples use the numbered names `0.pool.ntp.org` to `3.pool.ntp.org`. [6]
+`pool.ntp.org` is the NTP Pool project, a large virtual cluster of public time servers run by volunteers. [[5]] A lookup of `pool.ntp.org` usually returns servers in or close to your country, and the project's setup examples use the numbered names `0.pool.ntp.org` to `3.pool.ntp.org`. [[6]]
 
 ### Step 4 — Serve time to the LAN
 
@@ -183,7 +183,7 @@ Each citation number opens the exact section of the source.
 3. [RouterOS Manual — Cloud](https://manual.mikrotik.com/docs/network-management/cloud/): [[3a]] Time update
 4. [RouterOS Manual — NTP](https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/): [[4a]] top of the page · [[4b]] Synchronize the router's clock · [[4c]] Serve time to other devices
 5. [NTP Pool Project — pool.ntp.org: the internet cluster of ntp servers](https://www.ntppool.org/en/)
-6. [NTP Pool Project — How do I use pool.ntp.org?](https://www.ntppool.org/en/use.html)
+6. [NTP Pool Project — How do I use pool.ntp.org?](https://www.ntppool.org/en/use.html): [[6]] How do I use pool.ntp.org?
 
 [1a]: https://manual.mikrotik.com/docs/system-information-and-utilities/identity/ "Identity › top of the page"
 [1b]: https://manual.mikrotik.com/docs/system-information-and-utilities/identity/#set-the-identity "Identity › Set the identity"
@@ -195,6 +195,8 @@ Each citation number opens the exact section of the source.
 [4a]: https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/ "NTP › top of the page"
 [4b]: https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/#synchronize-the-routers-clock "NTP › Synchronize the router's clock"
 [4c]: https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/#serve-time-to-other-devices "NTP › Serve time to other devices"
+[5]: https://www.ntppool.org/en/ "pool.ntp.org: the internet cluster of ntp servers › top of the page"
+[6]: https://www.ntppool.org/en/use.html#use "How do I use pool.ntp.org? › How do I use pool.ntp.org?"
 
 ---
 
