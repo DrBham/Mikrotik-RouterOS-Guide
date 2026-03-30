@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -55,6 +55,72 @@ Each uplink needs its own masquerade rule so that replies come back through the 
 ```text
 G.02 tables + rules ──► Chapter N PCC load balancing ──► Chapter M routing traffic into tunnels
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Router | MikroTik hAP lite or CHR |
+| WAN1 | ether1, DHCP (C.02) |
+| WAN2 | ether2 removed from the bridge, gateway `10.20.0.1` (second CHR or phone tethering) |
+| Special device | `192.168.88.50` (static lease, E.01) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    W1["Uplink 1"] ---|"ether1, DHCP"| R["hAP lite or CHR"]
+    W2["Uplink 2<br/>gateway 10.20.0.1"] ---|"ether2"| R
+    R ---|"LAN 192.168.88.0/24"| PC["Device 192.168.88.50<br/>uses uplink 2"]
+```
+
+## 💻 Method A — CLI
+
+The commands follow the manual's multi-WAN example. [1]
+
+### Step 1 — A second routing table
+
+```routeros
+/routing/table/add name=to-wan2 fib
+```
+
+Source: [1]
+
+### Step 2 — Default route in that table
+
+```routeros
+/ip/route/add dst-address=0.0.0.0/0 gateway=10.20.0.1 routing-table=to-wan2 check-gateway=ping
+```
+
+Source: [1]
+
+### Step 3 — Rule for one device
+
+```routeros
+/routing/rule/add src-address=192.168.88.50/32 action=lookup table=to-wan2
+```
+
+Source: [1]
+
+### Step 4 — NAT on the second uplink
+
+```routeros
+/ip/firewall/nat/add chain=srcnat out-interface=ether2 action=masquerade
+```
+
+Source: [1]
+
+### Step 5 — Test
+
+From `192.168.88.50` and from another LAN device, open a "what is my IP" page or run a traceroute. The first hop differs.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| `.50` first hop | WAN2 gateway |
+| Other devices | WAN1 gateway |
+| WAN2 down | `.50` falls back to `main` (because of `action=lookup`) [1] |
 
 ## 📖 References
 
