@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -148,6 +148,34 @@ From `192.168.88.50` and from another LAN device, open a "what is my IP" page or
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Marked device has no internet | No NAT on WAN2 | Step 4. [1] |
+| Rule ignored | Mangle routing mark overrides it [2] | Check mangle rules. |
+| Some connections ignore the table | FastTrack (main table only) [2] | Exclude marked traffic from FastTrack. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- FastTrack works only with the `main` table, so policy-routed traffic must not be FastTracked.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/routing/table/add name= fib` | New table [1] |
+| `routing-table=` on a route | Put a route in a table [1] |
+| `/routing/rule/add … action=lookup table=` | Choose a table by source etc. [1] |
+| `mark-routing` in mangle | Choose a table by any match [2] |
+
+## 💡 Key Takeaways
+
+- Policy routing = extra tables + a rule or mark that picks them.
+- Every uplink needs its own NAT.
 
 ## 📖 References
 
