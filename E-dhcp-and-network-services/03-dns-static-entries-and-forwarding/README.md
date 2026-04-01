@@ -189,6 +189,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [E.02 — DHCP Relay](../02-dhcp-relay/README.md) · **Next:** E.04 — NTP, Clock, and Identity
+**Previous:** [E.02 — DHCP Relay](../02-dhcp-relay/README.md) · **Next:** [E.04 — NTP, Clock, and Identity](../04-ntp-clock-and-identity/README.md)
 
 [Back to the main learning journal](../../README.md)
