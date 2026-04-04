@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -80,6 +80,16 @@ For a packet to the router, routing is followed by `mangle input` and `filter in
 H.01 chains + order ──► H.02 input rules ──► H.03 forward rules ──► H.04 RAW and address lists
                     └─► Chapter I dstnat runs before filter; Chapter K queues run after
 ```
+
+## 🔍 How It Appears in RouterOS
+
+```routeros
+/ip/firewall/filter/print
+/ip/firewall/filter/print stats
+/ip/firewall/connection/print count-only
+```
+
+[1][2] On a default configuration, identify the established/related rule, the invalid drop, the FastTrack rule, and the "drop all not coming from LAN" rule.
 
 ## 📖 References
 
