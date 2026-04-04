@@ -180,6 +180,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [E.03 — DNS Static Entries and Forwarding](../03-dns-static-entries-and-forwarding/README.md) · **Next:** E.05 — IP Cloud and DDNS
+**Previous:** [E.03 — DNS Static Entries and Forwarding](../03-dns-static-entries-and-forwarding/README.md) · **Next:** [E.05 — IP Cloud and DDNS](../05-ip-cloud-and-ddns/README.md)
 
 [Back to the main learning journal](../../README.md)
