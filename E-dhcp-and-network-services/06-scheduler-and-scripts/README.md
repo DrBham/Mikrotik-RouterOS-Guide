@@ -31,13 +31,13 @@ Backups that depend on remembering are backups that do not exist. A scheduled sc
 
 ### Scripts
 
-A script is a list of RouterOS commands stored under `/system/script`. Commands are separated by `;` or a new line, braces `{}` hold the body, and `:local` and `:global` declare variables. [1] `:log info "text"` writes to the log. [1]
+A script is a list of RouterOS commands stored under `/system/script`. Commands are separated by `;` or a new line, braces `{}` hold the body, and `:local` and `:global` declare variables. [[1a]] `:log info "text"` writes to the log. [[1b]]
 
 ### The scheduler
 
-The scheduler runs a named script, or an inline command in `on-event`, at a start time and interval, at startup (`start-time=startup`), or on selected weekdays. [2] An `interval` of `0s` runs the event once. [2] A reboot resets the run count. [2] Scheduled entries run with the permissions of the user who added them. [2]
+The scheduler runs a named script, or an inline command in `on-event`, at a start time and interval, at startup (`start-time=startup`), or on selected weekdays. [[2a]] An `interval` of `0s` runs the event once. [[2b]] A reboot resets the run count. [[2c]] Scheduled entries run with the permissions of the user who added them. [[2d]]
 
-The manual's example: a script that saves a backup and an export, scheduled daily at 03:00. [2]
+The manual's example: a script that saves a backup and an export, scheduled daily at 03:00. [[2e]]
 
 ```routeros
 /system/script/add name=nightly-backup source={
@@ -48,7 +48,7 @@ The manual's example: a script that saves a backup and an export, scheduled dail
 ```
 
 > [!NOTE]
-> For time-based firewall rules, the manual suggests the firewall `time` matcher instead of the scheduler. [2]
+> For time-based firewall rules, the manual suggests the firewall `time` matcher instead of the scheduler. [[2f]]
 
 ### How it connects
 
@@ -87,7 +87,7 @@ flowchart LR
 }
 ```
 
-[1][2] The backup is saved without a password here; add `password=` for a real router (A.07).
+[[1b]][[2e]] The backup is saved without a password here; add `password=` for a real router (A.07).
 
 ### Step 2 — Run it once by hand
 
@@ -97,7 +97,7 @@ flowchart LR
 /log/print where message~"nightly"
 ```
 
-Source: [2]
+Source: [[2e]]
 
 ### Step 3 — Schedule it
 
@@ -106,7 +106,7 @@ Source: [2]
 /system/scheduler/print detail
 ```
 
-Source: [2]
+Source: [[2e]]
 
 ### Step 4 — Test with a short interval
 
@@ -150,9 +150,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Script runs by hand, not from the scheduler | Scheduler user lacks permissions [2] | Add it as a full-rights user. |
+| Script runs by hand, not from the scheduler | Scheduler user lacks permissions [[2d]] | Add it as a full-rights user. |
 | Runs at the wrong time | Clock or time zone wrong | E.04. |
-| Not available | Device mode `home` [2] | Check device mode. |
+| Not available | Device mode `home` [[2a]] | Check device mode. |
 
 ## 🚧 Limitations
 
@@ -164,10 +164,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/system/script/add name= source={…}` | Stored commands [1][2] |
-| `/system/script/run` | Run now [2] |
-| `/system/scheduler/add start-time= interval= on-event=` | Run later or repeatedly [2] |
-| `start-time=startup` | Run at boot [2] |
+| `/system/script/add name= source={…}` | Stored commands [[3]][[2e]] |
+| `/system/script/run` | Run now [[2e]] |
+| `/system/scheduler/add start-time= interval= on-event=` | Run later or repeatedly [[2e]] |
+| `start-time=startup` | Run at boot [[2g]] |
 
 ## 💡 Key Takeaways
 
@@ -176,8 +176,22 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Scripting](https://manual.mikrotik.com/docs/developer-guides/scripting/)
-2. [RouterOS Manual — Scheduler](https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Scripting](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[1a]] Command-line · [[1b]] Global commands
+2. [RouterOS Manual — Scheduler](https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/): [[2a]] top of the page · [[2b]] Start time and interval · [[2c]] Reboots and the clock · [[2d]] Permissions · [[2e]] Run a script every day · [[2f]] Run on selected weekdays · [[2g]] Run a script at startup
+3. [RouterOS CLI Reference — system/script](https://manual.mikrotik.com/docs/cli-reference/system/script/): [[3]] system/script
+
+[1a]: https://manual.mikrotik.com/docs/developer-guides/scripting/#command-line "Scripting › Command-line"
+[1b]: https://manual.mikrotik.com/docs/developer-guides/scripting/#global-commands "Scripting › Global commands"
+[2a]: https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/ "Scheduler › top of the page"
+[2b]: https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/#start-time-and-interval "Scheduler › Start time and interval"
+[2c]: https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/#reboots-and-the-clock "Scheduler › Reboots and the clock"
+[2d]: https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/#permissions "Scheduler › Permissions"
+[2e]: https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/#run-a-script-every-day "Scheduler › Run a script every day"
+[2f]: https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/#run-on-selected-weekdays "Scheduler › Run on selected weekdays"
+[2g]: https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/#run-a-script-at-startup "Scheduler › Run a script at startup"
+[3]: https://manual.mikrotik.com/docs/cli-reference/system/script/#system-script "system/script › system/script"
 
 ---
 
