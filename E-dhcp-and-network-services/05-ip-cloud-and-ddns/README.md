@@ -31,13 +31,13 @@ A VPN client (Chapter M) or a port forward (Chapter I) needs a stable name to co
 
 ### How IP Cloud DDNS works
 
-DDNS is off by default. When it is on, the name is the device's serial number in lower case followed by `.sn.mynetname.net`, with a 60-second TTL. [1] The router sends encrypted requests to MikroTik's cloud server on UDP port 15252 and reports the public address it is seen from. [1] Behind NAT, it updates every minute. [1]
+DDNS is off by default. When it is on, the name is the device's serial number in lower case followed by `.sn.mynetname.net`, with a 60-second TTL. [[1a]] The router sends encrypted requests to MikroTik's cloud server on UDP port 15252 and reports the public address it is seen from. [[1b]] Behind NAT, it updates every minute. [[1a]]
 
-With `ddns-enabled=auto`, DDNS stays on only while the Back To Home feature is enabled. [1]
+With `ddns-enabled=auto`, DDNS stays on only while the Back To Home feature is enabled. [[1c]]
 
 ### What it exposes
 
-The name contains the device serial number. [1] The name itself opens no access, because the default firewall blocks connections from the WAN. [1] IP Cloud can also set the router's time and time zone. [1][2]
+The name contains the device serial number. [[1a]] The name itself opens no access, because the default firewall blocks connections from the WAN. [[1c]] IP Cloud can also set the router's time and time zone. [[1d]][[2]]
 
 ### Behind CGN
 
@@ -74,7 +74,7 @@ flowchart LR
 /ip/cloud/print
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Step 2 — Enable DDNS
 
@@ -83,7 +83,7 @@ Source: [1]
 /ip/cloud/print
 ```
 
-Source: [1]
+Source: [[1c]]
 
 Wait for `status: updated`.
 
@@ -93,13 +93,13 @@ Wait for `status: updated`.
 :put [:resolve [/ip/cloud/get dns-name]]
 ```
 
-Compare with `public-address` in `/ip/cloud/print`. In the A.03 lab, both show your home connection's public address. [1]
+Compare with `public-address` in `/ip/cloud/print`. In the A.03 lab, both show your home connection's public address. [[1b]]
 
 ### Verify (CLI)
 
 | Check | Expected result |
 | --- | --- |
-| `dns-name` | `<serial>.sn.mynetname.net` [1] |
+| `dns-name` | `<serial>.sn.mynetname.net` [[1a]] |
 | `status` | `updated` |
 | Resolved address | Equals `public-address` |
 
@@ -109,7 +109,7 @@ Compare with `public-address` in `/ip/cloud/print`. In the A.03 lab, both show y
 /ip/cloud/set ddns-enabled=no
 ```
 
-Turning DDNS off asks the cloud to delete the name. [1]
+Turning DDNS off asks the cloud to delete the name. [[1c]]
 
 ## 🪟 Method B — WinBox (GUI)
 
@@ -125,9 +125,9 @@ Same checks as [Verify (CLI)](#verify-cli). Disable DDNS afterwards unless you n
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Status never updates | UDP 15252 blocked or no internet [1] | Check internet; check upstream firewall. |
+| Status never updates | UDP 15252 blocked or no internet [[1b]] | Check internet; check upstream firewall. |
 | Name resolves but nothing reachable | CGN, or the firewall blocks WAN access (by design) | See B.06 and Chapter H. |
-| `force-update` does nothing | DDNS is off [1] | Enable it first. |
+| `force-update` does nothing | DDNS is off [[1a]] | Enable it first. |
 
 ## 🚧 Limitations
 
@@ -139,9 +139,9 @@ Same checks as [Verify (CLI)](#verify-cli). Disable DDNS afterwards unless you n
 
 | Item | Meaning |
 | --- | --- |
-| `/ip/cloud/set ddns-enabled=yes` | Get a `.sn.mynetname.net` name [1] |
-| TTL 60 s, update each minute behind NAT | Follows address changes [1] |
-| Serial in the name | Privacy consideration [1] |
+| `/ip/cloud/set ddns-enabled=yes` | Get a `.sn.mynetname.net` name [[1c]] |
+| TTL 60 s, update each minute behind NAT | Follows address changes [[1a]] |
+| Serial in the name | Privacy consideration [[1a]] |
 
 ## 💡 Key Takeaways
 
@@ -150,8 +150,16 @@ Same checks as [Verify (CLI)](#verify-cli). Disable DDNS afterwards unless you n
 
 ## 📖 References
 
-1. [RouterOS Manual — Cloud](https://manual.mikrotik.com/docs/network-management/cloud/)
-2. [RouterOS Manual — Clock](https://manual.mikrotik.com/docs/system-information-and-utilities/clock/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Cloud](https://manual.mikrotik.com/docs/network-management/cloud/): [[1a]] DDNS updates · [[1b]] How the router reaches the cloud · [[1c]] DDNS · [[1d]] Services
+2. [RouterOS Manual — Clock](https://manual.mikrotik.com/docs/system-information-and-utilities/clock/): [[2]] Automatic time zone detection
+
+[1a]: https://manual.mikrotik.com/docs/network-management/cloud/#ddns-updates "Cloud › DDNS updates"
+[1b]: https://manual.mikrotik.com/docs/network-management/cloud/#how-the-router-reaches-the-cloud "Cloud › How the router reaches the cloud"
+[1c]: https://manual.mikrotik.com/docs/network-management/cloud/#ddns "Cloud › DDNS"
+[1d]: https://manual.mikrotik.com/docs/network-management/cloud/#services "Cloud › Services"
+[2]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#automatic-time-zone-detection "Clock › Automatic time zone detection"
 
 ---
 
