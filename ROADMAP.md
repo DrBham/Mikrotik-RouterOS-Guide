@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 44 lessons with their level and type. The [main page](README.md) explains how to start.
+All 46 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -96,7 +96,10 @@ Build an access point, secure it, and add a guest network.
 
 Send traffic to other networks, also by source.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [Static Routes](G-routing-fundamentals/01-static-routes/README.md) | Intermediate | Theory + Practice |
+| 02 | [Policy Routing](G-routing-fundamentals/02-policy-routing/README.md) | Intermediate | Theory + Practice |
 
 ## H — Firewall & Network Security
 
