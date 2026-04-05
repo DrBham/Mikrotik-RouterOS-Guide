@@ -37,6 +37,18 @@ Static entries answer queries from the router's clients without asking any upstr
 
 A `type=FWD` entry sends queries for one domain to a chosen server instead of the normal upstream servers. [[1d]] A named forwarder is a group of servers that the router queries in turn. [[1d]]
 
+### Which entry wins
+
+| Entries for the name | The router answers |
+| --- | --- |
+| None | From the cache or the upstream servers |
+| Static A record | From the entry; other record types still come from upstream |
+| FWD | From the `forward-to` server |
+| FWD and A | From the A record |
+| NXDOMAIN | "No such name" for all record types |
+
+The second row explains a common surprise: a static A record does not hide the IPv6 (AAAA) address of a real domain. [[1a]]
+
 ### The cache
 
 `/ip/dns/cache/print` shows what the router has cached and `/ip/dns/cache/flush` empties it, which is useful after changing an entry. [[1e]] Static entries have a default TTL of one day. [[1f]]
