@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -90,6 +90,22 @@ H.01 chains + order ──► H.02 input rules ──► H.03 forward rules ─�
 ```
 
 [1][2] On a default configuration, identify the established/related rule, the invalid drop, the FastTrack rule, and the "drop all not coming from LAN" rule.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `input`, `forward`, `output` | To, through, from the router [1] |
+| First match decides; no match accepts | Rule order [1] |
+| new / established / related / invalid / untracked | Connection states [2] |
+| FastTrack | Skips firewall and queues for established flows [2] |
+| dstnat before filter, srcnat after | Packet flow [3] |
+
+## 💡 Key Takeaways
+
+- Put "accept established, related" and "drop invalid" first.
+- Protect the router in `input`, the LAN in `forward`.
+- End with a drop rule, or everything not matched is accepted.
 
 ## 📖 References
 
