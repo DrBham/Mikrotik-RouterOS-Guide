@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -66,6 +66,64 @@ Builds on   H.01 Firewall Concepts and Packet Flow · C.06 NAT Masquerade · A.0
 This topic  H.02 Protecting the Router
 Leads to    H.03 Protecting the LAN · H.04 Address Lists and RAW Rules · M.02 WireGuard Site-to-Site · P.04 IPv6 Firewall · Q.03 SNMP Monitoring
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | Chapter C build (C.02 + C.05 + C.06), lists `WAN` and `LAN` |
+| Laptop | ether2, `192.168.88.x` |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"WAN list"| R["hAP lite<br/>input chain"]
+    R ---|"LAN list, ether2<br/>192.168.88.0/24"| PC["Laptop"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Turn on safe mode
+
+Press Ctrl+X. [4]
+
+### Step 2 — Add the address list and rules
+
+Enter the six commands from the theory section, in order. [1]
+
+### Step 3 — Check the order and counters
+
+```routeros
+/ip/firewall/filter/print stats
+```
+
+Source: [1]
+
+The established rule should count most packets.
+
+### Step 4 — Leave safe mode
+
+If WinBox and SSH still work, press Ctrl+X again to keep the changes. [4]
+
+### Step 5 — Test from the WAN side
+
+From a device on the upstream network, try to reach the router's WAN address on port 8291 (WinBox) or 22 (SSH). Both should fail, while ping succeeds.
+
+```powershell
+Test-NetConnection <router-WAN-address> -Port 8291
+```
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| WinBox from LAN | Works |
+| WinBox/SSH from WAN | Fails |
+| Ping router from WAN | Works (ICMP accepted) |
+| LAN internet | Still works (forward chain untouched) |
 
 ## 📖 References
 
