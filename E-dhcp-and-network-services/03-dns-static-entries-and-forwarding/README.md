@@ -53,6 +53,16 @@ The second row explains a common surprise: a static A record does not hide the I
 
 `/ip/dns/cache/print` shows what the router has cached and `/ip/dns/cache/flush` empties it, which is useful after changing an entry. [[1e]] Static entries have a default TTL of one day. [[1f]]
 
+### Encrypted upstream queries
+
+Normal DNS queries leave the router in clear text. With DNS over HTTPS (DoH) the router sends them encrypted to one server [[1g]]:
+
+```routeros
+/ip/dns/set use-doh-server=https://cloudflare-dns.com/dns-query verify-doh-cert=yes
+```
+
+Keep a normal upstream server configured, because the router needs it to look up the name of the DoH server. There is no fallback: when the DoH server cannot be reached, devices get an error. FWD entries keep using their own servers. [[1g]]
+
 ### Prerequisite: serving the LAN
 
 Clients only use these entries if they use the router as their DNS server and `allow-remote-requests=yes` is set (C.05). [[1h]]
@@ -199,7 +209,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[1a]] How the router answers a query · [[1b]] Local names · [[1c]] More record types and regular expressions · [[1d]] Send a domain to another DNS server · [[1e]] Check and troubleshoot · [[1f]] Cache · [[1h]] Use the router as the DNS server for your network
+1. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[1a]] How the router answers a query · [[1b]] Local names · [[1c]] More record types and regular expressions · [[1d]] Send a domain to another DNS server · [[1e]] Check and troubleshoot · [[1f]] Cache · [[1g]] DNS over HTTPS · [[1h]] Use the router as the DNS server for your network
 
 [1a]: https://manual.mikrotik.com/docs/network-management/dns/#how-the-router-answers-a-query "DNS › How the router answers a query"
 [1b]: https://manual.mikrotik.com/docs/network-management/dns/#local-names "DNS › Local names"
@@ -207,6 +217,7 @@ Each citation number opens the exact section of the source.
 [1d]: https://manual.mikrotik.com/docs/network-management/dns/#send-a-domain-to-another-dns-server "DNS › Send a domain to another DNS server"
 [1e]: https://manual.mikrotik.com/docs/network-management/dns/#check-and-troubleshoot "DNS › Check and troubleshoot"
 [1f]: https://manual.mikrotik.com/docs/network-management/dns/#cache "DNS › Cache"
+[1g]: https://manual.mikrotik.com/docs/network-management/dns/#dns-over-https "DNS › DNS over HTTPS"
 [1h]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
 
 ---
