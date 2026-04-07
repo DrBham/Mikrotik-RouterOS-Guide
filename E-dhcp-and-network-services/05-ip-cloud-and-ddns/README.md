@@ -153,6 +153,6 @@ Same checks as [Verify (CLI)](#verify-cli). Disable DDNS afterwards unless you n
 
 ---
 
-**Previous:** [E.04 — NTP, Clock, and Identity](../04-ntp-clock-and-identity/README.md) · **Next:** E.06 — Scheduler and Scripts
+**Previous:** [E.04 — NTP, Clock, and Identity](../04-ntp-clock-and-identity/README.md) · **Next:** [E.06 — Scheduler and Scripts](../06-scheduler-and-scripts/README.md)
 
 [Back to the main learning journal](../../README.md)
