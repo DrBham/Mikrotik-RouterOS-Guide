@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -149,6 +149,35 @@ Click **Safe Mode** in WinBox.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep the changes.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| WinBox disconnects after the last rule | Your address or interface not allowed | Safe mode undoes it; fix the list or `LAN` membership. [1] |
+| Router cannot resolve names or update | Established rule missing or below the drop | Order matters. [1] |
+| No rule counts anything | Rules in `forward` instead of `input` | H.01. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Testing from the WAN uses a device on the upstream network, not the real internet.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| Established/related first, invalid drop second | Standard start [1][2] |
+| Address list for management | Who may reach the router [1] |
+| Accept ICMP | Keep ping and errors working [1] |
+| Final drop | Default deny for `input` [1] |
+| Safe mode | Undo if you lock yourself out [4] |
+
+## 💡 Key Takeaways
+
+- Always work in safe mode when changing input rules.
+- The router should answer management only from the LAN.
 
 ## 📖 References
 
