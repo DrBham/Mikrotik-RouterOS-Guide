@@ -183,6 +183,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [E.05 — IP Cloud and DDNS](../05-ip-cloud-and-ddns/README.md) · **Next:** Chapter F — Wireless Networking
+**Previous:** [E.05 — IP Cloud and DDNS](../05-ip-cloud-and-ddns/README.md) · **Next:** [E.07 — DNS Adlist](../07-dns-adlist/README.md)
 
 [Back to the main learning journal](../../README.md)
