@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -124,6 +124,31 @@ Test-NetConnection <router-WAN-address> -Port 8291
 | WinBox/SSH from WAN | Fails |
 | Ping router from WAN | Works (ICMP accepted) |
 | LAN internet | Still works (forward chain untouched) |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/firewall/filter/remove [find chain=input]
+/ip/firewall/address-list/remove [find list=allowed_to_router]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Safe mode
+
+Click **Safe Mode** in WinBox.
+
+### Step 2 — Address list
+
+**IP → Firewall → Address Lists → +**: Name `allowed_to_router`, Address `192.168.88.2-192.168.88.254`.
+
+### Step 3 — Filter rules
+
+**IP → Firewall → Filter Rules → +** five times, matching the CLI rules. Check the order in the list.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep the changes.
 
 ## 📖 References
 
