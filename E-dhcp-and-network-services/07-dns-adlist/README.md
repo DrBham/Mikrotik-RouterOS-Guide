@@ -49,6 +49,16 @@ There is no allow list. A static FWD entry for the name makes the router resolve
 
 Lists are checked for changes every 4 hours; `reload` checks immediately and `pause` stops all adlists for a set time. [[1b]] Disabling a list does not free its memory; only removing it does. [[1b]]
 
+### Adlist, NXDOMAIN, or firewall?
+
+| Method | What the client sees | Names below the entry | Good for |
+| --- | --- | --- | --- |
+| Adlist | Address `0.0.0.0` or `::` [[1d]] | Not blocked [[1b]] | Thousands of names from a list |
+| Static NXDOMAIN entry (E.03) | "No such name" [[1a]] | Blocked with `match-subdomain=yes` [[1f]] | A few names of your own |
+| Firewall rule with an address list (Chapter H) | A connection that fails | Depends on the list | Devices that do not use the router's DNS |
+
+The first two are DNS answers, so they only work for devices that ask the router. [[1e]]
+
 ### How it connects
 
 ```text
@@ -195,7 +205,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[1a]] How the router answers a query · [[1b]] Adlists · [[1c]] Cache · [[1d]] Block ads with adlists · [[1e]] top of the page
+1. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[1a]] How the router answers a query · [[1b]] Adlists · [[1c]] Cache · [[1d]] Block ads with adlists · [[1e]] top of the page · [[1f]] Local names
 2. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
 
 [1a]: https://manual.mikrotik.com/docs/network-management/dns/#how-the-router-answers-a-query "DNS › How the router answers a query"
@@ -203,6 +213,7 @@ Each citation number opens the exact section of the source.
 [1c]: https://manual.mikrotik.com/docs/network-management/dns/#cache "DNS › Cache"
 [1d]: https://manual.mikrotik.com/docs/network-management/dns/#block-ads-with-adlists "DNS › Block ads with adlists"
 [1e]: https://manual.mikrotik.com/docs/network-management/dns/ "DNS › top of the page"
+[1f]: https://manual.mikrotik.com/docs/network-management/dns/#local-names "DNS › Local names"
 [2]: https://mikrotik.com/product/RB941-2nD "hAP lite (RB941-2nD) › top of the page"
 
 ---
