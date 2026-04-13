@@ -43,6 +43,12 @@ The name contains the device serial number. [[1a]] The name itself opens no acce
 
 If the ISP uses carrier-grade NAT (B.06), the public address the cloud sees belongs to the ISP, not to your router. The name then resolves, but inbound connections cannot reach you.
 
+### Where it works
+
+Cloud services work on MikroTik devices and on a CHR with a paid perpetual licence. They are not available in RouterOS for x86. [[1d]] A free CHR in GNS3 is therefore not enough for this lab.
+
+To use the name inside your own network, `/ip/cloud/advanced/set use-local-address=yes` makes it resolve to the router's own address instead of the public one. [[1c]]
+
 ### How it connects
 
 ```text
