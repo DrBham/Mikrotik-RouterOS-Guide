@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -57,6 +57,66 @@ RAW has only the `prerouting` and `output` chains and runs before connection tra
 ```text
 H.04 lists + RAW ──► Chapter I restrict port forwards to a source list ──► Chapter M allow VPN only from known peers
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | H.02 + H.03 complete |
+| Test host | A device on the upstream (WAN) network |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    T["Test host<br/>on the upstream network"] ---|"WAN"| R["hAP lite<br/>address lists, RAW"]
+    R ---|"LAN 192.168.88.0/24"| PC["Laptop"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — A trusted list
+
+```routeros
+/ip/firewall/address-list/add list=trusted address=192.168.88.0/24
+```
+
+Source: [1]
+
+The detection rule skips sources in `trusted`.
+
+### Step 2 — Detection and drop rules
+
+Enter the two RAW rules from the theory section. [1]
+
+### Step 3 — Trigger it
+
+From the WAN-side device:
+
+```powershell
+Test-NetConnection <router-WAN-address> -Port 23
+ping <router-WAN-address>
+```
+
+The port test adds the device to `port-scanners`; after that even ping fails.
+
+### Step 4 — Inspect the list
+
+```routeros
+/ip/firewall/address-list/print where list=port-scanners
+/ip/firewall/raw/print stats
+```
+
+Source: [1]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| After port 23 probe | Source in `port-scanners`, `D` flag, ~1d timeout [1] |
+| Ping from that host | Dropped |
+| LAN traffic | Unaffected |
 
 ## 📖 References
 
