@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -80,6 +80,55 @@ The manual's advanced firewall guide uses the same rule with the comment `defcon
 ```text
 H.03 forward policy ──► Chapter I port forwards pass because they are dstnat ──► Chapter K FastTrack vs queues
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite (RB941-2nD) |
+| Starting state | H.02 complete |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"WAN list"| R["hAP lite<br/>forward chain"]
+    R ---|"LAN list<br/>192.168.88.0/24"| PC["Laptop"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Forward rules
+
+Turn on safe mode (Ctrl+X), then enter the four forward rules from the theory section. [1]
+
+### Step 2 — ICMP chain
+
+Enter the eight `icmp` chain rules. [1]
+
+### Step 3 — Final WAN drop
+
+Enter the "Drop new from WAN not DSTNATed" rule.
+
+### Step 4 — Test and read counters
+
+From the laptop: browse, `ping 8.8.8.8`, `tracert 8.8.8.8`. Then:
+
+```routeros
+/ip/firewall/filter/print stats where chain=forward or chain=icmp
+/ip/firewall/connection/print where fasttrack
+```
+
+[1][2]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Browsing, ping, tracert | Work |
+| FastTrack | Connections with the F flag [2] |
+| ICMP counters | Echo and time-exceeded rules count |
 
 ## 📖 References
 
