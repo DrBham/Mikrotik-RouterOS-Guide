@@ -106,10 +106,10 @@ Compare with `public-address` in `/ip/cloud/print`. In the A.03 lab, both show y
 ## 🔄 Reset Before Method B
 
 ```routeros
-/ip/cloud/set ddns-enabled=no
+/ip/cloud/set ddns-enabled=auto
 ```
 
-Turning DDNS off asks the cloud to delete the name. [[1c]]
+`auto` is the off position: the property accepts only `auto` and `yes`. [[3]] The router asks the cloud to delete the name [[1c]], and it stops resolving within a few minutes. [[1a]] With `auto`, DDNS stays on while Back To Home is enabled. [[1c]]
 
 ## 🪟 Method B — WinBox (GUI)
 
@@ -154,12 +154,14 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Cloud](https://manual.mikrotik.com/docs/network-management/cloud/): [[1a]] DDNS updates · [[1b]] How the router reaches the cloud · [[1c]] DDNS · [[1d]] Services
 2. [RouterOS Manual — Clock](https://manual.mikrotik.com/docs/system-information-and-utilities/clock/): [[2]] Automatic time zone detection
+3. [RouterOS CLI Reference — ip/cloud](https://manual.mikrotik.com/docs/cli-reference/ip/cloud/): [[3]] ip/cloud
 
 [1a]: https://manual.mikrotik.com/docs/network-management/cloud/#ddns-updates "Cloud › DDNS updates"
 [1b]: https://manual.mikrotik.com/docs/network-management/cloud/#how-the-router-reaches-the-cloud "Cloud › How the router reaches the cloud"
 [1c]: https://manual.mikrotik.com/docs/network-management/cloud/#ddns "Cloud › DDNS"
 [1d]: https://manual.mikrotik.com/docs/network-management/cloud/#services "Cloud › Services"
 [2]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#automatic-time-zone-detection "Clock › Automatic time zone detection"
+[3]: https://manual.mikrotik.com/docs/cli-reference/ip/cloud/#ip-cloud "ip/cloud › ip/cloud"
 
 ---
 
