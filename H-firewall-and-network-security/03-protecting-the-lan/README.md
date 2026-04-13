@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -129,6 +129,27 @@ From the laptop: browse, `ping 8.8.8.8`, `tracert 8.8.8.8`. Then:
 | Browsing, ping, tracert | Work |
 | FastTrack | Connections with the F flag [2] |
 | ICMP counters | Echo and time-exceeded rules count |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/firewall/filter/remove [find chain=forward]
+/ip/firewall/filter/remove [find chain=icmp]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Forward and ICMP rules
+
+**IP → Firewall → Filter Rules → +** for each rule. For the jump rule, Action `jump`, Jump Target `icmp`. For ICMP rules, Protocol `icmp`, ICMP Options `type:code`.
+
+### Step 2 — Counters
+
+Add the Packets and Bytes columns; browse from the laptop and watch them.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
