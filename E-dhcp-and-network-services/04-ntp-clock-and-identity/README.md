@@ -152,13 +152,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | NTP stays `waiting` | No DNS or no internet, or UDP 123 blocked upstream | Ping the server name. |
 | Time off by hours | Wrong time zone | Set the name manually. [[2d]] |
-| Log times wrong after reboot | NTP disabled, clock not kept | Enable the NTP client. [[4b]] |
+| Log times behind after a reboot | The router starts from the last saved time [[2e]] | Enable the NTP client, which corrects the clock when a server answers. [[4b]] |
 
 ## 🚧 Limitations
 
 - The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
-- Without the NTP client the clock is not kept, so log times are wrong after a reboot.
+- After a power cut the clock starts from the last saved time, which can be up to a day old. [[2e]] The first log lines after a start can therefore have an old time, even with NTP.
 
 ## ⚡ Quick Recap
 
@@ -179,7 +179,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Identity](https://manual.mikrotik.com/docs/system-information-and-utilities/identity/): [[1a]] top of the page · [[1b]] Set the identity
-2. [RouterOS Manual — Clock](https://manual.mikrotik.com/docs/system-information-and-utilities/clock/): [[2a]] Automatic time zone detection · [[2b]] Set the time · [[2c]] Set the time zone · [[2d]] Check and troubleshoot
+2. [RouterOS Manual — Clock](https://manual.mikrotik.com/docs/system-information-and-utilities/clock/): [[2a]] Automatic time zone detection · [[2b]] Set the time · [[2c]] Set the time zone · [[2d]] Check and troubleshoot · [[2e]] Clock at startup
 3. [RouterOS Manual — Cloud](https://manual.mikrotik.com/docs/network-management/cloud/): [[3a]] Time update
 4. [RouterOS Manual — NTP](https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/): [[4a]] top of the page · [[4b]] Synchronize the router's clock · [[4c]] Serve time to other devices
 5. [NTP Pool Project — pool.ntp.org: the internet cluster of ntp servers](https://www.ntppool.org/en/)
@@ -191,6 +191,7 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#set-the-time "Clock › Set the time"
 [2c]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#set-the-time-zone "Clock › Set the time zone"
 [2d]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#check-and-troubleshoot "Clock › Check and troubleshoot"
+[2e]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#clock-at-startup "Clock › Clock at startup"
 [3a]: https://manual.mikrotik.com/docs/network-management/cloud/#time-update "Cloud › Time update"
 [4a]: https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/ "NTP › top of the page"
 [4b]: https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/#synchronize-the-routers-clock "NTP › Synchronize the router's clock"
