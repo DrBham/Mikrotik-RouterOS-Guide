@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -150,6 +150,33 @@ Add the Packets and Bytes columns; browse from the laptop and watch them.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Some websites hang | ICMP type 3:4 dropped, MTU discovery broken | Keep "Fragmentation required". [1] |
+| Traceroute shows only stars | Time exceeded (11:0) dropped | Keep it. [1] |
+| Queues stop limiting | FastTrack bypasses them [2] | Chapter K. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- FastTracked connections bypass queues (Chapter K).
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| FastTrack + accept established | Fast path, then catch the first packets [1][2] |
+| `jump` to `icmp` chain | Allow only needed ICMP types [1] |
+| Drop new from WAN not dstnat | Only port forwards open inward |
+
+## 💡 Key Takeaways
+
+- Do not drop all ICMP; parts of it keep the network working.
+- Port forwards and the forward chain work together through `connection-nat-state`.
 
 ## 📖 References
 
