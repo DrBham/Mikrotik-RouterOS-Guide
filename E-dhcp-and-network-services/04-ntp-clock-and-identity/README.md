@@ -40,6 +40,16 @@ Time zone autodetection is on by default and uses the location of the router's p
 
 RouterOS includes an NTP client and server; both are disabled by default. [[4a]] The client status goes from `stopped` to `waiting` to `synchronized`. [[4b]] Servers can be addresses or names, and servers learned from DHCP (`use-peer-ntp`) appear as dynamic entries. [[4b]] The NTP server can serve the router's own time to the LAN. [[4c]]
 
+### Which time source wins
+
+| Source | Accuracy | When it sets the clock |
+| --- | --- | --- |
+| NTP client | Precise, and kept precise [[2b]] | All the time, while a server answers |
+| MikroTik cloud | Approximate [[2b]] | Once after a start, and only if the NTP client is disabled [[3b]] |
+| Manual setting | As good as your watch | When you type it |
+
+The second row has a trap: with the NTP client enabled, the router does not use the cloud time, even when no NTP server can be reached. [[3b]]
+
 ### How it connects
 
 ```text
@@ -180,7 +190,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Identity](https://manual.mikrotik.com/docs/system-information-and-utilities/identity/): [[1a]] top of the page · [[1b]] Set the identity
 2. [RouterOS Manual — Clock](https://manual.mikrotik.com/docs/system-information-and-utilities/clock/): [[2a]] Automatic time zone detection · [[2b]] Set the time · [[2c]] Set the time zone · [[2d]] Check and troubleshoot · [[2e]] Clock at startup
-3. [RouterOS Manual — Cloud](https://manual.mikrotik.com/docs/network-management/cloud/): [[3a]] Time update
+3. [RouterOS Manual — Cloud](https://manual.mikrotik.com/docs/network-management/cloud/): [[3a]] Time update · [[3b]] Time update at startup
 4. [RouterOS Manual — NTP](https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/): [[4a]] top of the page · [[4b]] Synchronize the router's clock · [[4c]] Serve time to other devices
 5. [NTP Pool Project — pool.ntp.org: the internet cluster of ntp servers](https://www.ntppool.org/en/)
 6. [NTP Pool Project — How do I use pool.ntp.org?](https://www.ntppool.org/en/use.html): [[6]] How do I use pool.ntp.org?
@@ -193,6 +203,7 @@ Each citation number opens the exact section of the source.
 [2d]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#check-and-troubleshoot "Clock › Check and troubleshoot"
 [2e]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#clock-at-startup "Clock › Clock at startup"
 [3a]: https://manual.mikrotik.com/docs/network-management/cloud/#time-update "Cloud › Time update"
+[3b]: https://manual.mikrotik.com/docs/network-management/cloud/#time-update-at-startup "Cloud › Time update at startup"
 [4a]: https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/ "NTP › top of the page"
 [4b]: https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/#synchronize-the-routers-clock "NTP › Synchronize the router's clock"
 [4c]: https://manual.mikrotik.com/docs/system-information-and-utilities/ntp/#serve-time-to-other-devices "NTP › Serve time to other devices"
