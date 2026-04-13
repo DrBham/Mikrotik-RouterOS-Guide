@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -117,6 +117,28 @@ Source: [1]
 | After port 23 probe | Source in `port-scanners`, `D` flag, ~1d timeout [1] |
 | Ping from that host | Dropped |
 | LAN traffic | Unaffected |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/firewall/raw/remove [find]
+/ip/firewall/address-list/remove [find list=port-scanners]
+/ip/firewall/address-list/remove [find list=trusted]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Lists
+
+**IP → Firewall → Address Lists → +**: `trusted`, `192.168.88.0/24`.
+
+### Step 2 — RAW rules
+
+**IP → Firewall → Raw → +**: the two rules, with Action `add src to address list` and `drop`.
+
+### Verify (WinBox)
+
+Trigger from the WAN side and watch **Address Lists** fill.
 
 ## 📖 References
 
