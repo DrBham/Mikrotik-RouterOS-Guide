@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -139,6 +139,34 @@ Source: [1]
 ### Verify (WinBox)
 
 Trigger from the WAN side and watch **Address Lists** fill.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| You blocked yourself | Your address not in `trusted` | Remove it from the list; add it to `trusted`. [1] |
+| List empty after reboot | Dynamic entries are not saved [1] | Expected. |
+| NAT broken for some traffic | `notrack` used on NATed traffic [2] | Do not notrack traffic that needs NAT. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Untracked traffic cannot be NATed, so RAW `notrack` rules must not cover traffic that needs NAT.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/ip/firewall/address-list` | Named address sets [1] |
+| `add-src-to-address-list` + timeout | Learn bad sources automatically [1] |
+| RAW `prerouting` | Drop before connection tracking [2] |
+| `notrack` | Skip tracking; no NAT [2] |
+
+## 💡 Key Takeaways
+
+- Lists turn many rules into one.
+- RAW is the cheapest place to drop traffic you never want.
 
 ## 📖 References
 
