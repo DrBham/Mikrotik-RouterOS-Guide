@@ -13,7 +13,7 @@
 </div>
 
 > [!IMPORTANT]
-> Back To Home requires an ARM, ARM64, or TILE CPU and RouterOS 7.12 or later. [1] The hAP lite (SMIPS) and CHR on x86 do not qualify, so this topic needs a different MikroTik device. Check `architecture-name` in `/system/resource/print` first.
+> Back To Home requires an ARM, ARM64, or TILE CPU and RouterOS 7.12 or later. [[1a]] The hAP lite (SMIPS) and CHR on x86 do not qualify, so this topic needs a different MikroTik device. Check `architecture-name` in `/system/resource/print` first.
 
 ## 📝 Overview
 
@@ -34,19 +34,19 @@ M.03 needed a reachable public address and a port forward. Many homes are behind
 
 ### How it works
 
-The router becomes a WireGuard server. Without a public IP, or behind NAT, a MikroTik relay connects the client and the router. [1] The manual states the connection is end-to-end encrypted and the relay cannot read the traffic. [1] Relayed connections can be slower. [1]
+The router becomes a WireGuard server. Without a public IP, or behind NAT, a MikroTik relay connects the client and the router. [[1a]] The manual states the connection is end-to-end encrypted and the relay cannot read the traffic. [[1a]] Relayed connections can be slower. [[1a]]
 
 ### What it is not
 
-Traffic leaves to the internet from the home router, so websites see the home address. The manual describes it as simple home access, not an anonymity service. [1]
+Traffic leaves to the internet from the home router, so websites see the home address. The manual describes it as simple home access, not an anonymity service. [[1a]]
 
 ### What enabling it changes
 
-Enabling Back To Home adds a `back-to-home-vpn` WireGuard interface, the addresses `192.168.216.1/24` and `fc00:0:0:216::1/64`, and firewall rules. [1] Revoking removes all of it and deletes all users. [1]
+Enabling Back To Home adds a `back-to-home-vpn` WireGuard interface, the addresses `192.168.216.1/24` and `fc00:0:0:216::1/64`, and firewall rules. [[1c]] Revoking removes all of it and deletes all users. [[1d]]
 
 ### Users
 
-Users are created under `/ip/cloud/back-to-home-user`. `allow-lan=no` is the default, so a user reaches the internet through home but not the home LAN unless allowed. [1] An `expires` date can be set when the user is created and cannot be changed later. [1] Shares can also be made from the phone app. [1]
+Users are created under `/ip/cloud/back-to-home-user`. `allow-lan=no` is the default, so a user reaches the internet through home but not the home LAN unless allowed. [[1e]] An `expires` date can be set when the user is created and cannot be changed later. [[1e]] Shares can also be made from the phone app. [[1f]]
 
 ### How it connects
 
@@ -58,7 +58,7 @@ E.08 Back To Home (behind CGN) ──► M.03 manual WireGuard (with a public ad
 
 | Item | Value |
 | --- | --- |
-| Router | An ARM/ARM64 MikroTik device, RouterOS ≥ 7.12 [1] |
+| Router | An ARM/ARM64 MikroTik device, RouterOS ≥ 7.12 [[1a]] |
 | Client | Laptop with the WireGuard app, on a different network (phone hotspot) |
 
 **Topology**
@@ -78,7 +78,7 @@ flowchart LR
 /system/resource/print
 ```
 
-`architecture-name` must be ARM, ARM64, or TILE. [1]
+`architecture-name` must be ARM, ARM64, or TILE. [[1a]]
 
 ### Step 2 — Enable
 
@@ -87,7 +87,7 @@ flowchart LR
 /ip/cloud/print
 ```
 
-Source: [1]
+Source: [[1e]]
 
 Wait for `vpn-status: running`.
 
@@ -98,7 +98,7 @@ Wait for `vpn-status: running`.
 /ip/cloud/back-to-home-user/show-client-config [find name=laptop]
 ```
 
-Source: [1]
+Source: [[1e]]
 
 Import the configuration into the laptop's WireGuard app.
 
@@ -110,7 +110,7 @@ Connect the laptop to a phone hotspot, activate the tunnel, and open the router'
 
 | Check | Expected result |
 | --- | --- |
-| `vpn-status` | `running` [1] |
+| `vpn-status` | `running` [[1e]] |
 | Laptop on hotspot | Reaches the home LAN (`allow-lan=yes`) |
 
 ## 🔄 Reset Before Method B
@@ -119,7 +119,7 @@ Connect the laptop to a phone hotspot, activate the tunnel, and open the router'
 /ip/cloud/set back-to-home-vpn=revoked-and-disabled
 ```
 
-Source: [1]
+Source: [[1d]]
 
 This removes the interface, addresses, rules, and all users.
 
@@ -135,15 +135,15 @@ This removes the interface, addresses, rules, and all users.
 
 ### Verify (WinBox)
 
-Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can also set up and share access; the first setup must be done from the router's LAN. [1]
+Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can also set up and share access; the first setup must be done from the router's LAN. [[1g]]
 
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Option missing or rejected | Unsupported CPU or RouterOS < 7.12 [1] | Check Step 1. |
-| Connected but LAN unreachable | `allow-lan=no` (default) [1] | Create the user with `allow-lan=yes`. |
-| Slow connection | Traffic goes through the relay [1] | Expected without a public address. |
+| Option missing or rejected | Unsupported CPU or RouterOS < 7.12 [[1a]] | Check Step 1. |
+| Connected but LAN unreachable | `allow-lan=no` (default) [[1e]] | Create the user with `allow-lan=yes`. |
+| Slow connection | Traffic goes through the relay [[1a]] | Expected without a public address. |
 
 ## 🚧 Limitations
 
@@ -154,10 +154,10 @@ Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can a
 
 | Item | Meaning |
 | --- | --- |
-| ARM/ARM64/TILE, RouterOS ≥ 7.12 | Requirements [1] |
-| `back-to-home-vpn=enabled` | Turn on [1] |
-| `/ip/cloud/back-to-home-user/add` | Give access [1] |
-| `revoked-and-disabled` | Remove everything [1] |
+| ARM/ARM64/TILE, RouterOS ≥ 7.12 | Requirements [[1a]] |
+| `back-to-home-vpn=enabled` | Turn on [[1e]] |
+| `/ip/cloud/back-to-home-user/add` | Give access [[1e]] |
+| `revoked-and-disabled` | Remove everything [[1d]] |
 
 ## 💡 Key Takeaways
 
@@ -166,7 +166,16 @@ Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can a
 
 ## 📖 References
 
-1. [RouterOS Manual — Back To Home](https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Back To Home](https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/): [[1a]] top of the page · [[1c]] What Back To Home adds to the router · [[1d]] Turn off Back To Home · [[1e]] Manage Back To Home in RouterOS · [[1f]] Share the tunnel with other people · [[1g]] Set up Back To Home with the app
+
+[1a]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/ "Back To Home › top of the page"
+[1c]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/#what-back-to-home-adds-to-the-router "Back To Home › What Back To Home adds to the router"
+[1d]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/#turn-off-back-to-home "Back To Home › Turn off Back To Home"
+[1e]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/#manage-back-to-home-in-routeros "Back To Home › Manage Back To Home in RouterOS"
+[1f]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/#share-the-tunnel-with-other-people "Back To Home › Share the tunnel with other people"
+[1g]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/#set-up-back-to-home-with-the-app "Back To Home › Set up Back To Home with the app"
 
 ---
 
