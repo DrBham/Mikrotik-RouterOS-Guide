@@ -194,6 +194,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [E.06 — Scheduler and Scripts](../../E-dhcp-and-network-services/06-scheduler-and-scripts/README.md) · **Next:** F.02 — Wireless Security Profiles
+**Previous:** [E.08 — Back To Home](../../E-dhcp-and-network-services/08-back-to-home/README.md) · **Next:** [F.02 — Wireless Security Profiles](../02-wireless-security-profiles/README.md)
 
 [Back to the main learning journal](../../README.md)
