@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -57,6 +57,75 @@ Builds on   H.04 Address Lists and RAW Rules · A.06 Users and Basic Router Secu
 This topic  H.05 Brute-Force Protection
 Leads to    I.01 Port Forwarding with dst-nat
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Router | hAP lite with default configuration and firewall |
+| Attacker | A device on the upstream (WAN) side |
+| SSH | Allowed from the WAN for this lab only |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    A["Test attacker<br/>on the upstream network"] ---|"WAN, SSH"| R["hAP lite<br/>staged lists"]
+    R ---|"LAN 192.168.88.0/24"| PC["Laptop<br/>exempt address"]
+```
+
+> [!WARNING]
+> Remove the rules and close SSH from the WAN again after the lab.
+
+## 💻 Method A — CLI
+
+### Step 1 — Exempt your management address
+
+```routeros
+/ip/firewall/address-list/add list=secured address=192.168.88.50 comment="Lab laptop"
+```
+
+Source: [1]
+
+### Step 2 — The staged rules
+
+```routeros
+/ip/firewall/filter
+add chain=input action=add-src-to-address-list protocol=tcp dst-port=22 connection-state=new in-interface-list=WAN src-address-list=connection3 address-list=bruteforce_blacklist address-list-timeout=1d comment="SSH brute force: blacklist" place-before=[find comment="defconf: drop all not coming from LAN"]
+add chain=input action=add-src-to-address-list protocol=tcp dst-port=22 connection-state=new in-interface-list=WAN src-address-list=connection2 address-list=connection3 address-list-timeout=1h comment="SSH brute force: third connection" place-before=[find comment="defconf: drop all not coming from LAN"]
+add chain=input action=add-src-to-address-list protocol=tcp dst-port=22 connection-state=new in-interface-list=WAN src-address-list=connection1 address-list=connection2 address-list-timeout=15m comment="SSH brute force: second connection" place-before=[find comment="defconf: drop all not coming from LAN"]
+add chain=input action=add-src-to-address-list protocol=tcp dst-port=22 connection-state=new in-interface-list=WAN address-list=connection1 address-list-timeout=5m comment="SSH brute force: first connection" place-before=[find comment="defconf: drop all not coming from LAN"]
+add chain=input action=accept protocol=tcp dst-port=22 in-interface-list=WAN src-address-list=!bruteforce_blacklist comment="SSH brute force: accept" place-before=[find comment="defconf: drop all not coming from LAN"]
+add chain=input action=drop protocol=tcp dst-port=22 in-interface-list=WAN comment="SSH brute force: drop blacklisted" place-before=[find comment="defconf: drop all not coming from LAN"]
+```
+
+Source: [1]
+
+### Step 3 — Exempt rule above the counters
+
+```routeros
+/ip/firewall/filter/add chain=input action=accept protocol=tcp dst-port=22 src-address-list=secured comment="SSH brute force: trusted" place-before=[find comment="SSH brute force: blacklist"]
+```
+
+Source: [1]
+
+### Step 4 — Trigger it from the WAN side
+
+From the attacker device, open four SSH connections in quick succession (cancel each at the password prompt). Then:
+
+```routeros
+/ip/firewall/address-list/print where list~"^connection|^bruteforce"
+```
+
+Source: [1]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| After 4 quick connections | Source in `bruteforce_blacklist` [1] |
+| 5th attempt | Dropped |
+| Lab laptop | Never listed (`secured`) |
 
 ## 📖 References
 
