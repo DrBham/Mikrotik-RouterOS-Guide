@@ -30,11 +30,11 @@ Most "slow Wi-Fi" complaints are radio problems: a crowded channel, the wrong wi
 
 ### Which driver
 
-The hAP lite is a MIPS device, so it only supports the legacy `wireless` driver under `/interface/wireless`. [1] Features such as WPA3 and fast roaming exist only in the newer `wifi` menu, which this device cannot use. [2]
+The hAP lite is a MIPS device, so it only supports the legacy `wireless` driver under `/interface/wireless`. [[1a]] Features such as WPA3 and fast roaming exist only in the newer `wifi` menu, which this device cannot use. [[2]]
 
 ### Modes
 
-| `mode` | Meaning [3] |
+| `mode` | Meaning [[5]] |
 | --- | --- |
 | `station` | Client; joins an AP (default) |
 | `ap-bridge` | Access point for many clients |
@@ -43,7 +43,7 @@ The hAP lite is a MIPS device, so it only supports the legacy `wireless` driver 
 
 ### Band, width, frequency
 
-| Setting | Notes [3] |
+| Setting | Notes [[5]] |
 | --- | --- |
 | `band` | For 2.4 GHz: `2ghz-b`, `2ghz-b/g`, `2ghz-b/g/n`, `2ghz-onlyg`, `2ghz-onlyn` |
 | `channel-width` | `20mhz` by default; 20/40 MHz options double the width |
@@ -51,15 +51,15 @@ The hAP lite is a MIPS device, so it only supports the legacy `wireless` driver 
 | `country` | Limits bands, frequencies, and transmit power to the local rules; default `etsi` |
 | `frequency-mode` | `regulatory-domain` (default) applies the country rules |
 
-MikroTik's overview describes 2.4 GHz as crowded, with three non-overlapping frequencies. [1] On a busy band, a 20 MHz channel is usually the safer choice than 40 MHz.
+MikroTik's overview describes 2.4 GHz as crowded, with three non-overlapping frequencies. [[1b]] On a busy band, a 20 MHz channel is usually the safer choice than 40 MHz.
 
 ### SSID
 
-The SSID defaults to the router identity. `hide-ssid=yes` removes it from beacons, but the manual notes this does not improve security. [3]
+The SSID defaults to the router identity. `hide-ssid=yes` removes it from beacons, but the manual notes this does not improve security. [[5]]
 
 ### Clients
 
-`/interface/wireless/registration-table` lists the connected clients on an AP, with signal strength and rates. [3]
+`/interface/wireless/registration-table` lists the connected clients on an AP, with signal strength and rates. [[3a]]
 
 ### How it connects
 
@@ -71,7 +71,7 @@ F.01 radio ──► F.02 security ──► F.03 who may connect ──► F.04
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD), 2.4 GHz 802.11b/g/n [4] |
+| Device | MikroTik hAP lite (RB941-2nD), 2.4 GHz 802.11b/g/n [[4]] |
 | Starting state | Default configuration (wlan1 as AP in the LAN bridge) |
 | Client | Phone |
 | Uplink | ether1 to the home router (wlan1 cannot be AP and A.03 station at once) |
@@ -93,7 +93,7 @@ flowchart LR
 /interface/wireless/print detail
 ```
 
-Source: [3]
+Source: [[3b]]
 
 ### Step 2 — Survey the air
 
@@ -101,7 +101,7 @@ Source: [3]
 /interface/wireless/scan wlan1 rounds=1
 ```
 
-Source: [3]
+Source: [[3c]]
 
 Note which frequencies nearby networks use. The scan briefly disconnects clients.
 
@@ -111,7 +111,7 @@ Note which frequencies nearby networks use. The scan briefly disconnects clients
 /interface/wireless/set wlan1 mode=ap-bridge band=2ghz-b/g/n channel-width=20mhz frequency=2437 country=indonesia ssid=LAB-AP disabled=no
 ```
 
-Source: [3]
+Source: [[3d]]
 
 Choose the least busy frequency from Step 2 and your own country (press Tab after `country=` for the list).
 
@@ -121,7 +121,7 @@ Choose the least busy frequency from Step 2 and your own country (press Tab afte
 /interface/wireless/registration-table/print
 ```
 
-Source: [3]
+Source: [[3a]]
 
 ### Verify (CLI)
 
@@ -157,8 +157,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Frequency not accepted | Not allowed in the selected country [3] | Pick another channel. |
-| Slow, unstable Wi-Fi | Crowded channel or 40 MHz width | Scan; use 20 MHz on a quieter channel. [1][3] |
+| Frequency not accepted | Not allowed in the selected country [[3e]] | Pick another channel. |
+| Slow, unstable Wi-Fi | Crowded channel or 40 MHz width | Scan; use 20 MHz on a quieter channel. [[1c]][[3c]] |
 | Phone connects but gets no address | wlan1 not in the LAN bridge | Check bridge ports (D.02). |
 
 ## 🚧 Limitations
@@ -171,11 +171,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `mode=ap-bridge` | Access point [3] |
-| `band`, `channel-width`, `frequency` | Radio settings [3] |
-| `country` | Legal channels and power [3] |
-| `registration-table` | Connected clients [3] |
-| `hide-ssid` | Not a security feature [3] |
+| `mode=ap-bridge` | Access point [[3d]] |
+| `band`, `channel-width`, `frequency` | Radio settings [[3d]] |
+| `country` | Legal channels and power [[3e]] |
+| `registration-table` | Connected clients [[3a]] |
+| `hide-ssid` | Not a security feature [[5]] |
 
 ## 💡 Key Takeaways
 
@@ -184,10 +184,25 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Wireless](https://manual.mikrotik.com/docs/wireless/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Wireless](https://manual.mikrotik.com/docs/wireless/): [[1a]] Which section is for my device? · [[1b]] Bands · [[1c]] Home and office access points
 2. [RouterOS Manual — 802.11 a/b/g/n](https://manual.mikrotik.com/docs/wireless/abgn/)
-3. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/)
+3. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/): [[3a]] Registration table · [[3b]] General interface properties · [[3c]] Scan · [[3d]] Set up an access point · [[3e]] Info
 4. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
+5. [RouterOS CLI Reference — interface/wireless](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/): [[5]] interface/wireless
+
+[1a]: https://manual.mikrotik.com/docs/wireless/#which-section-is-for-my-device "Wireless › Which section is for my device?"
+[1b]: https://manual.mikrotik.com/docs/wireless/#bands "Wireless › Bands"
+[1c]: https://manual.mikrotik.com/docs/wireless/#home-and-office-access-points "Wireless › Home and office access points"
+[2]: https://manual.mikrotik.com/docs/wireless/abgn/ "802.11 a/b/g/n › top of the page"
+[3a]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#registration-table "Wireless Interface › Registration table"
+[3b]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#general-interface-properties "Wireless Interface › General interface properties"
+[3c]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#scan "Wireless Interface › Scan"
+[3d]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#set-up-an-access-point "Wireless Interface › Set up an access point"
+[3e]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#info "Wireless Interface › Info"
+[4]: https://mikrotik.com/product/RB941-2nD "hAP lite (RB941-2nD) › top of the page"
+[5]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
 
 ---
 
