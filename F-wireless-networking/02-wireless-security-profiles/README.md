@@ -30,25 +30,25 @@ An open or weakly protected AP lets anyone join your LAN, which is behind the fi
 
 ### Security profiles
 
-In the legacy package, encryption settings live in a security profile under `/interface/wireless/security-profiles`, and each wireless interface refers to one with `security-profile` (default `default`). [1] One profile can serve several interfaces.
+In the legacy package, encryption settings live in a security profile under `/interface/wireless/security-profiles`, and each wireless interface refers to one with `security-profile` (default `default`). [[1a]] One profile can serve several interfaces.
 
 ### WPA2 personal
 
-For WPA2 with a password, the profile uses `mode=dynamic-keys`, `authentication-types=wpa2-psk`, and the password in `wpa2-pre-shared-key`. [1][2] The official setup guide's example:
+For WPA2 with a password, the profile uses `mode=dynamic-keys`, `authentication-types=wpa2-psk`, and the password in `wpa2-pre-shared-key`. [[1b]][[2]] The official setup guide's example:
 
 ```routeros
 /interface/wireless/security-profiles add name="myProfile" authentication-types=wpa2-psk mode=dynamic-keys wpa2-pre-shared-key="YOUR_STRONG_PASSWORD"
 ```
 
-Source: [2]
+Source: [[2]]
 
 ### What the legacy package does not have
 
-WPA3 and fast roaming are only available in the newer `wifi` menu. [3] The hAP lite cannot run it (F.01), so WPA2 with a long random key is the best available option on this device.
+WPA3 and fast roaming are only available in the newer `wifi` menu. [[3]] The hAP lite cannot run it (F.01), so WPA2 with a long random key is the best available option on this device.
 
 ### Other profile options
 
-`authentication-types` accepts `wpa-psk`, `wpa2-psk`, `wpa-eap`, and `wpa2-eap`, and more than one can be selected. [1] `unicast-ciphers` and `group-ciphers` accept `tkip` and `aes-ccm`, and both default to `aes-ccm`. [1] Management frame protection is set with `management-protection`. [1] Its values are `disabled` (the default), `allowed` (use it if the other side supports it), and `required` (associate only with devices that support it). [1]
+`authentication-types` accepts `wpa-psk`, `wpa2-psk`, `wpa-eap`, and `wpa2-eap`, and more than one can be selected. [[1a]] `unicast-ciphers` and `group-ciphers` accept `tkip` and `aes-ccm`, and both default to `aes-ccm`. [[4]] Management frame protection is set with `management-protection`. [[1d]] Its values are `disabled` (the default), `allowed` (use it if the other side supports it), and `required` (associate only with devices that support it). [[1d]]
 
 ### How it connects
 
@@ -80,7 +80,7 @@ flowchart LR
 /interface/wireless/security-profiles/print
 ```
 
-Source: [1]
+Source: [[1a]]
 
 ### Step 2 — Create a WPA2 profile
 
@@ -88,7 +88,7 @@ Source: [1]
 /interface/wireless/security-profiles add name=lab-wpa2 authentication-types=wpa2-psk mode=dynamic-keys wpa2-pre-shared-key="YOUR_STRONG_PASSWORD"
 ```
 
-Source: [2]
+Source: [[2]]
 
 Use at least 12 random characters, as for router passwords (A.06).
 
@@ -98,7 +98,7 @@ Use at least 12 random characters, as for router passwords (A.06).
 /interface/wireless/set wlan1 security-profile=lab-wpa2
 ```
 
-Source: [1]
+Source: [[1b]]
 
 The phone disconnects and must enter the new key.
 
@@ -148,9 +148,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `security-profiles add … wpa2-psk dynamic-keys` | WPA2 personal [1][2] |
-| `security-profile=` on the interface | Which profile applies [1] |
-| WPA3 | Only in the `wifi` menu, not on hAP lite [3] |
+| `security-profiles add … wpa2-psk dynamic-keys` | WPA2 personal [[1a]][[2]] |
+| `security-profile=` on the interface | Which profile applies [[1a]] |
+| WPA3 | Only in the `wifi` menu, not on hAP lite [[3]] |
 
 ## 💡 Key Takeaways
 
@@ -159,9 +159,19 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/)
-2. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/): [[1a]] Security profiles · [[1b]] Set up an access point · [[1d]] Management frame protection
+2. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[2]] Setting up Wireless / WiFi
 3. [RouterOS Manual — 802.11 a/b/g/n](https://manual.mikrotik.com/docs/wireless/abgn/)
+4. [RouterOS CLI Reference — interface/wireless/security-profiles](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles/): [[4]] interface/wireless/security-profiles
+
+[1a]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#security-profiles "Wireless Interface › Security profiles"
+[1b]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#set-up-an-access-point "Wireless Interface › Set up an access point"
+[1d]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#management-frame-protection "Wireless Interface › Management frame protection"
+[2]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#setting-up-wireless--wifi "First Time Configuration › Setting up Wireless / WiFi"
+[3]: https://manual.mikrotik.com/docs/wireless/abgn/ "802.11 a/b/g/n › top of the page"
+[4]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles/#interface-wireless-security-profiles "interface/wireless/security-profiles › interface/wireless/security-profiles"
 
 ---
 
