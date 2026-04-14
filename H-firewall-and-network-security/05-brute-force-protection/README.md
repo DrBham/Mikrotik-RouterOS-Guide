@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -126,6 +126,27 @@ Source: [1]
 | After 4 quick connections | Source in `bruteforce_blacklist` [1] |
 | 5th attempt | Dropped |
 | Lab laptop | Never listed (`secured`) |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/firewall/filter/remove [find comment~"SSH brute force"]
+/ip/firewall/address-list/remove [find list~"^connection|^bruteforce|^secured"]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Rules
+
+**IP → Firewall → Filter Rules → +** for each rule: Chain `input`, Protocol `tcp`, Dst. Port `22`, Connection State `new`, In. Interface List `WAN`, Src. Address List, Action `add src to address list`, Address List and Timeout. Order them as in Method A.
+
+### Step 2 — Watch the lists
+
+**IP → Firewall → Address Lists** while triggering from the WAN side.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
