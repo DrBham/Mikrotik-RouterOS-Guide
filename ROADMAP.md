@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 46 lessons with their level and type. The [main page](README.md) explains how to start.
+All 51 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -105,7 +105,13 @@ Send traffic to other networks, also by source.
 
 Read the packet flow and write rules that protect the router and the LAN.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [Firewall Concepts and Packet Flow](H-firewall-and-network-security/01-firewall-concepts-and-packet-flow/README.md) | Intermediate | Theory |
+| 02 | [Protecting the Router](H-firewall-and-network-security/02-protecting-the-router/README.md) | Intermediate | Practice |
+| 03 | [Protecting the LAN](H-firewall-and-network-security/03-protecting-the-lan/README.md) | Intermediate | Practice |
+| 04 | [Address Lists and RAW Rules](H-firewall-and-network-security/04-address-lists-and-raw-rules/README.md) | Intermediate | Practice |
+| 05 | [Brute-Force Protection](H-firewall-and-network-security/05-brute-force-protection/README.md) | Intermediate | Practice |
 
 ## I — Network Address Translation (NAT)
 

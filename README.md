@@ -5,7 +5,7 @@
 **Step-by-step MikroTik RouterOS lessons, from the first login to VPN and dynamic routing. Every lab is shown twice: in the CLI and in WinBox.**
 
 ![RouterOS](https://img.shields.io/badge/MikroTik-RouterOS%20v7-293239?style=flat-square&logo=mikrotik&logoColor=white)
-![Lessons](https://img.shields.io/badge/Lessons-46-2563EB?style=flat-square)
+![Lessons](https://img.shields.io/badge/Lessons-51-2563EB?style=flat-square)
 ![License](https://img.shields.io/badge/License-CC%20BY%204.0-64748B?style=flat-square)
 
 [Start here](#-start-here) · [Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md)
@@ -69,7 +69,7 @@ The labs use two kinds of routers:
 
 ## 🧭 Lessons
 
-46 lessons in 7 chapters. 12 explain theory only, 34 have a lab.
+51 lessons in 8 chapters. 13 explain theory only, 38 have a lab.
 
 | Chapter | Lessons | You learn to |
 | :--- | :---: | :--- |
@@ -80,7 +80,7 @@ The labs use two kinds of routers:
 | [E — DHCP & Network Services](ROADMAP.md#e--dhcp--network-services) | 8 | Give fixed addresses, relay DHCP, run DNS, keep the time, and automate tasks |
 | [F — Wireless Networking](ROADMAP.md#f--wireless-networking) | 5 | Build an access point, secure it, and add a guest network |
 | [G — Routing Fundamentals](ROADMAP.md#g--routing-fundamentals) | 2 | Send traffic to other networks, also by source |
-| H — Firewall & Network Security | planned | Read the packet flow and write rules that protect the router and the LAN |
+| [H — Firewall & Network Security](ROADMAP.md#h--firewall--network-security) | 5 | Read the packet flow and write rules that protect the router and the LAN |
 | I — Network Address Translation (NAT) | planned | Open a service to the internet and fix the problems that follow |
 | J — VLAN & Network Segmentation | planned | Split one network into several and decide who may talk to whom |
 | K — Bandwidth Management & QoS | planned | Set limits, share a line fairly, and put voice first |
@@ -126,7 +126,7 @@ Mikrotik-RouterOS-Guide/
 │   │   └── README.md
 │   └── ...
 ├── B-network-fundamentals/
-└── ...                     chapters C to G
+└── ...                     chapters C to H
 ```
 
 ## 🚧 Limitations
