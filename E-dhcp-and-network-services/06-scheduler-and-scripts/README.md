@@ -33,6 +33,17 @@ Backups that depend on remembering are backups that do not exist. A scheduled sc
 
 A script is a list of RouterOS commands stored under `/system/script`. Commands are separated by `;` or a new line, braces `{}` hold the body, and `:local` and `:global` declare variables. [[1a]] `:log info "text"` writes to the log. [[1b]]
 
+### Variables
+
+`:local` creates a variable that exists only inside the braces where it was declared. [[1c]] `:global` creates one that other scripts and the terminal can use too. [[1d]] Use `:local` unless another script needs the value:
+
+```routeros
+:local name [/system/identity/get name]
+:log info "backup on $name"
+```
+
+The square brackets run a command and return its result, and `$name` inside the quotes is replaced by the value. [[1e]]
+
 ### The scheduler
 
 The scheduler runs a named script, or an inline command in `on-event`, at a start time and interval, at startup (`start-time=startup`), or on selected weekdays. [[2a]] An `interval` of `0s` runs the event once. [[2b]] A reboot resets the run count. [[2c]] Scheduled entries run with the permissions of the user who added them. [[2d]]
@@ -178,12 +189,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Scripting](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[1a]] Command-line · [[1b]] Global commands
+1. [RouterOS Manual — Scripting](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[1a]] Command-line · [[1b]] Global commands · [[1c]] Local scope · [[1d]] Global scope · [[1e]] Constant Escape Sequences
 2. [RouterOS Manual — Scheduler](https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/): [[2a]] top of the page · [[2b]] Start time and interval · [[2c]] Reboots and the clock · [[2d]] Permissions · [[2e]] Run a script every day · [[2f]] Run on selected weekdays · [[2g]] Run a script at startup
 3. [RouterOS CLI Reference — system/script](https://manual.mikrotik.com/docs/cli-reference/system/script/): [[3]] system/script
 
 [1a]: https://manual.mikrotik.com/docs/developer-guides/scripting/#command-line "Scripting › Command-line"
 [1b]: https://manual.mikrotik.com/docs/developer-guides/scripting/#global-commands "Scripting › Global commands"
+[1c]: https://manual.mikrotik.com/docs/developer-guides/scripting/#local-scope "Scripting › Local scope"
+[1d]: https://manual.mikrotik.com/docs/developer-guides/scripting/#global-scope "Scripting › Global scope"
+[1e]: https://manual.mikrotik.com/docs/developer-guides/scripting/#constant-escape-sequences "Scripting › Constant Escape Sequences"
 [2a]: https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/ "Scheduler › top of the page"
 [2b]: https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/#start-time-and-interval "Scheduler › Start time and interval"
 [2c]: https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/#reboots-and-the-clock "Scheduler › Reboots and the clock"
