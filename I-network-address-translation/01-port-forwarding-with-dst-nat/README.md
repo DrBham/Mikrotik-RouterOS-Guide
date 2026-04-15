@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -64,6 +64,64 @@ The hAP lite's WAN is behind your home router's NAT, so a test from the real int
 ```text
 I.01 dst-nat ──► I.02 hairpin NAT (reach the forward from inside) ──► E.05 DDNS name for the WAN address
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Router | MikroTik hAP lite, default configuration + A.03 or ether1 uplink |
+| Server | Laptop `192.168.88.50` (static lease), running a web server on port 80 |
+| Tester | A phone or PC on the upstream network |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    T["Tester<br/>on the upstream network"] ---|"WAN address, port 80"| R["hAP lite<br/>dst-nat"]
+    R ---|"LAN"| S["Laptop web server<br/>192.168.88.50:80"]
+```
+
+Start a simple web server on the laptop, for example with Python: `python -m http.server 80` in an empty folder.
+
+## 💻 Method A — CLI
+
+### Step 1 — Find the WAN address
+
+```routeros
+/ip/address/print where interface=wlan1
+```
+
+Use `ether1` if that is your WAN.
+
+### Step 2 — Add the port forward
+
+```routeros
+/ip/firewall/nat add chain=dstnat action=dst-nat protocol=tcp dst-port=8080 in-interface-list=WAN dst-address-type=local to-addresses=192.168.88.50 to-ports=80 comment="Lab web server"
+```
+
+Source: [1]
+
+### Step 3 — Test from the upstream network
+
+On the tester, open `http://<hAP-lite-WAN-address>:8080`. The laptop's directory listing appears.
+
+### Step 4 — Restrict the source (optional)
+
+```routeros
+/ip/firewall/nat set [find comment="Lab web server"] src-address=<tester-address>
+```
+
+Source: [1]
+
+Only the tester can connect now.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Tester opens `:8080` | Web page from the laptop |
+| Rule counters | Increase |
+| Other device (after Step 4) | Blocked |
 
 ## 📖 References
 
