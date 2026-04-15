@@ -31,11 +31,11 @@ A client at the edge of coverage slows the whole AP down, and a station that roa
 
 ### Default authentication
 
-On an AP, `default-authentication` decides what happens to clients that match no access-list entry; on a station, it decides whether to connect to APs that match no connect-list entry. [1]
+On an AP, `default-authentication` decides what happens to clients that match no access-list entry; on a station, it decides whether to connect to APs that match no connect-list entry. [[4]]
 
 ### Access list (AP side)
 
-Entries are checked in order and the first match applies. [1] An entry can match a MAC address, an interface, or a signal range, and allow or deny authentication and forwarding. [1] Example from the manual:
+Entries are checked in order and the first match applies. [[1a]] An entry can match a MAC address, an interface, or a signal range, and allow or deny authentication and forwarding. [[1a]] Example from the manual:
 
 ```routeros
 /interface/wireless/access-list add authentication=yes forwarding=yes interface=wlan2 signal-range=-55..0
@@ -43,18 +43,18 @@ Entries are checked in order and the first match applies. [1] An entry can match
 
 ### Connect list (station side)
 
-The connect list chooses which APs a station may join. [1] Examples from the manual's "Restrict station connections only to specific access points" usage:
+The connect list chooses which APs a station may join. [[1b]] Examples from the manual's "Restrict station connections only to specific access points" usage:
 
 ```routeros
 /interface/wireless/set station-wlan default-authentication=no
 /interface/wireless/connect-list/add interface=station-wlan connect=yes mac-address=00:11:22:33:00:01
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### MAC filtering is not security
 
-A MAC address can be copied, so the manual's HotSpot guide warns to use MAC-based access only for devices that cannot do better. [2] Use the access list for signal and policy control, and WPA2 (F.02) for security.
+A MAC address can be copied, so the manual's HotSpot guide warns to use MAC-based access only for devices that cannot do better. [[2]] Use the access list for signal and policy control, and WPA2 (F.02) for security.
 
 ### How it connects
 
@@ -89,7 +89,7 @@ flowchart LR
 /interface/wireless/set wlan1 default-authentication=no
 ```
 
-Source: [1]
+Source: [[1a]]
 
 Walk away with a phone until its signal drops below −75 dBm and watch it disconnect.
 
@@ -99,7 +99,7 @@ Walk away with a phone until its signal drops below −75 dBm and watch it disco
 /interface/wireless/access-list add interface=wlan1 mac-address=00:00:5E:00:53:20 authentication=no place-before=0 comment="blocked device"
 ```
 
-[1][3] `place-before=0` puts the new rule above the "good signal" rule, so it is checked first. [3] Use the second phone's MAC (the example is a documentation address). It can no longer join.
+[[1d]][3] `place-before=0` puts the new rule above the "good signal" rule, so it is checked first. [3] Use the second phone's MAC (the example is a documentation address). It can no longer join.
 
 ### Step 3 — Pin a station to one AP (optional)
 
@@ -110,7 +110,7 @@ On a router running the A.03 station uplink:
 /interface/wireless/set wlan1 default-authentication=no
 ```
 
-Source: [1]
+Source: [[1c]]
 
 Use your upstream AP's MAC from the scan.
 
@@ -148,7 +148,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| No client can connect | `default-authentication=no` and no matching allow rule | Check rule order. [1] |
+| No client can connect | `default-authentication=no` and no matching allow rule | Check rule order. [[1a]] |
 | Blocked phone still connects | Phone uses a random (private) MAC | Disable MAC randomisation for that network on the phone. |
 
 ## 🚧 Limitations
@@ -161,10 +161,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `access-list` | Which clients an AP accepts; first match wins [1] |
-| `connect-list` | Which APs a station joins [1] |
-| `default-authentication` | Fallback when nothing matches [1] |
-| MAC filters | Easy to copy, not security [2] |
+| `access-list` | Which clients an AP accepts; first match wins [[1a]] |
+| `connect-list` | Which APs a station joins [[1b]] |
+| `default-authentication` | Fallback when nothing matches [[4]] |
+| MAC filters | Easy to copy, not security [[2]] |
 
 ## 💡 Key Takeaways
 
@@ -173,9 +173,19 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/)
-2. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/): [[1a]] Access list · [[1b]] Connect list · [[1c]] Restrict station connections only to specific access points · [[1d]] Allow only listed devices
+2. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/): [[2]] Log in devices by MAC address
 3. [MikroTik Help — Command Line Interface (general `add` parameters, `place-before`)](https://help.mikrotik.com/docs/spaces/ROS/pages/328134/Command+Line+Interface)
+4. [RouterOS CLI Reference — interface/wireless](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/): [[4]] interface/wireless
+
+[1a]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#access-list "Wireless Interface › Access list"
+[1b]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#connect-list "Wireless Interface › Connect list"
+[1c]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#restrict-station-connections-only-to-specific-access-points "Wireless Interface › Restrict station connections only to specific access points"
+[1d]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#allow-only-listed-devices "Wireless Interface › Allow only listed devices"
+[2]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#log-in-devices-by-mac-address "HotSpot (Captive portal) › Log in devices by MAC address"
+[4]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
 
 ---
 
