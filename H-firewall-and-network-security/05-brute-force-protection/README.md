@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -147,6 +147,34 @@ Source: [1]
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| You were blacklisted | Successful logins count too [1] | Remove your entry; use `secured`. [1] |
+| Nobody is ever listed | Rules below the default drop rule | `place-before` the drop rule. [1] |
+| IPv6 attacks continue | Rules are IPv4 only [1] | Repeat under `/ipv6/firewall/filter`. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The staged lists slow down guessing; they do not replace strong passwords or keys (A.06).
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| connection1 → 2 → 3 → blacklist | 5 m, 15 m, 1 h, 1 d [1] |
+| Reverse rule order | Adding does not stop the packet [1] |
+| `secured` list | Never block yourself [1] |
+| `password-authentication=no` | Keys only [1] |
+
+## 💡 Key Takeaways
+
+- Rate-based blocking slows attackers; key-only login stops password guessing.
+- Better still, do not expose SSH to the internet at all.
 
 ## 📖 References
 
