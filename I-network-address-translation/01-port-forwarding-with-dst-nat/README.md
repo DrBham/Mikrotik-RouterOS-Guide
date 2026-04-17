@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -122,6 +122,26 @@ Only the tester can connect now.
 | Tester opens `:8080` | Web page from the laptop |
 | Rule counters | Increase |
 | Other device (after Step 4) | Blocked |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/firewall/nat/remove [find comment="Lab web server"]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Add the rule
+
+**IP → Firewall → NAT → +**. General: Chain `dstnat`, Protocol `tcp`, Dst. Port `8080`, In. Interface List `WAN`. Advanced: Dst. Address Type `local`. Action: `dst-nat`, To Addresses `192.168.88.50`, To Ports `80`.
+
+### Step 2 — Test
+
+Same as Method A Step 3.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
