@@ -164,6 +164,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [F.01 — Wireless AP Basics](../01-wireless-ap-basics/README.md) · **Next:** F.03 — Access List and Connect List
+**Previous:** [F.01 — Wireless AP Basics](../01-wireless-ap-basics/README.md) · **Next:** [F.03 — Access List and Connect List](../03-access-list-and-connect-list/README.md)
 
 [Back to the main learning journal](../../README.md)
