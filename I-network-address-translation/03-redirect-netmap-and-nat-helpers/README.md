@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -111,6 +111,26 @@ Source: [1]
 | --- | --- |
 | `nas.lan` with DNS `8.8.8.8` | Answered by the router |
 | Redirect counters | Increase |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/firewall/nat/remove [find comment="DNS to the router"]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Redirect rules
+
+**IP → Firewall → NAT → +**: Chain `dstnat`, Protocol `udp`, Dst. Port `53`, In. Interface List `LAN`, Action `redirect`, To Ports `53`. Repeat for `tcp`.
+
+### Step 2 — Service ports
+
+**IP → Firewall → Service Ports**.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic.
 
 ## 📖 References
 
