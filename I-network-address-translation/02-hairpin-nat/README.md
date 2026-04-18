@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -101,6 +101,27 @@ The phone now loads the page. The laptop's web server log shows the router's add
 | --- | --- |
 | LAN client to WAN address | Works |
 | Server log source | `192.168.88.1` (router) |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/firewall/nat/remove [find comment="Hairpin NAT"]
+/ip/firewall/nat set [find comment="Lab web server"] in-interface-list=WAN
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Edit the dstnat rule
+
+Clear **In. Interface List** on the "Lab web server" rule.
+
+### Step 2 — Hairpin rule
+
+**IP → Firewall → NAT → +**: Chain `srcnat`, Protocol `tcp`, Src. Address `192.168.88.0/24`, Dst. Address `192.168.88.50`, Out. Interface List `LAN`, Action `masquerade`. Move it to the top.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
