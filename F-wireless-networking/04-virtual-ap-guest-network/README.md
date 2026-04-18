@@ -87,7 +87,7 @@ Source: [[3]]
 
 Source: [[1]]
 
-This is the manual's form with a `name` added. `disabled=no` is a general `add` parameter that sets whether the new item starts enabled. [5]
+This is the manual's form with a `name` added. `disabled=no` is a general `add` parameter that sets whether the new item starts enabled. [[5]]
 
 ### Step 3 — Address and DHCP
 
@@ -183,7 +183,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[2a]] Keep a guest network away from the local network · [[2b]] Chains and rule order
 3. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[3]] Setting up Wireless / WiFi
 4. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[4]] Manual configuration
-5. [MikroTik Help — Command Line Interface (general `add` parameters)](https://help.mikrotik.com/docs/spaces/ROS/pages/328134/Command+Line+Interface)
+5. [RouterOS Manual — Scripting](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[5]] Common commands
 6. [RouterOS CLI Reference — interface/wireless](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/): [[6]] interface/wireless
 
 [1]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#virtual-ap "Wireless Interface › Virtual AP"
@@ -191,6 +191,7 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#chains-and-rule-order "Filter › Chains and rule order"
 [3]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#setting-up-wireless--wifi "First Time Configuration › Setting up Wireless / WiFi"
 [4]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#manual-configuration "DHCP Server › Manual configuration"
+[5]: https://manual.mikrotik.com/docs/developer-guides/scripting/#common-commands "Scripting › Common commands"
 [6]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
 
 ---
