@@ -51,7 +51,9 @@ The hAP lite is a MIPS device, so it only supports the legacy `wireless` driver 
 | `country` | Limits bands, frequencies, and transmit power to the local rules; default `etsi` |
 | `frequency-mode` | `regulatory-domain` (default) applies the country rules |
 
-MikroTik's overview describes 2.4 GHz as crowded, with three non-overlapping frequencies. [[1b]] On a busy band, a 20 MHz channel is usually the safer choice than 40 MHz.
+The 2.4 GHz band has only three channels that do not overlap, and almost every access point uses it, so it is often crowded. [[1b]] They are channels 1, 6, and 11: 2412, 2437, and 2462 MHz. A 40 MHz channel takes the space of two of them, which leaves room for only one more network. So use `20mhz` unless you are far away from other networks.
+
+Access points on the same channel share its airtime. [[1c]] Two access points on channel 1 therefore slow each other down, even when they belong to different owners.
 
 ### SSID
 
