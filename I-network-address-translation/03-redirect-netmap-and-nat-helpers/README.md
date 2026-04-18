@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -60,6 +60,57 @@ Some protocols send addresses and ports inside their data, which plain NAT does 
 ```text
 I.03 redirect ──► E.03 local DNS for every device ──► Chapter K, L HotSpot also redirects DNS and HTTP
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite, default configuration + A.03 |
+| Laptop | DNS set manually to `8.8.8.8` to simulate a hard-coded device |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>DNS set to 8.8.8.8"]
+    R ---|"DNS redirected to the router"| R
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Show the bypass
+
+Set the laptop's DNS to `8.8.8.8` manually. Run `nslookup nas.lan` (the E.03 entry, re-add it if needed): it fails, because the router is bypassed.
+
+### Step 2 — Redirect DNS
+
+```routeros
+/ip/firewall/nat add chain=dstnat action=redirect protocol=udp dst-port=53 in-interface-list=LAN to-ports=53 comment="DNS to the router"
+/ip/firewall/nat add chain=dstnat action=redirect protocol=tcp dst-port=53 in-interface-list=LAN to-ports=53 comment="DNS to the router"
+```
+
+Source: [1]
+
+### Step 3 — Test
+
+`nslookup nas.lan` now answers, even though the laptop still asks `8.8.8.8`.
+
+### Step 4 — Look at the NAT helpers
+
+```routeros
+/ip/firewall/service-port print
+```
+
+Source: [1]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| `nas.lan` with DNS `8.8.8.8` | Answered by the router |
+| Redirect counters | Increase |
 
 ## 📖 References
 
