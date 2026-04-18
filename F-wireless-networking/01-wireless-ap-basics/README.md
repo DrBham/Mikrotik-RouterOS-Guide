@@ -55,6 +55,12 @@ The 2.4 GHz band has only three channels that do not overlap, and almost every a
 
 Access points on the same channel share its airtime. [[1c]] Two access points on channel 1 therefore slow each other down, even when they belong to different owners.
 
+### Chains and data rate
+
+The hAP lite has two chains (antennas) and a maximum data rate of 300 Mbit/s. [[4]] That number needs both chains and a 40 MHz channel. With a 20 MHz channel, or with a phone that has one antenna, the rate is lower.
+
+The data rate is also not the speed of a download. All clients share the airtime of the radio, and the Ethernet ports of this device run at 100 Mbps. [[4]]
+
 ### SSID
 
 The default configuration names the network `MikroTik-` plus the last six digits of the radio's MAC address. [[6]] Change it: the default name tells everyone which brand of router you use and a part of its MAC address.
