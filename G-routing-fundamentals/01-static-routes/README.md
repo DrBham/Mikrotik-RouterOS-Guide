@@ -31,11 +31,11 @@ Branch offices, a separate server network, or a second router in the house all n
 
 ### Connected, static, and default
 
-RouterOS creates a connected route for every IP network on an enabled interface. [1] A static route tells the router where to send traffic for a network it is not attached to: a destination (`dst-address`) and a next hop (`gateway`). [1][2] A static route without `dst-address` is a default route. [1]
+RouterOS creates a connected route for every IP network on an enabled interface. [[1a]] A static route tells the router where to send traffic for a network it is not attached to: a destination (`dst-address`) and a next hop (`gateway`). [[1b]][[2]] A static route without `dst-address` is a default route. [3]
 
 ### Choosing between routes
 
-The most specific matching route is used; among routes to the same destination, the one with the lowest distance becomes active. [1] A static route has distance 1 by default; a second route with a higher distance waits as a backup and becomes active when the first one is inactive. [1][3]
+The most specific matching route is used; among routes to the same destination, the one with the lowest distance becomes active. [[1d]] A static route has distance 1 by default; a second route with a higher distance waits as a backup and becomes active when the first one is inactive. [[1d]][3]
 
 ### When the gateway fails
 
@@ -104,7 +104,7 @@ R2:
 /ip/route/add dst-address=10.1.1.0/24 gateway=10.0.12.1
 ```
 
-Source: [2]
+Source: [[2]]
 
 Ping again: it works.
 
@@ -130,7 +130,7 @@ Add a second link `10.0.21.0/30` between R1 ether3 (`.1`) and R2 ether3 (`.2`), 
 /ip/route/print where dst-address=10.2.2.0/24
 ```
 
-[1][3] Disable R2 ether1 and watch the distance-2 route become active. Add the mirror routes on R2.
+[[1d]][3] Disable R2 ether1 and watch the distance-2 route become active. Add the mirror routes on R2.
 
 ### Verify (CLI)
 
@@ -171,7 +171,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Ping times out one way | Missing return route | Check both routers. |
-| Route shown but inactive | Gateway not on a connected network | Fix the gateway address. [1] |
+| Route shown but inactive | Gateway not on a connected network | Fix the gateway address. [[1d]] |
 | Backup never takes over | No `check-gateway` and link stays up | Add `check-gateway=ping`. [3] |
 
 ## 🚧 Limitations
@@ -183,8 +183,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/ip/route/add dst-address= gateway=` | Static route [2] |
-| `distance=` | Lower wins; higher waits as backup [1] |
+| `/ip/route/add dst-address= gateway=` | Static route [[2]] |
+| `distance=` | Lower wins; higher waits as backup [[1d]] |
 | `check-gateway=ping` | Deactivate on dead gateway [3] |
 | Return route | Needed on the other router |
 
@@ -195,10 +195,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
-2. [RouterOS Manual — Policy Routing](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[1a]] Connected networks · [[1b]] Nexthop lookup · [[1d]] Route selection
+2. [RouterOS Manual — Policy Routing](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/): [[2]] Routing tables
 3. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/)
 4. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/)
+
+[1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
+[1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#nexthop-lookup "Routing decision › Nexthop lookup"
+[1d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#route-selection "Routing decision › Route selection"
+[2]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/#routing-tables "Policy Routing › Routing tables"
 
 ---
 
