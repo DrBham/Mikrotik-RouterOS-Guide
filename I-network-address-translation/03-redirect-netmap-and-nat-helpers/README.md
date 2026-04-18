@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -131,6 +131,33 @@ Source: [1]
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Redirect works but names fail | `allow-remote-requests=no` | Enable it. [1] |
+| Some apps still bypass | They use DNS over HTTPS, not port 53 | Redirect cannot catch encrypted DNS. |
+| VoIP one-way audio | SIP helper behaviour | Check `/ip/firewall/service-port` sip settings. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- `redirect` catches only plain DNS; encrypted DNS (DoH, DoT) from a device is not redirected.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `action=redirect to-ports=` | Send to the router itself [1] |
+| `action=netmap` | 1:1 mapping of a subnet [1] |
+| `/ip/firewall/service-port` | NAT helpers for FTP, SIP, etc. [1] |
+
+## 💡 Key Takeaways
+
+- Redirect enforces the router's DNS for devices that ignore DHCP.
+- Netmap exposes every port of the mapped hosts; filter it.
 
 ## 📖 References
 
