@@ -77,7 +77,7 @@ flowchart LR
 /interface/wireless/security-profiles add name=guests authentication-types=wpa2-psk mode=dynamic-keys wpa2-pre-shared-key="GUEST_PASSWORD"
 ```
 
-Source: [3]
+Source: [[3]]
 
 ### Step 2 — Virtual AP
 
@@ -98,7 +98,7 @@ This is the manual's form with a `name` added. `disabled=no` is a general `add` 
 /ip/dhcp-server/add address-pool=pool-guest interface=wlan-guest name=dhcp-guest
 ```
 
-Source: [4]
+Source: [[4]]
 
 ### Step 4 — Block guests from the LAN
 
@@ -181,14 +181,16 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/): [[1]] Virtual AP
 2. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[2a]] Keep a guest network away from the local network · [[2b]] Chains and rule order
-3. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
-4. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
+3. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[3]] Setting up Wireless / WiFi
+4. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[4]] Manual configuration
 5. [MikroTik Help — Command Line Interface (general `add` parameters)](https://help.mikrotik.com/docs/spaces/ROS/pages/328134/Command+Line+Interface)
 6. [RouterOS CLI Reference — interface/wireless](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/): [[6]] interface/wireless
 
 [1]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#virtual-ap "Wireless Interface › Virtual AP"
 [2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#keep-a-guest-network-away-from-the-local-network "Filter › Keep a guest network away from the local network"
 [2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#chains-and-rule-order "Filter › Chains and rule order"
+[3]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#setting-up-wireless--wifi "First Time Configuration › Setting up Wireless / WiFi"
+[4]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#manual-configuration "DHCP Server › Manual configuration"
 [6]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
 
 ---
