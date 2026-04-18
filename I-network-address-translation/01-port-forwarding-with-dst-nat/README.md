@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -142,6 +142,34 @@ Same as Method A Step 3.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Works from upstream, not from the internet | Home router NAT in front, or ISP CGN (B.06) | Forward on the home router too, or use a VPN (Chapter M). |
+| Works from outside, not from inside the LAN | Needs hairpin NAT | I.02. |
+| Counter increases, page does not load | Laptop firewall blocks port 80 | Allow it in Windows Defender Firewall. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The WAN sits behind the home router's NAT, so the test comes from the upstream network, not the real internet.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `chain=dstnat action=dst-nat to-addresses= to-ports=` | Port forward [1] |
+| `in-interface-list=WAN dst-address-type=local` | Works with a changing WAN address [1] |
+| Default firewall accepts dstnat traffic | No extra filter rule [1] |
+| Opens the service to everyone | Restrict the source [1] |
+
+## 💡 Key Takeaways
+
+- Give the server a static lease before forwarding to it.
+- Forward the minimum, restrict the source when possible.
 
 ## 📖 References
 
