@@ -36,6 +36,8 @@ M.03 needed a reachable public address and a port forward. Many homes are behind
 
 The router becomes a WireGuard server. Without a public IP, or behind NAT, a MikroTik relay connects the client and the router. [[1a]] The manual states the connection is end-to-end encrypted and the relay cannot read the traffic. [[1a]] Relayed connections can be slower. [[1a]]
 
+`/ip/cloud/print` shows the path in `vpn-relay-ipv4-status`: `reachable directly` or `reachable via relay`. [[1b]]
+
 ### What it is not
 
 Traffic leaves to the internet from the home router, so websites see the home address. The manual describes it as simple home access, not an anonymity service. [[1a]]
@@ -47,6 +49,10 @@ Enabling Back To Home adds a `back-to-home-vpn` WireGuard interface, the address
 ### Users
 
 Users are created under `/ip/cloud/back-to-home-user`. `allow-lan=no` is the default, so a user reaches the internet through home but not the home LAN unless allowed. [[1e]] An `expires` date can be set when the user is created and cannot be changed later. [[1e]] Shares can also be made from the phone app. [[1f]]
+
+### The LAN list matters
+
+For a user with `allow-lan=no`, a dynamic firewall rule drops traffic to the interfaces in the `LAN` list. The restriction relies on that list, so keep every local interface in it. [[1c]] A VLAN or guest network that is missing from the list stays reachable for these users.
 
 ### How it connects
 
@@ -168,9 +174,10 @@ Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can a
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Back To Home](https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/): [[1a]] top of the page · [[1c]] What Back To Home adds to the router · [[1d]] Turn off Back To Home · [[1e]] Manage Back To Home in RouterOS · [[1f]] Share the tunnel with other people · [[1g]] Set up Back To Home with the app
+1. [RouterOS Manual — Back To Home](https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/): [[1a]] top of the page · [[1b]] Direct and relayed connections · [[1c]] What Back To Home adds to the router · [[1d]] Turn off Back To Home · [[1e]] Manage Back To Home in RouterOS · [[1f]] Share the tunnel with other people · [[1g]] Set up Back To Home with the app
 
 [1a]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/ "Back To Home › top of the page"
+[1b]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/#direct-and-relayed-connections "Back To Home › Direct and relayed connections"
 [1c]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/#what-back-to-home-adds-to-the-router "Back To Home › What Back To Home adds to the router"
 [1d]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/#turn-off-back-to-home "Back To Home › Turn off Back To Home"
 [1e]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/#manage-back-to-home-in-routeros "Back To Home › Manage Back To Home in RouterOS"
