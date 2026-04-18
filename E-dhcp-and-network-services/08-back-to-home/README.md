@@ -50,6 +50,17 @@ Enabling Back To Home adds a `back-to-home-vpn` WireGuard interface, the address
 
 Users are created under `/ip/cloud/back-to-home-user`. `allow-lan=no` is the default, so a user reaches the internet through home but not the home LAN unless allowed. [[1e]] An `expires` date can be set when the user is created and cannot be changed later. [[1e]] Shares can also be made from the phone app. [[1f]]
 
+### Back To Home or your own WireGuard?
+
+| Question | Back To Home | WireGuard (M.03) |
+| --- | --- | --- |
+| Works behind CGN | Yes, through a MikroTik relay [[1a]] | No, one side needs a reachable address |
+| Keys and addresses | Created by the router [[1e]] | Created by you |
+| Control over access | LAN yes or no per user [[1e]] | Any firewall rule you write |
+| hAP lite (SMIPS) | Not supported [[1a]] | Works; WireGuard is not on the list of missing features [[2]] |
+
+The manual gives the same advice: for finer control over VPN access, configure WireGuard yourself. [[1a]]
+
 ### The LAN list matters
 
 For a user with `allow-lan=no`, a dynamic firewall rule drops traffic to the interfaces in the `LAN` list. The restriction relies on that list, so keep every local interface in it. [[1c]] A VLAN or guest network that is missing from the list stays reachable for these users.
@@ -175,6 +186,7 @@ Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can a
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Back To Home](https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/): [[1a]] top of the page · [[1b]] Direct and relayed connections · [[1c]] What Back To Home adds to the router · [[1d]] Turn off Back To Home · [[1e]] Manage Back To Home in RouterOS · [[1f]] Share the tunnel with other people · [[1g]] Set up Back To Home with the app
+2. [RouterOS Manual — Feature Support Based on Architecture](https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/): [[2]] Feature Support by Architecture
 
 [1a]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/ "Back To Home › top of the page"
 [1b]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/#direct-and-relayed-connections "Back To Home › Direct and relayed connections"
@@ -183,6 +195,7 @@ Each citation number opens the exact section of the source.
 [1e]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/#manage-back-to-home-in-routeros "Back To Home › Manage Back To Home in RouterOS"
 [1f]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/#share-the-tunnel-with-other-people "Back To Home › Share the tunnel with other people"
 [1g]: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home/#set-up-back-to-home-with-the-app "Back To Home › Set up Back To Home with the app"
+[2]: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/#feature-support-by-architecture "Feature Support Based on Architecture › Feature Support by Architecture"
 
 ---
 
