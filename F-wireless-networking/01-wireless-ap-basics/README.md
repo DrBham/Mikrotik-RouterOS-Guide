@@ -55,7 +55,9 @@ MikroTik's overview describes 2.4 GHz as crowded, with three non-overlapping fre
 
 ### SSID
 
-The SSID defaults to the router identity. `hide-ssid=yes` removes it from beacons, but the manual notes this does not improve security. [[5]]
+The default configuration names the network `MikroTik-` plus the last six digits of the radio's MAC address. [[6]] Change it: the default name tells everyone which brand of router you use and a part of its MAC address.
+
+`hide-ssid=yes` removes the name from the beacons, but it does not improve security, because the SSID is still in other frames. [[5]]
 
 ### Clients
 
@@ -191,6 +193,7 @@ Each citation number opens the exact section of the source.
 3. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/): [[3a]] Registration table · [[3b]] General interface properties · [[3c]] Scan · [[3d]] Set up an access point · [[3e]] Info
 4. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
 5. [RouterOS CLI Reference — interface/wireless](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/): [[5]] interface/wireless
+6. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[6]] :set ssid
 
 [1a]: https://manual.mikrotik.com/docs/wireless/#which-section-is-for-my-device "Wireless › Which section is for my device?"
 [1b]: https://manual.mikrotik.com/docs/wireless/#bands "Wireless › Bands"
@@ -203,6 +206,7 @@ Each citation number opens the exact section of the source.
 [3e]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#info "Wireless Interface › Info"
 [4]: https://mikrotik.com/product/RB941-2nD "hAP lite (RB941-2nD) › top of the page"
 [5]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
+[6]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=%3Aset%20ssid "default configuration script, router mode › :set ssid"
 
 ---
 
