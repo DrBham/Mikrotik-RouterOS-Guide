@@ -71,6 +71,12 @@ The default configuration names the network `MikroTik-` plus the last six digits
 
 `/interface/wireless/registration-table` lists the connected clients on an AP, with signal strength and rates. [[3a]]
 
+### Reading the signal
+
+Signal strength is a negative number in dBm: closer to zero is stronger, so −50 dBm is better than −80 dBm. Walls, floors, and metal absorb the signal. [[1c]]
+
+Look at both directions. A phone has less transmit power than the access point, so the access point can receive a weak signal from a phone that shows full bars. [[1c]] The registration table on the router shows the side the phone cannot see.
+
 ### How it connects
 
 ```text
