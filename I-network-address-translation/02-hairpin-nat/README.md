@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -53,6 +53,54 @@ A static DNS entry (E.03) that makes the name resolve to the server's LAN addres
 ```text
 I.01 forward ──► I.02 hairpin ──► E.03 split DNS as the alternative
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Starting state | I.01 rule in place, server `192.168.88.50:80` |
+| Client | Second LAN device, e.g. a phone on Wi-Fi |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    C["Second LAN device"] ---|"to the WAN address"| R["hAP lite<br/>hairpin NAT"]
+    R ---|"back into the LAN"| S["Web server<br/>192.168.88.50:80"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Reproduce the problem
+
+From the phone on the LAN, open `http://<WAN-address>:8080`: it fails.
+
+### Step 2 — Let the dstnat rule match LAN traffic
+
+```routeros
+/ip/firewall/nat set [find comment="Lab web server"] !in-interface-list
+```
+
+A `!` before a parameter name in `set` unsets that parameter. [2] The rule still requires `dst-address-type=local`, so it only matches connections to the router's own addresses. [1]
+
+### Step 3 — Add the hairpin rule
+
+```routeros
+/ip/firewall/nat add chain=srcnat action=masquerade protocol=tcp src-address=192.168.88.0/24 dst-address=192.168.88.50 out-interface-list=LAN comment="Hairpin NAT" place-before=0
+```
+
+Source: [1]
+
+### Step 4 — Test again
+
+The phone now loads the page. The laptop's web server log shows the router's address as the client.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| LAN client to WAN address | Works |
+| Server log source | `192.168.88.1` (router) |
 
 ## 📖 References
 
