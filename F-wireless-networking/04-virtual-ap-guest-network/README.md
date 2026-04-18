@@ -32,19 +32,19 @@ Guests, smart TVs, and IoT devices should reach the internet without seeing your
 
 ### Virtual AP
 
-A virtual wireless interface is created with `master-interface` set to a physical radio; it shares the radio but has its own SSID and settings. [1] The master must be in `ap-bridge`, `bridge`, `station`, or `wds-slave` mode. [1] The manual's Virtual AP example:
+A virtual wireless interface is created with `master-interface` set to a physical radio; it shares the radio but has its own SSID and settings. [[1]] The master must be in `ap-bridge`, `bridge`, `station`, or `wds-slave` mode. [[6]] The manual's Virtual AP example:
 
 ```routeros
 /interface wireless add mode=ap-bridge master-interface=wlan1 ssid=guests security-profile=guests
 ```
 
-Source: [1]
+Source: [[1]]
 
 The guest network uses the same channel as the main one, because it is the same radio.
 
 ### Keeping guests apart
 
-The guest interface gets its own address and DHCP server, outside the LAN bridge (B.11, C.05). It can reach the internet through the same NAT rule if the rule matches it. To stop guests from reaching the LAN, a firewall filter rule in the `forward` chain drops traffic from the guest subnet to the LAN subnet. Filter rules are checked top to bottom and the first match decides. [2]
+The guest interface gets its own address and DHCP server, outside the LAN bridge (B.11, C.05). It can reach the internet through the same NAT rule if the rule matches it. To stop guests from reaching the LAN, a firewall filter rule in the `forward` chain drops traffic from the guest subnet to the LAN subnet. Filter rules are checked top to bottom and the first match decides. [[2b]]
 
 ### How it connects
 
@@ -85,7 +85,7 @@ Source: [3]
 /interface/wireless add name=wlan-guest mode=ap-bridge master-interface=wlan1 ssid=LAB-Guest security-profile=guests disabled=no
 ```
 
-Source: [1]
+Source: [[1]]
 
 This is the manual's form with a `name` added. `disabled=no` is a general `add` parameter that sets whether the new item starts enabled. [5]
 
@@ -106,7 +106,7 @@ Source: [4]
 /ip/firewall/filter add chain=forward action=drop src-address=192.168.99.0/24 dst-address=192.168.88.0/24 comment="guests to LAN" place-before=0
 ```
 
-Source: [2]
+Source: [[2a]]
 
 Check that the NAT masquerade rule does not limit `src-address` to `192.168.88.0/24` (C.06); if it does, add a second rule for the guest subnet.
 
@@ -154,7 +154,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | Guest gets no address | DHCP server not on `wlan-guest` | Check the server interface. |
 | Guest has no internet | NAT limited to the LAN subnet | Add NAT for `192.168.99.0/24`. |
-| Guest can still reach the LAN | Drop rule below an accept rule | Move it up; first match wins. [2] |
+| Guest can still reach the LAN | Drop rule below an accept rule | Move it up; first match wins. [[2b]] |
 
 ## 🚧 Limitations
 
@@ -166,9 +166,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `master-interface=wlan1` | Virtual AP on the same radio [1] |
+| `master-interface=wlan1` | Virtual AP on the same radio [[1]] |
 | Own subnet + DHCP | Guests separated at layer 3 |
-| `forward` drop guest→LAN | Isolation [2] |
+| `forward` drop guest→LAN | Isolation [[2a]] |
 
 ## 💡 Key Takeaways
 
@@ -177,11 +177,19 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/)
-2. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/): [[1]] Virtual AP
+2. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[2a]] Keep a guest network away from the local network · [[2b]] Chains and rule order
 3. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
 4. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
 5. [MikroTik Help — Command Line Interface (general `add` parameters)](https://help.mikrotik.com/docs/spaces/ROS/pages/328134/Command+Line+Interface)
+6. [RouterOS CLI Reference — interface/wireless](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/): [[6]] interface/wireless
+
+[1]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#virtual-ap "Wireless Interface › Virtual AP"
+[2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#keep-a-guest-network-away-from-the-local-network "Filter › Keep a guest network away from the local network"
+[2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#chains-and-rule-order "Filter › Chains and rule order"
+[6]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
 
 ---
 
