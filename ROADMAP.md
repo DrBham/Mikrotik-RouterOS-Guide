@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 51 lessons with their level and type. The [main page](README.md) explains how to start.
+All 54 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -117,7 +117,11 @@ Read the packet flow and write rules that protect the router and the LAN.
 
 Open a service to the internet and fix the problems that follow.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [Port Forwarding with dst-nat](I-network-address-translation/01-port-forwarding-with-dst-nat/README.md) | Intermediate | Practice |
+| 02 | [Hairpin NAT](I-network-address-translation/02-hairpin-nat/README.md) | Intermediate | Theory + Practice |
+| 03 | [Redirect, Netmap, and NAT Helpers](I-network-address-translation/03-redirect-netmap-and-nat-helpers/README.md) | Intermediate | Theory + Practice |
 
 ## J — VLAN & Network Segmentation
 
