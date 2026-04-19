@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Until now every router had one way out: the default route. This topic connects two routers, each with its own LAN, and teaches them about each other's networks with static routes. It also adds a backup route with a higher distance.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Branch offices, a separate server network, or a second router in the house all need routes to networks that are not directly connected. Static routes are the simplest way to provide them, and understanding them is the base for dynamic routing (Chapter O) and failover (Chapter N).
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.07 — Gateway and Default Route](../../B-network-fundamentals/07-gateway-and-default-route/README.md) | Routing tables, longest match, distance. |
 | [B.11 — Static IP Configuration](../../B-network-fundamentals/11-static-ip-configuration/README.md) | Addressing an interface. |
 
-## Theory
+## 📚 Theory
 
 ### Connected, static, and default
 
@@ -52,7 +54,7 @@ Router A needs a route to router B's LAN, and router B needs a route back to rou
 G.01 static routes ──► G.02 policy routing ──► Chapter N failover ──► Chapter O OSPF replaces manual routes
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 ```text
 LAN-A 10.1.1.0/24          Transit 10.0.12.0/30           LAN-B 10.2.2.0/24
@@ -65,7 +67,7 @@ LAN-A 10.1.1.0/24          Transit 10.0.12.0/30           LAN-B 10.2.2.0/24
 | R1, R2 | MikroTik CHR in GNS3, `TODO` RouterOS version |
 | PC-A, PC-B | GNS3 VPCS or Linux hosts |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Addresses
 
@@ -83,7 +85,7 @@ R2:
 /ip/address/add address=10.2.2.1/24 interface=ether2
 ```
 
-`TODO` ![Step 1](images/cli/01-addresses.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-addresses.png`
 
 ### Step 2 — Show the problem
 
@@ -93,7 +95,7 @@ From PC-A, ping `10.2.2.10` (PC-B): it fails. R1's table has no route to `10.2.2
 /ip/route/print
 ```
 
-`TODO` ![Step 2](images/cli/02-no-route.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-no-route.png`
 
 ### Step 3 — Add routes in both directions
 
@@ -111,7 +113,7 @@ R2:
 
 [2] Ping again: it works.
 
-`TODO` ![Step 3](images/cli/03-routes.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-routes.png`
 
 ### Step 4 — Trace the path
 
@@ -123,7 +125,7 @@ From R1:
 
 [4] Two hops: R2, then PC-B.
 
-`TODO` ![Step 4](images/cli/04-traceroute.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-traceroute.png`
 
 ### Step 5 — Add a backup route
 
@@ -137,7 +139,7 @@ Add a second link `10.0.21.0/30` between R1 ether3 (`.1`) and R2 ether3 (`.2`), 
 
 [1][3] Disable R2 ether1 and watch the distance-2 route become active. Add the mirror routes on R2.
 
-`TODO` ![Step 5](images/cli/05-backup-route.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-backup-route.png`
 
 ### Verify (CLI)
 
@@ -147,7 +149,7 @@ Add a second link `10.0.21.0/30` between R1 ether3 (`.1`) and R2 ether3 (`.2`), 
 | Traceroute | Via `10.0.12.2` | `TODO` |
 | Primary link down | Distance-2 route active within ~20 s [3] | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/route/remove [find dst-address=10.2.2.0/24]
@@ -159,7 +161,7 @@ and on R2:
 /ip/route/remove [find dst-address=10.1.1.0/24]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -168,19 +170,19 @@ and on R2:
 
 **IP → Routes → +**: Dst. Address `10.2.2.0/24`, Gateway `10.0.12.2` on R1; the mirror on R2.
 
-`TODO` ![Step 1](images/gui/01-routes.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-routes.png`
 
 ### Step 2 — Backup route
 
 Add the distance-2 route and set **Check Gateway** `ping` on the primary.
 
-`TODO` ![Step 2](images/gui/02-backup.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-backup.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -188,7 +190,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Route shown but inactive | Gateway not on a connected network | Fix the gateway address. [1] |
 | Backup never takes over | No `check-gateway` and link stays up | Add `check-gateway=ping`. [3] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -197,12 +199,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `check-gateway=ping` | Deactivate on dead gateway [3] |
 | Return route | Needed on the other router |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Every static route needs a matching route back.
 - Use distance and `check-gateway` for a simple backup path.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
 2. [RouterOS Manual — Policy Routing](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/)
@@ -213,4 +215,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [F.05 — CAPsMAN (Legacy Wireless)](../../F-wireless-networking/05-capsman-legacy/README.md) · **Next:** [G.02 — Policy Routing](../02-policy-routing/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
