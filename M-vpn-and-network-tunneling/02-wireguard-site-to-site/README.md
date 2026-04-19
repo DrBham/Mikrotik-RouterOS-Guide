@@ -6,22 +6,24 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 This topic joins two office LANs with an encrypted WireGuard tunnel, following the manual's site-to-site example: an interface and key pair on each router, a peer pointing at the other side, tunnel addresses, routes, and a firewall rule.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 WireGuard is simple, fast, and built into RouterOS 7. Two offices connected this way share printers, servers, and cameras as if they were one network, routed and encrypted.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
@@ -29,7 +31,7 @@ WireGuard is simple, fast, and built into RouterOS 7. Two offices connected this
 | [G.01 — Static Routes](../../G-routing-fundamentals/01-static-routes/README.md) | Routes to the remote LAN. |
 | [H.02 — Protecting the Router](../../H-firewall-and-network-security/02-protecting-the-router/README.md) | Allowing the WireGuard port. |
 
-## Theory
+## 📚 Theory
 
 ### Interface and keys
 
@@ -63,7 +65,7 @@ This topic  M.02 WireGuard Site-to-Site
 Leads to    M.03 WireGuard Road Warrior
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 ```text
 LAN 10.1.202.0/24 ─ [Office1 CHR] WAN 192.168.90.1 ─── WAN 192.168.80.1 [Office2 CHR] ─ LAN 10.1.101.0/24
@@ -74,7 +76,7 @@ LAN 10.1.202.0/24 ─ [Office1 CHR] WAN 192.168.90.1 ─── WAN 192.168.80.1 
 | Routers | Two CHRs in GNS3, `TODO` version, WANs on one shared segment |
 | Addresses | As in the manual's example |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Interfaces and public keys
 
@@ -90,19 +92,19 @@ On both routers:
 > [!CAUTION]
 > **Privacy:** never show private keys. Public keys are safe to share but are not needed in screenshots. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 1](images/cli/01-keys.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-keys.png`
 
 ### Step 2 — Peers
 
 Office 1 and Office 2 peer commands from the theory section, with the other side's public key. [1]
 
-`TODO` ![Step 2](images/cli/02-peers.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-peers.png`
 
 ### Step 3 — Addresses, routes, firewall
 
 The address, route, and firewall lines on both routers. [1]
 
-`TODO` ![Step 3](images/cli/03-address-route-fw.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-address-route-fw.png`
 
 ### Step 4 — Test
 
@@ -113,7 +115,7 @@ The address, route, and firewall lines on both routers. [1]
 
 The peer shows a recent handshake, and the ping crosses the tunnel.
 
-`TODO` ![Step 4](images/cli/04-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-test.png`
 
 ### Verify (CLI)
 
@@ -123,7 +125,7 @@ The peer shows a recent handshake, and the ping crosses the tunnel.
 | LAN-to-LAN ping | Works | `TODO` |
 | Traceroute | One hop through the tunnel | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 On both routers:
 
@@ -135,7 +137,7 @@ On both routers:
 /interface/wireguard/remove wireguard1
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -144,25 +146,25 @@ On both routers:
 
 **WireGuard → WireGuard → +**: Listen Port `13231`. Copy the public key.
 
-`TODO` ![Step 1](images/gui/01-interface.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-interface.png`
 
 ### Step 2 — Peer
 
 **WireGuard → Peers → +**: Interface, Public Key, Endpoint, Endpoint Port, Allowed Address.
 
-`TODO` ![Step 2](images/gui/02-peer.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-peer.png`
 
 ### Step 3 — Address, route, firewall
 
 **IP → Addresses**, **IP → Routes**, **IP → Firewall → Filter Rules** as in Method A, rule at the top of `input`.
 
-`TODO` ![Step 3](images/gui/03-rest.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-rest.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -170,7 +172,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Handshake but no LAN traffic | `allowed-address` or route missing | Both must cover the remote LAN. [1] |
 | Some apps slow | Tunnel MTU | Lower MTU or clamp MSS (C.04). |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -179,12 +181,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `allowed-address` | What may use the tunnel [1] |
 | Route + input rule | Make traffic enter; let handshakes in [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Exchange only public keys.
 - `allowed-address` and routes must agree on both sides.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/)
 
@@ -192,4 +194,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [M.01 — VPN and Tunnel Concepts](../01-vpn-and-tunnel-concepts/README.md) · **Next:** [M.03 — WireGuard Road Warrior](../03-wireguard-road-warrior/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
