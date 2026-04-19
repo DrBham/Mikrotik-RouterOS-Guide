@@ -6,25 +6,27 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 Network protocols are described in layers. Each layer solves one part of the problem of moving data between programs on different computers, and uses the layer below it. This topic introduces the two layer models you will meet everywhere: the four-layer Internet (TCP/IP) model and the seven-layer OSI reference model.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Troubleshooting is easier when you can say which layer is failing. "The cable is unplugged", "the laptop has no IP address", "the port is blocked", and "the website name does not resolve" are problems at different layers, and RouterOS puts the tools for each in different menus.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.01 — What Is a Computer Network](../01-what-is-a-computer-network/README.md) | Hosts, routers, and packets. |
 
-## Theory
+## 📚 Theory
 
 ### The Internet protocol suite: four layers
 
@@ -81,7 +83,7 @@ Every topic in this chapter sits on one layer:
 | B.08 DNS, B.09 DHCP | Application |
 | B.10 NAT | Internet and Transport (addresses and ports) |
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 RouterOS menus follow the same layers. These commands only read information:
 
@@ -92,9 +94,9 @@ RouterOS menus follow the same layers. These commands only read information:
 | Transport | Firewall rules match `protocol` and ports | `/ip/firewall/nat/print` [8] |
 | Application | DNS resolver, management services | `/ip/dns/print`, `/ip/service/print` [9][10] |
 
-`TODO` screenshot of the four commands: ![In RouterOS](images/cli/01-layers-in-routeros.png)
+`TODO` screenshot of the four commands: 📷 *Screenshot pending:* `images/cli/01-layers-in-routeros.png`
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -104,13 +106,13 @@ RouterOS menus follow the same layers. These commands only read information:
 | IP | Connectionless delivery between hosts, with addressing and fragmentation [1] |
 | Encapsulation | Each layer adds a header; routers replace only the link-layer header [4] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - The internet runs on the four-layer suite; OSI gives names used in documentation.
 - IP delivers between hosts, TCP and UDP between applications.
 - A router keeps the IP packet and swaps the link-layer frame at every hop.
 
-## References
+## 📖 References
 
 1. [RFC 1122 — Requirements for Internet Hosts: Communication Layers, §1.1.3](https://www.rfc-editor.org/rfc/rfc1122)
 2. [ITU-T X.200 (07/94) — OSI Basic Reference Model, clause 7](https://www.itu.int/rec/T-REC-X.200-199407-I/en)
@@ -127,4 +129,4 @@ RouterOS menus follow the same layers. These commands only read information:
 
 **Previous:** [B.01 — What Is a Computer Network](../01-what-is-a-computer-network/README.md) · **Next:** [B.03 — Ethernet, MAC Addresses, and ARP](../03-ethernet-mac-and-arp/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
