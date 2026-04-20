@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 A DHCP DISCOVER is a broadcast, and routers do not forward broadcasts (B.04). A DHCP relay solves this: it listens on a LAN, forwards client requests to a DHCP server on another network, and passes the answers back. This topic builds a central DHCP server with a relay in front of it.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Larger networks keep one DHCP server for many subnets or branches instead of one server per router. The relay is what makes that possible, and it is the same idea behind DHCP in many enterprise and ISP networks.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.09 — DHCP Concepts](../../B-network-fundamentals/09-dhcp-concepts/README.md) | Broadcast DISCOVER. |
 | [E.01 — DHCP Static Leases and Options](../01-dhcp-static-leases-and-options/README.md) | DHCP server parts. |
 
-## Theory
+## 📚 Theory
 
 ### How the relay works
 
@@ -58,7 +60,7 @@ The relay can also add option 82 (relay information) with `add-relay-info=yes`. 
 Client ── broadcast ──► Relay (hAP lite) ── unicast ──► Central DHCP server (CHR)
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -70,7 +72,7 @@ Client ── broadcast ──► Relay (hAP lite) ── unicast ──► Cent
 > [!NOTE]
 > `TODO` draw the topology and document how the CHR is connected to the hAP lite (second NIC or USB adapter bridged in VirtualBox/GNS3).
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Addresses
 
@@ -88,7 +90,7 @@ On the CHR:
 /ip/route/add dst-address=192.168.1.0/24 gateway=192.168.0.2
 ```
 
-`TODO` ![Step 1](images/cli/01-addresses.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-addresses.png`
 
 ### Step 2 — DHCP server on the CHR
 
@@ -100,7 +102,7 @@ On the CHR:
 
 [1][2]
 
-`TODO` ![Step 2](images/cli/02-server.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-server.png`
 
 ### Step 3 — Relay on the hAP lite
 
@@ -110,7 +112,7 @@ On the CHR:
 
 [1]
 
-`TODO` ![Step 3](images/cli/03-relay.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-relay.png`
 
 ### Step 4 — Test
 
@@ -120,7 +122,7 @@ Renew the laptop on ether3. On the CHR:
 /ip/dhcp-server/lease/print
 ```
 
-`TODO` ![Step 4](images/cli/04-lease.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-lease.png`
 
 ### Verify (CLI)
 
@@ -129,7 +131,7 @@ Renew the laptop on ether3. On the CHR:
 | Laptop address | From `192.168.1.11–100` | `TODO` |
 | Lease shown on | CHR, not hAP lite | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Remove the relay on the hAP lite and the server on the CHR:
 
@@ -141,7 +143,7 @@ Remove the relay on the hAP lite and the server on the CHR:
 /ip/dhcp-server/remove DHCP-1
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -150,19 +152,19 @@ Remove the relay on the hAP lite and the server on the CHR:
 
 **IP → DHCP Server → +**: Interface `ether1`, Relay `192.168.1.1`, Address Pool `Local1-Pool`.
 
-`TODO` ![Step 1](images/gui/01-server.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-server.png`
 
 ### Step 2 — Relay on the hAP lite
 
 **IP → DHCP Relay → +**: Interface `ether3`, DHCP Server `192.168.0.1`, Local Address `192.168.1.1`, enabled.
 
-`TODO` ![Step 2](images/gui/02-relay.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-relay.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -170,7 +172,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Server ignores relayed requests | `relay=` missing or wrong on the server | Must equal the relay's `local-address`. [1] |
 | Offer sent but never arrives | Server has no route back to the relay network | Add the route. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -178,12 +180,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `relay=` on the server | Match relayed requests [1] |
 | `giaddr` | Relay address written into the request [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - A relay turns a local broadcast into a routed unicast to a central server.
 - The server matches the relay by its `local-address`.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — DHCP Relay](https://manual.mikrotik.com/docs/network-management/dhcp/relay/)
 2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
@@ -192,4 +194,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [E.01 — DHCP Static Leases and Options](../01-dhcp-static-leases-and-options/README.md) · **Next:** [E.03 — DNS Static Entries and Forwarding](../03-dns-static-entries-and-forwarding/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
