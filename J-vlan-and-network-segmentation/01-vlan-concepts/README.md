@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -74,6 +74,21 @@ J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bri
 /interface/vlan/print
 /interface/bridge/vlan/print
 ```
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| 802.1Q | 4-byte tag in the Ethernet header [1] |
+| VLAN ID | 1–4094; avoid 0, 1, 4095 [1] |
+| Access / trunk | Untagged one VLAN / tagged many [1][2] |
+| PVID | VLAN for untagged ingress frames [2] |
+| Ingress filtering | Drop frames for non-member VLANs [2] |
+
+## 💡 Key Takeaways
+
+- One VLAN = one broadcast domain = usually one subnet.
+- Between VLANs, traffic must be routed, which is where the firewall applies.
 
 ## 📖 References
 
