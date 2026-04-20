@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -59,6 +59,20 @@ The extra 4 bytes fit in the standard 1500-byte MTU on equipment that supports V
 
 ```text
 J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bridge VLAN filtering ──► J.04 inter-VLAN routing and isolation
+```
+
+## 🔍 How It Appears in RouterOS
+
+| Concept | RouterOS menu |
+| --- | --- |
+| A VLAN on a router port (layer 3) | `/interface/vlan` [1] |
+| VLAN membership of bridge ports (layer 2) | `/interface/bridge/vlan` [2] |
+| PVID, frame types, ingress filtering | `/interface/bridge/port` [2] |
+| Turn filtering on | `/interface/bridge set … vlan-filtering=yes` [2] |
+
+```routeros
+/interface/vlan/print
+/interface/bridge/vlan/print
 ```
 
 ## 📖 References
