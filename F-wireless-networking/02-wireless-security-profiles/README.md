@@ -52,7 +52,7 @@ WPS lets a client join without typing the key: someone presses a button on the r
 
 ### Other profile options
 
-`authentication-types` accepts `wpa-psk`, `wpa2-psk`, `wpa-eap`, and `wpa2-eap`, and more than one can be selected. [[1a]] `unicast-ciphers` and `group-ciphers` accept `tkip` and `aes-ccm`, and both default to `aes-ccm`. [[4]] Management frame protection is set with `management-protection`. [[1d]] Its values are `disabled` (the default), `allowed` (use it if the other side supports it), and `required` (associate only with devices that support it). [[1d]]
+`authentication-types` accepts `wpa-psk`, `wpa2-psk`, `wpa-eap`, and `wpa2-eap`, and more than one can be selected. [[1a]] `unicast-ciphers` and `group-ciphers` accept `tkip` and `aes-ccm`, and both default to `aes-ccm`. [[4]] Management frame protection stops an attacker from sending fake "disconnect" frames to your clients. MikroTik's method is proprietary, so it works between RouterOS devices, not with phones. [[1d]] It is set with `management-protection`. [[1d]] Its values are `disabled` (the default), `allowed` (use it if the other side supports it), and `required` (associate only with devices that support it). [[1d]]
 
 ### How it connects
 
