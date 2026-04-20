@@ -177,6 +177,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [F.02 — Wireless Security Profiles](../02-wireless-security-profiles/README.md) · **Next:** F.04 — Virtual AP Guest Network
+**Previous:** [F.02 — Wireless Security Profiles](../02-wireless-security-profiles/README.md) · **Next:** [F.04 — Virtual AP Guest Network](../04-virtual-ap-guest-network/README.md)
 
 [Back to the main learning journal](../../README.md)
