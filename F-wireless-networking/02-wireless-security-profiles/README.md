@@ -46,6 +46,10 @@ Source: [[2]]
 
 WPA3 and fast roaming are only available in the newer `wifi` menu. [[3]] The hAP lite cannot run it (F.01), so WPA2 with a long random key is the best available option on this device.
 
+### WPS
+
+WPS lets a client join without typing the key: someone presses a button on the router, and for two minutes the next client that asks is let in. [[1c]] The server is enabled by default on the hAP lite. [[1c]] Anyone who can touch the router can therefore join the network. Set `wps-mode=disabled` if you do not use it. [[1b]]
+
 ### Other profile options
 
 `authentication-types` accepts `wpa-psk`, `wpa2-psk`, `wpa-eap`, and `wpa2-eap`, and more than one can be selected. [[1a]] `unicast-ciphers` and `group-ciphers` accept `tkip` and `aes-ccm`, and both default to `aes-ccm`. [[4]] Management frame protection is set with `management-protection`. [[1d]] Its values are `disabled` (the default), `allowed` (use it if the other side supports it), and `required` (associate only with devices that support it). [[1d]]
@@ -95,7 +99,7 @@ Use at least 12 random characters, as for router passwords (A.06).
 ### Step 3 — Apply it to wlan1
 
 ```routeros
-/interface/wireless/set wlan1 security-profile=lab-wpa2
+/interface/wireless/set wlan1 security-profile=lab-wpa2 wps-mode=disabled
 ```
 
 Source: [[1b]]
@@ -161,13 +165,14 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/): [[1a]] Security profiles · [[1b]] Set up an access point · [[1d]] Management frame protection
+1. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/): [[1a]] Security profiles · [[1b]] Set up an access point · [[1c]] WPS server · [[1d]] Management frame protection
 2. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[2]] Setting up Wireless / WiFi
 3. [RouterOS Manual — 802.11 a/b/g/n](https://manual.mikrotik.com/docs/wireless/abgn/)
 4. [RouterOS CLI Reference — interface/wireless/security-profiles](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles/): [[4]] interface/wireless/security-profiles
 
 [1a]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#security-profiles "Wireless Interface › Security profiles"
 [1b]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#set-up-an-access-point "Wireless Interface › Set up an access point"
+[1c]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#wps-server "Wireless Interface › WPS server"
 [1d]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#management-frame-protection "Wireless Interface › Management frame protection"
 [2]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#setting-up-wireless--wifi "First Time Configuration › Setting up Wireless / WiFi"
 [3]: https://manual.mikrotik.com/docs/wireless/abgn/ "802.11 a/b/g/n › top of the page"
