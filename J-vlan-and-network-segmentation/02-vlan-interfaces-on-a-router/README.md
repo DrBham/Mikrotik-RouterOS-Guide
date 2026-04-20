@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -108,6 +108,30 @@ PC-20 gets `10.10.20.x`, PC-30 gets `10.10.30.x`, and each can ping the other th
 | `/interface/vlan/print` | Two VLANs on ether1, running |
 | PC addresses | One per subnet |
 | PC-20 → PC-30 | Routed via R1 |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/dhcp-server/remove [find]
+/ip/dhcp-server/network/remove [find]
+/ip/pool/remove [find]
+/ip/address/remove [find interface~"VLAN"]
+/interface/vlan/remove [find]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — VLAN interfaces
+
+**Interfaces → + → VLAN**: Name `VLAN20`, VLAN ID `20`, Interface `ether1`. Repeat for 30.
+
+### Step 2 — Addresses and DHCP
+
+**IP → Addresses** for each VLAN, then **IP → DHCP Server → DHCP Setup** for each.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
