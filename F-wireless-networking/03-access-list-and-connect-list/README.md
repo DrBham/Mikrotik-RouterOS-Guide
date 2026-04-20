@@ -43,11 +43,11 @@ Entries are checked in order and the first match applies. [[1a]] An entry can ma
 
 ### Connect list (station side)
 
-The connect list chooses which APs a station may join. [[1b]] Examples from the manual's "Restrict station connections only to specific access points" usage:
+The connect list chooses which APs a station may join. [[1b]] The manual's commands to allow only one access point, with a documentation MAC address:
 
 ```routeros
 /interface/wireless/set station-wlan default-authentication=no
-/interface/wireless/connect-list/add interface=station-wlan connect=yes mac-address=00:11:22:33:00:01
+/interface/wireless/connect-list/add interface=station-wlan connect=yes mac-address=00:00:5E:00:53:01
 ```
 
 Source: [[1c]]
