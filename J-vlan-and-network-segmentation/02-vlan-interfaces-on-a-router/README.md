@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -132,6 +132,32 @@ PC-20 gets `10.10.20.x`, PC-30 gets `10.10.30.x`, and each can ping the other th
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| VLAN interface not running | Parent port down | Check ether1. |
+| PCs get no address | Switch side not tagging the VLAN on the trunk | Check J.03 on R2. |
+| PCs reach each other but you wanted isolation | Inter-VLAN routing is on by default | J.04 firewall. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/interface/vlan add vlan-id= interface=` | Tagged sub-interface [1] |
+| Address per VLAN | Router is the gateway of each VLAN [1] |
+| Inter-VLAN routing | Automatic between VLAN interfaces [1] |
+
+## 💡 Key Takeaways
+
+- A VLAN interface is a normal interface for IP, DHCP, and firewall purposes.
+- Routing between VLANs is on unless the firewall says otherwise.
 
 ## 📖 References
 
