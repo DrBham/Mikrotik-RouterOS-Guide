@@ -32,6 +32,9 @@ An open or weakly protected AP lets anyone join your LAN, which is behind the fi
 
 In the legacy package, encryption settings live in a security profile under `/interface/wireless/security-profiles`, and each wireless interface refers to one with `security-profile` (default `default`). [[1a]] One profile can serve several interfaces.
 
+> [!WARNING]
+> The profile named `default` uses no encryption. [[1a]] An access point without its own profile is an open network.
+
 ### WPA2 personal
 
 For WPA2 with a password, the profile uses `mode=dynamic-keys`, `authentication-types=wpa2-psk`, and the password in `wpa2-pre-shared-key`. [[1b]][[2]] The official setup guide's example:
