@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -53,6 +53,61 @@ A second MikroTik device or a CHR can act as the "switch" side and carry the VLA
 ```text
 J.02 VLAN on a router port ──► J.03 the switch side with bridge VLAN filtering ──► J.04 firewall between VLANs
 ```
+
+## 🧪 Lab Environment
+
+```text
+[PC-20] ── R2 (switch role) ether2 access VLAN 20
+[PC-30] ── R2 (switch role) ether3 access VLAN 30
+R2 ether1 trunk (20, 30) ─────── ether1 R1 (router role)
+```
+
+| Item | Value |
+| --- | --- |
+| R1, R2 | MikroTik CHR in GNS3 |
+| R2 switch config | From J.03 (or any VLAN-aware switch) |
+
+## 💻 Method A — CLI
+
+On R1.
+
+### Step 1 — VLAN interfaces
+
+```routeros
+/interface/vlan add name=VLAN20 vlan-id=20 interface=ether1 disabled=no
+/interface/vlan add name=VLAN30 vlan-id=30 interface=ether1 disabled=no
+```
+
+Source: [1]
+
+### Step 2 — Addresses
+
+```routeros
+/ip/address add address=10.10.20.1/24 interface=VLAN20
+/ip/address add address=10.10.30.1/24 interface=VLAN30
+```
+
+Source: [1]
+
+### Step 3 — DHCP per VLAN
+
+```routeros
+/ip/dhcp-server/setup
+```
+
+Run it once for `VLAN20` and once for `VLAN30`. [2]
+
+### Step 4 — Test
+
+PC-20 gets `10.10.20.x`, PC-30 gets `10.10.30.x`, and each can ping the other through R1.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| `/interface/vlan/print` | Two VLANs on ether1, running |
+| PC addresses | One per subnet |
+| PC-20 → PC-30 | Routed via R1 |
 
 ## 📖 References
 
