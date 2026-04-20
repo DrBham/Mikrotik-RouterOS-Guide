@@ -31,15 +31,15 @@ Branch offices, a separate server network, or a second router in the house all n
 
 ### Connected, static, and default
 
-RouterOS creates a connected route for every IP network on an enabled interface. [[1a]] A static route tells the router where to send traffic for a network it is not attached to: a destination (`dst-address`) and a next hop (`gateway`). [[1b]][[2]] A static route without `dst-address` is a default route. [3]
+RouterOS creates a connected route for every IP network on an enabled interface. [[1a]] A static route tells the router where to send traffic for a network it is not attached to: a destination (`dst-address`) and a next hop (`gateway`). [[1b]][[2]] A static route without `dst-address` is a default route. [[3a]]
 
 ### Choosing between routes
 
-The most specific matching route is used; among routes to the same destination, the one with the lowest distance becomes active. [[1d]] A static route has distance 1 by default; a second route with a higher distance waits as a backup and becomes active when the first one is inactive. [[1d]][3]
+The most specific matching route is used; among routes to the same destination, the one with the lowest distance becomes active. [[1d]] A static route has distance 1 by default; a second route with a higher distance waits as a backup and becomes active when the first one is inactive. [[1d]][[3a]]
 
 ### When the gateway fails
 
-A static route stays active as long as its gateway is reachable on a connected network. `check-gateway=ping` makes the router test the gateway and deactivate the route when it stops answering. [3] With default timing this takes about 20 seconds. [3]
+A static route stays active as long as its gateway is reachable on a connected network. `check-gateway=ping` makes the router test the gateway and deactivate the route when it stops answering. [[3a]] With default timing this takes about 20 seconds. [[3a]]
 
 ### Routes go both ways
 
@@ -116,7 +116,7 @@ From R1:
 /tool/traceroute 10.2.2.10 count=1
 ```
 
-Source: [4]
+Source: [[4]]
 
 Two hops: R2, then PC-B.
 
@@ -130,7 +130,7 @@ Add a second link `10.0.21.0/30` between R1 ether3 (`.1`) and R2 ether3 (`.2`), 
 /ip/route/print where dst-address=10.2.2.0/24
 ```
 
-[[1d]][3] Disable R2 ether1 and watch the distance-2 route become active. Add the mirror routes on R2.
+[[1d]][[3a]] Disable R2 ether1 and watch the distance-2 route become active. Add the mirror routes on R2.
 
 ### Verify (CLI)
 
@@ -138,7 +138,7 @@ Add a second link `10.0.21.0/30` between R1 ether3 (`.1`) and R2 ether3 (`.2`), 
 | --- | --- |
 | PC-A ↔ PC-B | Ping works after Step 3 |
 | Traceroute | Via `10.0.12.2` |
-| Primary link down | Distance-2 route active within ~20 s [3] |
+| Primary link down | Distance-2 route active within ~20 s [[3a]] |
 
 ## 🔄 Reset Before Method B
 
@@ -172,7 +172,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | Ping times out one way | Missing return route | Check both routers. |
 | Route shown but inactive | Gateway not on a connected network | Fix the gateway address. [[1d]] |
-| Backup never takes over | No `check-gateway` and link stays up | Add `check-gateway=ping`. [3] |
+| Backup never takes over | No `check-gateway` and link stays up | Add `check-gateway=ping`. [[3a]] |
 
 ## 🚧 Limitations
 
@@ -185,7 +185,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- |
 | `/ip/route/add dst-address= gateway=` | Static route [[2]] |
 | `distance=` | Lower wins; higher waits as backup [[1d]] |
-| `check-gateway=ping` | Deactivate on dead gateway [3] |
+| `check-gateway=ping` | Deactivate on dead gateway [[3a]] |
 | Return route | Needed on the other router |
 
 ## 💡 Key Takeaways
@@ -199,13 +199,15 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[1a]] Connected networks · [[1b]] Nexthop lookup · [[1d]] Route selection
 2. [RouterOS Manual — Policy Routing](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/): [[2]] Routing tables
-3. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/)
-4. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/)
+3. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/): [[3a]] Check the gateways
+4. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/): [[4]] Trace the path to a host
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
 [1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#nexthop-lookup "Routing decision › Nexthop lookup"
 [1d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#route-selection "Routing decision › Route selection"
 [2]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/#routing-tables "Policy Routing › Routing tables"
+[3a]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#check-the-gateways "Failover (WAN Backup) › Check the gateways"
+[4]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#trace-the-path-to-a-host "Traceroute › Trace the path to a host"
 
 ---
 
