@@ -54,7 +54,7 @@ Source: [[1c]]
 
 ### MAC filtering is not security
 
-A MAC address can be copied, so the manual's HotSpot guide warns to use MAC-based access only for devices that cannot do better. [[2]] Use the access list for signal and policy control, and WPA2 (F.02) for security.
+A MAC address is easy to copy [[2]], and the wireless manual says that a list of MAC addresses does not replace encryption. [[1d]] Use the access list for signal and policy control, and WPA2 (F.02) for security.
 
 ### How it connects
 
