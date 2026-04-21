@@ -96,10 +96,10 @@ Walk away with a phone until its signal drops below −75 dBm and watch it disco
 ### Step 2 — Block one device
 
 ```routeros
-/interface/wireless/access-list add interface=wlan1 mac-address=00:00:5E:00:53:20 authentication=no place-before=0 comment="blocked device"
+/interface/wireless/access-list add interface=wlan1 mac-address=00:00:5E:00:53:20 authentication=no place-before=[find comment="good signal"] comment="blocked device"
 ```
 
-[[1d]][[3]] `place-before=0` puts the new rule above the "good signal" rule, so it is checked first. [[3]] Use the second phone's MAC (the example is a documentation address). It can no longer join.
+`place-before` puts the new rule above the "good signal" rule, so it is checked first. [[3]] Do not use a plain number here: it works only after a `print` in the same session. [[5]] Use the second phone's MAC (the example is a documentation address). It can no longer join.
 
 ### Step 3 — Pin a station to one AP (optional)
 
@@ -179,6 +179,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/): [[2]] Log in devices by MAC address
 3. [RouterOS Manual — Scripting](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[3]] Common commands
 4. [RouterOS CLI Reference — interface/wireless](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/): [[4]] interface/wireless
+5. [RouterOS Manual — Port knocking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/port-knocking/): [[5]] Add a blacklist
 
 [1a]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#access-list "Wireless Interface › Access list"
 [1b]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#connect-list "Wireless Interface › Connect list"
@@ -187,6 +188,7 @@ Each citation number opens the exact section of the source.
 [2]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#log-in-devices-by-mac-address "HotSpot (Captive portal) › Log in devices by MAC address"
 [3]: https://manual.mikrotik.com/docs/developer-guides/scripting/#common-commands "Scripting › Common commands"
 [4]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
+[5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/port-knocking/#add-a-blacklist "Port knocking › Add a blacklist"
 
 ---
 
