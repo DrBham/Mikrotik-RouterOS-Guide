@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -153,6 +153,34 @@ Reset to an empty configuration (A.05) and reconnect by MAC.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Locked out after enabling filtering | Management VLAN missing on the bridge | Safe mode, or reset. [3] |
+| Access ports see each other's traffic | Several VLAN IDs in one access entry | One entry per access VLAN. [3] |
+| PVID seems ignored | Filtering not enabled yet | PVID only works with filtering on. [3] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Mistakes while enabling VLAN filtering can cut management access; keep MAC WinBox or safe mode ready.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `pvid=` + untagged frame types | Access port [2] |
+| `/interface/bridge/vlan tagged=` | Trunk membership [2] |
+| `tagged=…,bridge1` | Lets the router itself use the VLAN [2] |
+| `vlan-filtering=yes` last | Avoid lockout [3] |
+
+## 💡 Key Takeaways
+
+- Build management access before turning on filtering.
+- One VLAN per access port; trunks carry many.
 
 ## 📖 References
 
