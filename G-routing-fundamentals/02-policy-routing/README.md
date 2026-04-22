@@ -31,24 +31,24 @@ With two internet connections, you may want a server or a VoIP phone on the stab
 
 ### Routing tables
 
-RouterOS starts with one table, `main`. Additional tables are created under `/routing/table` with the `fib` flag so they can be used for forwarding. [1] Routes are placed in a table with `routing-table=`. [1]
+RouterOS starts with one table, `main`. Additional tables are created under `/routing/table` with the `fib` flag so they can be used for forwarding. [[1a]] Routes are placed in a table with `routing-table=`. [[1a]]
 
 ### Two ways to choose a table
 
-| Tool | Matches on | Example [1][2] |
+| Tool | Matches on | Example [[1b]][[2]] |
 | --- | --- | --- |
 | Routing rule | Source, destination, incoming interface | `/routing/rule/add src-address=192.168.88.50/32 action=lookup table=to-wan2` |
 | Mangle `mark-routing` | Anything the firewall can match | Mark the connection, then set `new-routing-mark` |
 
-`action=lookup` falls back to `main` if the table has no matching route; `lookup-only-in-table` does not. [1] By default, mangle routing marks take priority over routing rules. [2]
+`action=lookup` falls back to `main` if the table has no matching route; `lookup-only-in-table` does not. [[1b]] By default, mangle routing marks take priority over routing rules. [[1a]]
 
 ### FastTrack
 
-FastTrack only works with the `main` table. [2] Traffic marked for another table must not be FastTracked (Chapter H, K).
+FastTrack only works with the `main` table. [[2]] Traffic marked for another table must not be FastTracked (Chapter H, K).
 
 ### NAT per uplink
 
-Each uplink needs its own masquerade rule so that replies come back through the same link the request left from. [1]
+Each uplink needs its own masquerade rule so that replies come back through the same link the request left from. [[1c]]
 
 ### How it connects
 
@@ -76,7 +76,7 @@ flowchart LR
 
 ## 💻 Method A — CLI
 
-The commands follow the manual's multi-WAN example. [1]
+The commands follow the manual's multi-WAN example. [[1c]]
 
 ### Step 1 — A second routing table
 
@@ -84,7 +84,7 @@ The commands follow the manual's multi-WAN example. [1]
 /routing/table/add name=to-wan2 fib
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Step 2 — Default route in that table
 
@@ -92,7 +92,7 @@ Source: [1]
 /ip/route/add dst-address=0.0.0.0/0 gateway=10.20.0.1 routing-table=to-wan2 check-gateway=ping
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Step 3 — Rule for one device
 
@@ -100,7 +100,7 @@ Source: [1]
 /routing/rule/add src-address=192.168.88.50/32 action=lookup table=to-wan2
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Step 4 — NAT on the second uplink
 
@@ -108,7 +108,7 @@ Source: [1]
 /ip/firewall/nat/add chain=srcnat out-interface=ether2 action=masquerade
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Step 5 — Test
 
@@ -120,7 +120,7 @@ From `192.168.88.50` and from another LAN device, open a "what is my IP" page or
 | --- | --- |
 | `.50` first hop | WAN2 gateway |
 | Other devices | WAN1 gateway |
-| WAN2 down | `.50` falls back to `main` (because of `action=lookup`) [1] |
+| WAN2 down | `.50` falls back to `main` (because of `action=lookup`) [[1c]] |
 
 ## 🔄 Reset Before Method B
 
@@ -153,9 +153,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Marked device has no internet | No NAT on WAN2 | Step 4. [1] |
-| Rule ignored | Mangle routing mark overrides it [2] | Check mangle rules. |
-| Some connections ignore the table | FastTrack (main table only) [2] | Exclude marked traffic from FastTrack. |
+| Marked device has no internet | No NAT on WAN2 | Step 4. [[1c]] |
+| Rule ignored | Mangle routing mark overrides it [[1a]] | Check mangle rules. |
+| Some connections ignore the table | FastTrack (main table only) [[2]] | Exclude marked traffic from FastTrack. |
 
 ## 🚧 Limitations
 
@@ -167,10 +167,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/routing/table/add name= fib` | New table [1] |
-| `routing-table=` on a route | Put a route in a table [1] |
-| `/routing/rule/add … action=lookup table=` | Choose a table by source etc. [1] |
-| `mark-routing` in mangle | Choose a table by any match [2] |
+| `/routing/table/add name= fib` | New table [[1a]] |
+| `routing-table=` on a route | Put a route in a table [[1a]] |
+| `/routing/rule/add … action=lookup table=` | Choose a table by source etc. [[1b]] |
+| `mark-routing` in mangle | Choose a table by any match [[2]] |
 
 ## 💡 Key Takeaways
 
@@ -179,8 +179,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Policy Routing](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/)
-2. [RouterOS Manual — Mangle](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Policy Routing](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/): [[1a]] Routing tables · [[1b]] Routing rules · [[1c]] Example: Send one device through a second WAN
+2. [RouterOS Manual — Mangle](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/): [[2]] Route some traffic through another provider
+
+[1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/#routing-tables "Policy Routing › Routing tables"
+[1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/#routing-rules "Policy Routing › Routing rules"
+[1c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/#example-send-one-device-through-a-second-wan "Policy Routing › Example: Send one device through a second WAN"
+[2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#route-some-traffic-through-another-provider "Mangle › Route some traffic through another provider"
 
 ---
 
