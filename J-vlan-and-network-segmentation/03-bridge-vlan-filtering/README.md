@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -131,6 +131,28 @@ Connect to `192.168.99.1` from a device tagged in VLAN 99 on the trunk (R1 from 
 | Port on ether2 | Only VLAN 20 traffic |
 | ether2 ↔ ether3 | No direct layer-2 traffic |
 | `192.168.99.1` | Reachable only via VLAN 99 |
+
+## 🔄 Reset Before Method B
+
+Reset to an empty configuration (A.05) and reconnect by MAC.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Bridge and ports
+
+**Bridge → +** `bridge1` (VLAN tab: Frame Types `admit only VLAN tagged`, VLAN Filtering **off**). **Ports**: ether1 (admit only VLAN tagged), ether2 PVID 20 and ether3 PVID 30 (admit only untagged and priority tagged).
+
+### Step 2 — VLANs
+
+**Bridge → VLANs → +**: 20 tagged ether1; 30 tagged ether1; 99 tagged ether1, bridge1.
+
+### Step 3 — Management, then filtering
+
+**Interfaces → + VLAN** `MGMT` 99 on bridge1, address `192.168.99.1/24`. Last: tick **VLAN Filtering** on bridge1.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
