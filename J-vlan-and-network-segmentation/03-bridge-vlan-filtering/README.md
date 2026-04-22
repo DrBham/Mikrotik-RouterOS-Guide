@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -69,6 +69,68 @@ Builds on   J.01 VLAN Concepts · A.04 RouterOS CLI Basics
 This topic  J.03 Bridge VLAN Filtering
 Leads to    J.04 Inter-VLAN Routing and Isolation
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | hAP lite or CHR (R2 in J.02) |
+| Starting state | Empty configuration (A.05) |
+| Management | MAC WinBox until the MGMT VLAN works |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    SW["hAP lite or CHR<br/>bridge1, VLAN filtering"]
+    SW ---|"ether1 trunk<br/>VLAN 20, 30, 99"| UPL["Router or trunk uplink"]
+    SW ---|"ether2 access VLAN 20"| P20["PC-20"]
+    SW ---|"ether3 access VLAN 30"| P30["PC-30"]
+    SW ---|"MGMT VLAN 99"| SW
+```
+
+> [!WARNING]
+> Use safe mode (Ctrl+X). Keep a MAC WinBox session open from a port that you will not change.
+
+## 💻 Method A — CLI
+
+### Step 1 — Bridge and ports
+
+Enter the first four commands. [2]
+
+### Step 2 — VLAN table
+
+Enter the three `/interface/bridge/vlan` commands, then:
+
+```routeros
+/interface/bridge/vlan/print
+```
+
+Source: [2]
+
+The access ports appear as dynamic untagged members.
+
+### Step 3 — Management VLAN
+
+Enter the MGMT VLAN interface and address commands. [2]
+
+### Step 4 — Enable filtering
+
+```routeros
+/interface/bridge set bridge1 vlan-filtering=yes
+```
+
+Source: [2]
+
+Connect to `192.168.99.1` from a device tagged in VLAN 99 on the trunk (R1 from J.02 with a VLAN 99 interface).
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Port on ether2 | Only VLAN 20 traffic |
+| ether2 ↔ ether3 | No direct layer-2 traffic |
+| `192.168.99.1` | Reachable only via VLAN 99 |
 
 ## 📖 References
 
