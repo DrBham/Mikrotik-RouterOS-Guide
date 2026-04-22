@@ -41,6 +41,16 @@ Entries are checked in order and the first match applies. [[1a]] An entry can ma
 /interface/wireless/access-list add authentication=yes forwarding=yes interface=wlan2 signal-range=-55..0
 ```
 
+| A rule can match | A rule can set |
+| --- | --- |
+| MAC address of the client | Reject or accept (`authentication`) |
+| Wireless interface | Traffic to other clients (`forwarding`) |
+| Time and weekdays | Speed limit toward the client (`ap-tx-limit`) |
+| Signal range | A private key for this client |
+| | The VLAN of the client's traffic |
+
+All of these are in the access list section of the manual. [[1a]] A change of the list disconnects all clients of the access point; they connect again under the new rules. [[1a]]
+
 ### Connect list (station side)
 
 The connect list chooses which APs a station may join. [[1b]] The manual's commands to allow only one access point, with a documentation MAC address:
