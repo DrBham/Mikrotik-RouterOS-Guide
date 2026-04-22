@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -118,6 +118,30 @@ The first two rules are the manual's standard start. [1]
 | Staff → printer | Allowed |
 | Guest → staff | Dropped |
 | Both → internet | Allowed |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/firewall/filter/remove [find chain=forward]
+/interface/list/member/remove [find list=STAFF]
+/interface/list/member/remove [find list=GUEST]
+/interface/list/remove STAFF
+/interface/list/remove GUEST
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Lists
+
+**Interfaces → Interface List → Lists → +** `STAFF`, `GUEST`; then add the members.
+
+### Step 2 — Rules
+
+**IP → Firewall → Filter Rules → +** for each rule, in the order above.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
