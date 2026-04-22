@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -51,6 +51,73 @@ Traffic between VLANs passes the `forward` chain, where rules are checked top to
 ```text
 J.04 VLAN policy ──► Chapter K per-VLAN queues ──► Chapter L HotSpot on the guest VLAN
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Router | R1 from J.02 (VLAN20 = STAFF, VLAN30 = GUEST), with a WAN for internet |
+| Hosts | PC-20 (staff), PC-30 (guest, also plays the printer at `10.10.30.50`) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    NET["WAN"] --- R1["R1<br/>VLAN20 STAFF, VLAN30 GUEST"]
+    R1 ---|"trunk"| R2["R2<br/>switch role"]
+    R2 ---|"VLAN 20"| P20["PC-20 staff"]
+    R2 ---|"VLAN 30"| P30["PC-30 guest<br/>printer 10.10.30.50"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Role lists
+
+```routeros
+/interface/list add name=STAFF
+/interface/list add name=GUEST
+/interface/list/member add list=STAFF interface=VLAN20
+/interface/list/member add list=GUEST interface=VLAN30
+```
+
+[1][2]
+
+### Step 2 — Forward policy
+
+```routeros
+/ip/firewall/filter add chain=forward action=accept connection-state=established,related,untracked comment="Accept established, related, untracked"
+/ip/firewall/filter add chain=forward action=drop connection-state=invalid comment="Drop invalid"
+/ip/firewall/filter add chain=forward action=accept in-interface-list=STAFF dst-address=10.10.30.50 comment="Staff to printer"
+/ip/firewall/filter add chain=forward action=accept out-interface-list=WAN comment="All VLANs to internet"
+/ip/firewall/filter add chain=forward action=drop comment="Drop everything else"
+```
+
+Source: [1]
+
+The first two rules are the manual's standard start. [1]
+
+> [!WARNING]
+> The last rule also drops new connections from the WAN into the VLANs, which is the intended default. Add port-forward exceptions (Chapter I) above it if needed.
+
+### Step 3 — Test the policy
+
+| From | Test | Expected |
+| --- | --- | --- |
+| PC-20 | `ping 10.10.30.50` | Works |
+| PC-30 | `ping 10.10.20.x` | Fails |
+| Both | `ping 8.8.8.8` | Works |
+
+```routeros
+/ip/firewall/filter/print stats where chain=forward
+```
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Staff → printer | Allowed |
+| Guest → staff | Dropped |
+| Both → internet | Allowed |
 
 ## 📖 References
 
