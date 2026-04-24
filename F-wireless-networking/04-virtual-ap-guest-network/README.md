@@ -183,6 +183,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [F.03 — Access List and Connect List](../03-access-list-and-connect-list/README.md) · **Next:** Chapter G — Routing Fundamentals
+**Previous:** [F.03 — Access List and Connect List](../03-access-list-and-connect-list/README.md) · **Next:** [F.05 — CAPsMAN (Legacy Wireless)](../05-capsman-legacy/README.md)
 
 [Back to the main learning journal](../../README.md)
