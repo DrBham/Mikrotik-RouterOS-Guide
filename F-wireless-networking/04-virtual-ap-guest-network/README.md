@@ -124,7 +124,9 @@ Also check that the masquerade rule does not limit `src-address` to `192.168.88.
 | --- | --- |
 | Phone on `LAB-Guest` | `192.168.99.x` |
 | Guest browses | Works |
-| Guest pings `192.168.88.1` or a LAN PC | Fails |
+| Guest pings a LAN PC | Fails: the forward rule drops it |
+| Guest pings `192.168.88.1` | Replies: ICMP to the router is accepted [[7a]] |
+| Guest opens WinBox or WebFig on `192.168.88.1` | Fails: not in the `LAN` list [[7b]] |
 
 ## 🔄 Reset Before Method B
 
@@ -166,7 +168,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Guest gets no address | DHCP server not on `wlan-guest` | Check the server interface. |
-| Guest has no internet | NAT limited to the LAN subnet | Add NAT for `192.168.99.0/24`. |
+| Guest has an address, but no page opens | DNS dropped by the input chain | Check the counters of the two DNS rules. [[2a]] |
+| Guest cannot even ping `8.8.8.8` | NAT limited to the LAN subnet, or the uplink is not in the `WAN` list [[2a]] | Check the NAT rule and `/interface/list/member/print`. |
 | Guest can still reach the LAN | Drop rule below an accept rule | Move it up; first match wins. [[2b]] |
 
 ## 🚧 Limitations
@@ -199,6 +202,7 @@ Each citation number opens the exact section of the source.
 4. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[4]] Manual configuration
 5. [RouterOS Manual — Scripting](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[5]] Common commands
 6. [RouterOS CLI Reference — interface/wireless](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/): [[6]] interface/wireless
+7. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[7a]] defconf: accept ICMP · [[7b]] defconf: drop all not coming from LAN
 
 [1]: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/#virtual-ap "Wireless Interface › Virtual AP"
 [2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#keep-a-guest-network-away-from-the-local-network "Filter › Keep a guest network away from the local network"
@@ -207,6 +211,8 @@ Each citation number opens the exact section of the source.
 [4]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#manual-configuration "DHCP Server › Manual configuration"
 [5]: https://manual.mikrotik.com/docs/developer-guides/scripting/#common-commands "Scripting › Common commands"
 [6]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless "interface/wireless › interface/wireless"
+[7a]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20accept%20ICMP "default configuration script, router mode › defconf: accept ICMP"
+[7b]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20drop%20all%20not%20coming%20from%20LAN "default configuration script, router mode › defconf: drop all not coming from LAN"
 
 ---
 
