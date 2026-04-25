@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 54 lessons with their level and type. The [main page](README.md) explains how to start.
+All 58 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -127,7 +127,12 @@ Open a service to the internet and fix the problems that follow.
 
 Split one network into several and decide who may talk to whom.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [VLAN Concepts](J-vlan-and-network-segmentation/01-vlan-concepts/README.md) | Intermediate | Theory |
+| 02 | [VLAN Interfaces on a Router](J-vlan-and-network-segmentation/02-vlan-interfaces-on-a-router/README.md) | Intermediate | Practice |
+| 03 | [Bridge VLAN Filtering](J-vlan-and-network-segmentation/03-bridge-vlan-filtering/README.md) | Intermediate | Practice |
+| 04 | [Inter-VLAN Routing and Isolation](J-vlan-and-network-segmentation/04-inter-vlan-routing-and-isolation/README.md) | Intermediate | Practice |
 
 ## K — Bandwidth Management & QoS
 
