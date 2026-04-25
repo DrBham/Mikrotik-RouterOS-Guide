@@ -35,7 +35,14 @@ RouterOS creates a connected route for every IP network on an enabled interface.
 
 ### Choosing between routes
 
-The most specific matching route is used; among routes to the same destination, the one with the lowest distance becomes active. [[1d]] A static route has distance 1 by default; a second route with a higher distance waits as a backup and becomes active when the first one is inactive. [[1d]][[3a]]
+RouterOS decides in two steps:
+
+1. **The most specific route wins.** If several routes match an address, the one with the longest prefix is used. [[1c]]
+2. **Distance decides between equal prefixes.** Among routes to the same destination, the one with the lowest distance becomes active. [[1d]]
+
+So `10.2.2.0/24` with distance 10 is used before `10.2.0.0/16` with distance 1.
+
+ A static route has distance 1 by default; a second route with a higher distance waits as a backup and becomes active when the first one is inactive. [[1d]][[3a]]
 
 ### When the gateway fails
 
@@ -197,13 +204,14 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[1a]] Connected networks · [[1b]] Nexthop lookup · [[1d]] Route selection
+1. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[1a]] Connected networks · [[1b]] Nexthop lookup · [[1c]] Forwarding Information Base · [[1d]] Route selection
 2. [RouterOS Manual — Policy Routing](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/): [[2]] Routing tables
 3. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/): [[3a]] Check the gateways
 4. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/): [[4]] Trace the path to a host
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
 [1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#nexthop-lookup "Routing decision › Nexthop lookup"
+[1c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#forwarding-information-base "Routing decision › Forwarding Information Base"
 [1d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#route-selection "Routing decision › Route selection"
 [2]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/#routing-tables "Policy Routing › Routing tables"
 [3a]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#check-the-gateways "Failover (WAN Backup) › Check the gateways"
