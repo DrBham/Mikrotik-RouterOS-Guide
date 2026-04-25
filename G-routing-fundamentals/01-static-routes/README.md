@@ -48,6 +48,18 @@ So `10.2.2.0/24` with distance 10 is used before `10.2.0.0/16` with distance 1.
 
 A static route stays active as long as its gateway is reachable on a connected network. `check-gateway=ping` makes the router test the gateway and deactivate the route when it stops answering. [[3a]] The router pings every 10 seconds and needs three failed checks in a row, so with the default timing this takes about 20 seconds. [[3a]] The check does not see a failure behind the gateway, inside the network of the provider. [[3b]] Lesson N.02 solves that with recursive routes.
 
+### What can be a gateway
+
+| Gateway | When it works | Example |
+| --- | --- | --- |
+| An IP address | The address is in a connected network | `gateway=10.0.12.2` |
+| An interface | The interface is point-to-point, such as a PPPoE or WireGuard interface | `gateway=pppoe-out1` |
+| None (`blackhole`) | Always; the router discards the packets | `blackhole` |
+
+Do not use an Ethernet interface as the gateway. The router would send an ARP request for the final destination, and no host on that cable has this address. [[1e]] The gateway check does not work there either, because no address is known to ping. [[1b]]
+
+A link between two routers does not need its own subnet. Give each side a `/32` address and set the address of the other side as `network`. [[5]] The connected route then covers exactly one host, the other router, and that address works as a gateway.
+
 ### Routes go both ways
 
 Router A needs a route to router B's LAN, and router B needs a route back to router A's LAN. A missing return route is the most common static-routing mistake: the request arrives, the reply has nowhere to go.
@@ -204,19 +216,22 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[1a]] Connected networks · [[1b]] Nexthop lookup · [[1c]] Forwarding Information Base · [[1d]] Route selection
+1. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[1a]] Connected networks · [[1b]] Nexthop lookup · [[1c]] Forwarding Information Base · [[1d]] Route selection · [[1e]] Routing table lookup
 2. [RouterOS Manual — Policy Routing](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/): [[2]] Routing tables
 3. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/): [[3a]] Check the gateways · [[3b]] top of the page
 4. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/): [[4]] Trace the path to a host
+5. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[5]] Point-to-point addressing
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
 [1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#nexthop-lookup "Routing decision › Nexthop lookup"
 [1c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#forwarding-information-base "Routing decision › Forwarding Information Base"
 [1d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#route-selection "Routing decision › Route selection"
+[1e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#routing-table-lookup "Routing decision › Routing table lookup"
 [2]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/#routing-tables "Policy Routing › Routing tables"
 [3a]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#check-the-gateways "Failover (WAN Backup) › Check the gateways"
 [3b]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/ "Failover (WAN Backup) › top of the page"
 [4]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#trace-the-path-to-a-host "Traceroute › Trace the path to a host"
+[5]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#point-to-point-addressing "Networking Fundamentals › Point-to-point addressing"
 
 ---
 
