@@ -44,7 +44,7 @@ The guest network uses the same channel as the main one, because it is the same 
 
 ### Keeping guests apart
 
-The guest interface gets its own address and DHCP server, outside the LAN bridge (B.11, C.05). It can reach the internet through the same NAT rule if the rule matches it. To stop guests from reaching the LAN, a firewall filter rule in the `forward` chain drops traffic from the guest subnet to the LAN subnet. Filter rules are checked top to bottom and the first match decides. [[2b]]
+The guest interface gets its own address and DHCP server, outside the LAN bridge (B.11, C.05). It can reach the internet through the same NAT rule if the rule matches it. The default firewall does not separate the networks behind the router from each other. [[2a]] A rule in the `forward` chain has to drop the traffic from the guest interface to everything except the internet. Filter rules are checked top to bottom and the first match decides. [[2b]]
 
 ### How it connects
 
@@ -103,12 +103,20 @@ Source: [[4]]
 ### Step 4 — Block guests from the LAN
 
 ```routeros
-/ip/firewall/filter add chain=forward action=drop src-address=192.168.99.0/24 dst-address=192.168.88.0/24 comment="guests to LAN" place-before=0
+/interface/list/add name=GUEST
+/interface/list/member/add list=GUEST interface=wlan-guest
+/ip/firewall/filter/add chain=forward action=drop connection-state=new in-interface-list=GUEST out-interface-list=!WAN comment="Guests reach only the internet" place-before=[find comment="defconf: fasttrack"]
+/ip/firewall/filter/add chain=input action=accept protocol=udp dst-port=53 in-interface-list=GUEST comment="DNS for guests" place-before=[find comment="defconf: drop all not coming from LAN"]
+/ip/firewall/filter/add chain=input action=accept protocol=tcp dst-port=53 in-interface-list=GUEST comment="DNS for guests" place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
 
-Source: [[2a]]
+This is the manual's guest example with this lab's interface. [[2a]]
 
-Check that the NAT masquerade rule does not limit `src-address` to `192.168.88.0/24` (C.06); if it does, add a second rule for the guest subnet.
+- The **forward** rule drops new connections from guests to everything that is not in the `WAN` list. The LAN can still open connections to guest devices, because the rule matches only new connections. [[2a]]
+- The two **input** rules let guests use the router's DNS server. Without them, the default rule drops the queries, because `wlan-guest` is not in the `LAN` list. [[2a]] Leave it out of that list.
+- The DHCP server needs no rule. [[2a]]
+
+Also check that the masquerade rule does not limit `src-address` to `192.168.88.0/24` (C.06).
 
 ### Verify (CLI)
 
@@ -121,7 +129,10 @@ Check that the NAT masquerade rule does not limit `src-address` to `192.168.88.0
 ## 🔄 Reset Before Method B
 
 ```routeros
-/ip/firewall/filter/remove [find comment="guests to LAN"]
+/ip/firewall/filter/remove [find comment="Guests reach only the internet"]
+/ip/firewall/filter/remove [find comment="DNS for guests"]
+/interface/list/member/remove [find list=GUEST]
+/interface/list/remove GUEST
 /ip/dhcp-server/remove dhcp-guest
 /ip/dhcp-server/network/remove [find address=192.168.99.0/24]
 /ip/pool/remove pool-guest
@@ -142,7 +153,9 @@ Check that the NAT masquerade rule does not limit `src-address` to `192.168.88.0
 
 ### Step 3 — Firewall rule
 
-**IP → Firewall → Filter Rules → +**: Chain `forward`, Src. Address `192.168.99.0/24`, Dst. Address `192.168.88.0/24`, Action `drop`. Move it to the top.
+1. **Interfaces → Interface List**: add the list `GUEST` with the member `wlan-guest`.
+2. **IP → Firewall → Filter Rules → +**: Chain `forward`, In. Interface List `GUEST`, Out. Interface List `!WAN`, Connection State `new`, Action `drop`. Drag it above the FastTrack rule.
+3. Add two `input` rules, protocol `udp` and `tcp`, Dst. Port `53`, In. Interface List `GUEST`, Action `accept`. Drag them above "drop all not coming from LAN".
 
 ### Verify (WinBox)
 
@@ -168,7 +181,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- |
 | `master-interface=wlan1` | Virtual AP on the same radio [[1]] |
 | Own subnet + DHCP | Guests separated at layer 3 |
-| `forward` drop guest→LAN | Isolation [[2a]] |
+| `forward` drop from `GUEST` to `!WAN` | Guests reach only the internet [[2a]] |
+| `input` accept port 53 from `GUEST` | DNS for guests [[2a]] |
 
 ## 💡 Key Takeaways
 
