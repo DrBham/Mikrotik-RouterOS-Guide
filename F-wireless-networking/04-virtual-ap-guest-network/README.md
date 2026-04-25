@@ -46,6 +46,16 @@ The guest network uses the same channel as the main one, because it is the same 
 
 The guest interface gets its own address and DHCP server, outside the LAN bridge (B.11, C.05). It can reach the internet through the same NAT rule if the rule matches it. The default firewall does not separate the networks behind the router from each other. [[2a]] A rule in the `forward` chain has to drop the traffic from the guest interface to everything except the internet. Filter rules are checked top to bottom and the first match decides. [[2b]]
 
+### Guests and other guests
+
+The firewall rules do not separate the guest devices from each other. [[2a]] Two phones on the same SSID talk through the radio, not through the IP firewall. The access point can stop that with `default-forwarding=no` [[6]]:
+
+```routeros
+/interface/wireless/set wlan-guest default-forwarding=no
+```
+
+Phones still reach the router and the internet, but not each other.
+
 ### How it connects
 
 ```text
