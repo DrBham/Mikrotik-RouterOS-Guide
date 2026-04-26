@@ -11,11 +11,11 @@
 > [!NOTE]
 > **Planned project.** This page describes the project for future work. The full build (design, CLI and WinBox walkthroughs, verification, and lab evidence) will be added after the topics it depends on have their lab screenshots.
 
-## Goal
+## 🎯 Goal
 
 Build a home router from an empty configuration: internet over Wi-Fi or cable, LAN with DHCP and local DNS, a secured Wi-Fi network, a guest network, the input and forward firewall, ad blocking, and a nightly backup.
 
-## Topics this project combines
+## 🧩 Topics this project combines
 
 | Topic | What it contributes |
 | --- | --- |
@@ -26,7 +26,7 @@ Build a home router from an empty configuration: internet over Wi-Fi or cable, L
 
 Every step of the build will reference these topics and their sources instead of repeating them.
 
-## Planned contents
+## 📑 Planned contents
 
 1. Requirements and the address plan, written as tables before any configuration.
 2. Topology diagram (`images/topology.svg`).
@@ -35,7 +35,7 @@ Every step of the build will reference these topics and their sources instead of
 5. Final verification and a troubleshooting table from real lab problems.
 6. `configuration.rsc` export with secrets removed.
 
-## Done when
+## ✅ Done when
 
 - [ ] Laptop and phone reach the internet
 - [ ] Guest network cannot reach the LAN
@@ -46,4 +46,4 @@ Every step of the build will reference these topics and their sources instead of
 
 **Previous:** [Q.06 — Bandwidth Test](../../Q-network-monitoring-and-troubleshooting/06-bandwidth-test/README.md) · **Next:** [R.02](../02-small-office-network/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
