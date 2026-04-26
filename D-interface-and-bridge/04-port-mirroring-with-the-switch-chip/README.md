@@ -6,28 +6,30 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Most RouterBOARD devices contain a switch chip that forwards traffic between ports in hardware. Besides speed, it offers features such as port mirroring: copying the traffic of one port to another, where a laptop with Wireshark can capture it. This topic reads the switch chip and mirrors a port.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Some problems can only be solved by looking at the packets. Mirroring lets you capture traffic of a device that cannot run Wireshark itself, such as a printer, a camera, or a phone on another port.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [D.02 — Bridge Ports and Host Table](../02-bridge-ports-and-host-table/README.md) | Bridge and hardware offload. |
 
-## Theory
+## 📚 Theory
 
 ### The switch chip
 
@@ -57,7 +59,7 @@ The laptop on the target port receives copies of the source port's traffic and c
 D.04 mirroring ──► Chapter Q packet sniffer and Wireshark
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -67,7 +69,7 @@ D.04 mirroring ──► Chapter Q packet sniffer and Wireshark
 | Source | A device on ether2 (or the uplink) |
 | Target | Laptop with Wireshark on ether3 |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Read the switch chip
 
@@ -77,7 +79,7 @@ D.04 mirroring ──► Chapter Q packet sniffer and Wireshark
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-switch.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-switch.png`
 
 ### Step 2 — Mirror a port
 
@@ -87,7 +89,7 @@ D.04 mirroring ──► Chapter Q packet sniffer and Wireshark
 
 [1] Use the switch name from Step 1.
 
-`TODO` ![Step 2](images/cli/02-mirror.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-mirror.png`
 
 ### Step 3 — Capture
 
@@ -96,7 +98,7 @@ Start Wireshark on the laptop's Ethernet adapter. Generate traffic from the ethe
 > [!CAUTION]
 > **Privacy:** captures contain MAC addresses, host names, and sometimes visited domains. Do not publish raw captures; screenshot only the parts needed. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 3](images/cli/03-wireshark.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-wireshark.png`
 
 ### Verify (CLI)
 
@@ -105,7 +107,7 @@ Start Wireshark on the laptop's Ethernet adapter. Generate traffic from the ethe
 | Switch chip listed | Name and type | `TODO` |
 | Wireshark | Frames from the source device | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /interface/ethernet/switch set switch1 mirror-source=none mirror-target=none
@@ -113,7 +115,7 @@ Start Wireshark on the laptop's Ethernet adapter. Generate traffic from the ethe
 
 `none` is a valid value and the default for both `mirror-source` and `mirror-target`, so this returns the switch to its starting state. [1]
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -122,13 +124,13 @@ Start Wireshark on the laptop's Ethernet adapter. Generate traffic from the ethe
 
 **Switch → Switch**, open `switch1`.
 
-`TODO` ![Step 1](images/gui/01-switch.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-switch.png`
 
 ### Step 2 — Set mirror source and target
 
 Mirror Source `ether2`, Mirror Target `ether3`. **OK**.
 
-`TODO` ![Step 2](images/gui/02-mirror.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-mirror.png`
 
 ### Step 3 — Capture
 
@@ -138,14 +140,14 @@ Same as Method A Step 3.
 
 Same checks as [Verify (CLI)](#verify-cli). Disable mirroring afterwards.
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | No mirrored frames | Ports on different switch chips, or chip without mirroring [1] | Check the chip table. |
 | Device unreachable after mirroring | Loop through mirrored ports [1] | Remove the mirror locally or reset. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -153,12 +155,12 @@ Same checks as [Verify (CLI)](#verify-cli). Disable mirroring afterwards.
 | `mirror-source`, `mirror-target` | Copy traffic to a capture port [1] |
 | Chip features vary | Check the chip table [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - The switch chip, not RouterOS, decides which hardware features exist.
 - Mirroring turns any port into a capture point.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Switch Chip Features](https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/)
 2. [RouterOS Manual — Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/)
@@ -168,4 +170,4 @@ Same checks as [Verify (CLI)](#verify-cli). Disable mirroring afterwards.
 
 **Previous:** [D.03 — Spanning Tree Protocol](../03-spanning-tree-protocol/README.md) · **Next:** [D.05 — Bonding](../05-bonding/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
