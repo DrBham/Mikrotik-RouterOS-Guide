@@ -211,6 +211,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [F.04 — Virtual AP Guest Network](../../F-wireless-networking/04-virtual-ap-guest-network/README.md) · **Next:** G.02 — Policy Routing
+**Previous:** [F.05 — CAPsMAN (Legacy Wireless)](../../F-wireless-networking/05-capsman-legacy/README.md) · **Next:** [G.02 — Policy Routing](../02-policy-routing/README.md)
 
 [Back to the main learning journal](../../README.md)
