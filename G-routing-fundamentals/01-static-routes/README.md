@@ -60,6 +60,12 @@ Do not use an Ethernet interface as the gateway. The router would send an ARP re
 
 A link between two routers does not need its own subnet. Give each side a `/32` address and set the address of the other side as `network`. [[5]] The connected route then covers exactly one host, the other router, and that address works as a gateway.
 
+### Two equal routes (ECMP)
+
+Two routes with the same destination and the same distance are both active. They become one ECMP route, marked with `+`. [[1f]] By default the router hashes the source and destination address to choose a path. [[1f]] Two hosts that talk to each other therefore always use the same link, and one download is not faster than that link.
+
+If you forget `distance=2` on the backup route in Step 5, you get this load sharing instead of a backup.
+
 ### Routes go both ways
 
 Router A needs a route to router B's LAN, and router B needs a route back to router A's LAN. A missing return route is the most common static-routing mistake: the request arrives, the reply has nowhere to go.
@@ -216,7 +222,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[1a]] Connected networks · [[1b]] Nexthop lookup · [[1c]] Forwarding Information Base · [[1d]] Route selection · [[1e]] Routing table lookup
+1. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[1a]] Connected networks · [[1b]] Nexthop lookup · [[1c]] Forwarding Information Base · [[1d]] Route selection · [[1e]] Routing table lookup · [[1f]] Multipath (ECMP) routes
 2. [RouterOS Manual — Policy Routing](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/): [[2]] Routing tables
 3. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/): [[3a]] Check the gateways · [[3b]] top of the page
 4. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/): [[4]] Trace the path to a host
@@ -227,6 +233,7 @@ Each citation number opens the exact section of the source.
 [1c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#forwarding-information-base "Routing decision › Forwarding Information Base"
 [1d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#route-selection "Routing decision › Route selection"
 [1e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#routing-table-lookup "Routing decision › Routing table lookup"
+[1f]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#multipath-ecmp-routes "Routing decision › Multipath (ECMP) routes"
 [2]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/#routing-tables "Policy Routing › Routing tables"
 [3a]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#check-the-gateways "Failover (WAN Backup) › Check the gateways"
 [3b]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/ "Failover (WAN Backup) › top of the page"
