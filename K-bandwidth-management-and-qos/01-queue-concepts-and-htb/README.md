@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -62,6 +62,17 @@ Mangle rules do not see FastTracked packets, and the default configuration FastT
 ```text
 K.01 HTB, CIR/MIR ──► K.02 simple queues ──► K.03 PCQ fair sharing ──► K.04 queue tree with mangle marks
 ```
+
+## 🔍 How It Appears in RouterOS
+
+```routeros
+/queue/interface/print
+/queue/type/print
+/queue/simple/print
+/queue/tree/print
+```
+
+[1][6] `/queue/interface/print` shows the default queue of each interface.
 
 ## 📖 References
 
