@@ -11,11 +11,11 @@
 > [!NOTE]
 > **Planned project.** This page describes the project for future work. The full build (design, CLI and WinBox walkthroughs, verification, and lab evidence) will be added after the topics it depends on have their lab screenshots.
 
-## Goal
+## 🎯 Goal
 
 Separate staff, guests, and devices with VLANs on one router and a managed switch, enforce an inter-VLAN policy, and let staff work from home through a VPN.
 
-## Topics this project combines
+## 🧩 Topics this project combines
 
 | Topic | What it contributes |
 | --- | --- |
@@ -26,7 +26,7 @@ Separate staff, guests, and devices with VLANs on one router and a managed switc
 
 Every step of the build will reference these topics and their sources instead of repeating them.
 
-## Planned contents
+## 📑 Planned contents
 
 1. Requirements and the address plan, written as tables before any configuration.
 2. Topology diagram (`images/topology.svg`).
@@ -35,7 +35,7 @@ Every step of the build will reference these topics and their sources instead of
 5. Final verification and a troubleshooting table from real lab problems.
 6. `configuration.rsc` export with secrets removed.
 
-## Done when
+## ✅ Done when
 
 - [ ] Each VLAN gets its own subnet and DHCP
 - [ ] Guests reach only the internet
@@ -46,4 +46,4 @@ Every step of the build will reference these topics and their sources instead of
 
 **Previous:** [R.01](../01-complete-home-network/README.md) · **Next:** [R.03](../03-community-wifi-hotspot/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
