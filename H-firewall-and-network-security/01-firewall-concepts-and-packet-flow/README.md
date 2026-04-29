@@ -31,23 +31,23 @@ A rule in the wrong chain never matches, and a rule in the wrong position never 
 
 ### Three filter chains
 
-| Chain | Sees [1] |
+| Chain | Sees [[1a]] |
 | --- | --- |
 | `input` | Packets addressed to the router itself |
 | `forward` | Packets passing through the router |
 | `output` | Packets the router itself sends |
 
-A packet passing through the router never appears in `input` or `output`. [1] Protecting the router is an `input` job; protecting the LAN is a `forward` job.
+A packet passing through the router never appears in `input` or `output`. [[1a]] Protecting the router is an `input` job; protecting the LAN is a `forward` job.
 
 ### Rule order
 
-Rules are checked from top to bottom, and the first matching rule with `accept`, `drop`, or `reject` decides. [1] A packet that matches no rule is accepted. [1] The manual describes two styles: accept what you need and drop the rest (more secure), or drop only what you do not want. [1]
+Rules are checked from top to bottom, and the first matching rule with `accept`, `drop`, or `reject` decides. [[1a]] A packet that matches no rule is accepted. [[1a]] The manual describes two styles: accept what you need and drop the rest (more secure), or drop only what you do not want. [[1a]]
 
 ### Connection states
 
-Connection tracking groups packets into connections and gives each packet a state [2]:
+Connection tracking groups packets into connections and gives each packet a state [[2a]]:
 
-| State | Meaning [2] |
+| State | Meaning [[2a]] |
 | --- | --- |
 | `new` | Starts a connection, or only one direction seen so far |
 | `established` | Belongs to a connection seen in both directions |
@@ -55,11 +55,11 @@ Connection tracking groups packets into connections and gives each packet a stat
 | `invalid` | Belongs to no connection and cannot start one |
 | `untracked` | Excluded from tracking by a RAW rule |
 
-The default configuration starts both `input` and `forward` with "accept established, related, untracked" and "drop invalid", and the manual says to keep them first. [2] Most packets are then accepted by the first rule, and only `new` connections reach the rules below.
+The default configuration starts both `input` and `forward` with "accept established, related, untracked" and "drop invalid", and the manual says to keep them first. [[2a]] Most packets are then accepted by the first rule, and only `new` connections reach the rules below.
 
 ### FastTrack
 
-A `fasttrack-connection` rule sends established TCP and UDP connections through a fast path that skips the firewall, connection tracking, and queues. [2] It speeds up a router but means those packets are not seen by later filter, mangle, or queue rules. [2]
+A `fasttrack-connection` rule sends established TCP and UDP connections through a fast path that skips the firewall, connection tracking, and queues. [[2b]] It speeds up a router but means those packets are not seen by later filter, mangle, or queue rules. [[2b]]
 
 ### Packet flow
 
@@ -89,16 +89,16 @@ H.01 chains + order ──► H.02 input rules ──► H.03 forward rules ─�
 /ip/firewall/connection/print count-only
 ```
 
-[1][2] On a default configuration, identify the established/related rule, the invalid drop, the FastTrack rule, and the "drop all not coming from LAN" rule.
+[[1b]][[2c]] On a default configuration, identify the established/related rule, the invalid drop, the FastTrack rule, and the "drop all not coming from LAN" rule.
 
 ## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
-| `input`, `forward`, `output` | To, through, from the router [1] |
-| First match decides; no match accepts | Rule order [1] |
-| new / established / related / invalid / untracked | Connection states [2] |
-| FastTrack | Skips firewall and queues for established flows [2] |
+| `input`, `forward`, `output` | To, through, from the router [[1a]] |
+| First match decides; no match accepts | Rule order [[1a]] |
+| new / established / related / invalid / untracked | Connection states [[2a]] |
+| FastTrack | Skips firewall and queues for established flows [[2b]] |
 | dstnat before filter, srcnat after | Packet flow [3] |
 
 ## 💡 Key Takeaways
@@ -109,9 +109,17 @@ H.01 chains + order ──► H.02 input rules ──► H.03 forward rules ─�
 
 ## 📖 References
 
-1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
-2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Chains and rule order · [[1b]] Add rules to the default firewall
+2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[2a]] Connection states · [[2b]] FastTrack · [[2c]] View the connections
 3. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/)
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#chains-and-rule-order "Filter › Chains and rule order"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#add-rules-to-the-default-firewall "Filter › Add rules to the default firewall"
+[2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#connection-states "Connection tracking › Connection states"
+[2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#fasttrack "Connection tracking › FastTrack"
+[2c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#view-the-connections "Connection tracking › View the connections"
 
 ---
 
