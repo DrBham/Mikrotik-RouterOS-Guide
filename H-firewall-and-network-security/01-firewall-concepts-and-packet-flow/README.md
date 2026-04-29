@@ -63,7 +63,7 @@ A `fasttrack-connection` rule sends established TCP and UDP connections through 
 
 ### Packet flow
 
-For a packet passing through the router, RouterOS applies these stages in order [3]:
+For a packet passing through the router, RouterOS applies these stages in order [[3d]]:
 
 ```text
 Prerouting:  RAW prerouting → connection tracking → mangle prerouting → NAT dstnat
@@ -72,7 +72,7 @@ Forward:     TTL decrement → mangle forward → filter forward
 Postrouting: mangle postrouting → NAT srcnat → queue tree → simple queues
 ```
 
-For a packet to the router, routing is followed by `mangle input` and `filter input`. [3] Destination NAT happens before the routing decision and before the filter, so forward rules see the translated (inside) address. [3]
+For a packet to the router, routing is followed by `mangle input` and `filter input`. [[3e]] Destination NAT happens before the routing decision and before the filter, so forward rules see the translated (inside) address. [[3d]]
 
 ### How it connects
 
@@ -99,7 +99,7 @@ H.01 chains + order ──► H.02 input rules ──► H.03 forward rules ─�
 | First match decides; no match accepts | Rule order [[1a]] |
 | new / established / related / invalid / untracked | Connection states [[2a]] |
 | FastTrack | Skips firewall and queues for established flows [[2b]] |
-| dstnat before filter, srcnat after | Packet flow [3] |
+| dstnat before filter, srcnat after | Packet flow [[3d]] |
 
 ## 💡 Key Takeaways
 
@@ -113,13 +113,15 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Chains and rule order · [[1b]] Add rules to the default firewall
 2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[2a]] Connection states · [[2b]] FastTrack · [[2c]] View the connections
-3. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/)
+3. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[3d]] Forward · [[3e]] Input
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#chains-and-rule-order "Filter › Chains and rule order"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#add-rules-to-the-default-firewall "Filter › Add rules to the default firewall"
 [2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#connection-states "Connection tracking › Connection states"
 [2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#fasttrack "Connection tracking › FastTrack"
 [2c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#view-the-connections "Connection tracking › View the connections"
+[3d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#forward "Packet Flow in RouterOS › Forward"
+[3e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#input "Packet Flow in RouterOS › Input"
 
 ---
 
