@@ -43,23 +43,15 @@ The manager holds the configuration and pushes it to the CAPs, which need only m
 | --- | --- |
 | `/caps-man/manager` | Turn CAPsMAN on (`enabled`, default `no`) |
 | `/caps-man/security` | WPA settings |
-| `/caps-man/configuration` | SSID, channel, security for radios |
-| `/caps-man/provisioning` | Which configuration a CAP radio receives; matched by name, then radio MAC |
+| `/caps-man/channel` | Band, width, and frequency |
+| `/caps-man/datapath` | Where client traffic goes, and its VLAN |
+| `/caps-man/configuration` | SSID and country; refers to the profiles above |
+| `/caps-man/provisioning` | Which configuration a radio receives; the first matching rule wins |
 | `/caps-man/interface` | Radios currently managed |
 
-If no provisioning rule matches, the implicit action is `create-enabled`. [1]
+When no provisioning rule matches, CAPsMAN creates enabled interfaces without a configuration, and the radio can start as an access point without your settings. Keep one rule that matches every radio. [2]
 
-The AP Controller page's example, without its second (slave) SSID:
-
-```routeros
-/caps-man/security add name="wpa2psk" authentication-types=wpa2-psk encryption=aes-ccm
-/caps-man/configuration add name=master-cfg ssid=master security=wpa2psk security.passphrase=12345678 channel.frequency=5180 channel.width=20 channel.band=5ghz-a
-/caps-man/provisioning add action=create-dynamic-enabled master-configuration=master-cfg
-```
-
-Source: [2]
-
-The manual's version also adds `slave-configurations=slave-cfg` to the provisioning rule for a second SSID. [2]
+A second SSID on the same radio is a slave interface: add another configuration and name it in `slave-configurations` of the provisioning rule. [2][2]
 
 ### How it connects
 
@@ -86,7 +78,7 @@ flowchart LR
 ```
 
 > [!NOTE]
-> A 2.4 GHz configuration is needed for the hAP lite. Valid `channel.band` values include `2ghz-b/g/n`. [2] If `channel.frequency` is left blank, CAPsMAN picks the least occupied frequency itself. [2]
+> The hAP lite has only a 2.4 GHz radio, so the channel profile uses `band=2ghz-b/g/n`. [[4]] The manager needs the `wireless` package for the `/caps-man` menu, even without a radio. [[5a]] Install it on the CHR first.
 
 ## 💻 Method A — CLI
 
@@ -100,15 +92,17 @@ flowchart LR
 
 ### Step 2 — Security, configuration, provisioning
 
-Enter the three commands from the theory section with a 2.4 GHz band and your own passphrase. The configuration line becomes:
+The profiles follow the manual's office guide, reduced to one SSID on 2.4 GHz [[5b]]:
 
 ```routeros
-/caps-man/configuration add name=master-cfg ssid=master security=wpa2psk security.passphrase=YOUR_STRONG_PASSWORD channel.width=20 channel.band=2ghz-b/g/n
+/caps-man/channel/add name=ch-2ghz band=2ghz-b/g/n control-channel-width=20mhz extension-channel=disabled
+/caps-man/security/add name=wpa2psk authentication-types=wpa2-psk encryption=aes-ccm passphrase="YOUR_STRONG_PASSWORD"
+/caps-man/datapath/add name=dp-lan local-forwarding=yes
+/caps-man/configuration/add name=master-cfg ssid=LAB-CAPS country=indonesia channel=ch-2ghz security=wpa2psk datapath=dp-lan
+/caps-man/provisioning/add action=create-dynamic-enabled master-configuration=master-cfg
 ```
 
-Source: [2]
-
-`channel.frequency` is left out so CAPsMAN chooses it. [2]
+`frequency` is left out, so CAPsMAN chooses the least occupied one. [[4]] The provisioning rule has no conditions, so it matches every radio. [2]
 
 ### Step 3 — Make the hAP lite a CAP
 
@@ -127,7 +121,7 @@ Source: [2]
 /caps-man/interface/print
 ```
 
-Source: [1]
+Source: [[5c]]
 
 The hAP lite's radio appears and is bound (`B` flag).
 
@@ -135,7 +129,7 @@ The hAP lite's radio appears and is bound (`B` flag).
 
 | Check | Expected result |
 | --- | --- |
-| CAP radio on manager | Listed, bound [1] |
+| CAP radio on manager | Listed, bound [[5c]] |
 | Phone connects to the managed SSID | Yes |
 
 ## 🔄 Reset Before Method B
@@ -186,9 +180,18 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
+Each citation number opens the exact section of the source.
+
 1. [RouterOS Manual — CAPsMAN](https://manual.mikrotik.com/docs/wireless/abgn/capsman/)
 2. [RouterOS Manual — AP Controller (CAPsMAN)](https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/)
 3. [MikroTik Help (archived version) — CAPsMAN, CAP configuration properties](https://help.mikrotik.com/docs/x/JgB-/)
+4. [RouterOS CLI Reference — caps-man/channel](https://manual.mikrotik.com/docs/cli-reference/caps-man/channel/): [[4]] caps-man/channel
+5. [RouterOS Manual — Wi-Fi for an office with CAPsMAN (wireless package)](https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/): [[5a]] Before you begin · [[5b]] Create the CAPsMAN profiles · [[5c]] Connect the access points
+
+[4]: https://manual.mikrotik.com/docs/cli-reference/caps-man/channel/#caps-man-channel "caps-man/channel › caps-man/channel"
+[5a]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/#before-you-begin "Wi-Fi for an office with CAPsMAN (wireless package) › Before you begin"
+[5b]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/#create-the-capsman-profiles "Wi-Fi for an office with CAPsMAN (wireless package) › Create the CAPsMAN profiles"
+[5c]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/#connect-the-access-points "Wi-Fi for an office with CAPsMAN (wireless package) › Connect the access points"
 
 ---
 
