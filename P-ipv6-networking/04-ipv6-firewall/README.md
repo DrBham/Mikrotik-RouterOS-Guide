@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 IPv6 devices usually have global addresses, with no NAT in front of them. The firewall is therefore the only thing deciding what the internet can reach. This topic builds the IPv6 input and forward chains from MikroTik's firewall guide.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 An IPv4 LAN behind NAT is unreachable from outside by accident (B.10). An IPv6 LAN is reachable unless the firewall says otherwise, so forgetting the IPv6 firewall exposes every device.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [H.02 — Protecting the Router](../../H-firewall-and-network-security/02-protecting-the-router/README.md) | The same structure in IPv4. |
 | [P.03 — DHCPv6 Prefix Delegation](../03-dhcpv6-prefix-delegation/README.md) | Global addresses to protect. |
 
-## Theory
+## 📚 Theory
 
 ### What is different from IPv4
 
@@ -54,14 +56,14 @@ This topic  P.04 IPv6 Firewall
 Leads to    Q.01 Logs and Remote Syslog
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
 | Device | P.03 customer router, `TODO` version |
 | LAN | Global prefix from P.03 |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Safe mode and address list
 
@@ -76,7 +78,7 @@ add list=allowed address=fd00:88::/64 comment="ULA prefix"
 
 This is the manual's block. [1] Only the two prefixes are changed: the manual uses `2001:db8:1::/48` and `fd12:672e:6f65:8899::/64` and says to replace them with your prefixes. This lab uses the delegated prefix from P.03 (`2001:db8::/62`) and the ULA from P.02 (`fd00:88::/64`).
 
-`TODO` ![Step 1](images/cli/01-list.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-list.png`
 
 ### Step 2 — Input chain
 
@@ -106,7 +108,7 @@ add chain=input action=drop comment="Drop everything else"
 
 These lines are copied unchanged from the manual. [1]
 
-`TODO` ![Step 2](images/cli/02-input.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-input.png`
 
 ### Step 3 — Forward chain
 
@@ -126,7 +128,7 @@ add chain=forward action=drop comment="Drop everything else"
 
 These lines are copied unchanged from the manual's forward block. [1]
 
-`TODO` ![Step 3](images/cli/03-forward.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-forward.png`
 
 ### Step 4 — Test
 
@@ -136,7 +138,7 @@ From the WAN side (R1 in P.03), try to connect to a TCP port on a LAN host's glo
 /ipv6/firewall/filter/print stats
 ```
 
-`TODO` ![Step 4](images/cli/04-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-test.png`
 
 ### Verify (CLI)
 
@@ -146,14 +148,14 @@ From the WAN side (R1 in P.03), try to connect to a TCP port on a LAN host's glo
 | WAN → LAN host TCP | Dropped | `TODO` |
 | DHCPv6-PD after reboot | Still bound (UDP 546 accepted) | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ipv6/firewall/filter/remove [find]
 /ipv6/firewall/address-list/remove [find list=allowed]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -162,13 +164,13 @@ From the WAN side (R1 in P.03), try to connect to a TCP port on a LAN host's glo
 
 **IPv6 → Firewall → Address Lists** and **Filter Rules**, same order as Method A, in safe mode.
 
-`TODO` ![Step 1](images/gui/01-rules.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-rules.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -176,7 +178,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Prefix lost after a while | DHCPv6 (UDP 546) dropped on input | Accept it from `fe80::/10`. [1] |
 | Locked out | Management address not in `allowed` | Safe mode. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -185,12 +187,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Accept UDP 546 from `fe80::/10` | Prefix delegation [1] |
 | Forward: new from LAN only | Default deny inbound [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Every IPv6-enabled router needs an IPv6 firewall, not just an IPv4 one.
 - Never drop all ICMPv6.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
 
@@ -198,4 +200,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [P.03 — DHCPv6 Prefix Delegation](../03-dhcpv6-prefix-delegation/README.md) · **Next:** [Q.01 — Logs and Remote Syslog](../../Q-network-monitoring-and-troubleshooting/01-logs-and-remote-syslog/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
