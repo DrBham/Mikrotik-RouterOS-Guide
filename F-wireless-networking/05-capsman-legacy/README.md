@@ -107,13 +107,12 @@ The profiles follow the manual's office guide, reduced to one SSID on 2.4 GHz [[
 ### Step 3 — Make the hAP lite a CAP
 
 ```routeros
-/interface/wireless/cap/set enabled=yes interfaces=wlan1 discovery-interfaces=bridge
+/interface/wireless/cap/set enabled=yes interfaces=wlan1 discovery-interfaces=bridge bridge=bridge
 ```
 
 [2][3] CAP settings live in `/interface/wireless/cap`. `enabled` turns the CAP feature on, `interfaces` lists the wireless interfaces the manager controls, and `discovery-interfaces` lists the interfaces used to find the manager. [2][3]
 
-> [!NOTE]
-> The manual shows these properties and their print output, but no full `set` line for the manager or the CAP. The Step 1 and Step 3 commands are built from those documented properties and still need a lab check.
+`bridge` is the bridge for local forwarding: the CAP adds the managed interface to it, so clients get their address from the LAN. [2]
 
 ### Step 4 — Check on the manager
 
@@ -140,11 +139,11 @@ Disable the CAP on the hAP lite and remove the provisioning, configuration, and 
 
 ### Step 1 — Manager
 
-**CAPsMAN → Manager**: Enabled. Add Security, Configuration, and Provisioning entries.
+**CAPsMAN → Manager**: Enabled. Add Channel, Security, Datapath, Configuration, and Provisioning entries.
 
 ### Step 2 — CAP
 
-On the hAP lite: **Wireless → CAP**: Enabled, Interfaces `wlan1`, Discovery Interfaces `bridge`, as in Method A Step 3.
+On the hAP lite: **Wireless → CAP**: Enabled, Interfaces `wlan1`, Discovery Interfaces `bridge`, Bridge `bridge`, as in Method A Step 3.
 
 ### Verify (WinBox)
 
