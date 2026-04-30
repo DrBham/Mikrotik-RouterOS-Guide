@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -73,6 +73,20 @@ K.01 HTB, CIR/MIR ──► K.02 simple queues ──► K.03 PCQ fair sharing �
 ```
 
 [1][6] `/queue/interface/print` shows the default queue of each interface.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `limit-at` / `max-limit` | Guaranteed / maximum rate [1] |
+| HTB | Parents lend tokens to children [3] |
+| Priority 1–8 | Leaf queues with max-limit only [3] |
+| FastTrack | Bypasses simple queues and `parent=global` trees [4][5] |
+
+## 💡 Key Takeaways
+
+- Guarantee with `limit-at`, cap with `max-limit`.
+- Decide on FastTrack before building queues.
 
 ## 📖 References
 
