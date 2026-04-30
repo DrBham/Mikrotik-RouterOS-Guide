@@ -32,7 +32,7 @@ The Chapter C build has no input filter at all, so every service on the router i
 
 ### The manual's input rules
 
-MikroTik's firewall guide protects the router with an address list of management addresses and five `input` rules [1]:
+MikroTik's firewall guide protects the router with an address list of management addresses and five `input` rules [[1a]]:
 
 ```routeros
 /ip/firewall/address-list add list=allowed_to_router address=192.168.88.2-192.168.88.254
@@ -45,15 +45,15 @@ MikroTik's firewall guide protects the router with an address list of management
 
 | Rule | Why |
 | --- | --- |
-| Accept established/related/untracked | Replies to the router's own connections (DNS, NTP, updates) [2] |
-| Drop invalid | Packets that belong to nothing [2] |
+| Accept established/related/untracked | Replies to the router's own connections (DNS, NTP, updates) [[2]] |
+| Drop invalid | Packets that belong to nothing [[2]] |
 | Accept from management addresses on LAN | Your access to WinBox, SSH, DNS |
-| Accept ICMP | Ping and the ICMP errors that make the network work [1] |
+| Accept ICMP | Ping and the ICMP errors that make the network work [[1a]] |
 | Drop everything else | Default deny |
 
 ### Lockout risk
 
-The last rule drops everything not accepted above, including your own WinBox session if your address is not in the list or your interface is not in `LAN`. The manual warns about this and suggests safe mode. [1]
+The last rule drops everything not accepted above, including your own WinBox session if your address is not in the list or your interface is not in `LAN`. The manual warns about this and suggests safe mode. [[1a]]
 
 ### DNS from the WAN
 
@@ -92,7 +92,7 @@ Press Ctrl+X. [4]
 
 ### Step 2 — Add the address list and rules
 
-Enter the six commands from the theory section, in order. [1]
+Enter the six commands from the theory section, in order. [[1a]]
 
 ### Step 3 — Check the order and counters
 
@@ -100,7 +100,7 @@ Enter the six commands from the theory section, in order. [1]
 /ip/firewall/filter/print stats
 ```
 
-Source: [1]
+Source: [[1d]]
 
 The established rule should count most packets.
 
@@ -154,8 +154,8 @@ Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep th
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| WinBox disconnects after the last rule | Your address or interface not allowed | Safe mode undoes it; fix the list or `LAN` membership. [1] |
-| Router cannot resolve names or update | Established rule missing or below the drop | Order matters. [1] |
+| WinBox disconnects after the last rule | Your address or interface not allowed | Safe mode undoes it; fix the list or `LAN` membership. [[1a]] |
+| Router cannot resolve names or update | Established rule missing or below the drop | Order matters. [[1e]] |
 | No rule counts anything | Rules in `forward` instead of `input` | H.01. |
 
 ## 🚧 Limitations
@@ -168,10 +168,10 @@ Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep th
 
 | Item | Meaning |
 | --- | --- |
-| Established/related first, invalid drop second | Standard start [1][2] |
-| Address list for management | Who may reach the router [1] |
-| Accept ICMP | Keep ping and errors working [1] |
-| Final drop | Default deny for `input` [1] |
+| Established/related first, invalid drop second | Standard start [[1f]][[2]] |
+| Address list for management | Who may reach the router [[1a]] |
+| Accept ICMP | Keep ping and errors working [[1a]] |
+| Final drop | Default deny for `input` [[1a]] |
 | Safe mode | Undo if you lock yourself out [4] |
 
 ## 💡 Key Takeaways
@@ -181,10 +181,18 @@ Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep th
 
 ## 📖 References
 
-1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
-2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Protect the router · [[1d]] Allow access to a service of the router from the internet · [[1e]] Chains and rule order · [[1f]] Build an IPv4 firewall
+2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[2]] Connection states
 3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
 4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router "Filter › Protect the router"
+[1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#allow-access-to-a-service-of-the-router-from-the-internet "Filter › Allow access to a service of the router from the internet"
+[1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#chains-and-rule-order "Filter › Chains and rule order"
+[1f]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv4-firewall "Filter › Build an IPv4 firewall"
+[2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#connection-states "Connection tracking › Connection states"
 
 ---
 
