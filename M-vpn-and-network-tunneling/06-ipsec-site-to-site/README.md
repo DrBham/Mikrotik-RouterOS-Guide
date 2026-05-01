@@ -6,22 +6,24 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 IPsec is the standard VPN that firewalls and routers from most vendors support. This topic connects two offices with IKEv2 and a pre-shared key, following the manual's example, and handles the two classic traps: NAT and FastTrack.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 When the other office uses a non-MikroTik firewall, IPsec is usually the common language. Its many parameters must match exactly on both sides, so a careful step-by-step build pays off.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
@@ -29,7 +31,7 @@ When the other office uses a non-MikroTik firewall, IPsec is usually the common 
 | [H.01 — Firewall Concepts and Packet Flow](../../H-firewall-and-network-security/01-firewall-concepts-and-packet-flow/README.md) | NAT, FastTrack, packet flow. |
 | [E.04 — NTP, Clock, and Identity](../../E-dhcp-and-network-services/04-ntp-clock-and-identity/README.md) | IPsec needs synchronised clocks. |
 
-## Theory
+## 📚 Theory
 
 ### The building blocks
 
@@ -71,7 +73,7 @@ This topic  M.06 IPsec Site-to-Site
 Leads to    N.01 WAN Failover
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 ```text
 10.1.202.0/24 ─ [Office1] 203.0.113.1 ─── 203.0.113.2 [Office2] ─ 10.1.101.0/24
@@ -82,19 +84,19 @@ Leads to    N.01 WAN Failover
 | Routers | Two CHRs in GNS3, `TODO` version, H.02/H.03 firewall |
 | Addresses | As in the manual (documentation ranges) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Phase 1 and 2, peer, identity
 
 The first four commands on Office 1, and the mirror on Office 2. [2]
 
-`TODO` ![Step 1](images/cli/01-ike.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-ike.png`
 
 ### Step 2 — Policy
 
 The policy line on both sides. [2]
 
-`TODO` ![Step 2](images/cli/02-policy.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-policy.png`
 
 ### Step 3 — NAT bypass
 
@@ -106,7 +108,7 @@ Office 1:
 
 Office 2 with the addresses swapped. [2]
 
-`TODO` ![Step 3](images/cli/03-nat-bypass.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-nat-bypass.png`
 
 ### Step 4 — Firewall
 
@@ -117,7 +119,7 @@ Office 2 with the addresses swapped. [2]
 
 [2] Use the other office's address on each side.
 
-`TODO` ![Step 4](images/cli/04-firewall.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-firewall.png`
 
 ### Step 5 — Check
 
@@ -129,7 +131,7 @@ Office 2 with the addresses swapped. [2]
 
 [2] The peer shows `established`.
 
-`TODO` ![Step 5](images/cli/05-check.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-check.png`
 
 ### Verify (CLI)
 
@@ -139,11 +141,11 @@ Office 2 with the addresses swapped. [2]
 | Installed SAs | Two (one per direction) | `TODO` |
 | LAN-to-LAN ping | Works | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 On both routers, remove the policy, identity, peer, proposal, profile, NAT bypass, and the two input rules.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -152,25 +154,25 @@ On both routers, remove the policy, identity, peer, proposal, profile, NAT bypas
 
 **IP → IPsec**: Profiles, Proposals, Peers, Identities, Policies tabs, with the same values.
 
-`TODO` ![Step 1](images/gui/01-ipsec.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-ipsec.png`
 
 ### Step 2 — NAT and firewall
 
 **IP → Firewall → NAT**: accept rule at the top. **Filter Rules**: IKE and ESP.
 
-`TODO` ![Step 2](images/gui/02-nat-fw.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-nat-fw.png`
 
 ### Step 3 — Status
 
 **IP → IPsec → Active Peers** and **Installed SAs**.
 
-`TODO` ![Step 3](images/gui/03-status.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-status.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -178,7 +180,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Established, no traffic | Traffic masqueraded or FastTracked | NAT bypass; FastTrack exclusion. [2] |
 | Drops after hours | Clock or lifetime problems | NTP (E.04). [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -187,12 +189,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | policy `tunnel=yes` | Which subnets [2] |
 | srcnat accept above masquerade | NAT bypass [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Every phase 1 and phase 2 value must match on both ends.
 - Keep tunnel traffic away from NAT and FastTrack.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/)
 2. [RouterOS Manual — IPsec site-to-site](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/)
@@ -201,4 +203,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [M.05 — EoIP and GRE Tunnels](../05-eoip-and-gre-tunnels/README.md) · **Next:** [N.01 — WAN Failover](../../N-load-balancing-and-high-availability/01-wan-failover/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
