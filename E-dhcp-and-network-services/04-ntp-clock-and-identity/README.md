@@ -6,28 +6,30 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Two small settings make every later log, graph, and certificate readable: the router's name and its clock. This topic sets the identity, the time zone, and an NTP client, and turns the router into an NTP server for the LAN.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Logs with the wrong time are useless when you compare them with another device. IPsec (Chapter M) needs synchronised clocks, and certificates check dates. The identity appears in the CLI prompt and in WinBox Neighbors, which prevents configuring the wrong router.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [A.03 — Lab Internet Access](../../A-mikrotik-fundamentals/03-lab-internet-access/README.md) | NTP needs to reach a time server. |
 
-## Theory
+## 📚 Theory
 
 ### Identity
 
@@ -47,7 +49,7 @@ RouterOS includes an NTP client and server; both are disabled by default. [4] Th
 E.04 correct time ──► Chapter Q logs and graphs ──► Chapter M IPsec ──► certificates
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -56,7 +58,7 @@ E.04 correct time ──► Chapter Q logs and graphs ──► Chapter M IPsec 
 | Starting state | Default configuration + A.03 internet |
 | Time zone | `Asia/Jakarta` (change to yours) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Set the identity
 
@@ -67,7 +69,7 @@ E.04 correct time ──► Chapter Q logs and graphs ──► Chapter M IPsec 
 
 [1] The prompt changes to the new name.
 
-`TODO` ![Step 1](images/cli/01-identity.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-identity.png`
 
 ### Step 2 — Check and set the clock
 
@@ -78,7 +80,7 @@ E.04 correct time ──► Chapter Q logs and graphs ──► Chapter M IPsec 
 
 [2] Use Tab after `time-zone-name=` to find yours.
 
-`TODO` ![Step 2](images/cli/02-clock.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-clock.png`
 
 ### Step 3 — Enable the NTP client
 
@@ -91,7 +93,7 @@ E.04 correct time ──► Chapter Q logs and graphs ──► Chapter M IPsec 
 
 `pool.ntp.org` is the NTP Pool project, a large virtual cluster of public time servers run by volunteers. [5] A lookup of `pool.ntp.org` usually returns servers in or close to your country, and the project's setup examples use the numbered names `0.pool.ntp.org` to `3.pool.ntp.org`. [6]
 
-`TODO` ![Step 3](images/cli/03-ntp-client.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-ntp-client.png`
 
 ### Step 4 — Serve time to the LAN
 
@@ -101,7 +103,7 @@ E.04 correct time ──► Chapter Q logs and graphs ──► Chapter M IPsec 
 
 [4] On Windows, `w32tm /stripchart /computer:192.168.88.1 /samples:3` queries it.
 
-`TODO` ![Step 4](images/cli/04-ntp-server.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-ntp-server.png`
 
 ### Verify (CLI)
 
@@ -111,7 +113,7 @@ E.04 correct time ──► Chapter Q logs and graphs ──► Chapter M IPsec 
 | NTP client | `synchronized` [4] | `TODO` |
 | `/system/clock/print` | Correct local time | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /system/ntp/server/set enabled=no
@@ -120,7 +122,7 @@ E.04 correct time ──► Chapter Q logs and graphs ──► Chapter M IPsec 
 /system/clock/set time-zone-autodetect=yes
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -129,25 +131,25 @@ E.04 correct time ──► Chapter Q logs and graphs ──► Chapter M IPsec 
 
 **System → Identity**.
 
-`TODO` ![Step 1](images/gui/01-identity.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-identity.png`
 
 ### Step 2 — Clock
 
 **System → Clock**: untick autodetect, choose the time zone.
 
-`TODO` ![Step 2](images/gui/02-clock.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-clock.png`
 
 ### Step 3 — NTP client and server
 
 **System → NTP Client**: enable, add a server. **System → NTP Server**: enable.
 
-`TODO` ![Step 3](images/gui/03-ntp.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-ntp.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -155,7 +157,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Time off by hours | Wrong time zone | Set the name manually. [2] |
 | Log times wrong after reboot | NTP disabled, clock not kept | Enable the NTP client. [4] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -164,12 +166,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `/system/ntp/client/set enabled=yes servers=` | Sync time [4] |
 | `/system/ntp/server/set enabled=yes` | Serve time to the LAN [4] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Name every router; it prevents mistakes in multi-router labs.
 - Enable NTP before you rely on logs or certificates.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Identity](https://manual.mikrotik.com/docs/system-information-and-utilities/identity/)
 2. [RouterOS Manual — Clock](https://manual.mikrotik.com/docs/system-information-and-utilities/clock/)
@@ -182,4 +184,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [E.03 — DNS Static Entries and Forwarding](../03-dns-static-entries-and-forwarding/README.md) · **Next:** [E.05 — IP Cloud and DDNS](../05-ip-cloud-and-ddns/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
