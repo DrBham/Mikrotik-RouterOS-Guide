@@ -195,6 +195,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [G.01 — Static Routes](../01-static-routes/README.md) · **Next:** Chapter H — Firewall & Network Security
+**Previous:** [G.01 — Static Routes](../01-static-routes/README.md) · **Next:** [H.01 — Firewall Concepts and Packet Flow](../../H-firewall-and-network-security/01-firewall-concepts-and-packet-flow/README.md)
 
 [Back to the main learning journal](../../README.md)
