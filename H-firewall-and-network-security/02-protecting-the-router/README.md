@@ -57,7 +57,7 @@ The last rule drops everything not accepted above, including your own WinBox ses
 
 ### DNS from the WAN
 
-The final drop also covers DNS from the WAN, so the separate rules from C.06 become redundant but harmless. [3]
+The final drop also covers DNS from the WAN, so the separate rules from C.06 become redundant but harmless. [[3]]
 
 ### How it connects
 
@@ -88,7 +88,7 @@ flowchart LR
 
 ### Step 1 — Turn on safe mode
 
-Press Ctrl+X. [4]
+Press Ctrl+X. [[4]]
 
 ### Step 2 — Add the address list and rules
 
@@ -106,7 +106,7 @@ The established rule should count most packets.
 
 ### Step 4 — Leave safe mode
 
-If WinBox and SSH still work, press Ctrl+X again to keep the changes. [4]
+If WinBox and SSH still work, press Ctrl+X again to keep the changes. [[4]]
 
 ### Step 5 — Test from the WAN side
 
@@ -172,7 +172,7 @@ Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep th
 | Address list for management | Who may reach the router [[1a]] |
 | Accept ICMP | Keep ping and errors working [[1a]] |
 | Final drop | Default deny for `input` [[1a]] |
-| Safe mode | Undo if you lock yourself out [4] |
+| Safe mode | Undo if you lock yourself out [[4]] |
 
 ## 💡 Key Takeaways
 
@@ -185,14 +185,16 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Protect the router · [[1d]] Allow access to a service of the router from the internet · [[1e]] Chains and rule order · [[1f]] Build an IPv4 firewall
 2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[2]] Connection states
-3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
-4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
+3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[3]] Use the router as the DNS server for your network
+4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[4]] Safe Mode
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router "Filter › Protect the router"
 [1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#allow-access-to-a-service-of-the-router-from-the-internet "Filter › Allow access to a service of the router from the internet"
 [1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#chains-and-rule-order "Filter › Chains and rule order"
 [1f]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv4-firewall "Filter › Build an IPv4 firewall"
 [2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#connection-states "Connection tracking › Connection states"
+[3]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
+[4]: https://manual.mikrotik.com/docs/management-tools/console/#safe-mode "Console › Safe Mode"
 
 ---
 
