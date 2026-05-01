@@ -6,22 +6,24 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 This topic puts Chapter B into practice. We take ether3 out of the LAN bridge, give it its own static subnet, give the laptop a static address on that subnet, and test which traffic works and why.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Routers, servers, printers, and point-to-point links use static addresses so they never change. Doing it by hand once makes every field in B.04 and B.07 concrete: the address, the prefix, the network, and the gateway the client must point to.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
@@ -29,7 +31,7 @@ Routers, servers, printers, and point-to-point links use static addresses so the
 | [B.07 — Gateway and Default Route](../07-gateway-and-default-route/README.md) | Why the client needs a gateway. |
 | [A.03 — Lab Internet Access](../../A-mikrotik-fundamentals/03-lab-internet-access/README.md) | Internet access for the last test. |
 
-## Theory
+## 📚 Theory
 
 ### Addresses in RouterOS
 
@@ -58,7 +60,7 @@ This topic  B.11 Static IP Configuration
 Leads to    F.04 Virtual AP Guest Network · G.01 Static Routes
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -70,7 +72,7 @@ Leads to    F.04 Virtual AP Guest Network · G.01 Static Routes
 > [!WARNING]
 > Keep the laptop on ether2 until Step 3 is done, so you do not lose access to the router.
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Check the starting point
 
@@ -80,7 +82,7 @@ Leads to    F.04 Virtual AP Guest Network · G.01 Static Routes
 /ip/firewall/nat/print
 ```
 
-`TODO` ![Step 1](images/cli/01-starting-point.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-starting-point.png`
 
 ### Step 2 — Remove ether3 from the bridge
 
@@ -90,7 +92,7 @@ Leads to    F.04 Virtual AP Guest Network · G.01 Static Routes
 
 [5][6]
 
-`TODO` ![Step 2](images/cli/02-remove-port.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-remove-port.png`
 
 ### Step 3 — Add the static address
 
@@ -101,7 +103,7 @@ Leads to    F.04 Virtual AP Guest Network · G.01 Static Routes
 
 [1] The `network` column shows `10.10.10.0`.
 
-`TODO` ![Step 3](images/cli/03-add-address.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-add-address.png`
 
 ### Step 4 — Configure the laptop
 
@@ -112,7 +114,7 @@ netsh interface ipv4 set address name="Ethernet" static 10.10.10.2 255.255.255.0
 netsh interface ipv4 set dnsservers name="Ethernet" static 10.10.10.1 primary
 ```
 
-`TODO` ![Step 4](images/cli/04-laptop-static.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-laptop-static.png`
 
 ### Step 5 — Test layer by layer
 
@@ -137,7 +139,7 @@ On the router:
 
 [2][7]
 
-`TODO` ![Step 5](images/cli/05-tests.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-tests.png`
 
 ### Verify (CLI)
 
@@ -147,7 +149,7 @@ On the router:
 | ARP entry | Laptop address on ether3 [7] | `TODO` |
 | Laptop pings | All three succeed | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Undo Method A so Method B starts from the same point:
 
@@ -160,9 +162,9 @@ Set the laptop back to automatic (DHCP) and reconnect it to ether2.
 
 The AP Router default configuration names the LAN bridge `bridge`. [8] Your device's exact default script is shown by `/system/default-configuration/print`. [3]
 
-`TODO` ![Reset](images/gui/00-reset.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/00-reset.png`
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -171,31 +173,31 @@ The AP Router default configuration names the LAN bridge `bridge`. [8] Your devi
 
 **Bridge → Ports**, select ether3, remove.
 
-`TODO` ![Step 1](images/gui/01-remove-port.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-remove-port.png`
 
 ### Step 2 — Add the address
 
 **IP → Addresses → +**: Address `10.10.10.1/24`, Interface `ether3`.
 
-`TODO` ![Step 2](images/gui/02-add-address.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-add-address.png`
 
 ### Step 3 — Configure the laptop
 
 Same as Method A Step 4, using the Windows settings window.
 
-`TODO` ![Step 3](images/gui/03-laptop-static.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-laptop-static.png`
 
 ### Step 4 — Test
 
 Run the three pings from the laptop, then check **IP → Routes** and **IP → ARP** in WinBox.
 
-`TODO` ![Step 4](images/gui/04-tests.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/04-tests.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -204,7 +206,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Can ping 8.8.8.8 but not google.com | Laptop DNS not set | Set DNS to `10.10.10.1`. |
 | Lost WinBox access | Laptop moved before ether3 was configured | Move back to ether2. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -214,13 +216,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Client needs | Address, mask, gateway, DNS |
 | Test order | Gateway ping, internet IP, then a name |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - A static client needs the same four values DHCP would have given it.
 - Remove a port from the bridge before giving it its own subnet.
 - Test by layer: local, routed, then DNS.
 
-## References
+## 📖 References
 
 1. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/)
 2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
@@ -235,4 +237,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [B.10 — NAT Concepts](../10-nat-concepts/README.md) · **Next:** [Chapter C — Basic Internet Connectivity](../../C-basic-internet-connectivity/01-lab-topology-and-planning/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
