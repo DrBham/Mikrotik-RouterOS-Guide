@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 When a router feels slow, the question is whether it is the router or the network. This topic reads CPU and memory, finds which process uses the CPU with the profiler, and turns on graphs for interface traffic and resources over time.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 The hAP lite has one 650 MHz core and 32 MB of RAM. [4] Firewall rules, queues, or a packet capture can saturate it, and only the resource tools show it.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [A.08 — Upgrading RouterOS and Packages](../../A-mikrotik-fundamentals/08-upgrading-routeros-and-packages/README.md) | `/system/resource/print` basics. |
 | [K.01 — Queue Concepts and HTB](../../K-bandwidth-management-and-qos/01-queue-concepts-and-htb/README.md) | What loads the CPU. |
 
-## Theory
+## 📚 Theory
 
 ### Resources
 
@@ -60,14 +62,14 @@ This topic  Q.02 Resources, Profiler, and Graphing
 Leads to    Q.03 SNMP Monitoring · Q.06 Bandwidth Test
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite, `TODO` version, A.03 + A.06 |
 | Laptop | `192.168.88.50` |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Baseline
 
@@ -78,7 +80,7 @@ Leads to    Q.03 SNMP Monitoring · Q.06 Bandwidth Test
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-resource.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-resource.png`
 
 ### Step 2 — Load the CPU and watch
 
@@ -90,7 +92,7 @@ Start a large download on the laptop, then:
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-monitor.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-monitor.png`
 
 ### Step 3 — Find the cause
 
@@ -100,7 +102,7 @@ Start a large download on the laptop, then:
 
 [2] Note which classifiers use the most CPU during the download.
 
-`TODO` ![Step 3](images/cli/03-profile.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-profile.png`
 
 ### Step 4 — Turn on graphs
 
@@ -113,7 +115,7 @@ Start a large download on the laptop, then:
 
 [3][5] After a few minutes, open `http://192.168.88.1/graphs/` on the laptop.
 
-`TODO` ![Step 4](images/cli/04-graphs.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-graphs.png`
 
 ### Verify (CLI)
 
@@ -124,7 +126,7 @@ Start a large download on the laptop, then:
 | `/graphs/` from laptop | Interface and resource graphs | `TODO` |
 | `/graphs/` from another address | Refused (`allow-address`) | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /tool/graphing/interface/remove [find]
@@ -132,7 +134,7 @@ Start a large download on the laptop, then:
 /ip/service/disable www
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -141,25 +143,25 @@ Start a large download on the laptop, then:
 
 **System → Resources**, and the CPU graph in the WinBox status bar.
 
-`TODO` ![Step 1](images/gui/01-resources.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-resources.png`
 
 ### Step 2 — Profile
 
 **Tools → Profile → Start**.
 
-`TODO` ![Step 2](images/gui/02-profile.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-profile.png`
 
 ### Step 3 — Graphing
 
 **Tools → Graphing → Interface Rules → +** and **Resource Rules → +**, Allow Address `192.168.88.50/32`.
 
-`TODO` ![Step 3](images/gui/03-graphing.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-graphing.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -167,7 +169,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `/graphs/` does not open | `www` disabled or `available-from` excludes the laptop | Step 4. [5] |
 | Graphs visible to everyone | `allow-address` left at `0.0.0.0/0` | Restrict it. [3] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -176,12 +178,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `/tool/graphing/…/add allow-address=` | Graphs over time [3] |
 | `/graphs/` | Where to view them [3] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Check the CPU before blaming the network.
 - Restrict graph access; it shows your traffic.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/)
 2. [RouterOS Manual — Profiler](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/)
@@ -193,4 +195,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [Q.01 — Logs and Remote Syslog](../01-logs-and-remote-syslog/README.md) · **Next:** [Q.03 — SNMP Monitoring](../03-snmp-monitoring/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
