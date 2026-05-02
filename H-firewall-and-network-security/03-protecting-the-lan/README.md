@@ -37,13 +37,13 @@ NAT alone hides the LAN only by accident: it does not decide what is allowed. A 
 /ip/firewall/filter add chain=forward action=jump jump-target=icmp protocol=icmp comment="Jump to ICMP filters"
 ```
 
-Source: [1]
+Source: [[1a]]
 
-FastTrack must be followed by an accept rule for the same states, because the first packets of a connection are not yet FastTracked. [2]
+FastTrack must be followed by an accept rule for the same states, because the first packets of a connection are not yet FastTracked. [[2a]]
 
 ### An ICMP chain
 
-`jump` sends ICMP to a user-defined chain called `icmp`, where only needed types are accepted: echo reply and request, unreachable messages, fragmentation required, time exceeded, and parameter problem. Everything else is dropped. [1]
+`jump` sends ICMP to a user-defined chain called `icmp`, where only needed types are accepted: echo reply and request, unreachable messages, fragmentation required, time exceeded, and parameter problem. Everything else is dropped. [[1b]]
 
 ```routeros
 /ip/firewall/filter add chain=icmp action=accept protocol=icmp icmp-options=0:0 comment="Echo reply"
@@ -56,7 +56,7 @@ FastTrack must be followed by an accept rule for the same states, because the fi
 /ip/firewall/filter add chain=icmp action=drop comment="Drop all other types"
 ```
 
-Source: [1]
+Source: [[1b]]
 
 The type numbers are the ICMP types from B.07: 0 echo reply, 3 unreachable, 8 echo request, 11 time exceeded. [3]
 
@@ -68,7 +68,7 @@ The last rule drops new connections arriving from the WAN that were not destinat
 /ip/firewall/filter add chain=forward action=drop connection-state=new connection-nat-state=!dstnat in-interface-list=WAN comment="Drop new from WAN not DSTNATed"
 ```
 
-Source: [1]
+Source: [[1a]]
 
 The manual's advanced firewall guide uses the same rule with the comment `defconf: drop all from WAN not DSTNATed`. It protects LAN clients from direct access by someone on the WAN side who knows the LAN range. [4]
 
@@ -101,11 +101,11 @@ flowchart LR
 
 ### Step 1 — Forward rules
 
-Turn on safe mode (Ctrl+X), then enter the four forward rules from the theory section. [1]
+Turn on safe mode (Ctrl+X), then enter the four forward rules from the theory section. [[1a]]
 
 ### Step 2 — ICMP chain
 
-Enter the eight `icmp` chain rules. [1]
+Enter the eight `icmp` chain rules. [[1b]]
 
 ### Step 3 — Final WAN drop
 
@@ -120,14 +120,14 @@ From the laptop: browse, `ping 8.8.8.8`, `tracert 8.8.8.8`. Then:
 /ip/firewall/connection/print where fasttrack
 ```
 
-[1][2]
+[[1c]][[2a]]
 
 ### Verify (CLI)
 
 | Check | Expected result |
 | --- | --- |
 | Browsing, ping, tracert | Work |
-| FastTrack | Connections with the F flag [2] |
+| FastTrack | Connections with the F flag [[2a]] |
 | ICMP counters | Echo and time-exceeded rules count |
 
 ## 🔄 Reset Before Method B
@@ -155,9 +155,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Some websites hang | ICMP type 3:4 dropped, MTU discovery broken | Keep "Fragmentation required". [1] |
-| Traceroute shows only stars | Time exceeded (11:0) dropped | Keep it. [1] |
-| Queues stop limiting | FastTrack bypasses them [2] | Chapter K. |
+| Some websites hang | ICMP type 3:4 dropped, MTU discovery broken | Keep "Fragmentation required". [[1b]] |
+| Traceroute shows only stars | Time exceeded (11:0) dropped | Keep it. [[1b]] |
+| Queues stop limiting | FastTrack bypasses them [[2a]] | Chapter K. |
 
 ## 🚧 Limitations
 
@@ -169,8 +169,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| FastTrack + accept established | Fast path, then catch the first packets [1][2] |
-| `jump` to `icmp` chain | Allow only needed ICMP types [1] |
+| FastTrack + accept established | Fast path, then catch the first packets [[1a]][[2a]] |
+| `jump` to `icmp` chain | Allow only needed ICMP types [[1b]] |
 | Drop new from WAN not dstnat | Only port forwards open inward |
 
 ## 💡 Key Takeaways
@@ -180,10 +180,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
-2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Protect the devices of the local network · [[1b]] Accept only the needed ICMP messages · [[1c]] Block a connection that is already open
+2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[2a]] FastTrack
 3. [RFC 792 — Internet Control Message Protocol](https://www.rfc-editor.org/rfc/rfc792)
 4. [RouterOS Manual — Building Advanced Firewall](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall/)
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-devices-of-the-local-network "Filter › Protect the devices of the local network"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#accept-only-the-needed-icmp-messages "Filter › Accept only the needed ICMP messages"
+[1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#block-a-connection-that-is-already-open "Filter › Block a connection that is already open"
+[2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#fasttrack "Connection tracking › FastTrack"
 
 ---
 
