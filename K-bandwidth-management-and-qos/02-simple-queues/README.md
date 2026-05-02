@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -66,6 +66,70 @@ Builds on   K.01 Queue Concepts and HTB · E.01 DHCP Static Leases and Options
 This topic  K.02 Simple Queues
 Leads to    K.03 PCQ Fair Sharing · K.05 Kid Control
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite, default configuration + A.03 |
+| Client | Laptop `192.168.88.50` (static lease) |
+| Test | A browser speed test |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop 192.168.88.50<br/>simple queue"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Disable FastTrack
+
+```routeros
+/ip/firewall/filter disable [find action=fasttrack-connection]
+```
+
+Source: [1]
+
+### Step 2 — Limit one device
+
+```routeros
+/queue/simple add name=laptop target=192.168.88.50/32 max-limit=5M/10M
+```
+
+Source: [1]
+
+Run a speed test: about 5 Mbps up, 10 Mbps down.
+
+### Step 3 — Watch it
+
+```routeros
+/queue/simple print stats where name=laptop
+```
+
+Source: [1]
+
+### Step 4 — Parent and children
+
+Replace the queue with the manual's parent/child structure, adapted: `server` = `192.168.88.50/32`. Test while another device downloads. [1]
+
+### Step 5 — Time-based limit
+
+```routeros
+/queue/simple add name=work-hours target=192.168.88.0/24 max-limit=10M/50M time=8h-18h,mon,tue,wed,thu,fri
+```
+
+Source: [1]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Step 2 speed | ~5/10 Mbps |
+| Step 4 under load | Server keeps ≥ 5/20 Mbps |
 
 ## 📖 References
 
