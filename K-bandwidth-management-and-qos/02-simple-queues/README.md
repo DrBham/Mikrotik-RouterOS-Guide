@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -130,6 +130,31 @@ Source: [1]
 | --- | --- |
 | Step 2 speed | ~5/10 Mbps |
 | Step 4 under load | Server keeps ≥ 5/20 Mbps |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/queue/simple/remove [find]
+/ip/firewall/filter enable [find action=fasttrack-connection]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — FastTrack
+
+**IP → Firewall → Filter Rules**: disable the FastTrack rule.
+
+### Step 2 — Queue
+
+**Queues → Simple Queues → +**: Name `laptop`, Target `192.168.88.50/32`, Max Limit upload 5M, download 10M.
+
+### Step 3 — Watch
+
+Open the queue's **Traffic** tab during a speed test.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 ## 📖 References
 
