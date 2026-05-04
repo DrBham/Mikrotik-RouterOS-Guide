@@ -42,6 +42,25 @@ RouterOS starts with one table, `main`. Additional tables are created under `/ro
 
 `action=lookup` falls back to `main` if the table has no matching route; `lookup-only-in-table` does not. [[1b]] By default, mangle routing marks take priority over routing rules. [[1a]]
 
+### The order of the decision
+
+With the default `policy-rules`, the router goes through these steps [[4]]:
+
+1. The table that a mangle rule marked.
+2. The table of the VRF, if the interface belongs to one.
+3. Local delivery, if the destination is an address of the router itself.
+4. The routing rules, from top to bottom.
+5. The `main` table.
+
+A routing rule for one device catches all its traffic, also to other networks on the router, such as a guest LAN. If the device has to reach such a network, add a rule for it before the first one [[1c]]:
+
+```routeros
+/routing/rule/print
+/routing/rule/add dst-address=192.168.99.0/24 action=lookup-only-in-table table=main place-before=0
+```
+
+Keep the `print` line: a number in `place-before` works only after a `print` in the same session. [[5]]
+
 ### FastTrack
 
 FastTrack looks up routes only in the `main` table. Packets of a FastTracked connection can therefore leave through the wrong uplink, even with a correct routing rule. [[3a]] The default firewall FastTracks every established connection, so Step 3 excludes the special device.
@@ -198,6 +217,8 @@ Each citation number opens the exact section of the source.
 1. [RouterOS Manual — Policy Routing](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/): [[1a]] Routing tables · [[1b]] Routing rules · [[1c]] Example: Send one device through a second WAN
 2. [RouterOS Manual — Mangle](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/): [[2]] Route some traffic through another provider
 3. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[3a]] FastTrack · [[3b]] Exclude a host from FastTrack
+4. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/): [[4]] Routing table lookup
+5. [RouterOS Manual — Port knocking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/port-knocking/): [[5]] Add a blacklist
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/#routing-tables "Policy Routing › Routing tables"
 [1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/#routing-rules "Policy Routing › Routing rules"
@@ -205,6 +226,8 @@ Each citation number opens the exact section of the source.
 [2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#route-some-traffic-through-another-provider "Mangle › Route some traffic through another provider"
 [3a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#fasttrack "Packet Flow in RouterOS › FastTrack"
 [3b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#exclude-a-host-from-fasttrack "Packet Flow in RouterOS › Exclude a host from FastTrack"
+[4]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#routing-table-lookup "Routing decision › Routing table lookup"
+[5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/port-knocking/#add-a-blacklist "Port knocking › Add a blacklist"
 
 ---
 
