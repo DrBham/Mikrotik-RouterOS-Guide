@@ -31,7 +31,7 @@ The best protection is not exposing SSH at all (A.06, M.03). When it must be exp
 
 ### The staged lists
 
-Each new SSH connection from the WAN moves its source one stage further [1]:
+Each new SSH connection from the WAN moves its source one stage further [[1a]]:
 
 | Connection | Source added to | Timeout |
 | --- | --- | --- |
@@ -40,15 +40,15 @@ Each new SSH connection from the WAN moves its source one stage further [1]:
 | 3rd within 15 min | `connection3` | 1 hour |
 | 4th within 1 hour | `bruteforce_blacklist` (and dropped) | 1 day |
 
-`add-src-to-address-list` does not stop the packet, so the counting rules are written in reverse order, followed by an accept for sources not on the blacklist and a drop. [1] All rules sit before the default "drop all not coming from LAN" rule. [1]
+`add-src-to-address-list` does not stop the packet, so the counting rules are written in reverse order, followed by an accept for sources not on the blacklist and a drop. [[1a]] All rules sit before the default "drop all not coming from LAN" rule. [[1a]]
 
 ### What it does and does not stop
 
-Each SSH connection allows up to 9 password attempts, so a fast attacker gets about 27 guesses before a one-day block. A source that waits more than 5 minutes between connections never moves past stage 1, which the manual estimates at about 2,600 guesses per day. [1] Key-only login (`/ip/ssh/set password-authentication=no`) closes that gap. [1]
+Each SSH connection allows up to 9 password attempts, so a fast attacker gets about 27 guesses before a one-day block. A source that waits more than 5 minutes between connections never moves past stage 1, which the manual estimates at about 2,600 guesses per day. [[1b]] Key-only login (`/ip/ssh/set password-authentication=no`) closes that gap. [[1c]]
 
 ### Exempt yourself
 
-Successful logins also count, so you can block yourself. The manual adds a `secured` address list with an accept rule placed before the counting rules. [1] The rules cover IPv4 only; IPv6 needs the same rules under `/ipv6/firewall/filter`. [1]
+Successful logins also count, so you can block yourself. The manual adds a `secured` address list with an accept rule placed before the counting rules. [[1d]] The rules cover IPv4 only; IPv6 needs the same rules under `/ipv6/firewall/filter`. [[1e]]
 
 ### How it connects
 
@@ -85,7 +85,7 @@ flowchart LR
 /ip/firewall/address-list/add list=secured address=192.168.88.50 comment="Lab laptop"
 ```
 
-Source: [1]
+Source: [[1d]]
 
 ### Step 2 — The staged rules
 
@@ -99,7 +99,7 @@ add chain=input action=accept protocol=tcp dst-port=22 in-interface-list=WAN src
 add chain=input action=drop protocol=tcp dst-port=22 in-interface-list=WAN comment="SSH brute force: drop blacklisted" place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
 
-Source: [1]
+Source: [[1a]]
 
 ### Step 3 — Exempt rule above the counters
 
@@ -107,7 +107,7 @@ Source: [1]
 /ip/firewall/filter/add chain=input action=accept protocol=tcp dst-port=22 src-address-list=secured comment="SSH brute force: trusted" place-before=[find comment="SSH brute force: blacklist"]
 ```
 
-Source: [1]
+Source: [[1d]]
 
 ### Step 4 — Trigger it from the WAN side
 
@@ -117,13 +117,13 @@ From the attacker device, open four SSH connections in quick succession (cancel 
 /ip/firewall/address-list/print where list~"^connection|^bruteforce"
 ```
 
-Source: [1]
+Source: [[1f]]
 
 ### Verify (CLI)
 
 | Check | Expected result |
 | --- | --- |
-| After 4 quick connections | Source in `bruteforce_blacklist` [1] |
+| After 4 quick connections | Source in `bruteforce_blacklist` [[1a]] |
 | 5th attempt | Dropped |
 | Lab laptop | Never listed (`secured`) |
 
@@ -152,9 +152,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| You were blacklisted | Successful logins count too [1] | Remove your entry; use `secured`. [1] |
-| Nobody is ever listed | Rules below the default drop rule | `place-before` the drop rule. [1] |
-| IPv6 attacks continue | Rules are IPv4 only [1] | Repeat under `/ipv6/firewall/filter`. |
+| You were blacklisted | Successful logins count too [[1a]] | Remove your entry; use `secured`. [[1f]] |
+| Nobody is ever listed | Rules below the default drop rule | `place-before` the drop rule. [[1a]] |
+| IPv6 attacks continue | Rules are IPv4 only [[1e]] | Repeat under `/ipv6/firewall/filter`. |
 
 ## 🚧 Limitations
 
@@ -166,10 +166,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| connection1 → 2 → 3 → blacklist | 5 m, 15 m, 1 h, 1 d [1] |
-| Reverse rule order | Adding does not stop the packet [1] |
-| `secured` list | Never block yourself [1] |
-| `password-authentication=no` | Keys only [1] |
+| connection1 → 2 → 3 → blacklist | 5 m, 15 m, 1 h, 1 d [[1a]] |
+| Reverse rule order | Adding does not stop the packet [[1a]] |
+| `secured` list | Never block yourself [[1d]] |
+| `password-authentication=no` | Keys only [[1c]] |
 
 ## 💡 Key Takeaways
 
@@ -178,7 +178,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Bruteforce prevention](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Bruteforce prevention](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/): [[1a]] Block sources that open repeated SSH connections · [[1b]] How many guesses the rules allow · [[1c]] Reduce the exposure first · [[1d]] Exempt trusted addresses · [[1e]] IPv6 · [[1f]] Check and unblock
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/#block-sources-that-open-repeated-ssh-connections "Bruteforce prevention › Block sources that open repeated SSH connections"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/#how-many-guesses-the-rules-allow "Bruteforce prevention › How many guesses the rules allow"
+[1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/#reduce-the-exposure-first "Bruteforce prevention › Reduce the exposure first"
+[1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/#exempt-trusted-addresses "Bruteforce prevention › Exempt trusted addresses"
+[1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/#ipv6 "Bruteforce prevention › IPv6"
+[1f]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/#check-and-unblock "Bruteforce prevention › Check and unblock"
 
 ---
 
