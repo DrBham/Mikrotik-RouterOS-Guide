@@ -115,6 +115,6 @@ H.01 chains + order ──► H.02 input rules ──► H.03 forward rules ─�
 
 ---
 
-**Previous:** [G.02 — Policy Routing](../../G-routing-fundamentals/02-policy-routing/README.md) · **Next:** H.02 — Protecting the Router
+**Previous:** [G.02 — Policy Routing](../../G-routing-fundamentals/02-policy-routing/README.md) · **Next:** [H.02 — Protecting the Router](../02-protecting-the-router/README.md)
 
 [Back to the main learning journal](../../README.md)
