@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -145,6 +145,34 @@ Source: [2]
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| All devices share 10 Mbps total | Classifier wrong (e.g. none) | Use `dst-address` / `src-address`. [2] |
+| No limit | FastTrack on | Disable it. [2] |
+| Upload and download swapped | Order in `queue=` | Upload type first. [2] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Speed tests from a browser vary; repeat them and compare averages.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `kind=pcq pcq-rate=` | Per-sub-stream limit [2] |
+| `pcq-classifier=dst-address` / `src-address` | Per device, down / up [2] |
+| `pcq-limit` | Queue size, not speed [2] |
+| `queue=UP/DOWN` | Simple queue types [2] |
+
+## 💡 Key Takeaways
+
+- One PCQ queue replaces a queue per device.
+- Classify downloads by destination and uploads by source.
 
 ## 📖 References
 
