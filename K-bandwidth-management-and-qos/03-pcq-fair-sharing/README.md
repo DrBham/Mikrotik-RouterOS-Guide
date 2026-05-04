@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -62,6 +62,67 @@ Builds on   K.02 Simple Queues
 This topic  K.03 PCQ Fair Sharing
 Leads to    K.04 Queue Tree with Mangle
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite, default configuration + A.03 |
+| Clients | Laptop and a phone |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>PCQ per device"]
+    R -.-|"wlan1"| PH["Phone"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Disable FastTrack
+
+```routeros
+/ip/firewall/filter disable [find action=fasttrack-connection]
+```
+
+Source: [2]
+
+### Step 2 — Queue types
+
+```routeros
+/queue/type add name=PCQ_download kind=pcq pcq-rate=10M pcq-classifier=dst-address
+/queue/type add name=PCQ_upload kind=pcq pcq-rate=5M pcq-classifier=src-address
+```
+
+Source: [2]
+
+### Step 3 — One queue for the LAN
+
+```routeros
+/queue/simple add name=lan-pcq target=192.168.88.0/24 queue=PCQ_upload/PCQ_download
+```
+
+Source: [2]
+
+### Step 4 — Test with two devices
+
+Run speed tests on both devices at the same time, then on one alone. Each is capped at about 10/5 Mbps in both cases.
+
+```routeros
+/queue/simple print stats
+```
+
+Source: [2]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| One device | ~10 down / 5 up |
+| Two devices together | Each ~10 / 5 |
 
 ## 📖 References
 
