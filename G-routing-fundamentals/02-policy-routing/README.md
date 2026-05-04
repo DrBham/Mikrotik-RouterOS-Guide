@@ -74,6 +74,15 @@ flowchart LR
     R ---|"LAN 192.168.88.0/24"| PC["Device 192.168.88.50<br/>uses uplink 2"]
 ```
 
+**Prepare ether2.** Take it out of the LAN bridge and give it an address in the network of its gateway:
+
+```routeros
+/interface/bridge/port/remove [find interface=ether2]
+/ip/address/add address=10.20.0.2/24 interface=ether2 comment="WAN2 lab"
+```
+
+Connect your computer to another LAN port first. After the lab, remove the address and add ether2 back to the bridge.
+
 ## 💻 Method A — CLI
 
 The commands follow the manual's multi-WAN example. [[1c]]
