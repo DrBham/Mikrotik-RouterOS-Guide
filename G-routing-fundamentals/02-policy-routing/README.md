@@ -48,7 +48,7 @@ FastTrack looks up routes only in the `main` table. Packets of a FastTracked con
 
 ### NAT per uplink
 
-Each uplink needs its own masquerade rule so that replies come back through the same link the request left from. [[1c]]
+Traffic that leaves through the second uplink needs masquerade too. Then it carries the address of that uplink, and the replies come back through the same link. The default configuration masquerades everything that leaves through the `WAN` list, and its firewall drops new connections that arrive from that list. Adding the second interface to the list covers both. [[2]] A separate masquerade rule alone would leave the LAN open to the network behind WAN2.
 
 ### How it connects
 
@@ -106,13 +106,13 @@ The two filter rules accept the device's packets before the FastTrack rule can s
 
 Source: [[1c]]
 
-### Step 4 — NAT on the second uplink
+### Step 4 — NAT and firewall for the second uplink
 
 ```routeros
-/ip/firewall/nat/add chain=srcnat out-interface=ether2 action=masquerade
+/interface/list/member/add list=WAN interface=ether2
 ```
 
-Source: [[1c]]
+The default masquerade rule and the default firewall rules now include ether2. [[2]]
 
 ### Step 5 — Test
 
@@ -132,7 +132,7 @@ From `192.168.88.50` and from another LAN device, open a "what is my IP" page or
 /routing/rule/remove [find table=to-wan2]
 /ip/firewall/filter/remove [find comment="Not FastTracked"]
 /ip/route/remove [find routing-table=to-wan2]
-/ip/firewall/nat/remove [find out-interface=ether2]
+/interface/list/member/remove [find list=WAN interface=ether2]
 /routing/table/remove [find name=to-wan2]
 ```
 
@@ -148,7 +148,7 @@ From `192.168.88.50` and from another LAN device, open a "what is my IP" page or
 
 ### Step 3 — Rule and NAT
 
-**Routing → Rules → +**: Src. Address `192.168.88.50/32`, Action `lookup`, Table `to-wan2`. Then the NAT rule.
+**Routing → Rules → +**: Src. Address `192.168.88.50/32`, Action `lookup`, Table `to-wan2`. Then **Interfaces → Interface List → +**: List `WAN`, Interface `ether2`, and the two "Not FastTracked" filter rules from Method A.
 
 ### Verify (WinBox)
 
@@ -158,7 +158,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Marked device has no internet | No NAT on WAN2 | Step 4. [[1c]] |
+| Special device has no internet | ether2 is not in the `WAN` list, so nothing masquerades it | Step 4. [[2]] |
 | Rule ignored | Mangle routing mark overrides it [[1a]] | Check mangle rules. |
 | Pages start to load and then hang | FastTrack (main table only) [[3a]] | Check that the two "Not FastTracked" rules are above the FastTrack rule. |
 
@@ -180,7 +180,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 ## 💡 Key Takeaways
 
 - Policy routing = extra tables + a rule or mark that picks them.
-- Every uplink needs its own NAT.
+- Every uplink belongs in the `WAN` list: that gives it NAT and the firewall.
 
 ## 📖 References
 
