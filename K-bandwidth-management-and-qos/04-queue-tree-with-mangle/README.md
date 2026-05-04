@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -66,6 +66,58 @@ Builds on   K.01 Queue Concepts and HTB · H.01 Firewall Concepts and Packet Flo
 This topic  K.04 Queue Tree with Mangle
 Leads to    N.02 PCC Load Balancing
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Router | MikroTik hAP lite or CHR, WAN `ether1` |
+| Upload link | Set `max-limit` a little below your real upload speed |
+| Voice source | A softphone or a test that sets DSCP 46 |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    V["Voice source<br/>DSCP 46"] ---|"LAN"| R["hAP lite or CHR<br/>mangle, queue tree"]
+    R ---|"ether1 upload link"| UP["Upstream"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Exclude marked traffic from FastTrack
+
+```routeros
+/ip/firewall/filter set [find action=fasttrack-connection] connection-mark=no-mark
+```
+
+Source: [2]
+
+### Step 2 — Mangle rules
+
+Enter the two mangle rules. [2] Use your WAN interface list.
+
+### Step 3 — Queue tree
+
+Enter the three queue tree rules with your upload speed. [2]
+
+### Step 4 — Test under load
+
+Start a large upload from one device and a call from another.
+
+```routeros
+/queue/tree print stats
+/ip/firewall/mangle/print stats
+```
+
+Source: [2]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Voice counters | Increase during the call |
+| Call quality during upload | Clear |
 
 ## 📖 References
 
