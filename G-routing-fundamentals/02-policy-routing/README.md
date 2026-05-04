@@ -44,7 +44,7 @@ RouterOS starts with one table, `main`. Additional tables are created under `/ro
 
 ### FastTrack
 
-FastTrack only works with the `main` table. [[2]] Traffic marked for another table must not be FastTracked (Chapter H, K).
+FastTrack looks up routes only in the `main` table. Packets of a FastTracked connection can therefore leave through the wrong uplink, even with a correct routing rule. [[3a]] The default firewall FastTracks every established connection, so Step 3 excludes the special device.
 
 ### NAT per uplink
 
@@ -98,7 +98,11 @@ Source: [[1c]]
 
 ```routeros
 /routing/rule/add src-address=192.168.88.50/32 action=lookup table=to-wan2
+/ip/firewall/filter/add chain=forward action=accept connection-state=established,related src-address=192.168.88.50 comment="Not FastTracked" place-before=[find comment="defconf: fasttrack"]
+/ip/firewall/filter/add chain=forward action=accept connection-state=established,related dst-address=192.168.88.50 comment="Not FastTracked" place-before=[find comment="defconf: fasttrack"]
 ```
+
+The two filter rules accept the device's packets before the FastTrack rule can select them. They follow the manual's example for one host. [[3b]]
 
 Source: [[1c]]
 
@@ -126,6 +130,7 @@ From `192.168.88.50` and from another LAN device, open a "what is my IP" page or
 
 ```routeros
 /routing/rule/remove [find table=to-wan2]
+/ip/firewall/filter/remove [find comment="Not FastTracked"]
 /ip/route/remove [find routing-table=to-wan2]
 /ip/firewall/nat/remove [find out-interface=ether2]
 /routing/table/remove [find name=to-wan2]
@@ -155,7 +160,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | Marked device has no internet | No NAT on WAN2 | Step 4. [[1c]] |
 | Rule ignored | Mangle routing mark overrides it [[1a]] | Check mangle rules. |
-| Some connections ignore the table | FastTrack (main table only) [[2]] | Exclude marked traffic from FastTrack. |
+| Pages start to load and then hang | FastTrack (main table only) [[3a]] | Check that the two "Not FastTracked" rules are above the FastTrack rule. |
 
 ## 🚧 Limitations
 
@@ -183,11 +188,14 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Policy Routing](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/): [[1a]] Routing tables · [[1b]] Routing rules · [[1c]] Example: Send one device through a second WAN
 2. [RouterOS Manual — Mangle](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/): [[2]] Route some traffic through another provider
+3. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[3a]] FastTrack · [[3b]] Exclude a host from FastTrack
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/#routing-tables "Policy Routing › Routing tables"
 [1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/#routing-rules "Policy Routing › Routing rules"
 [1c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/#example-send-one-device-through-a-second-wan "Policy Routing › Example: Send one device through a second WAN"
 [2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#route-some-traffic-through-another-provider "Mangle › Route some traffic through another provider"
+[3a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#fasttrack "Packet Flow in RouterOS › FastTrack"
+[3b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#exclude-a-host-from-fasttrack "Packet Flow in RouterOS › Exclude a host from FastTrack"
 
 ---
 
