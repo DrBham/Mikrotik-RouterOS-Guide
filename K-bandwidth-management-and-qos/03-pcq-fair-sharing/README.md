@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -123,6 +123,28 @@ Source: [2]
 | --- | --- |
 | One device | ~10 down / 5 up |
 | Two devices together | Each ~10 / 5 |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/queue/simple remove lan-pcq
+/queue/type remove [find name~"PCQ_"]
+/ip/firewall/filter enable [find action=fasttrack-connection]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Queue types
+
+**Queues → Queue Types → +**: Type Name `PCQ_download`, Kind `pcq`, Rate `10M`, Classifier `Dst. Address`. Repeat for upload with `Src. Address`, 5M.
+
+### Step 2 — Simple queue
+
+**Queues → Simple Queues → +**: Target `192.168.88.0/24`; Advanced tab: Queue Type upload `PCQ_upload`, download `PCQ_download`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 ## 📖 References
 
