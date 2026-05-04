@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -155,6 +155,34 @@ Open the queue's **Traffic** tab during a speed test.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| No limit | FastTrack on | Disable it. [1] |
+| Wrong queue matches | Order | Specific above general. [1] |
+| Upload and download swapped | Order in `max-limit` | Upload first. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- FastTrack bypasses simple queues, so it is disabled for this lesson.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `target=` + `max-limit=up/down` | Basic limit [1] |
+| First match from top | Order [1] |
+| `parent=` + `limit-at` | Shared total with guarantees [1] |
+| `time=` | Active hours [1] |
+
+## 💡 Key Takeaways
+
+- Disable or exclude FastTrack before testing queues.
+- Order simple queues from specific to general.
 
 ## 📖 References
 
