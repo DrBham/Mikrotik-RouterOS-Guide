@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -118,6 +118,31 @@ Source: [2]
 | --- | --- |
 | Voice counters | Increase during the call |
 | Call quality during upload | Clear |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/queue/tree/remove [find]
+/ip/firewall/mangle/remove [find new-connection-mark=voice]
+/ip/firewall/mangle/remove [find new-packet-mark=voice]
+/ip/firewall/filter set [find action=fasttrack-connection] !connection-mark
+```
+
+A `!` before a parameter name in `set` unsets that parameter, so the last line removes the `connection-mark` matcher from the FastTrack rule. [4]
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Mangle
+
+**IP → Firewall → Mangle → +**: the two rules.
+
+### Step 2 — Queue tree
+
+**Queues → Queue Tree → +**: `upload` (parent ether1), `upload-voice` (parent upload, packet mark voice, priority 1), `upload-other` (packet mark no-mark, priority 8).
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
