@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -143,6 +143,34 @@ A `!` before a parameter name in `set` unsets that parameter, so the last line r
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Voice queue counts nothing | Traffic not marked DSCP 46, or FastTracked | Check mangle counters; Step 1. [2] |
+| No effect on call quality | `max-limit` above the real link speed | Set it below; the queue must be the bottleneck. |
+| Priority ignored | Queue without `max-limit`, or not a leaf | Priority needs both. [3] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Prioritising upload works only when `max-limit` is set a little below the real upload speed.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `mark-connection` then `mark-packet` | Efficient marking [1] |
+| `/queue/tree … packet-mark=` | Queue by mark [2] |
+| `priority=1` + `limit-at` | Voice first, guaranteed share [2][3] |
+| FastTrack `connection-mark=no-mark` | Keep marked traffic queued [2] |
+
+## 💡 Key Takeaways
+
+- Queue trees prioritise kinds of traffic; simple queues limit devices.
+- The queue only helps if it is the slowest point on the link.
 
 ## 📖 References
 
