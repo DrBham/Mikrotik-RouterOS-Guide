@@ -31,15 +31,15 @@ Offices, schools, and homes with more than one AP need the same SSID and passwor
 
 ### Legacy and WiFi CAPsMAN
 
-There are two CAPsMAN systems. Legacy CAPsMAN (`/caps-man`) manages devices running the `wireless` package; WiFi CAPsMAN manages devices with the `wifi-qcom` packages. A WiFi CAP can only join a WiFi CAPsMAN, and a legacy CAP only a legacy CAPsMAN. [1] The hAP lite uses `wireless` (A.03, F.01), so it belongs to legacy CAPsMAN.
+There are two CAPsMAN systems. Legacy CAPsMAN (`/caps-man`) manages devices running the `wireless` package; WiFi CAPsMAN manages devices with the `wifi-qcom` packages. A WiFi CAP can only join a WiFi CAPsMAN, and a legacy CAP only a legacy CAPsMAN. [[1a]] The hAP lite uses `wireless` (A.03, F.01), so it belongs to legacy CAPsMAN.
 
 ### Manager and CAPs
 
-The manager holds the configuration and pushes it to the CAPs, which need only minimal configuration to find the manager. [1][2] The CAP handles the wireless encryption; data is forwarded to the manager, or locally at the CAP when local forwarding is on. [2] Any RouterOS device with at least a level 4 license can be a CAP, and Nv2 and NStreme cannot be used. [2]
+The manager holds the configuration and pushes it to the CAPs, which need only minimal configuration to find the manager. [[1b]][[2a]] The CAP handles the wireless encryption; data is forwarded to the manager, or locally at the CAP when local forwarding is on. [[2b]] Any RouterOS device with at least a level 4 license can be a CAP, and Nv2 and NStreme cannot be used. [[2c]]
 
 ### Building blocks
 
-| Menu | Holds [1] |
+| Menu | Holds [[1b]] |
 | --- | --- |
 | `/caps-man/manager` | Turn CAPsMAN on (`enabled`, default `no`) |
 | `/caps-man/security` | WPA settings |
@@ -49,9 +49,9 @@ The manager holds the configuration and pushes it to the CAPs, which need only m
 | `/caps-man/provisioning` | Which configuration a radio receives; the first matching rule wins |
 | `/caps-man/interface` | Radios currently managed |
 
-When no provisioning rule matches, CAPsMAN creates enabled interfaces without a configuration, and the radio can start as an access point without your settings. Keep one rule that matches every radio. [2]
+When no provisioning rule matches, CAPsMAN creates enabled interfaces without a configuration, and the radio can start as an access point without your settings. Keep one rule that matches every radio. [[2d]]
 
-A second SSID on the same radio is a slave interface: add another configuration and name it in `slave-configurations` of the provisioning rule. [2][2]
+A second SSID on the same radio is a slave interface: add another configuration and name it in `slave-configurations` of the provisioning rule. [[2e]][[2d]]
 
 ### How it connects
 
@@ -88,7 +88,7 @@ flowchart LR
 /caps-man/manager set enabled=yes
 ```
 
-[1][2] `enabled` (`yes` or `no`, default `no`) is the manager property that turns CAPsMAN on or off. [1]
+[[1b]][[2c]] `enabled` (`yes` or `no`, default `no`) is the manager property that turns CAPsMAN on or off. [[1b]]
 
 ### Step 2 — Security, configuration, provisioning
 
@@ -102,7 +102,7 @@ The profiles follow the manual's office guide, reduced to one SSID on 2.4 GHz [[
 /caps-man/provisioning/add action=create-dynamic-enabled master-configuration=master-cfg
 ```
 
-`frequency` is left out, so CAPsMAN chooses the least occupied one. [[4]] The provisioning rule has no conditions, so it matches every radio. [2]
+`frequency` is left out, so CAPsMAN chooses the least occupied one. [[4]] The provisioning rule has no conditions, so it matches every radio. [[2d]]
 
 ### Step 3 — Make the hAP lite a CAP
 
@@ -110,9 +110,9 @@ The profiles follow the manual's office guide, reduced to one SSID on 2.4 GHz [[
 /interface/wireless/cap/set enabled=yes interfaces=wlan1 discovery-interfaces=bridge bridge=bridge
 ```
 
-[2][3] CAP settings live in `/interface/wireless/cap`. `enabled` turns the CAP feature on, `interfaces` lists the wireless interfaces the manager controls, and `discovery-interfaces` lists the interfaces used to find the manager. [2][3]
+[[2f]][3] CAP settings live in `/interface/wireless/cap`. `enabled` turns the CAP feature on, `interfaces` lists the wireless interfaces the manager controls, and `discovery-interfaces` lists the interfaces used to find the manager. [[2g]][3]
 
-`bridge` is the bridge for local forwarding: the CAP adds the managed interface to it, so clients get their address from the LAN. [2]
+`bridge` is the bridge for local forwarding: the CAP adds the managed interface to it, so clients get their address from the LAN. [[2g]]
 
 ### Step 4 — Check on the manager
 
@@ -153,9 +153,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| CAP never appears | Manager disabled, or wrong discovery interface | Check both sides. [1] |
-| CAP joins but no SSID | No provisioning rule match | Add a rule. [1] |
-| A newer AP cannot join | It runs `wifi`, not `wireless` [1] | Use WiFi CAPsMAN for it. |
+| CAP never appears | Manager disabled, or wrong discovery interface | Check both sides. [[1b]] |
+| CAP joins but no SSID | No provisioning rule match | Add a rule. [[1b]] |
+| A newer AP cannot join | It runs `wifi`, not `wireless` [[1a]] | Use WiFi CAPsMAN for it. |
 
 ## 🚧 Limitations
 
@@ -167,10 +167,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| Legacy vs WiFi CAPsMAN | Separate; match the package [1] |
-| `/caps-man/manager` | Controller on/off [1] |
-| configuration + provisioning | What each CAP radio gets [1] |
-| CAP | Level 4 license or higher [2] |
+| Legacy vs WiFi CAPsMAN | Separate; match the package [[1a]] |
+| `/caps-man/manager` | Controller on/off [[1b]] |
+| configuration + provisioning | What each CAP radio gets [[1b]] |
+| CAP | Level 4 license or higher [[2c]] |
 
 ## 💡 Key Takeaways
 
@@ -181,12 +181,21 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — CAPsMAN](https://manual.mikrotik.com/docs/wireless/abgn/capsman/)
-2. [RouterOS Manual — AP Controller (CAPsMAN)](https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/)
+1. [RouterOS Manual — CAPsMAN](https://manual.mikrotik.com/docs/wireless/abgn/capsman/): [[1a]] top of the page · [[1b]] What runs where
+2. [RouterOS Manual — AP Controller (CAPsMAN)](https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/): [[2a]] top of the page · [[2b]] Client traffic: local or manager forwarding · [[2c]] Requirements and limits · [[2d]] Provisioning · [[2e]] Configuration profiles · [[2f]] How a CAP connects to CAPsMAN · [[2g]] The CAP
 3. [MikroTik Help (archived version) — CAPsMAN, CAP configuration properties](https://help.mikrotik.com/docs/x/JgB-/)
 4. [RouterOS CLI Reference — caps-man/channel](https://manual.mikrotik.com/docs/cli-reference/caps-man/channel/): [[4]] caps-man/channel
 5. [RouterOS Manual — Wi-Fi for an office with CAPsMAN (wireless package)](https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/): [[5a]] Before you begin · [[5b]] Create the CAPsMAN profiles · [[5c]] Connect the access points
 
+[1a]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ "CAPsMAN › top of the page"
+[1b]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/#what-runs-where "CAPsMAN › What runs where"
+[2a]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/ "AP Controller (CAPsMAN) › top of the page"
+[2b]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/#client-traffic-local-or-manager-forwarding "AP Controller (CAPsMAN) › Client traffic: local or manager forwarding"
+[2c]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/#requirements-and-limits "AP Controller (CAPsMAN) › Requirements and limits"
+[2d]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/#provisioning "AP Controller (CAPsMAN) › Provisioning"
+[2e]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/#configuration-profiles "AP Controller (CAPsMAN) › Configuration profiles"
+[2f]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/#how-a-cap-connects-to-capsman "AP Controller (CAPsMAN) › How a CAP connects to CAPsMAN"
+[2g]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/#the-cap "AP Controller (CAPsMAN) › The CAP"
 [4]: https://manual.mikrotik.com/docs/cli-reference/caps-man/channel/#caps-man-channel "caps-man/channel › caps-man/channel"
 [5a]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/#before-you-begin "Wi-Fi for an office with CAPsMAN (wireless package) › Before you begin"
 [5b]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/#create-the-capsman-profiles "Wi-Fi for an office with CAPsMAN (wireless package) › Create the CAPsMAN profiles"
