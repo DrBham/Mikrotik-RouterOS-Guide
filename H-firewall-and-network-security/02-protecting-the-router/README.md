@@ -60,6 +60,14 @@ The last rule drops everything not accepted above, including your own WinBox ses
 
 The final drop also covers DNS from the WAN, so the separate rules from C.06 become redundant but harmless. [3]
 
+### How it connects
+
+```text
+Builds on   H.01 Firewall Concepts and Packet Flow · C.06 NAT Masquerade · A.04 RouterOS CLI Basics
+This topic  H.02 Protecting the Router
+Leads to    H.03 Protecting the LAN · H.04 Address Lists and RAW Rules · M.02 WireGuard Site-to-Site · P.04 IPv6 Firewall · Q.03 SNMP Monitoring
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -178,6 +186,6 @@ Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep th
 
 ---
 
-**Previous:** [H.01 — Firewall Concepts and Packet Flow](../01-firewall-concepts-and-packet-flow/README.md) · **Next:** H.03 — Protecting the LAN
+**Previous:** [H.01 — Firewall Concepts and Packet Flow](../01-firewall-concepts-and-packet-flow/README.md) · **Next:** [H.03 — Protecting the LAN](../03-protecting-the-lan/README.md)
 
 [Back to the main learning journal](../../README.md)
