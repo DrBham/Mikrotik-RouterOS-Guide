@@ -110,7 +110,7 @@ The profiles follow the manual's office guide, reduced to one SSID on 2.4 GHz [[
 /interface/wireless/cap/set enabled=yes interfaces=wlan1 discovery-interfaces=bridge bridge=bridge
 ```
 
-[[2f]][3] CAP settings live in `/interface/wireless/cap`. `enabled` turns the CAP feature on, `interfaces` lists the wireless interfaces the manager controls, and `discovery-interfaces` lists the interfaces used to find the manager. [[2g]][3]
+[[2f]][[3]] CAP settings live in `/interface/wireless/cap`. `enabled` turns the CAP feature on, `interfaces` lists the wireless interfaces the manager controls, and `discovery-interfaces` lists the interfaces used to find the manager. [[2g]][[3]]
 
 `bridge` is the bridge for local forwarding: the CAP adds the managed interface to it, so clients get their address from the LAN. [[2g]]
 
@@ -183,7 +183,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — CAPsMAN](https://manual.mikrotik.com/docs/wireless/abgn/capsman/): [[1a]] top of the page · [[1b]] What runs where
 2. [RouterOS Manual — AP Controller (CAPsMAN)](https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/): [[2a]] top of the page · [[2b]] Client traffic: local or manager forwarding · [[2c]] Requirements and limits · [[2d]] Provisioning · [[2e]] Configuration profiles · [[2f]] How a CAP connects to CAPsMAN · [[2g]] The CAP
-3. [MikroTik Help (archived version) — CAPsMAN, CAP configuration properties](https://help.mikrotik.com/docs/x/JgB-/)
+3. [RouterOS CLI Reference — interface/wireless/cap](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/cap/): [[3]] interface/wireless/cap
 4. [RouterOS CLI Reference — caps-man/channel](https://manual.mikrotik.com/docs/cli-reference/caps-man/channel/): [[4]] caps-man/channel
 5. [RouterOS Manual — Wi-Fi for an office with CAPsMAN (wireless package)](https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/): [[5a]] Before you begin · [[5b]] Create the CAPsMAN profiles · [[5c]] Connect the access points
 
@@ -196,6 +196,7 @@ Each citation number opens the exact section of the source.
 [2e]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/#configuration-profiles "AP Controller (CAPsMAN) › Configuration profiles"
 [2f]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/#how-a-cap-connects-to-capsman "AP Controller (CAPsMAN) › How a CAP connects to CAPsMAN"
 [2g]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/#the-cap "AP Controller (CAPsMAN) › The CAP"
+[3]: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/cap/#interface-wireless-cap "interface/wireless/cap › interface/wireless/cap"
 [4]: https://manual.mikrotik.com/docs/cli-reference/caps-man/channel/#caps-man-channel "caps-man/channel › caps-man/channel"
 [5a]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/#before-you-begin "Wi-Fi for an office with CAPsMAN (wireless package) › Before you begin"
 [5b]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/#create-the-capsman-profiles "Wi-Fi for an office with CAPsMAN (wireless package) › Create the CAPsMAN profiles"
