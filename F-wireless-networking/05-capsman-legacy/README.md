@@ -37,6 +37,17 @@ There are two CAPsMAN systems. Legacy CAPsMAN (`/caps-man`) manages devices runn
 
 The manager holds the configuration and pushes it to the CAPs, which need only minimal configuration to find the manager. [[1b]][[2a]] The CAP handles the wireless encryption; data is forwarded to the manager, or locally at the CAP when local forwarding is on. [[2b]] Any RouterOS device with at least a level 4 license can be a CAP, and Nv2 and NStreme cannot be used. [[2c]]
 
+### Local or manager forwarding
+
+| | Local forwarding | Manager forwarding (default) |
+| --- | --- | --- |
+| Who forwards client traffic | The CAP, in its own bridge | The manager, in the bridge of the datapath |
+| Traffic between CAP and manager | Only control traffic | All client traffic, not encrypted |
+| VLANs on the switches between them | Needed for each SSID with a VLAN | Not needed |
+| Load on the manager | Low | High |
+
+The first three rows are from the manual. [[2b]] The last one follows from them: with manager forwarding, every download passes the manager's CPU. This lab uses local forwarding.
+
 ### Building blocks
 
 | Menu | Holds [[1b]] |
