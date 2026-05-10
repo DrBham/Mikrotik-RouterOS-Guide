@@ -32,28 +32,28 @@ Game servers, CCTV recorders, home NAS boxes, and remote desktops are often reac
 
 ### dst-nat
 
-A `dstnat` rule with `action=dst-nat` rewrites the destination address (and optionally port) of incoming connections. [1] The manual's examples [1]:
+A `dstnat` rule with `action=dst-nat` rewrites the destination address (and optionally port) of incoming connections. [[1a]] The manual's examples [[1b]]:
 
 ```routeros
 /ip/firewall/nat add chain=dstnat action=dst-nat protocol=tcp dst-address=172.16.16.1 dst-port=22 to-addresses=10.0.0.3 comment="SSH to the server"
 /ip/firewall/nat add chain=dstnat action=dst-nat protocol=tcp dst-address=172.16.16.1 dst-port=8080 to-addresses=10.0.0.3 to-ports=80 comment="Web server on port 8080"
 ```
 
-When the WAN address changes (DHCP, PPPoE), match the WAN instead of a fixed address, using `in-interface-list=WAN` and `dst-address-type=local`. [1]
+When the WAN address changes (DHCP, PPPoE), match the WAN instead of a fixed address, using `in-interface-list=WAN` and `dst-address-type=local`. [[1b]]
 
 ```routeros
 /ip/firewall/nat add chain=dstnat action=dst-nat protocol=tcp dst-port=8443 in-interface-list=WAN dst-address-type=local to-addresses=10.0.0.3 to-ports=443 comment="Web server, any public address"
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### Firewall
 
-The default firewall accepts connections that were destination-NATed, so a port forward needs no extra filter rule on a default configuration. [1] H.03's "drop new from WAN not DSTNATed" rule works the same way.
+The default firewall accepts connections that were destination-NATed, so a port forward needs no extra filter rule on a default configuration. [[1b]] H.03's "drop new from WAN not DSTNATed" rule works the same way.
 
 ### Risk
 
-The manual warns that a port forward opens the service to everyone on the internet. [1] Restrict it with `src-address` or a source address list (H.04) when you can, and never forward management ports such as WinBox.
+The manual warns that a port forward opens the service to everyone on the internet. [[1b]] Restrict it with `src-address` or a source address list (H.04) when you can, and never forward management ports such as WinBox.
 
 ### Limits in the A.03 lab
 
@@ -99,7 +99,7 @@ Use `ether1` if that is your WAN.
 /ip/firewall/nat add chain=dstnat action=dst-nat protocol=tcp dst-port=8080 in-interface-list=WAN dst-address-type=local to-addresses=192.168.88.50 to-ports=80 comment="Lab web server"
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### Step 3 — Test from the upstream network
 
@@ -111,7 +111,7 @@ On the tester, open `http://<hAP-lite-WAN-address>:8080`. The laptop's directory
 /ip/firewall/nat set [find comment="Lab web server"] src-address=<tester-address>
 ```
 
-Source: [1]
+Source: [[1b]]
 
 Only the tester can connect now.
 
@@ -161,10 +161,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `chain=dstnat action=dst-nat to-addresses= to-ports=` | Port forward [1] |
-| `in-interface-list=WAN dst-address-type=local` | Works with a changing WAN address [1] |
-| Default firewall accepts dstnat traffic | No extra filter rule [1] |
-| Opens the service to everyone | Restrict the source [1] |
+| `chain=dstnat action=dst-nat to-addresses= to-ports=` | Port forward [[1b]] |
+| `in-interface-list=WAN dst-address-type=local` | Works with a changing WAN address [[1b]] |
+| Default firewall accepts dstnat traffic | No extra filter rule [[1b]] |
+| Opens the service to everyone | Restrict the source [[1b]] |
 
 ## 💡 Key Takeaways
 
@@ -173,7 +173,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Types of NAT and chains · [[1b]] Destination NAT
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#types-of-nat-and-chains "NAT › Types of NAT and chains"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#destination-nat "NAT › Destination NAT"
 
 ---
 
