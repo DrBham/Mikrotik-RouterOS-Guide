@@ -31,17 +31,17 @@ Every internet-facing router is scanned constantly. Dropping known bad sources i
 
 ### Address lists
 
-An address list is a named set of addresses or ranges under `/ip/firewall/address-list`. [1] Static entries are saved in the configuration; entries with a `timeout` are dynamic, marked `D`, and are lost on reboot. [1] The longest timeout is `35w3d13h13m56s`. [1]
+An address list is a named set of addresses or ranges under `/ip/firewall/address-list`. [[1a]] Static entries are saved in the configuration; entries with a `timeout` are dynamic, marked `D`, and are lost on reboot. [[1b]] The longest timeout is `35w3d13h13m56s`. [[1c]]
 
 ```routeros
 /ip/firewall/address-list/add list=blocked address=203.0.113.0/24 comment="Abuse reports"
 ```
 
-Source: [1]
+Source: [[1d]]
 
 ### Adding addresses from a rule
 
-The action `add-src-to-address-list` puts the source of a matching packet into a list, with an optional `address-list-timeout`. [1] The manual's example lists hosts that probe the Telnet port from the WAN, then drops everything from them [1]:
+The action `add-src-to-address-list` puts the source of a matching packet into a list, with an optional `address-list-timeout`. [[1e]] The manual's example lists hosts that probe the Telnet port from the WAN, then drops everything from them [[1e]]:
 
 ```routeros
 /ip/firewall/raw/add chain=prerouting action=add-src-to-address-list in-interface-list=WAN protocol=tcp dst-port=23 src-address-list=!trusted address-list=port-scanners address-list-timeout=1d comment="List hosts that probe the Telnet port"
@@ -50,7 +50,7 @@ The action `add-src-to-address-list` puts the source of a matching packet into a
 
 ### RAW
 
-RAW has only the `prerouting` and `output` chains and runs before connection tracking. [2] It can `drop` early or mark traffic `notrack` to skip tracking; untracked traffic cannot be NATed, and the filter must accept the `untracked` state (the default configuration already does). [2]
+RAW has only the `prerouting` and `output` chains and runs before connection tracking. [[2a]] It can `drop` early or mark traffic `notrack` to skip tracking; untracked traffic cannot be NATed, and the filter must accept the `untracked` state (the default configuration already does). [[2b]]
 
 ### How it connects
 
@@ -82,13 +82,13 @@ flowchart LR
 /ip/firewall/address-list/add list=trusted address=192.168.88.0/24
 ```
 
-Source: [1]
+Source: [[1e]]
 
 The detection rule skips sources in `trusted`.
 
 ### Step 2 — Detection and drop rules
 
-Enter the two RAW rules from the theory section. [1]
+Enter the two RAW rules from the theory section. [[1e]]
 
 ### Step 3 — Trigger it
 
@@ -108,13 +108,13 @@ The port test adds the device to `port-scanners`; after that even ping fails.
 /ip/firewall/raw/print stats
 ```
 
-Source: [1]
+Source: [[1e]]
 
 ### Verify (CLI)
 
 | Check | Expected result |
 | --- | --- |
-| After port 23 probe | Source in `port-scanners`, `D` flag, ~1d timeout [1] |
+| After port 23 probe | Source in `port-scanners`, `D` flag, ~1d timeout [[1e]] |
 | Ping from that host | Dropped |
 | LAN traffic | Unaffected |
 
@@ -144,9 +144,9 @@ Trigger from the WAN side and watch **Address Lists** fill.
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| You blocked yourself | Your address not in `trusted` | Remove it from the list; add it to `trusted`. [1] |
-| List empty after reboot | Dynamic entries are not saved [1] | Expected. |
-| NAT broken for some traffic | `notrack` used on NATed traffic [2] | Do not notrack traffic that needs NAT. |
+| You blocked yourself | Your address not in `trusted` | Remove it from the list; add it to `trusted`. [[1f]] |
+| List empty after reboot | Dynamic entries are not saved [[1b]] | Expected. |
+| NAT broken for some traffic | `notrack` used on NATed traffic [[2b]] | Do not notrack traffic that needs NAT. |
 
 ## 🚧 Limitations
 
@@ -158,10 +158,10 @@ Trigger from the WAN side and watch **Address Lists** fill.
 
 | Item | Meaning |
 | --- | --- |
-| `/ip/firewall/address-list` | Named address sets [1] |
-| `add-src-to-address-list` + timeout | Learn bad sources automatically [1] |
-| RAW `prerouting` | Drop before connection tracking [2] |
-| `notrack` | Skip tracking; no NAT [2] |
+| `/ip/firewall/address-list` | Named address sets [[1a]] |
+| `add-src-to-address-list` + timeout | Learn bad sources automatically [[1e]] |
+| RAW `prerouting` | Drop before connection tracking [[2a]] |
+| `notrack` | Skip tracking; no NAT [[2a]] |
 
 ## 💡 Key Takeaways
 
@@ -170,8 +170,19 @@ Trigger from the WAN side and watch **Address Lists** fill.
 
 ## 📖 References
 
-1. [RouterOS Manual — Address Lists](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists/)
-2. [RouterOS Manual — RAW](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Address Lists](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists/): [[1a]] top of the page · [[1b]] Static and dynamic entries · [[1c]] Timeouts · [[1d]] Block traffic from a list of addresses · [[1e]] Block hosts that probe a closed port · [[1f]] View, remove and export entries
+2. [RouterOS Manual — RAW](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw/): [[2a]] top of the page · [[2b]] Exclude traffic from connection tracking
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists/ "Address Lists › top of the page"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists/#static-and-dynamic-entries "Address Lists › Static and dynamic entries"
+[1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists/#timeouts "Address Lists › Timeouts"
+[1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists/#block-traffic-from-a-list-of-addresses "Address Lists › Block traffic from a list of addresses"
+[1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists/#block-hosts-that-probe-a-closed-port "Address Lists › Block hosts that probe a closed port"
+[1f]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists/#view-remove-and-export-entries "Address Lists › View, remove and export entries"
+[2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw/ "RAW › top of the page"
+[2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw/#exclude-traffic-from-connection-tracking "RAW › Exclude traffic from connection tracking"
 
 ---
 
