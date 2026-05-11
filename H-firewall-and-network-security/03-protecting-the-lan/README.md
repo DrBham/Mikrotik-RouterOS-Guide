@@ -183,6 +183,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [H.02 — Protecting the Router](../02-protecting-the-router/README.md) · **Next:** H.04 — Address Lists and RAW Rules
+**Previous:** [H.02 — Protecting the Router](../02-protecting-the-router/README.md) · **Next:** [H.04 — Address Lists and RAW Rules](../04-address-lists-and-raw-rules/README.md)
 
 [Back to the main learning journal](../../README.md)
