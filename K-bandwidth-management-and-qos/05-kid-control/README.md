@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -64,6 +64,74 @@ Builds on   K.02 Simple Queues · E.04 NTP, Clock, and Identity
 This topic  K.05 Kid Control
 Leads to    L.01 PPPoE Server, Profiles, and Secrets
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite, A.03, NTP synchronised (E.04) |
+| Client | Phone with MAC randomisation off for this network |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite<br/>Kid Control, NTP synced"]
+    R -.-|"wlan1"| PH["Phone<br/>MAC randomisation off"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Profile
+
+```routeros
+/ip/kid-control add name=Lab mon=16h-20h tue=16h-20h wed=16h-20h thu=16h-20h fri=16h-20h sat=9h-21h sun=9h-21h rate-limit=5M
+```
+
+Source: [1]
+
+Adjust today's hours so the phone is currently outside them, for the test.
+
+### Step 2 — Device
+
+```routeros
+/ip/kid-control/device add name=Phone user=Lab mac-address=00:00:5E:00:53:63
+/ip/kid-control/device/print
+```
+
+Source: [1]
+
+Use the phone's real MAC.
+
+### Step 3 — Observe blocking and limits
+
+Outside the hours, the phone has no internet. Change today's hours to include now and test the 5 Mbps limit. Then:
+
+```routeros
+/ip/firewall/filter/print where dynamic
+/queue/simple/print
+/ip/kid-control/device/print stats
+```
+
+Source: [1]
+
+### Step 4 — Pause and resume
+
+```routeros
+/ip/kid-control/pause Lab
+/ip/kid-control/resume Lab
+```
+
+Source: [1]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Outside hours | No internet |
+| Inside hours | ~5 Mbps |
+| Paused | Blocked until resume [1] |
 
 ## 📖 References
 
