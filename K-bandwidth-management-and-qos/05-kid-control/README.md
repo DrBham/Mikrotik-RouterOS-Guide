@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -155,6 +155,34 @@ Select the profile and use **Pause** / **Resume**.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Device not affected | Random MAC on the phone [1] | Turn off MAC randomisation for this network. |
+| Wrong hours | Router clock or time zone [1] | E.04. |
+| Limit ignored | FastTrack bypassing queues | Chapter K. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Kid Control follows devices by MAC address, so MAC randomisation must be off on the controlled device.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/ip/kid-control add name= mon= … rate-limit=` | Profile [1] |
+| `/ip/kid-control/device add user= mac-address=` | Device [1] |
+| `pause` / `resume` | Block now / restore [1] |
+| IPv4 only, MAC-based | Limits [1] |
+
+## 💡 Key Takeaways
+
+- Kid Control is a friendly front end to firewall rules and queues.
+- MAC randomisation and a wrong clock are the usual reasons it seems not to work.
 
 ## 📖 References
 
