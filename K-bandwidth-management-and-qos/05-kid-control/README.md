@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -132,6 +132,29 @@ Source: [1]
 | Outside hours | No internet |
 | Inside hours | ~5 Mbps |
 | Paused | Blocked until resume [1] |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/kid-control/device/remove [find user=Lab]
+/ip/kid-control/remove Lab
+```
+
+Source: [1]
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Profile and device
+
+**IP → Kid Control → Kids → +** (hours, rate limit), **Devices → +** (MAC, user).
+
+### Step 2 — Pause
+
+Select the profile and use **Pause** / **Resume**.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
