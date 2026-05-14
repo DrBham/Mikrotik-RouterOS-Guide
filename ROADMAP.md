@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 58 lessons with their level and type. The [main page](README.md) explains how to start.
+All 63 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -138,7 +138,13 @@ Split one network into several and decide who may talk to whom.
 
 Set limits, share a line fairly, and put voice first.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [Queue Concepts and HTB](K-bandwidth-management-and-qos/01-queue-concepts-and-htb/README.md) | Intermediate | Theory |
+| 02 | [Simple Queues](K-bandwidth-management-and-qos/02-simple-queues/README.md) | Intermediate | Practice |
+| 03 | [PCQ Fair Sharing](K-bandwidth-management-and-qos/03-pcq-fair-sharing/README.md) | Intermediate | Practice |
+| 04 | [Queue Tree with Mangle](K-bandwidth-management-and-qos/04-queue-tree-with-mangle/README.md) | Advanced | Practice |
+| 05 | [Kid Control](K-bandwidth-management-and-qos/05-kid-control/README.md) | Beginner | Practice |
 
 ## L — PPP & HotSpot
 

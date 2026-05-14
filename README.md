@@ -5,7 +5,7 @@
 **Step-by-step MikroTik RouterOS lessons, from the first login to VPN and dynamic routing. Every lab is shown twice: in the CLI and in WinBox.**
 
 ![RouterOS](https://img.shields.io/badge/MikroTik-RouterOS%20v7-293239?style=flat-square&logo=mikrotik&logoColor=white)
-![Lessons](https://img.shields.io/badge/Lessons-58-2563EB?style=flat-square)
+![Lessons](https://img.shields.io/badge/Lessons-63-2563EB?style=flat-square)
 ![License](https://img.shields.io/badge/License-CC%20BY%204.0-64748B?style=flat-square)
 
 [Start here](#-start-here) · [Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md)
@@ -69,7 +69,7 @@ The labs use two kinds of routers:
 
 ## 🧭 Lessons
 
-58 lessons in 10 chapters. 14 explain theory only, 44 have a lab.
+63 lessons in 11 chapters. 15 explain theory only, 48 have a lab.
 
 | Chapter | Lessons | You learn to |
 | :--- | :---: | :--- |
@@ -83,7 +83,7 @@ The labs use two kinds of routers:
 | [H — Firewall & Network Security](ROADMAP.md#h--firewall--network-security) | 5 | Read the packet flow and write rules that protect the router and the LAN |
 | [I — Network Address Translation (NAT)](ROADMAP.md#i--network-address-translation-nat) | 3 | Open a service to the internet and fix the problems that follow |
 | [J — VLAN & Network Segmentation](ROADMAP.md#j--vlan--network-segmentation) | 4 | Split one network into several and decide who may talk to whom |
-| K — Bandwidth Management & QoS | planned | Set limits, share a line fairly, and put voice first |
+| [K — Bandwidth Management & QoS](ROADMAP.md#k--bandwidth-management--qos) | 5 | Set limits, share a line fairly, and put voice first |
 | L — PPP & HotSpot | planned | Give users their own login, over PPPoE or on a portal page |
 | M — VPN & Network Tunneling | planned | Connect sites and phones over the internet with an encrypted tunnel |
 | N — Load Balancing & High Availability | planned | Keep the internet running when a line or a router fails |
@@ -126,7 +126,7 @@ Mikrotik-RouterOS-Guide/
 │   │   └── README.md
 │   └── ...
 ├── B-network-fundamentals/
-└── ...                     chapters C to J
+└── ...                     chapters C to K
 ```
 
 ## 🚧 Limitations
