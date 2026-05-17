@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 ISPs that offer IPv6 usually delegate a whole prefix to the customer router with DHCPv6. The router keeps it in a pool and carves `/64` subnets for its LANs, which clients then configure with SLAAC. This topic builds that chain, with a CHR playing the ISP.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 This is how real home and office IPv6 works. Without prefix delegation, the router has nothing to advertise to its LAN.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [P.02 — Neighbor Discovery and SLAAC](../02-neighbor-discovery-and-slaac/README.md) | Advertising a `/64`. |
 | [B.09 — DHCP Concepts](../../B-network-fundamentals/09-dhcp-concepts/README.md) | DHCP in IPv4. |
 
-## Theory
+## 📚 Theory
 
 ### Prefix delegation
 
@@ -66,7 +68,7 @@ This topic  P.03 DHCPv6 Prefix Delegation
 Leads to    P.04 IPv6 Firewall
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -76,13 +78,13 @@ Leads to    P.04 IPv6 Firewall
 
 Rename interfaces to match the manual, or adapt the names.
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — ISP side
 
 On R1, the two ISP commands. [2]
 
-`TODO` ![Step 1](images/cli/01-isp.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-isp.png`
 
 ### Step 2 — DHCPv6 client
 
@@ -96,7 +98,7 @@ On the customer router:
 
 [2] Status `bound` and a dynamic pool `my-ipv6`.
 
-`TODO` ![Step 2](images/cli/02-client.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-client.png`
 
 ### Step 3 — LAN address from the pool
 
@@ -107,7 +109,7 @@ On the customer router:
 
 [2][4]
 
-`TODO` ![Step 3](images/cli/03-address.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-address.png`
 
 ### Step 4 — Check on R1 and the laptop
 
@@ -119,7 +121,7 @@ On R1:
 
 [2] On the laptop, `ipconfig` shows a `2001:db8:…` address.
 
-`TODO` ![Step 4](images/cli/04-check.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-check.png`
 
 ### Verify (CLI)
 
@@ -130,14 +132,14 @@ On R1:
 | LAN address | `2001:db8:…::1/64` | `TODO` |
 | Laptop | Global address by SLAAC | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ipv6/address/remove [find from-pool=my-ipv6]
 /ipv6/dhcp-client/remove [find]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -146,19 +148,19 @@ On R1:
 
 **IPv6 → DHCP Client → +**: Interface `to-R1`, Request `prefix`, Pool Name `my-ipv6`.
 
-`TODO` ![Step 1](images/gui/01-client.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-client.png`
 
 ### Step 2 — Address from pool
 
 **IPv6 → Addresses → +**: Address `::1/64`, From Pool `my-ipv6`, Interface `to-clients`, Advertise.
 
-`TODO` ![Step 2](images/gui/02-address.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-address.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -166,7 +168,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Pool empty | `request=address` instead of `prefix` | Use `prefix`. [3] |
 | LAN has addresses, no internet | No IPv6 default route on the router | `add-default-route=yes` or ISP RA. [3] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -175,12 +177,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `advertise=yes` | Clients use SLAAC [4] |
 | `add-default-route` | Off by default [3] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - The ISP delegates a prefix; the router splits it into `/64` LANs.
 - Global IPv6 addresses reveal your prefix; cover them in screenshots.
 
-## References
+## 📖 References
 
 1. [RFC 8415 — Dynamic Host Configuration Protocol for IPv6, §1](https://www.rfc-editor.org/rfc/rfc8415)
 2. [RouterOS Manual — DHCPv6 Client](https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/)
@@ -192,4 +194,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [P.02 — Neighbor Discovery and SLAAC](../02-neighbor-discovery-and-slaac/README.md) · **Next:** [P.04 — IPv6 Firewall](../04-ipv6-firewall/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
