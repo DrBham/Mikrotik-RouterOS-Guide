@@ -74,6 +74,8 @@ Postrouting: mangle postrouting → NAT srcnat → queue tree → simple queues
 
 For a packet to the router, routing is followed by `mangle input` and `filter input`. [[3e]] Destination NAT happens before the routing decision and before the filter, so forward rules see the translated (inside) address. [[3d]]
 
+A packet that the router sends itself, such as a DNS query, starts with the routing decision. It then passes RAW output, connection tracking, mangle output, NAT output, and filter output, and leaves through the same postrouting steps. [[3f]]
+
 ### How it connects
 
 ```text
@@ -113,7 +115,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Chains and rule order · [[1b]] Add rules to the default firewall
 2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[2a]] Connection states · [[2b]] FastTrack · [[2c]] View the connections
-3. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[3d]] Forward · [[3e]] Input
+3. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[3d]] Forward · [[3e]] Input · [[3f]] Output
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#chains-and-rule-order "Filter › Chains and rule order"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#add-rules-to-the-default-firewall "Filter › Add rules to the default firewall"
@@ -122,6 +124,7 @@ Each citation number opens the exact section of the source.
 [2c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#view-the-connections "Connection tracking › View the connections"
 [3d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#forward "Packet Flow in RouterOS › Forward"
 [3e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#input "Packet Flow in RouterOS › Input"
+[3f]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#output "Packet Flow in RouterOS › Output"
 
 ---
 
