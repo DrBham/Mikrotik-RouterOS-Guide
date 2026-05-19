@@ -59,6 +59,18 @@ The last rule drops everything not accepted above, including your own WinBox ses
 
 The final drop also covers DNS from the WAN, so the separate rules from C.06 become redundant but harmless. [[3]]
 
+### What these rules do not cover
+
+**IPv6.** An IPv4 rule does not stop IPv6 traffic. [[1b]] The Chapter C build has no IPv6 rules. Turn IPv6 off until you build that firewall in P.04 [[5]]:
+
+```routeros
+/ipv6/settings/set disable-ipv6=yes
+```
+
+**MAC WinBox and MAC Telnet.** They work on Layer 2, so IP firewall rules do not stop them. [[6]] Limit them to the `LAN` list, as in A.06.
+
+**DHCP.** The last rule looks as if it would block new clients, which have no address yet. It does not: the DHCP server works without a firewall rule. [[1c]]
+
 ### How it connects
 
 ```text
@@ -186,18 +198,24 @@ Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep th
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Protect the router · [[1d]] Allow access to a service of the router from the internet · [[1e]] Chains and rule order · [[1f]] Build an IPv4 firewall
+1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Protect the router · [[1b]] Add rules to the default firewall · [[1c]] Keep a guest network away from the local network · [[1d]] Allow access to a service of the router from the internet · [[1e]] Chains and rule order · [[1f]] Build an IPv4 firewall
 2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[2]] Connection states
 3. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[3]] Use the router as the DNS server for your network
 4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[4]] Safe Mode
+5. [RouterOS CLI Reference — ipv6/settings](https://manual.mikrotik.com/docs/cli-reference/ipv6/settings/): [[5]] ipv6/settings
+6. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/): [[6]] Transport
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router "Filter › Protect the router"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#add-rules-to-the-default-firewall "Filter › Add rules to the default firewall"
+[1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#keep-a-guest-network-away-from-the-local-network "Filter › Keep a guest network away from the local network"
 [1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#allow-access-to-a-service-of-the-router-from-the-internet "Filter › Allow access to a service of the router from the internet"
 [1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#chains-and-rule-order "Filter › Chains and rule order"
 [1f]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv4-firewall "Filter › Build an IPv4 firewall"
 [2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#connection-states "Connection tracking › Connection states"
 [3]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
 [4]: https://manual.mikrotik.com/docs/management-tools/console/#safe-mode "Console › Safe Mode"
+[5]: https://manual.mikrotik.com/docs/cli-reference/ipv6/settings/#ipv6-settings "ipv6/settings › ipv6/settings"
+[6]: https://manual.mikrotik.com/docs/management-tools/mac-server/#transport "MAC server › Transport"
 
 ---
 
