@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -63,6 +63,80 @@ Builds on   C.04 WAN via PPPoE Client · K.01 Queue Concepts and HTB
 This topic  L.01 PPPoE Server, Profiles, and Secrets
 Leads to    M.04 L2TP over IPsec
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Server | MikroTik hAP lite, internet via ether1 or A.03 |
+| Client port | ether3, removed from the LAN bridge, no IP |
+| Client | Windows laptop (PPPoE dial-up) or a second MikroTik |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or A.03"| R["hAP lite<br/>PPPoE server"]
+    R ---|"ether3, no IP"| C["Client<br/>Windows PPPoE or MikroTik"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Free ether3
+
+```routeros
+/interface/bridge/port/remove [find interface=ether3]
+```
+
+### Step 2 — Pool, profile, secret, server
+
+Enter the four commands from the theory section. [2]
+
+### Step 3 — Speed and single session
+
+```routeros
+/ppp/profile/set subscribers rate-limit=5M/10M only-one=yes
+```
+
+Source: [1]
+
+### Step 4 — NAT for subscribers
+
+```routeros
+/ip/firewall/nat add chain=srcnat action=masquerade src-address=10.0.0.0/24 out-interface-list=WAN comment="PPPoE subscribers"
+```
+
+Source: [3]
+
+### Step 5 — Connect a client
+
+On Windows: **Settings → Network & internet → Dial-up → Set up a new connection → Connect to the Internet → Broadband (PPPoE)**, user `alice`. Then on the router:
+
+```routeros
+/ppp/active/print
+/queue/simple/print
+```
+
+Source: [1]
+
+The session and its dynamic queue appear.
+
+### Step 6 — Disconnect the user
+
+```routeros
+/ppp/active/remove [find name=alice]
+```
+
+Source: [1]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Client address | From `10.0.0.10–100` |
+| Speed | ~5/10 Mbps |
+| Second login as alice | Refused (`only-one`) [1] |
 
 ## 📖 References
 
