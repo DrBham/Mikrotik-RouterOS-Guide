@@ -132,6 +132,9 @@ Test-NetConnection <router-WAN-address> -Port 8291
 /ip/firewall/address-list/remove [find list=allowed_to_router]
 ```
 
+> [!WARNING]
+> The router has no input filter now. Unplug the WAN until the rules of Method B are in place.
+
 ## 🪟 Method B — WinBox (GUI)
 
 ### Step 1 — Safe mode
