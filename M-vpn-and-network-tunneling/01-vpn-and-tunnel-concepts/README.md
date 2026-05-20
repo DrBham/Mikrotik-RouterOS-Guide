@@ -6,26 +6,28 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 A tunnel carries packets of one network inside packets of another, so two distant networks behave as if connected directly. A VPN is a tunnel that is also authenticated and, usually, encrypted. This topic compares the tunnel types RouterOS offers and when each fits.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Branch offices, working from home, and managing routers safely all depend on tunnels. Choosing the wrong one gives problems with speed, MTU, security, or NAT that are hard to fix later.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.02 — OSI and TCP/IP Models](../../B-network-fundamentals/02-osi-and-tcp-ip-models/README.md) | Layer 2 vs layer 3, encapsulation. |
 | [G.01 — Static Routes](../../G-routing-fundamentals/01-static-routes/README.md) | Routing traffic into a tunnel. |
 
-## Theory
+## 📚 Theory
 
 ### Layer 2 and layer 3 tunnels
 
@@ -69,7 +71,7 @@ WireGuard identifies each peer by its public key; the private key never leaves t
 M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpoint ──► H.02 allow the VPN port in input
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 | Tunnel | Menu |
 | --- | --- |
@@ -82,9 +84,9 @@ M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpo
 /interface/print where type~"wg|gre|eoip|l2tp"
 ```
 
-`TODO` ![Tunnel menus](images/cli/01-tunnels.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-tunnels.png`
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -93,12 +95,12 @@ M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpo
 | GRE/EoIP/L2TP | No encryption without IPsec [3][4][5] |
 | Overhead | Lower MTU: GRE 1476, EoIP 1458 [1][3] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Decide layer 2 or layer 3 first, then whether you need encryption.
 - Every tunnel lowers the MTU; plan for it.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — GRE](https://manual.mikrotik.com/docs/virtual-private-networks/gre/)
 2. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/)
@@ -110,4 +112,4 @@ M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpo
 
 **Previous:** [L.03 — HotSpot Users and Profiles](../../L-ppp-and-hotspot/03-hotspot-users-and-profiles/README.md) · **Next:** [M.02 — WireGuard Site-to-Site](../02-wireguard-site-to-site/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
