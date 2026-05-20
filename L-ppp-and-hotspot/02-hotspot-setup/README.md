@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -67,6 +67,79 @@ Builds on   F.04 Virtual AP Guest Network · B.09 DHCP Concepts
 This topic  L.02 HotSpot Setup
 Leads to    L.03 HotSpot Users and Profiles
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite |
+| HotSpot interface | `wlan-guest` from F.04 (with its address `192.168.99.1/24`) |
+| Management | Laptop on ether2 (not on the HotSpot) |
+| Client | Phone on `LAB-Guest` |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream"] --- R["hAP lite<br/>HotSpot on wlan-guest"]
+    R -.-|"LAB-Guest<br/>192.168.99.1/24"| PH["Phone"]
+    R ---|"ether2, management"| PC["Laptop"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Remove the F.04 DHCP server
+
+The wizard creates its own DHCP server and pool. Remove the F.04 ones on `wlan-guest` first (F.04 reset section, DHCP lines only).
+
+### Step 2 — Run the wizard
+
+```routeros
+/ip/hotspot/setup
+```
+
+Source: [1]
+
+Answer: interface `wlan-guest`, local address `192.168.99.1/24`, masquerade yes, pool `192.168.99.10-192.168.99.254`, certificate none, SMTP `0.0.0.0`, DNS `192.168.99.1`, DNS name `hotspot.lan`, user `guest1` with a password.
+
+### Step 3 — Inspect what was created
+
+```routeros
+/ip/hotspot print
+/ip/hotspot/profile print
+/ip/hotspot/user print
+```
+
+Source: [1]
+
+### Step 4 — Log in from the phone
+
+Join `LAB-Guest`, open any `http://` page (or wait for the phone's login prompt), and log in as `guest1`. Then:
+
+```routeros
+/ip/hotspot/host print
+/ip/hotspot/active print
+```
+
+Source: [1]
+
+### Step 5 — Walled garden
+
+```routeros
+/ip/hotspot/walled-garden add dst-host=example.com
+```
+
+Source: [1]
+
+Log out and check that `http://example.com` opens without login.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Phone before login | Login page |
+| After login | Internet works; listed in `/ip/hotspot/active` |
+| example.com before login | Opens |
 
 ## 📖 References
 
