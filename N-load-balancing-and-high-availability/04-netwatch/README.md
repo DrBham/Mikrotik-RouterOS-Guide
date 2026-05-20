@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Netwatch monitors hosts and runs a script when one goes down or comes back. This topic watches an internet host and a LAN server, logs their state changes, and uses a down script to switch something off.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Routes with `check-gateway` react to gateway failures only. Netwatch can react to anything you can probe, such as a website or a DNS server, and can do anything a script can do: log, disable an interface, or switch a route.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [E.06 — Scheduler and Scripts](../../E-dhcp-and-network-services/06-scheduler-and-scripts/README.md) | Scripts. |
 | [N.01 — WAN Failover](../01-wan-failover/README.md) | What failover is for. |
 
-## Theory
+## 📚 Theory
 
 ### Probe types
 
@@ -50,14 +52,14 @@ Netwatch probe types are `simple`, `icmp`, `tcp-conn`, `http-get`, `https-get`, 
 N.04 Netwatch ──► E.06 scripts ──► Chapter Q logs and alerts
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite, `TODO` version, default configuration + A.03 |
 | LAN server | Laptop `192.168.88.50` |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Watch the internet
 
@@ -67,7 +69,7 @@ N.04 Netwatch ──► E.06 scripts ──► Chapter Q logs and alerts
 
 [1][2]
 
-`TODO` ![Step 1](images/cli/01-internet.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-internet.png`
 
 ### Step 2 — Watch a LAN service
 
@@ -77,7 +79,7 @@ N.04 Netwatch ──► E.06 scripts ──► Chapter Q logs and alerts
 
 [1] Run the web server from I.01 on the laptop.
 
-`TODO` ![Step 2](images/cli/02-service.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-service.png`
 
 ### Step 3 — Trigger and observe
 
@@ -90,7 +92,7 @@ Stop the laptop's web server, wait about 10 seconds, then:
 
 [1][2]
 
-`TODO` ![Step 3](images/cli/03-observe.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-observe.png`
 
 ### Verify (CLI)
 
@@ -99,13 +101,13 @@ Stop the laptop's web server, wait about 10 seconds, then:
 | Web server stopped | Status down; log entry | `TODO` |
 | Web server started | Status up | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /tool/netwatch/remove [find]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -114,26 +116,26 @@ Stop the laptop's web server, wait about 10 seconds, then:
 
 **Tools → Netwatch → +**: Host, Type, and the Up/Down scripts.
 
-`TODO` ![Step 1](images/gui/01-netwatch.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-netwatch.png`
 
 ### Step 2 — Observe
 
 Watch the Status column and **Log**.
 
-`TODO` ![Step 2](images/gui/02-status.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-status.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Script does nothing | Needs a policy netwatch does not have [1] | Use commands within read/write/test/reboot. |
 | Flapping up/down | Thresholds too tight | Relax `thr-*` values or interval. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -141,12 +143,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `up-script`, `down-script` | React to changes [1] |
 | `print stats` | Current status [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Netwatch watches services, not just gateways.
 - Keep scripts small and log every change.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Netwatch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/)
 2. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/)
@@ -155,4 +157,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [N.03 — VRRP Gateway Redundancy](../03-vrrp-gateway-redundancy/README.md) · **Next:** [O.01 — Dynamic Routing and OSPF Concepts](../../O-dynamic-routing/01-dynamic-routing-and-ospf-concepts/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
