@@ -73,7 +73,7 @@ Source: [[1a]]
 The manual's advanced firewall guide uses the same rule with the comment `defconf: drop all from WAN not DSTNATed`. It protects LAN clients from direct access by someone on the WAN side who knows the LAN range. [[4]]
 
 > [!NOTE]
-> The manual pages do not print the full default configuration. Compare the rule with your router's `/system/default-configuration/print` output (A.05) in the lab.
+> A router with factory settings already has this rule. It is in the default configuration script that MikroTik publishes. [[5]] Compare it with `/system/default-configuration/print` on your own router (A.05).
 
 ### How it connects
 
@@ -190,6 +190,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[2a]] FastTrack · [[2b]] Connection states
 3. [RFC 792 — Internet Control Message Protocol](https://www.rfc-editor.org/rfc/rfc792.html): [[3]] Summary of Message Types
 4. [RouterOS Manual — Building Advanced Firewall](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall/): [[4]] Protect the clients
+5. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[5]] defconf: drop all from WAN not DSTNATed
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-devices-of-the-local-network "Filter › Protect the devices of the local network"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#accept-only-the-needed-icmp-messages "Filter › Accept only the needed ICMP messages"
@@ -198,6 +199,7 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#connection-states "Connection tracking › Connection states"
 [3]: https://www.rfc-editor.org/rfc/rfc792.html#page-20 "Internet Control Message Protocol › Summary of Message Types"
 [4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall/#protect-the-clients "Building Advanced Firewall › Protect the clients"
+[5]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20drop%20all%20from%20WAN%20not%20DSTNATed "default configuration script, router mode › defconf: drop all from WAN not DSTNATed"
 
 ---
 
