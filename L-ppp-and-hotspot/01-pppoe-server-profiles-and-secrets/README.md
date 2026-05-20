@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -137,6 +137,34 @@ Source: [1]
 | Client address | From `10.0.0.10–100` |
 | Speed | ~5/10 Mbps |
 | Second login as alice | Refused (`only-one`) [1] |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/firewall/nat/remove [find comment="PPPoE subscribers"]
+/interface/pppoe-server/server/remove [find]
+/ppp/secret/remove alice
+/ppp/profile/remove subscribers
+/ip/pool/remove pppoe-pool
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Pool and profile
+
+**IP → Pool → +**; **PPP → Profiles → +**: Local Address `10.0.0.1`, Remote Address `pppoe-pool`, Limits tab: Rate Limit `5M/10M`, Only One `yes`.
+
+### Step 2 — Secret
+
+**PPP → Secrets → +**: Name, Password, Service `pppoe`, Profile `subscribers`.
+
+### Step 3 — Server
+
+**PPP → PPPoE Servers → +**: Service Name `internet`, Interface `ether3`, Default Profile `subscribers`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**.
 
 ## 📖 References
 
