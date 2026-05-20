@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 A new MikroTik router already contains a configuration written by MikroTik. This topic shows what that configuration contains, how to read it, and the three ways to reset a router: back to the defaults, to an empty configuration, or with the reset button.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Most tutorials, including Chapter C of this guide, start from a known state. If the router still has old settings, the same commands give different results. Being able to reset on purpose, and to recover access afterwards, is what makes it safe to experiment in a lab.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [A.02 — Connecting to RouterOS Using WinBox](../02-connecting-to-routeros-using-winbox/README.md) | MAC login is needed after an empty reset. |
 | [A.04 — RouterOS CLI Basics](../04-routeros-cli-basics/README.md) | Reading `print` output. |
 
-## Theory
+## 📚 Theory
 
 ### Default configuration types
 
@@ -83,7 +85,7 @@ A.05 Reset to defaults ──► A.03 internet lab works again
 A.05 Reset to empty    ──► Chapter C builds the gateway by hand
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -95,7 +97,7 @@ A.05 Reset to empty    ──► Chapter C builds the gateway by hand
 > [!WARNING]
 > Both resets erase the A.03 internet setup. Save this page on your phone first. After the topic, reset to defaults and repeat A.03.
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Read the default configuration script
 
@@ -105,7 +107,7 @@ A.05 Reset to empty    ──► Chapter C builds the gateway by hand
 
 Look for the parts described in the theory: the bridge, the address `192.168.88.1/24`, the DHCP server, the DHCP client on ether1, and the NAT rule. [1]
 
-`TODO` ![Step 1](images/cli/01-default-configuration-print.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-default-configuration-print.png`
 
 ### Step 2 — Reset to the default configuration
 
@@ -115,7 +117,7 @@ Look for the parts described in the theory: the bridge, the address `192.168.88.
 
 Answer `y`. [3] The router reboots. Log in again by SSH at `192.168.88.1` after about a minute.
 
-`TODO` ![Step 2](images/cli/02-reset-defaults.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-reset-defaults.png`
 
 ### Step 3 — Find the automatic backup
 
@@ -125,7 +127,7 @@ Answer `y`. [3] The router reboots. Log in again by SSH at `192.168.88.1` after 
 
 The reset saved `auto-before-reset.backup`. [3]
 
-`TODO` ![Step 3](images/cli/03-auto-backup-file.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-auto-backup-file.png`
 
 ### Step 4 — Reset to an empty configuration
 
@@ -135,7 +137,7 @@ The reset saved `auto-before-reset.backup`. [3]
 
 [3] After the reboot, SSH to `192.168.88.1` no longer works because the router has no IP address.
 
-`TODO` ![Step 4](images/cli/04-reset-no-defaults.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-reset-no-defaults.png`
 
 ### Step 5 — Reconnect by MAC and check
 
@@ -151,7 +153,7 @@ Both lists are empty.
 > [!CAUTION]
 > **Privacy:** cover the MAC address in the Neighbors list. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 5](images/cli/05-empty-configuration.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-empty-configuration.png`
 
 ### Verify (CLI)
 
@@ -161,43 +163,43 @@ Both lists are empty.
 | `/file/print` | `auto-before-reset.backup` [3] | `TODO` |
 | After empty reset | No addresses, no bridge | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Use the reset button to return to the default configuration [2], then log in again by IP.
 
-`TODO` ![Reset](images/gui/00-reset-button.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/00-reset-button.png`
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 ### Step 1 — Open Reset Configuration
 
 Open **System → Reset Configuration**. [2]
 
-`TODO` ![Step 1](images/gui/01-reset-configuration-window.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-reset-configuration-window.png`
 
 ### Step 2 — Reset to the defaults
 
 Leave every option unticked and click **Reset Configuration**. Confirm. The router reboots with the default configuration. [2]
 
-`TODO` ![Step 2](images/gui/02-reset-defaults.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-reset-defaults.png`
 
 ### Step 3 — Reset to an empty configuration
 
 Open the window again, tick **No Default Configuration** and **Do Not Backup**, and reset. [2][3]
 
-`TODO` ![Step 3](images/gui/03-reset-no-defaults.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-reset-no-defaults.png`
 
 ### Step 4 — Reconnect by MAC
 
 Connect from **Neighbors** using the MAC address, then check **IP → Addresses** is empty. [5]
 
-`TODO` ![Step 4](images/gui/04-empty-configuration.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/04-empty-configuration.png`
 
 ### Step 5 — Return to the defaults
 
 Reset again with every option unticked, or use the reset button, so the lab is ready for A.06. Then repeat A.03 for internet access.
 
-`TODO` ![Step 5](images/gui/05-back-to-defaults.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/05-back-to-defaults.png`
 
 ### Verify (WinBox)
 
@@ -207,7 +209,7 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 | After empty reset | IP → Addresses is empty | `TODO` |
 | After Step 5 | Default configuration back | `TODO` |
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -216,7 +218,7 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 | Router came up in CAPs or Netinstall mode | Reset button held too long [2] | Repeat, releasing as soon as the USR LED flashes. |
 | Internet stopped working | The reset removed the A.03 setup | Repeat A.03. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -227,13 +229,13 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 | Reset button | Hold, power on, release when USR flashes [2] |
 | After empty reset | Log in by MAC [5] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - The default configuration already makes a SOHO router a working gateway with ether1 as WAN.
 - A reset cannot be undone with safe mode or `/undo`.
 - After an empty reset, the MAC connection is the way back in.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/)
 2. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/)
@@ -245,4 +247,4 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 
 **Previous:** [A.04 — RouterOS CLI Basics](../04-routeros-cli-basics/README.md) · **Next:** [A.06 — Users and Basic Router Security](../06-users-and-basic-router-security/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
