@@ -31,29 +31,29 @@ Devices with hard-coded DNS servers ignore DHCP and bypass the router's local na
 
 ### Redirect
 
-`action=redirect` is a dstnat that sends the packet to the router itself, on the port given in `to-ports`. [1] The manual's example forces LAN DNS to the router, together with `allow-remote-requests=yes` [1]:
+`action=redirect` is a dstnat that sends the packet to the router itself, on the port given in `to-ports`. [[1a]] The manual's example forces LAN DNS to the router, together with `allow-remote-requests=yes` [[1a]]:
 
 ```routeros
 /ip/dns set allow-remote-requests=yes
 /ip/firewall/nat add chain=dstnat action=redirect protocol=udp dst-port=53 in-interface-list=LAN to-ports=53 comment="DNS to the router"
 ```
 
-The manual adds the same rule for TCP. [1]
+The manual adds the same rule for TCP. [[1a]]
 
 ### Netmap
 
-`action=netmap` maps a whole public subnet to a local subnet one to one, in both directions, using a pair of rules. It must be placed before the masquerade rule. [1] The manual warns that it makes every port of the mapped hosts reachable from the internet. [1]
+`action=netmap` maps a whole public subnet to a local subnet one to one, in both directions, using a pair of rules. It must be placed before the masquerade rule. [[1b]] The manual warns that it makes every port of the mapped hosts reachable from the internet. [[1b]]
 
 ```routeros
 /ip/firewall/nat add chain=dstnat action=netmap dst-address=172.16.16.8/29 in-interface-list=WAN to-addresses=10.0.0.8/29 comment="1:1 NAT, to the local addresses"
 /ip/firewall/nat add chain=srcnat action=netmap src-address=10.0.0.8/29 out-interface-list=WAN to-addresses=172.16.16.8/29 comment="1:1 NAT, to the public addresses" place-before=[find comment="Masquerade the local network"]
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### NAT helpers
 
-Some protocols send addresses and ports inside their data, which plain NAT does not change. RouterOS includes helpers for FTP, TFTP, IRC, H.323, SIP, PPTP, and RTSP under `/ip/firewall/service-port`. [1] The SIP helper has options such as `sip-direct-media` (default on) and a one-hour `sip-timeout`. [1]
+Some protocols send addresses and ports inside their data, which plain NAT does not change. RouterOS includes helpers for FTP, TFTP, IRC, H.323, SIP, PPTP, and RTSP under `/ip/firewall/service-port`. [[1c]] The SIP helper has options such as `sip-direct-media` (default on) and a one-hour `sip-timeout`. [[1c]]
 
 ### How it connects
 
@@ -91,7 +91,7 @@ Set the laptop's DNS to `8.8.8.8` manually. Run `nslookup nas.lan` (the E.03 ent
 /ip/firewall/nat add chain=dstnat action=redirect protocol=tcp dst-port=53 in-interface-list=LAN to-ports=53 comment="DNS to the router"
 ```
 
-Source: [1]
+Source: [[1a]]
 
 ### Step 3 — Test
 
@@ -103,7 +103,7 @@ Source: [1]
 /ip/firewall/service-port print
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Verify (CLI)
 
@@ -136,9 +136,9 @@ Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Redirect works but names fail | `allow-remote-requests=no` | Enable it. [1] |
+| Redirect works but names fail | `allow-remote-requests=no` | Enable it. [[1a]] |
 | Some apps still bypass | They use DNS over HTTPS, not port 53 | Redirect cannot catch encrypted DNS. |
-| VoIP one-way audio | SIP helper behaviour | Check `/ip/firewall/service-port` sip settings. [1] |
+| VoIP one-way audio | SIP helper behaviour | Check `/ip/firewall/service-port` sip settings. [[1c]] |
 
 ## 🚧 Limitations
 
@@ -150,9 +150,9 @@ Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic
 
 | Item | Meaning |
 | --- | --- |
-| `action=redirect to-ports=` | Send to the router itself [1] |
-| `action=netmap` | 1:1 mapping of a subnet [1] |
-| `/ip/firewall/service-port` | NAT helpers for FTP, SIP, etc. [1] |
+| `action=redirect to-ports=` | Send to the router itself [[1a]] |
+| `action=netmap` | 1:1 mapping of a subnet [[1b]] |
+| `/ip/firewall/service-port` | NAT helpers for FTP, SIP, etc. [[1c]] |
 
 ## 💡 Key Takeaways
 
@@ -161,7 +161,13 @@ Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic
 
 ## 📖 References
 
-1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Redirect DNS requests to the router · [[1b]] Map a public subnet to local addresses · [[1c]] NAT helpers
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#redirect-dns-requests-to-the-router "NAT › Redirect DNS requests to the router"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#map-a-public-subnet-to-local-addresses "NAT › Map a public subnet to local addresses"
+[1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#nat-helpers "NAT › NAT helpers"
 
 ---
 
