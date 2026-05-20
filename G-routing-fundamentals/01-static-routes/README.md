@@ -182,6 +182,10 @@ Add the distance-2 route and set **Check Gateway** `ping` on the primary.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -189,6 +193,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Ping times out one way | Missing return route | Check both routers. |
 | Route shown but inactive | Gateway not on a connected network | Fix the gateway address. [1] |
 | Backup never takes over | No `check-gateway` and link stays up | Add `check-gateway=ping`. [3] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 
 ## ⚡ Quick Recap
 
