@@ -31,18 +31,18 @@ This "router on a stick" design is how a small office with one MikroTik and one 
 
 ### VLAN interfaces
 
-`/interface/vlan` creates a virtual interface with a `vlan-id` on a parent `interface`. Frames sent through it leave the parent tagged; tagged frames with that ID arriving on the parent appear on the VLAN interface. [1] The manual's example:
+`/interface/vlan` creates a virtual interface with a `vlan-id` on a parent `interface`. Frames sent through it leave the parent tagged; tagged frames with that ID arriving on the parent appear on the VLAN interface. [[1a]] The manual's example:
 
 ```routeros
 /interface/vlan add name=VLAN2 vlan-id=2 interface=ether1 disabled=no
 /ip/address add address=10.10.20.1/24 interface=VLAN2
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### Inter-VLAN routing
 
-With one VLAN interface and one address per VLAN on the trunk port, the router routes between the VLANs like between any two networks. The manual's example uses VLANs 2, 3, and 4 on ether1 with `10.10.20.1`, `10.10.30.1`, and `10.10.40.1`. [1]
+With one VLAN interface and one address per VLAN on the trunk port, the router routes between the VLANs like between any two networks. The manual's example uses VLANs 2, 3, and 4 on ether1 with `10.10.20.1`, `10.10.30.1`, and `10.10.40.1`. [[1b]]
 
 ### Lab without a managed switch
 
@@ -78,7 +78,7 @@ On R1.
 /interface/vlan add name=VLAN30 vlan-id=30 interface=ether1 disabled=no
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### Step 2 — Addresses
 
@@ -87,7 +87,7 @@ Source: [1]
 /ip/address add address=10.10.30.1/24 interface=VLAN30
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### Step 3 — DHCP per VLAN
 
@@ -95,7 +95,7 @@ Source: [1]
 /ip/dhcp-server/setup
 ```
 
-Run it once for `VLAN20` and once for `VLAN30`. [2]
+Run it once for `VLAN20` and once for `VLAN30`. [[2]]
 
 ### Step 4 — Test
 
@@ -150,9 +150,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/interface/vlan add vlan-id= interface=` | Tagged sub-interface [1] |
-| Address per VLAN | Router is the gateway of each VLAN [1] |
-| Inter-VLAN routing | Automatic between VLAN interfaces [1] |
+| `/interface/vlan add vlan-id= interface=` | Tagged sub-interface [[1b]] |
+| Address per VLAN | Router is the gateway of each VLAN [[1b]] |
+| Inter-VLAN routing | Automatic between VLAN interfaces [[1b]] |
 
 ## 💡 Key Takeaways
 
@@ -161,8 +161,14 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/)
-2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/): [[1a]] top of the page · [[1b]] Route between VLANs
+2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[2]] Setup
+
+[1a]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/ "VLAN › top of the page"
+[1b]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#route-between-vlans "VLAN › Route between VLANs"
+[2]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#setup "DHCP Server › Setup"
 
 ---
 
