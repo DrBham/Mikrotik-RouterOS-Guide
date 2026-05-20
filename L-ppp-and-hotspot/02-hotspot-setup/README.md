@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -140,6 +140,35 @@ Log out and check that `http://example.com` opens without login.
 | Phone before login | Login page |
 | After login | Internet works; listed in `/ip/hotspot/active` |
 | example.com before login | Opens |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/hotspot/remove [find]
+/ip/hotspot/profile/remove [find name!=default]
+/ip/hotspot/user/remove [find]
+/ip/hotspot/walled-garden/remove [find]
+```
+
+Remove the DHCP server, pool, and masquerade rule the wizard created (check `/ip/dhcp-server/print` and `/ip/firewall/nat/print`).
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Wizard
+
+**IP → Hotspot → Servers → Hotspot Setup**, same answers as Method A.
+
+### Step 2 — Users and active sessions
+
+**IP → Hotspot → Users**, **Active**, **Hosts**.
+
+### Step 3 — Walled garden
+
+**IP → Hotspot → Walled Garden → +**: Dst. Host `example.com`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
