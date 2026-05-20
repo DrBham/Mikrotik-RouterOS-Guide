@@ -39,7 +39,7 @@ NAT alone hides the LAN only by accident: it does not decide what is allowed. A 
 
 Source: [[1a]]
 
-FastTrack must be followed by an accept rule for the same states, because the first packets of a connection are not yet FastTracked. [[2a]]
+FastTrack must be followed by an accept rule for the same states, because not all packets of a FastTracked connection take the fast path. Without the accept rule, those packets reach the remaining rules of the chain. [[2a]]
 
 ### An ICMP chain
 
@@ -173,7 +173,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| FastTrack + accept established | Fast path, then catch the first packets [[1a]][[2a]] |
+| FastTrack + accept established | Fast path, then accept the packets that do not take it [[1a]][[2a]] |
 | `jump` to `icmp` chain | Allow only needed ICMP types [[1b]] |
 | Drop new from WAN not dstnat | Only port forwards open inward; above the ICMP jump [[1a]] |
 
