@@ -1,0 +1,79 @@
+<div align="center">
+
+# HotSpot Setup
+
+*Chapter L — PPP & Hotspot | Topic L.02*
+
+![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
+
+[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+
+**Status:** theory; the lab comes next
+
+</div>
+
+## 📝 Overview
+
+A HotSpot is a captive portal: a device joins the network, but every web page it opens is replaced by a login page until the user signs in. This topic builds one on the guest Wi-Fi with the setup wizard.
+
+## 🎯 Why This Matters
+
+Cafés, hotels, schools, and voucher-based Wi-Fi all work this way. RouterOS includes it, together with per-user time, traffic, and speed limits (L.03).
+
+## 📋 Prerequisites
+
+| Topic | Why it is needed |
+| --- | --- |
+| [F.04 — Virtual AP Guest Network](../../F-wireless-networking/04-virtual-ap-guest-network/README.md) | A separate guest interface. |
+| [B.09 — DHCP Concepts](../../B-network-fundamentals/09-dhcp-concepts/README.md) | Guests still get addresses by DHCP. |
+
+## 📚 Theory
+
+### What the HotSpot does
+
+A device on a HotSpot interface gets an IP address and can resolve DNS names, but every HTTP web page it opens is replaced by the login page; other traffic is rejected until login. [1] Users can be authenticated from a local list or RADIUS, and limited by time, traffic, and rate. [1]
+
+### Before you start
+
+| Point | From the manual [1] |
+| --- | --- |
+| IPv4 only | HotSpot works with IPv4. |
+| One server per interface | Use a bridge to cover several ports. |
+| Management interface | If HotSpot runs on the interface you manage the router from, you lose access until you log in. |
+| Rate limits | Create simple queues, which do not limit FastTracked connections. |
+
+### The setup wizard
+
+`/ip/hotspot/setup` asks for the interface, the network address, masquerading, the address pool, a certificate, an SMTP server, DNS servers, a DNS name, and a first user. [1] It creates a HotSpot profile, the server, a user, and a masquerade rule. [1]
+
+### HTTPS
+
+Modern browsers open HTTPS pages, which the HotSpot cannot replace; devices usually detect the portal with their own HTTP check. Logging in over HTTPS needs a certificate valid for the HotSpot's DNS name and trusted by devices. [1]
+
+### Walled garden
+
+The walled garden lists sites that can be opened without logging in, for example a payment page. [1]
+
+```routeros
+/ip/hotspot/walled-garden add dst-host=example.com
+```
+
+Source: [1]
+
+### How it connects
+
+```text
+Builds on   F.04 Virtual AP Guest Network · B.09 DHCP Concepts
+This topic  L.02 HotSpot Setup
+Leads to    L.03 HotSpot Users and Profiles
+```
+
+## 📖 References
+
+1. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/)
+
+---
+
+**Previous:** [L.01 — PPPoE Server, Profiles, and Secrets](../01-pppoe-server-profiles-and-secrets/README.md) · **Next:** [L.03 — HotSpot Users and Profiles](../03-hotspot-users-and-profiles/README.md)
+
+[Back to the RouterOS Field Manual index](../../README.md)
