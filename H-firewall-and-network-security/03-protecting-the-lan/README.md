@@ -132,7 +132,7 @@ From the laptop: browse, `ping 8.8.8.8`, `tracert 8.8.8.8`. Then:
 | --- | --- |
 | Browsing, ping, tracert | Work |
 | FastTrack | Connections with the F flag [[2a]] |
-| ICMP counters | Echo and time-exceeded rules count |
+| ICMP counters | "Echo request" counts. "Time exceeded" stays at 0: those packets are `related` and accepted before the jump [[1b]] |
 
 ## 🔄 Reset Before Method B
 
@@ -159,8 +159,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Some websites hang | ICMP type 3:4 dropped, MTU discovery broken | Keep "Fragmentation required". [[1b]] |
-| Traceroute shows only stars | Time exceeded (11:0) dropped | Keep it. [[1b]] |
+| Some websites hang | ICMP type 3:4 is dropped, so path MTU discovery fails | Check that the accept rule contains `related`, and keep "Fragmentation required". [[1b]] |
+| Traceroute shows only stars | `related` is missing in the accept rule | Add it: the answers of the hops are `related` packets. [[2b]] |
 | Queues stop limiting | FastTrack bypasses them [[2a]] | Chapter K. |
 
 ## 🚧 Limitations
@@ -187,7 +187,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Protect the devices of the local network · [[1b]] Accept only the needed ICMP messages · [[1c]] Block a connection that is already open
-2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[2a]] FastTrack
+2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[2a]] FastTrack · [[2b]] Connection states
 3. [RFC 792 — Internet Control Message Protocol](https://www.rfc-editor.org/rfc/rfc792.html): [[3]] Summary of Message Types
 4. [RouterOS Manual — Building Advanced Firewall](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall/): [[4]] Protect the clients
 
@@ -195,6 +195,7 @@ Each citation number opens the exact section of the source.
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#accept-only-the-needed-icmp-messages "Filter › Accept only the needed ICMP messages"
 [1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#block-a-connection-that-is-already-open "Filter › Block a connection that is already open"
 [2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#fasttrack "Connection tracking › FastTrack"
+[2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#connection-states "Connection tracking › Connection states"
 [3]: https://www.rfc-editor.org/rfc/rfc792.html#page-20 "Internet Control Message Protocol › Summary of Message Types"
 [4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall/#protect-the-clients "Building Advanced Firewall › Protect the clients"
 
