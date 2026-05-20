@@ -62,10 +62,10 @@ The type numbers are the ICMP types from B.07: 0 echo reply, 3 unreachable, 8 ec
 
 ### Dropping unsolicited traffic from the WAN
 
-The last rule drops new connections arriving from the WAN that were not destination-NATed, so only port forwards (Chapter I) can open a connection inward:
+One rule drops new connections from the WAN that were not destination-NATed, so only port forwards (Chapter I) can open a connection inward. It has to stand above the jump. Below it, the `icmp` chain would accept an echo request first, and a host on the WAN side could ping LAN devices:
 
 ```routeros
-/ip/firewall/filter add chain=forward action=drop connection-state=new connection-nat-state=!dstnat in-interface-list=WAN comment="Drop new from WAN not DSTNATed"
+/ip/firewall/filter add chain=forward action=drop connection-state=new connection-nat-state=!dstnat in-interface-list=WAN comment="Drop new from WAN not DSTNATed" place-before=[find comment="Jump to ICMP filters"]
 ```
 
 Source: [[1a]]
@@ -107,9 +107,13 @@ Turn on safe mode (Ctrl+X), then enter the four forward rules from the theory se
 
 Enter the eight `icmp` chain rules. [[1b]]
 
-### Step 3 — Final WAN drop
+### Step 3 — WAN drop above the jump
 
-Enter the "Drop new from WAN not DSTNATed" rule.
+Enter the "Drop new from WAN not DSTNATed" rule. Then check that it stands above "Jump to ICMP filters":
+
+```routeros
+/ip/firewall/filter/print where chain=forward
+```
 
 ### Step 4 — Test and read counters
 
@@ -141,7 +145,7 @@ From the laptop: browse, `ping 8.8.8.8`, `tracert 8.8.8.8`. Then:
 
 ### Step 1 — Forward and ICMP rules
 
-**IP → Firewall → Filter Rules → +** for each rule. For the jump rule, Action `jump`, Jump Target `icmp`. For ICMP rules, Protocol `icmp`, ICMP Options `type:code`.
+**IP → Firewall → Filter Rules → +** for each rule. For the jump rule, Action `jump`, Jump Target `icmp`. For ICMP rules, Protocol `icmp`, ICMP Options `type:code`. Drag the WAN drop above the jump rule.
 
 ### Step 2 — Counters
 
@@ -171,7 +175,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- |
 | FastTrack + accept established | Fast path, then catch the first packets [[1a]][[2a]] |
 | `jump` to `icmp` chain | Allow only needed ICMP types [[1b]] |
-| Drop new from WAN not dstnat | Only port forwards open inward |
+| Drop new from WAN not dstnat | Only port forwards open inward; above the ICMP jump [[1a]] |
 
 ## 💡 Key Takeaways
 
