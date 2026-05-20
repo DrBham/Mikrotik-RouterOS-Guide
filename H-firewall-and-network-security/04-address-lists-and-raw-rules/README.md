@@ -179,6 +179,6 @@ Trigger from the WAN side and watch **Address Lists** fill.
 
 ---
 
-**Previous:** [H.03 — Protecting the LAN](../03-protecting-the-lan/README.md) · **Next:** Chapter I — Network Address Translation (NAT)
+**Previous:** [H.03 — Protecting the LAN](../03-protecting-the-lan/README.md) · **Next:** [H.05 — Brute-Force Protection](../05-brute-force-protection/README.md)
 
 [Back to the main learning journal](../../README.md)
