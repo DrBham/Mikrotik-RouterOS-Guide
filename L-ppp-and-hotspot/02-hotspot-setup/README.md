@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -169,6 +169,34 @@ Remove the DHCP server, pool, and masquerade rule the wizard created (check `/ip
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Lost WinBox access | HotSpot on your management interface [1] | Manage from ether2. |
+| No login page appears | Browser opened an HTTPS page | Open an `http://` page. [1] |
+| Rate limit not applied | FastTrack [1] | Chapter K. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The HotSpot cannot replace HTTPS pages; devices find the portal through their own HTTP check.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/ip/hotspot/setup` | Wizard: profile, server, user, NAT [1] |
+| `/ip/hotspot/active` | Logged-in users [1] |
+| `/ip/hotspot/host` | All devices seen on the HotSpot [1] |
+| Walled garden | Sites allowed before login [1] |
+
+## 💡 Key Takeaways
+
+- Never run the HotSpot on the interface you manage the router from.
+- Before login, guests have DHCP and DNS only.
 
 ## 📖 References
 
