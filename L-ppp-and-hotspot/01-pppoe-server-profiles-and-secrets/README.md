@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -165,6 +165,34 @@ Source: [1]
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**.
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Client cannot find the server | Wrong interface, or ether3 still in the bridge | Step 1. |
+| Users bypass login | ether3 has an IP or DHCP | Remove them. [2] |
+| Some websites hang | MTU 1492 | Use a profile with `change-tcp-mss=yes`. [2] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The client is a laptop or a second MikroTik on one port, not a real access network with many subscribers.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| Profile | Shared settings, pools, `rate-limit` [1] |
+| Secret | One user account [1] |
+| `/ppp/active` | Who is connected; remove to disconnect [1] |
+| Server interface | No IP, no DHCP [2] |
+
+## 💡 Key Takeaways
+
+- Profiles hold policy, secrets hold users.
+- Each connected user gets a dynamic queue from `rate-limit`.
 
 ## 📖 References
 
