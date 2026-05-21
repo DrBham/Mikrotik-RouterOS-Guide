@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 A HotSpot is a captive portal: a device joins the network, but every web page it opens is replaced by a login page until the user signs in. This topic builds one on the guest Wi-Fi with the setup wizard.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Cafés, hotels, schools, and voucher-based Wi-Fi all work this way. RouterOS includes it, together with per-user time, traffic, and speed limits (L.03).
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [F.04 — Virtual AP Guest Network](../../F-wireless-networking/04-virtual-ap-guest-network/README.md) | A separate guest interface. |
 | [B.09 — DHCP Concepts](../../B-network-fundamentals/09-dhcp-concepts/README.md) | Guests still get addresses by DHCP. |
 
-## Theory
+## 📚 Theory
 
 ### What the HotSpot does
 
@@ -69,7 +71,7 @@ This topic  L.02 HotSpot Setup
 Leads to    L.03 HotSpot Users and Profiles
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -78,7 +80,7 @@ Leads to    L.03 HotSpot Users and Profiles
 | Management | Laptop on ether2 (not on the HotSpot) |
 | Client | Phone on `LAB-Guest` |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Remove the F.04 DHCP server
 
@@ -92,7 +94,7 @@ The wizard creates its own DHCP server and pool. Remove the F.04 ones on `wlan-g
 
 [1] Answer: interface `wlan-guest`, local address `192.168.99.1/24`, masquerade yes, pool `192.168.99.10-192.168.99.254`, certificate none, SMTP `0.0.0.0`, DNS `192.168.99.1`, DNS name `hotspot.lan`, user `guest1` with a password.
 
-`TODO` ![Step 2](images/cli/02-wizard.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-wizard.png`
 
 ### Step 3 — Inspect what was created
 
@@ -104,7 +106,7 @@ The wizard creates its own DHCP server and pool. Remove the F.04 ones on `wlan-g
 
 [1]
 
-`TODO` ![Step 3](images/cli/03-created.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-created.png`
 
 ### Step 4 — Log in from the phone
 
@@ -120,7 +122,7 @@ Join `LAB-Guest`, open any `http://` page (or wait for the phone's login prompt)
 > [!CAUTION]
 > **Privacy:** cover MAC addresses and device names. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 4](images/cli/04-login.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-login.png`
 
 ### Step 5 — Walled garden
 
@@ -130,7 +132,7 @@ Join `LAB-Guest`, open any `http://` page (or wait for the phone's login prompt)
 
 [1] Log out and check that `http://example.com` opens without login.
 
-`TODO` ![Step 5](images/cli/05-walled-garden.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-walled-garden.png`
 
 ### Verify (CLI)
 
@@ -140,7 +142,7 @@ Join `LAB-Guest`, open any `http://` page (or wait for the phone's login prompt)
 | After login | Internet works; listed in `/ip/hotspot/active` | `TODO` |
 | example.com before login | Opens | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/hotspot/remove [find]
@@ -151,7 +153,7 @@ Join `LAB-Guest`, open any `http://` page (or wait for the phone's login prompt)
 
 Remove the DHCP server, pool, and masquerade rule the wizard created (check `/ip/dhcp-server/print` and `/ip/firewall/nat/print`).
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -160,25 +162,25 @@ Remove the DHCP server, pool, and masquerade rule the wizard created (check `/ip
 
 **IP → Hotspot → Servers → Hotspot Setup**, same answers as Method A.
 
-`TODO` ![Step 1](images/gui/01-wizard.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-wizard.png`
 
 ### Step 2 — Users and active sessions
 
 **IP → Hotspot → Users**, **Active**, **Hosts**.
 
-`TODO` ![Step 2](images/gui/02-users-active.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-users-active.png`
 
 ### Step 3 — Walled garden
 
 **IP → Hotspot → Walled Garden → +**: Dst. Host `example.com`.
 
-`TODO` ![Step 3](images/gui/03-walled-garden.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-walled-garden.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -186,7 +188,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | No login page appears | Browser opened an HTTPS page | Open an `http://` page. [1] |
 | Rate limit not applied | FastTrack [1] | Chapter K. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -195,12 +197,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `/ip/hotspot/host` | All devices seen on the HotSpot [1] |
 | Walled garden | Sites allowed before login [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Never run the HotSpot on the interface you manage the router from.
 - Before login, guests have DHCP and DNS only.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/)
 
@@ -208,4 +210,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [L.01 — PPPoE Server, Profiles, and Secrets](../01-pppoe-server-profiles-and-secrets/README.md) · **Next:** [L.03 — HotSpot Users and Profiles](../03-hotspot-users-and-profiles/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
