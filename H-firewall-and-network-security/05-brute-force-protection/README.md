@@ -85,7 +85,7 @@ flowchart LR
 /ip/firewall/address-list/add list=secured address=192.168.88.50 comment="Lab laptop"
 ```
 
-Source: [[1d]]
+The counting rules match only the WAN, so a LAN address is never counted. In real use, put the public address of your office here. [[1d]]
 
 ### Step 2 — The staged rules
 
@@ -125,7 +125,8 @@ Source: [[1f]]
 | --- | --- |
 | After 4 quick connections | Source in `bruteforce_blacklist` [[1a]] |
 | 5th attempt | Dropped |
-| Lab laptop | Never listed (`secured`) |
+| Laptop in the LAN | Never listed: the rules match only the `WAN` list |
+| Attacker device, after you add its address to `secured` | Not listed any more |
 
 ## 🔄 Reset Before Method B
 
