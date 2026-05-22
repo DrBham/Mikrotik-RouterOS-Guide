@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 If SSH must be reachable from the WAN, password-guessing bots will find it. This topic implements MikroTik's staged address-list rules, which put a source on a one-day blacklist after too many new SSH connections in a short time.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 The best protection is not exposing SSH at all (A.06, M.03). When it must be exposed, rate-based blocking turns thousands of guesses per day into a few dozen.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [H.04 — Address Lists and RAW Rules](../04-address-lists-and-raw-rules/README.md) | `add-src-to-address-list` and timeouts. |
 | [A.06 — Users and Basic Router Security](../../A-mikrotik-fundamentals/06-users-and-basic-router-security/README.md) | Strong passwords and keys. |
 
-## Theory
+## 📚 Theory
 
 ### The staged lists
 
@@ -59,7 +61,7 @@ This topic  H.05 Brute-Force Protection
 Leads to    I.01 Port Forwarding with dst-nat
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -70,7 +72,7 @@ Leads to    I.01 Port Forwarding with dst-nat
 > [!WARNING]
 > Remove the rules and close SSH from the WAN again after the lab.
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Exempt your management address
 
@@ -80,7 +82,7 @@ Leads to    I.01 Port Forwarding with dst-nat
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-secured.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-secured.png`
 
 ### Step 2 — The staged rules
 
@@ -96,7 +98,7 @@ add chain=input action=drop protocol=tcp dst-port=22 in-interface-list=WAN comme
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-rules.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-rules.png`
 
 ### Step 3 — Exempt rule above the counters
 
@@ -119,7 +121,7 @@ From the attacker device, open four SSH connections in quick succession (cancel 
 > [!CAUTION]
 > **Privacy:** cover public addresses. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 4](images/cli/04-lists.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-lists.png`
 
 ### Verify (CLI)
 
@@ -129,14 +131,14 @@ From the attacker device, open four SSH connections in quick succession (cancel 
 | 5th attempt | Dropped | `TODO` |
 | Lab laptop | Never listed (`secured`) | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/firewall/filter/remove [find comment~"SSH brute force"]
 /ip/firewall/address-list/remove [find list~"^connection|^bruteforce|^secured"]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -145,19 +147,19 @@ From the attacker device, open four SSH connections in quick succession (cancel 
 
 **IP → Firewall → Filter Rules → +** for each rule: Chain `input`, Protocol `tcp`, Dst. Port `22`, Connection State `new`, In. Interface List `WAN`, Src. Address List, Action `add src to address list`, Address List and Timeout. Order them as in Method A.
 
-`TODO` ![Step 1](images/gui/01-rules.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-rules.png`
 
 ### Step 2 — Watch the lists
 
 **IP → Firewall → Address Lists** while triggering from the WAN side.
 
-`TODO` ![Step 2](images/gui/02-lists.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-lists.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -165,7 +167,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Nobody is ever listed | Rules below the default drop rule | `place-before` the drop rule. [1] |
 | IPv6 attacks continue | Rules are IPv4 only [1] | Repeat under `/ipv6/firewall/filter`. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -174,12 +176,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `secured` list | Never block yourself [1] |
 | `password-authentication=no` | Keys only [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Rate-based blocking slows attackers; key-only login stops password guessing.
 - Better still, do not expose SSH to the internet at all.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Bruteforce prevention](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/)
 
@@ -187,4 +189,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [H.04 — Address Lists and RAW Rules](../04-address-lists-and-raw-rules/README.md) · **Next:** [Chapter I — Network Address Translation (NAT)](../../I-network-address-translation/01-port-forwarding-with-dst-nat/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
