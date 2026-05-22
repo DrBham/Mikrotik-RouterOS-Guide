@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 The access list decides which clients an AP accepts; the connect list decides which APs a station may join. This topic uses the access list to reject weak-signal clients and to block one device, and the connect list to pin the A.03 uplink to one AP.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 A client at the edge of coverage slows the whole AP down, and a station that roams to the wrong network breaks the uplink. Both lists give control beyond the shared password.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [F.02 — Wireless Security Profiles](../02-wireless-security-profiles/README.md) | A secured AP. |
 | [A.03 — Lab Internet Access](../../A-mikrotik-fundamentals/03-lab-internet-access/README.md) | Station mode for the connect list. |
 
-## Theory
+## 📚 Theory
 
 ### Default authentication
 
@@ -63,7 +65,7 @@ A MAC address can be copied, so the manual's HotSpot guide warns to use MAC-base
 F.03 access list ──► Chapter L HotSpot IP bindings use the same "allow by MAC" idea, with the same caveat
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -72,7 +74,7 @@ F.03 access list ──► Chapter L HotSpot IP bindings use the same "allow by 
 | Starting state | F.02 Method A complete |
 | Clients | Two phones (or a phone and a laptop) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Reject weak clients
 
@@ -83,7 +85,7 @@ F.03 access list ──► Chapter L HotSpot IP bindings use the same "allow by 
 
 [1] Walk away with a phone until its signal drops below −75 dBm and watch it disconnect.
 
-`TODO` ![Step 1](images/cli/01-signal-range.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-signal-range.png`
 
 ### Step 2 — Block one device
 
@@ -96,7 +98,7 @@ F.03 access list ──► Chapter L HotSpot IP bindings use the same "allow by 
 > [!CAUTION]
 > **Privacy:** cover real MAC addresses. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 2](images/cli/02-block.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-block.png`
 
 ### Step 3 — Pin a station to one AP (optional)
 
@@ -109,7 +111,7 @@ On a router running the A.03 station uplink:
 
 [1] Use your upstream AP's MAC from the scan.
 
-`TODO` ![Step 3](images/cli/03-connect-list.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-connect-list.png`
 
 ### Verify (CLI)
 
@@ -119,7 +121,7 @@ On a router running the A.03 station uplink:
 | Blocked phone | Cannot join | `TODO` |
 | Station | Joins only the listed AP | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /interface/wireless/access-list/remove [find]
@@ -127,7 +129,7 @@ On a router running the A.03 station uplink:
 /interface/wireless/set wlan1 default-authentication=yes
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -136,26 +138,26 @@ On a router running the A.03 station uplink:
 
 **Wireless → Access List → +**: Interface `wlan1`, Signal Strength Range `-75..0`, Authentication and Forwarding ticked. Untick **Default Authenticate** on wlan1.
 
-`TODO` ![Step 1](images/gui/01-access-list.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-access-list.png`
 
 ### Step 2 — Block a device
 
 Add a rule with the MAC, Authentication unticked, and move it to the top.
 
-`TODO` ![Step 2](images/gui/02-block.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-block.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | No client can connect | `default-authentication=no` and no matching allow rule | Check rule order. [1] |
 | Blocked phone still connects | Phone uses a random (private) MAC | Disable MAC randomisation for that network on the phone. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -164,12 +166,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `default-authentication` | Fallback when nothing matches [1] |
 | MAC filters | Easy to copy, not security [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Use signal ranges to keep edge clients from slowing the AP.
 - Rules are checked in order; put specific blocks first.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Wireless Interface](https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface/)
 2. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/)
@@ -179,4 +181,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [F.02 — Wireless Security Profiles](../02-wireless-security-profiles/README.md) · **Next:** [F.04 — Virtual AP Guest Network](../04-virtual-ap-guest-network/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
