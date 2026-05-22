@@ -6,25 +6,27 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 Inside one local network, devices do not deliver frames by IP address. They use hardware (MAC) addresses. This topic explains MAC addresses, how IP travels inside Ethernet frames, how ARP connects an IP address to a MAC address, and how a bridge learns where each MAC address lives.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 A.02 logged in by MAC address, A.03 put a laptop and a bridge on the same LAN, and every ping on that LAN starts with ARP. When "the IP is right but nothing answers", the ARP table is one of the first places to look.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.02 — OSI and TCP/IP Models](../02-osi-and-tcp-ip-models/README.md) | The link layer and encapsulation. |
 
-## Theory
+## 📚 Theory
 
 ### MAC addresses
 
@@ -64,7 +66,7 @@ B.03 MAC + ARP (deliver within one LAN)
        └─► B.07 gateways (deliver to another network: ARP for the gateway's MAC, not the destination's)
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 ```routeros
 /interface/ethernet/print
@@ -83,7 +85,7 @@ Each interface also has an `arp` mode: `enabled`, `disabled`, `proxy-arp`, `repl
 > [!CAUTION]
 > **Privacy:** these outputs are full of MAC addresses. Cover them before publishing. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![ARP table](images/cli/01-arp-and-host-table.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-arp-and-host-table.png`
 
 From the laptop, the Windows ARP cache shows the router's entry:
 
@@ -91,9 +93,9 @@ From the laptop, the Windows ARP cache shows the router's entry:
 arp -a
 ```
 
-`TODO` ![Windows ARP](images/cli/02-windows-arp.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-windows-arp.png`
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -104,13 +106,13 @@ arp -a
 | ARP request / reply | Broadcast "who has", unicast answer [3] |
 | Host table | Bridge's MAC-to-port memory, 5 min ageing [4] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Inside a LAN, frames are delivered by MAC address; ARP turns an IP address into one.
 - An ARP entry that is `failed` or missing means the device did not answer at layer 2.
 - A bridge learns MAC addresses per port and is invisible to IP tools like traceroute.
 
-## References
+## 📖 References
 
 1. [RFC 9542 — IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1](https://www.rfc-editor.org/rfc/rfc9542)
 2. [RFC 894 — IP Datagrams over Ethernet Networks](https://www.rfc-editor.org/rfc/rfc894)
@@ -123,4 +125,4 @@ arp -a
 
 **Previous:** [B.02 — OSI and TCP/IP Models](../02-osi-and-tcp-ip-models/README.md) · **Next:** [B.04 — IPv4 Addresses and Subnet Masks](../04-ipv4-addresses-and-subnet-masks/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
