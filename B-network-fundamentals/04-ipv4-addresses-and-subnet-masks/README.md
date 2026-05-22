@@ -6,25 +6,27 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 An IPv4 address tells two things at once: which network a device is on, and which device it is on that network. The subnet mask is what separates the two. This topic explains the address, the mask, the prefix notation (`/24`), and the addresses that may not be given to a host.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 `192.168.88.1/24` appears in almost every topic so far. Reading it correctly answers practical questions: which addresses can I give my devices, can this laptop reach that one directly, and why does a wrong mask break a network that "looks" correct.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.03 — Ethernet, MAC Addresses, and ARP](../03-ethernet-mac-and-arp/README.md) | Direct delivery inside one network. |
 
-## Theory
+## 📚 Theory
 
 ### A 32-bit address
 
@@ -85,7 +87,7 @@ With the network address (host part all zeros) and the broadcast address taken, 
 B.04 address + mask ──► B.05 split networks into subnets ──► B.06 which ranges are private ──► B.07 send to a gateway when "not the same network"
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 An address in RouterOS is entered as an address with a prefix length; RouterOS calculates the `network` from it. [5]
 
@@ -108,9 +110,9 @@ ipconfig
 
 Compare the laptop's IPv4 address and subnet mask with the router's address: both should be in `192.168.88.0/24`.
 
-`TODO` ![Address and mask](images/cli/01-address-and-mask.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-address-and-mask.png`
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -121,13 +123,13 @@ Compare the laptop's IPv4 address and subnet mask with the router's address: bot
 | Host all ones | Directed broadcast, not a host address [2] |
 | 255.255.255.255 | Limited broadcast, never forwarded [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - The mask decides where the network ends and the host begins.
 - Two devices talk directly only if their network bits match.
 - In a `/24`, `.0` and `.255` are not for devices.
 
-## References
+## 📖 References
 
 1. [RFC 791 — Internet Protocol, §2.3](https://www.rfc-editor.org/rfc/rfc791)
 2. [RFC 1122 — Requirements for Internet Hosts, §3.2.1.3 and §3.3.1.1](https://www.rfc-editor.org/rfc/rfc1122)
@@ -139,4 +141,4 @@ Compare the laptop's IPv4 address and subnet mask with the router's address: bot
 
 **Previous:** [B.03 — Ethernet, MAC Addresses, and ARP](../03-ethernet-mac-and-arp/README.md) · **Next:** [B.05 — Subnetting and CIDR](../05-subnetting-and-cidr/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
