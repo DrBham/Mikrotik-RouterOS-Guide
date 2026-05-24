@@ -50,6 +50,22 @@ Each SSH connection allows up to 9 password attempts, so a fast attacker gets ab
 
 Successful logins also count, so you can block yourself. The manual adds a `secured` address list with an accept rule placed before the counting rules. [[1d]] The rules cover IPv4 only; IPv6 needs the same rules under `/ipv6/firewall/filter`. [[1e]]
 
+### Port knocking
+
+Port knocking keeps a port closed until a client connects to a secret sequence of ports. The firewall then accepts that client. [[2a]] It uses the same action as the staged lists [[2b]]:
+
+| Knock | Condition | Result |
+| --- | --- | --- |
+| TCP port 888 | None | On list `888` for 30 seconds |
+| TCP port 555 | Source is on list `888` | On list `555` for 30 seconds |
+| TCP port 222 | Source is on list `555` | On list `secured` for 30 minutes |
+
+It is an extra layer, not a login. Anyone who can watch the traffic can repeat the knocks. [[2a]]
+
+### Port scans
+
+The `psd` matcher finds a host that tries many ports. Each new port adds a weight, and the rule matches when the sum reaches a threshold. The four numbers are the threshold, the longest pause between packets, the weight of ports below 1024, and the weight of higher ports. [[3]] With `psd=21,3s,3,1`, seven low ports in a row are enough: 7 × 3 = 21.
+
 ### How it connects
 
 ```text
@@ -182,6 +198,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Bruteforce prevention](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/): [[1a]] Block sources that open repeated SSH connections · [[1b]] How many guesses the rules allow · [[1c]] Reduce the exposure first · [[1d]] Exempt trusted addresses · [[1e]] IPv6 · [[1f]] Check and unblock
+2. [RouterOS Manual — Port knocking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/port-knocking/): [[2a]] top of the page · [[2b]] Open access with a knock sequence
+3. [RouterOS CLI Reference — ip/firewall/filter](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/): [[3]] ip/firewall/filter
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/#block-sources-that-open-repeated-ssh-connections "Bruteforce prevention › Block sources that open repeated SSH connections"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/#how-many-guesses-the-rules-allow "Bruteforce prevention › How many guesses the rules allow"
@@ -189,6 +207,9 @@ Each citation number opens the exact section of the source.
 [1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/#exempt-trusted-addresses "Bruteforce prevention › Exempt trusted addresses"
 [1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/#ipv6 "Bruteforce prevention › IPv6"
 [1f]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention/#check-and-unblock "Bruteforce prevention › Check and unblock"
+[2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/port-knocking/ "Port knocking › top of the page"
+[2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/port-knocking/#open-access-with-a-knock-sequence "Port knocking › Open access with a knock sequence"
+[3]: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter "ip/firewall/filter › ip/firewall/filter"
 
 ---
 
