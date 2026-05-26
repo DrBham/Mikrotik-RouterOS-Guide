@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -142,6 +142,34 @@ The login page now offers a free 30-minute trial.
 | Second guest1 login | Refused |
 | Bypassed phone | No login needed |
 | Trial | 30 minutes |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/hotspot/ip-binding/remove [find comment="lab bypass"]
+/ip/hotspot/user/remove [find name=guest1]
+/ip/hotspot/user/remove [find name=daypass]
+/ip/hotspot/user/profile/remove guest
+/ip/hotspot/profile set hsprof1 login-by=cookie,http-chap
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — User profile
+
+**IP → Hotspot → User Profiles → +**: Name `guest`, Rate Limit `512k/2M`, Session Timeout `1h`, Shared Users `1`.
+
+### Step 2 — Users
+
+**IP → Hotspot → Users → +**: the two users with their limits.
+
+### Step 3 — IP binding and trial
+
+**IP → Hotspot → IP Bindings → +** (Type `bypassed`); **Server Profiles → hsprof1 → Login**: tick Trial.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
