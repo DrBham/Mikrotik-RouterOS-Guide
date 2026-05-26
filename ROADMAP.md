@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 63 lessons with their level and type. The [main page](README.md) explains how to start.
+All 66 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -150,7 +150,11 @@ Set limits, share a line fairly, and put voice first.
 
 Give users their own login, over PPPoE or on a portal page.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [PPPoE Server, Profiles, and Secrets](L-ppp-and-hotspot/01-pppoe-server-profiles-and-secrets/README.md) | Intermediate | Practice |
+| 02 | [HotSpot Setup](L-ppp-and-hotspot/02-hotspot-setup/README.md) | Intermediate | Practice |
+| 03 | [HotSpot Users and Profiles](L-ppp-and-hotspot/03-hotspot-users-and-profiles/README.md) | Intermediate | Practice |
 
 ## M — VPN & Network Tunneling
 
