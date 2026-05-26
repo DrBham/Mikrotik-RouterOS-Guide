@@ -151,6 +151,10 @@ PC-20 gets `10.10.20.x`, PC-30 gets `10.10.30.x`, and each can ping the other th
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -158,6 +162,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 | VLAN interface not running | Parent port down | Check ether1. |
 | PCs get no address | Switch side not tagging the VLAN on the trunk | Check J.03 on R2. |
 | PCs reach each other but you wanted isolation | Inter-VLAN routing is on by default | J.04 firewall. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 
 ## ⚡ Quick Recap
 
