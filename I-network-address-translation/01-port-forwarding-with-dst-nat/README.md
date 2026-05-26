@@ -175,6 +175,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [H.04 — Address Lists and RAW Rules](../../H-firewall-and-network-security/04-address-lists-and-raw-rules/README.md) · **Next:** I.02 — Hairpin NAT
+**Previous:** [H.05 — Brute-Force Protection](../../H-firewall-and-network-security/05-brute-force-protection/README.md) · **Next:** [I.02 — Hairpin NAT](../02-hairpin-nat/README.md)
 
 [Back to the main learning journal](../../README.md)
