@@ -57,7 +57,7 @@ The manual warns that a port forward opens the service to everyone on the intern
 
 ### Limits in the A.03 lab
 
-The hAP lite's WAN is behind your home router's NAT, so a test from the real internet will not reach it. Test from the upstream network instead: a device there connects to the hAP lite's WAN address. If your ISP uses CGN (B.06), real port forwarding from the internet is not possible at all.
+The hAP lite's WAN is behind your home router's NAT, so a test from the real internet will not reach it. Test from the upstream network instead: a device there connects to the hAP lite's WAN address. If your ISP uses CGN (B.06), port forwarding from the internet does not work at all, because the provider's router does not know your rule. [[1e]]
 
 ### How it connects
 
@@ -175,10 +175,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Types of NAT and chains · [[1b]] Destination NAT
+1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Types of NAT and chains · [[1b]] Destination NAT · [[1e]] CGNAT (NAT444)
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#types-of-nat-and-chains "NAT › Types of NAT and chains"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#destination-nat "NAT › Destination NAT"
+[1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#cgnat-nat444 "NAT › CGNAT (NAT444)"
 
 ---
 
