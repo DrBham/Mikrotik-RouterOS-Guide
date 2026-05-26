@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Address lists let one rule match many addresses, and rules can add addresses to a list automatically. RAW rules run before connection tracking, so they can drop unwanted traffic cheaply. This topic combines both: it catches hosts probing a port and blocks them for a day.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Every internet-facing router is scanned constantly. Dropping known bad sources in RAW, before the router spends effort tracking their connections, is cheaper than dropping them in the filter.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [H.02 — Protecting the Router](../02-protecting-the-router/README.md) | Input chain and address lists. |
 | [H.01 — Firewall Concepts and Packet Flow](../01-firewall-concepts-and-packet-flow/README.md) | RAW before connection tracking. |
 
-## Theory
+## 📚 Theory
 
 ### Address lists
 
@@ -59,7 +61,7 @@ RAW has only the `prerouting` and `output` chains and runs before connection tra
 H.04 lists + RAW ──► Chapter I restrict port forwards to a source list ──► Chapter M allow VPN only from known peers
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -68,7 +70,7 @@ H.04 lists + RAW ──► Chapter I restrict port forwards to a source list ─
 | Starting state | H.02 + H.03 complete |
 | Test host | A device on the upstream (WAN) network |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — A trusted list
 
@@ -78,13 +80,13 @@ H.04 lists + RAW ──► Chapter I restrict port forwards to a source list ─
 
 [1] The detection rule skips sources in `trusted`.
 
-`TODO` ![Step 1](images/cli/01-trusted.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-trusted.png`
 
 ### Step 2 — Detection and drop rules
 
 Enter the two RAW rules from the theory section. [1]
 
-`TODO` ![Step 2](images/cli/02-raw.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-raw.png`
 
 ### Step 3 — Trigger it
 
@@ -97,7 +99,7 @@ ping <router-WAN-address>
 
 The port test adds the device to `port-scanners`; after that even ping fails.
 
-`TODO` ![Step 3](images/cli/03-trigger.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-trigger.png`
 
 ### Step 4 — Inspect the list
 
@@ -111,7 +113,7 @@ The port test adds the device to `port-scanners`; after that even ping fails.
 > [!CAUTION]
 > **Privacy:** cover public addresses. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 4](images/cli/04-list.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-list.png`
 
 ### Verify (CLI)
 
@@ -121,7 +123,7 @@ The port test adds the device to `port-scanners`; after that even ping fails.
 | Ping from that host | Dropped | `TODO` |
 | LAN traffic | Unaffected | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/firewall/raw/remove [find]
@@ -129,7 +131,7 @@ The port test adds the device to `port-scanners`; after that even ping fails.
 /ip/firewall/address-list/remove [find list=trusted]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -138,19 +140,19 @@ The port test adds the device to `port-scanners`; after that even ping fails.
 
 **IP → Firewall → Address Lists → +**: `trusted`, `192.168.88.0/24`.
 
-`TODO` ![Step 1](images/gui/01-list.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-list.png`
 
 ### Step 2 — RAW rules
 
 **IP → Firewall → Raw → +**: the two rules, with Action `add src to address list` and `drop`.
 
-`TODO` ![Step 2](images/gui/02-raw.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-raw.png`
 
 ### Verify (WinBox)
 
 Trigger from the WAN side and watch **Address Lists** fill.
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -158,7 +160,7 @@ Trigger from the WAN side and watch **Address Lists** fill.
 | List empty after reboot | Dynamic entries are not saved [1] | Expected. |
 | NAT broken for some traffic | `notrack` used on NATed traffic [2] | Do not notrack traffic that needs NAT. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -167,12 +169,12 @@ Trigger from the WAN side and watch **Address Lists** fill.
 | RAW `prerouting` | Drop before connection tracking [2] |
 | `notrack` | Skip tracking; no NAT [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Lists turn many rules into one.
 - RAW is the cheapest place to drop traffic you never want.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Address Lists](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists/)
 2. [RouterOS Manual — RAW](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw/)
@@ -181,4 +183,4 @@ Trigger from the WAN side and watch **Address Lists** fill.
 
 **Previous:** [H.03 — Protecting the LAN](../03-protecting-the-lan/README.md) · **Next:** [H.05 — Brute-Force Protection](../05-brute-force-protection/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
