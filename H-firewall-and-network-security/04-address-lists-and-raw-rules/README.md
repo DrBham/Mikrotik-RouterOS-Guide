@@ -48,6 +48,8 @@ The action `add-src-to-address-list` puts the source of a matching packet into a
 /ip/firewall/raw/add chain=prerouting action=drop in-interface-list=WAN src-address-list=port-scanners comment="Drop listed hosts"
 ```
 
+One packet is enough to list an address, and the source address of a packet can be forged. Keep the addresses you rely on in a `trusted` list: DNS servers, VPN peers, and the gateway of your provider. [[1e]]
+
 ### RAW
 
 RAW has only the `prerouting` and `output` chains and runs before connection tracking. [[2a]] It can `drop` early or mark traffic `notrack` to skip tracking; untracked traffic cannot be NATed, and the filter must accept the `untracked` state (the default configuration already does). [[2b]]
@@ -79,12 +81,10 @@ flowchart LR
 ### Step 1 — A trusted list
 
 ```routeros
-/ip/firewall/address-list/add list=trusted address=192.168.88.0/24
+/ip/firewall/address-list/add list=trusted address=192.168.1.1 comment="Upstream gateway and DNS"
 ```
 
-Source: [[1e]]
-
-The detection rule skips sources in `trusted`.
+Replace `192.168.1.1` with the gateway that `/ip/dhcp-client/print detail` shows. The detection rule skips sources in `trusted`. [[1e]] LAN devices need no entry, because both rules match only packets from the WAN.
 
 ### Step 2 — Detection and drop rules
 
@@ -130,7 +130,7 @@ Source: [[1e]]
 
 ### Step 1 — Lists
 
-**IP → Firewall → Address Lists → +**: `trusted`, `192.168.88.0/24`.
+**IP → Firewall → Address Lists → +**: `trusted`, the address of your upstream gateway.
 
 ### Step 2 — RAW rules
 
@@ -144,7 +144,7 @@ Trigger from the WAN side and watch **Address Lists** fill.
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| You blocked yourself | Your address not in `trusted` | Remove it from the list; add it to `trusted`. [[1f]] |
+| You blocked yourself, or the router lost its internet access | Your address or the upstream gateway is not in `trusted` | Remove it from the list; add it to `trusted`. [[1f]] |
 | List empty after reboot | Dynamic entries are not saved [[1b]] | Expected. |
 | NAT broken for some traffic | `notrack` used on NATed traffic [[2b]] | Do not notrack traffic that needs NAT. |
 
