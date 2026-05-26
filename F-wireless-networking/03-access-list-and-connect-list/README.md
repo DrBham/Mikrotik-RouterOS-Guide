@@ -74,6 +74,16 @@ F.03 access list ──► Chapter L HotSpot IP bindings use the same "allow by 
 | Starting state | F.02 Method A complete |
 | Clients | Two phones (or a phone and a laptop) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Home router"] ---|"ether1"| R["hAP lite<br/>access list"]
+    R -.-|"wlan1 AP"| P1["Client 1"]
+    R -.-|"wlan1 AP"| P2["Client 2"]
+    R ---|"ether2"| PC["Laptop<br/>WinBox"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Reject weak clients
@@ -150,12 +160,22 @@ Add a rule with the MAC, Authentication unticked, and move it to the top.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | No client can connect | `default-authentication=no` and no matching allow rule | Check rule order. [1] |
 | Blocked phone still connects | Phone uses a random (private) MAC | Disable MAC randomisation for that network on the phone. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- A MAC address can be copied, so the access list is not a security control on its own.
 
 ## ⚡ Quick Recap
 
