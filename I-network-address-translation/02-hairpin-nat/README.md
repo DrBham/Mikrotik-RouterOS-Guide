@@ -34,15 +34,15 @@ A LAN client connects to the router's WAN address. The dstnat rule rewrites the 
 
 ### The fix
 
-A `srcnat` masquerade rule for traffic from the LAN to the server makes the router the source, so the server's reply goes back through the router, which reverses both translations. [1] The manual's rule:
+A `srcnat` masquerade rule for traffic from the LAN to the server makes the router the source, so the server's reply goes back through the router, which reverses both translations. [[1a]] The manual's rule:
 
 ```routeros
 /ip/firewall/nat add chain=srcnat action=masquerade protocol=tcp src-address=10.0.0.0/24 dst-address=10.0.0.3 out-interface-list=LAN comment="Hairpin NAT"
 ```
 
-Source: [1]
+Source: [[1a]]
 
-The dstnat rule must also match connections coming from the LAN: rules limited with `in-interface-list=WAN` do not; rules using `dst-address-type=local` without an interface list, or a fixed `dst-address`, do. [1]
+The dstnat rule must also match connections coming from the LAN: rules limited with `in-interface-list=WAN` do not; rules using `dst-address-type=local` without an interface list, or a fixed `dst-address`, do. [[1b]]
 
 ### Alternative: local DNS
 
@@ -81,7 +81,7 @@ From the phone on the LAN, open `http://<WAN-address>:8080`: it fails.
 /ip/firewall/nat set [find comment="Lab web server"] !in-interface-list
 ```
 
-A `!` before a parameter name in `set` unsets that parameter. [2] The rule still requires `dst-address-type=local`, so it only matches connections to the router's own addresses. [1]
+A `!` before a parameter name in `set` unsets that parameter. [[2]] The rule still requires `dst-address-type=local`, so it only matches connections to the router's own addresses. [[1b]]
 
 ### Step 3 — Add the hairpin rule
 
@@ -89,7 +89,7 @@ A `!` before a parameter name in `set` unsets that parameter. [2] The rule still
 /ip/firewall/nat add chain=srcnat action=masquerade protocol=tcp src-address=192.168.88.0/24 dst-address=192.168.88.50 out-interface-list=LAN comment="Hairpin NAT" place-before=0
 ```
 
-Source: [1]
+Source: [[1a]]
 
 ### Step 4 — Test again
 
@@ -127,7 +127,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Still fails from the LAN | dstnat still limited to WAN | Step 2. [1] |
+| Still fails from the LAN | dstnat still limited to WAN | Step 2. [[1a]] |
 | Works, but server sees every LAN user as the router | Expected side effect of masquerade | Use split DNS (E.03) if the real source matters. |
 
 ## 🚧 Limitations
@@ -140,8 +140,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| Hairpin NAT | srcnat masquerade from LAN to the server [1] |
-| dstnat must match LAN traffic | Not only `in-interface-list=WAN` [1] |
+| Hairpin NAT | srcnat masquerade from LAN to the server [[1a]] |
+| dstnat must match LAN traffic | Not only `in-interface-list=WAN` [[1b]] |
 | Alternative | Local DNS entry (E.03) |
 
 ## 💡 Key Takeaways
@@ -150,8 +150,14 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
-2. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Hairpin NAT · [[1b]] Destination NAT
+2. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[2]] Common commands
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#hairpin-nat "NAT › Hairpin NAT"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#destination-nat "NAT › Destination NAT"
+[2]: https://manual.mikrotik.com/docs/developer-guides/scripting/#common-commands "Scripting (Common commands) › Common commands"
 
 ---
 
