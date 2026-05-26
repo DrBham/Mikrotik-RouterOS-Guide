@@ -6,26 +6,28 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 Before writing firewall rules, you need to know where a packet passes through the router and in what order RouterOS looks at it. This topic explains the filter chains, rule order, connection states, and the packet flow that ties firewall, NAT, mangle, and queues together.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 A rule in the wrong chain never matches, and a rule in the wrong position never runs. Most firewall mistakes are not wrong rules but rules in the wrong place, and the packet flow diagram explains why.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.10 — NAT Concepts](../../B-network-fundamentals/10-nat-concepts/README.md) | NAT and connection tracking. |
 | [C.06 — NAT Masquerade](../../C-basic-internet-connectivity/06-nat-masquerade/README.md) | First filter rules. |
 
-## Theory
+## 📚 Theory
 
 ### Three filter chains
 
@@ -79,7 +81,7 @@ H.01 chains + order ──► H.02 input rules ──► H.03 forward rules ─�
                     └─► Chapter I dstnat runs before filter; Chapter K queues run after
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 ```routeros
 /ip/firewall/filter/print
@@ -89,9 +91,9 @@ H.01 chains + order ──► H.02 input rules ──► H.03 forward rules ─�
 
 [1][2] On a default configuration, identify the established/related rule, the invalid drop, the FastTrack rule, and the "drop all not coming from LAN" rule.
 
-`TODO` ![Default firewall](images/cli/01-default-firewall.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-default-firewall.png`
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -101,13 +103,13 @@ H.01 chains + order ──► H.02 input rules ──► H.03 forward rules ─�
 | FastTrack | Skips firewall and queues for established flows [2] |
 | dstnat before filter, srcnat after | Packet flow [3] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Put "accept established, related" and "drop invalid" first.
 - Protect the router in `input`, the LAN in `forward`.
 - End with a drop rule, or everything not matched is accepted.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
 2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
@@ -117,4 +119,4 @@ H.01 chains + order ──► H.02 input rules ──► H.03 forward rules ─�
 
 **Previous:** [G.02 — Policy Routing](../../G-routing-fundamentals/02-policy-routing/README.md) · **Next:** [H.02 — Protecting the Router](../02-protecting-the-router/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
