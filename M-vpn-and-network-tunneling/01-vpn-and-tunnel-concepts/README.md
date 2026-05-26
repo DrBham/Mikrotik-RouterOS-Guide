@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -69,6 +69,19 @@ WireGuard identifies each peer by its public key; the private key never leaves t
 
 ```text
 M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpoint ──► H.02 allow the VPN port in input
+```
+
+## 🔍 How It Appears in RouterOS
+
+| Tunnel | Menu |
+| --- | --- |
+| WireGuard | `/interface/wireguard`, `/interface/wireguard/peers` [2] |
+| L2TP | `/interface/l2tp-server`, `/interface/l2tp-client` [5] |
+| EoIP / GRE | `/interface/eoip`, `/interface/gre` [3][1] |
+| IPsec | `/ip/ipsec/...` [4] |
+
+```routeros
+/interface/print where type~"wg|gre|eoip|l2tp"
 ```
 
 ## 📖 References
