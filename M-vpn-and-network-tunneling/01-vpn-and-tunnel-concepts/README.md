@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -83,6 +83,20 @@ M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpo
 ```routeros
 /interface/print where type~"wg|gre|eoip|l2tp"
 ```
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| L3 tunnel | Routed; IP only [1] |
+| L2 tunnel | Bridged; full Ethernet [3] |
+| GRE/EoIP/L2TP | No encryption without IPsec [3][4][5] |
+| Overhead | Lower MTU: GRE 1476, EoIP 1458 [1][3] |
+
+## 💡 Key Takeaways
+
+- Decide layer 2 or layer 3 first, then whether you need encryption.
+- Every tunnel lowers the MTU; plan for it.
 
 ## 📖 References
 
