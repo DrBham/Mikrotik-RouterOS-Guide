@@ -31,29 +31,29 @@ Offices separate staff, guests, cameras, and phones without buying a switch for 
 
 ### The 802.1Q tag
 
-802.1Q inserts a 4-byte VLAN tag into the Ethernet header. [1] Each VLAN is its own network and normally its own subnet; traffic between VLANs needs a router. [1]
+802.1Q inserts a 4-byte VLAN tag into the Ethernet header. [[1a]] Each VLAN is its own network and normally its own subnet; traffic between VLANs needs a router. [[1a]]
 
 ### VLAN IDs
 
-The VLAN ID ranges from 1 to 4094. [1] IDs 0, 1, and 4095 should not be used in generic setups. [1]
+The VLAN ID ranges from 1 to 4094. [[1a]] IDs 0, 1, and 4095 should not be used in generic setups. [[1a]]
 
 ### Tagged, untagged, access, trunk
 
 | Term | Meaning |
 | --- | --- |
-| Tagged | The frame carries a VLAN tag on the wire. [2] |
-| Untagged | The tag is removed before the frame leaves the port. [2] |
-| Access port | Connects an end device; frames are untagged and belong to one VLAN. [2] |
-| Trunk | A link between switches, or a switch and a router, carrying tagged frames for several VLANs. [1][2] |
-| PVID | The VLAN that untagged frames arriving on a port are placed into. [2] |
+| Tagged | The frame carries a VLAN tag on the wire. [[2b]] |
+| Untagged | The tag is removed before the frame leaves the port. [[2b]] |
+| Access port | Connects an end device; frames are untagged and belong to one VLAN. [[2c]] |
+| Trunk | A link between switches, or a switch and a router, carrying tagged frames for several VLANs. [[1a]][[2c]] |
+| PVID | The VLAN that untagged frames arriving on a port are placed into. [[2b]] |
 
 ### Filtering
 
-With bridge VLAN filtering, the bridge checks which VLANs each port may send and receive. `ingress-filtering` drops frames for VLANs a port is not a member of, and `frame-types` limits whether a port accepts tagged, untagged, or both. [2] The manual recommends ingress filtering wherever possible. [2]
+With bridge VLAN filtering, the bridge checks which VLANs each port may send and receive. `ingress-filtering` drops frames for VLANs a port is not a member of, and `frame-types` limits whether a port accepts tagged, untagged, or both. [[2c]] The manual recommends ingress filtering wherever possible. [[2c]]
 
 ### MTU
 
-The extra 4 bytes fit in the standard 1500-byte MTU on equipment that supports VLANs; the manual notes MTU 1496 as a workaround for some network cards. [1]
+The extra 4 bytes fit in the standard 1500-byte MTU on equipment that supports VLANs; the manual notes MTU 1496 as a workaround for some network cards. [[1c]]
 
 ### How it connects
 
@@ -65,10 +65,10 @@ J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bri
 
 | Concept | RouterOS menu |
 | --- | --- |
-| A VLAN on a router port (layer 3) | `/interface/vlan` [1] |
-| VLAN membership of bridge ports (layer 2) | `/interface/bridge/vlan` [2] |
-| PVID, frame types, ingress filtering | `/interface/bridge/port` [2] |
-| Turn filtering on | `/interface/bridge set … vlan-filtering=yes` [2] |
+| A VLAN on a router port (layer 3) | `/interface/vlan` [[1d]] |
+| VLAN membership of bridge ports (layer 2) | `/interface/bridge/vlan` [[2c]] |
+| PVID, frame types, ingress filtering | `/interface/bridge/port` [[2c]] |
+| Turn filtering on | `/interface/bridge set … vlan-filtering=yes` [[2c]] |
 
 ```routeros
 /interface/vlan/print
@@ -79,11 +79,11 @@ J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bri
 
 | Item | Meaning |
 | --- | --- |
-| 802.1Q | 4-byte tag in the Ethernet header [1] |
-| VLAN ID | 1–4094; avoid 0, 1, 4095 [1] |
-| Access / trunk | Untagged one VLAN / tagged many [1][2] |
-| PVID | VLAN for untagged ingress frames [2] |
-| Ingress filtering | Drop frames for non-member VLANs [2] |
+| 802.1Q | 4-byte tag in the Ethernet header [[1a]] |
+| VLAN ID | 1–4094; avoid 0, 1, 4095 [[1a]] |
+| Access / trunk | Untagged one VLAN / tagged many [[1a]][[2b]] |
+| PVID | VLAN for untagged ingress frames [[2b]] |
+| Ingress filtering | Drop frames for non-member VLANs [[2b]] |
 
 ## 💡 Key Takeaways
 
@@ -92,8 +92,16 @@ J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bri
 
 ## 📖 References
 
-1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/)
-2. [RouterOS Manual — Bridge VLAN Table](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/): [[1a]] 802.1Q · [[1c]] MTU · [[1d]] Route between VLANs
+2. [RouterOS Manual — Bridge VLAN Table](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/): [[2b]] Background · [[2c]] Trunk/Access port setup
+
+[1a]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#8021q "VLAN › 802.1Q"
+[1c]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#mtu "VLAN › MTU"
+[1d]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#route-between-vlans "VLAN › Route between VLANs"
+[2b]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/#background "Bridge VLAN Table › Background"
+[2c]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/#trunkaccess-port-setup "Bridge VLAN Table › Trunk/Access port setup"
 
 ---
 
