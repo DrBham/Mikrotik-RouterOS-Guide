@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -74,6 +74,74 @@ Builds on   L.02 HotSpot Setup
 This topic  L.03 HotSpot Users and Profiles
 Leads to    M.01 VPN and Tunnel Concepts
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite, L.02 complete |
+| Clients | Two phones |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream"] --- R["hAP lite<br/>HotSpot users and profiles"]
+    R -.-|"LAB-Guest"| P1["Phone 1"]
+    R -.-|"LAB-Guest"| P2["Phone 2"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Guest profile
+
+```routeros
+/ip/hotspot/user/profile add name=guest rate-limit=512k/2M session-timeout=1h shared-users=1 address-list=hotspot-guests
+```
+
+Source: [1]
+
+### Step 2 — Users
+
+```routeros
+/ip/hotspot/user add name=guest1 password=ChangeMe-2 profile=guest
+/ip/hotspot/user add name=daypass password=ChangeMe-3 limit-uptime=1d limit-bytes-total=2G
+```
+
+Source: [1]
+
+### Step 3 — Test shared-users
+
+Log in as `guest1` on phone 1, then on phone 2. The second login fails because only one session is allowed. [1]
+
+### Step 4 — Bypass a device
+
+```routeros
+/ip/hotspot/ip-binding add mac-address=00:00:5E:00:53:20 type=bypassed comment="lab bypass"
+```
+
+Source: [1]
+
+Use phone 2's MAC. It now reaches the internet without logging in.
+
+### Step 5 — Trial login
+
+```routeros
+/ip/hotspot/profile set hsprof1 login-by=cookie,http-chap,trial trial-uptime-limit=30m trial-uptime-reset=1d
+```
+
+Source: [1]
+
+The login page now offers a free 30-minute trial.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| guest1 speed | ~512k up / 2M down |
+| Second guest1 login | Refused |
+| Bypassed phone | No login needed |
+| Trial | 30 minutes |
 
 ## 📖 References
 
