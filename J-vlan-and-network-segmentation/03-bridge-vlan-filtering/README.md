@@ -18,7 +18,7 @@ This topic makes a MikroTik behave as a VLAN switch: one trunk port, two access 
 
 ## 🎯 Why This Matters
 
-Bridge VLAN filtering is the recommended way to do layer-2 VLANs on RouterOS. [1] It is also the easiest place to lock yourself out of a router, so the order of the steps is part of the lesson.
+Bridge VLAN filtering is the recommended way to do layer-2 VLANs on RouterOS. [[1]] It is also the easiest place to lock yourself out of a router, so the order of the steps is part of the lesson.
 
 ## 📋 Prerequisites
 
@@ -31,7 +31,7 @@ Bridge VLAN filtering is the recommended way to do layer-2 VLANs on RouterOS. [1
 
 ### The manual's configuration
 
-Trunk on ether1 (VLANs 20, 30, 99), access ports ether2 (VLAN 20) and ether3 (VLAN 30), management on VLAN 99 [2]:
+Trunk on ether1 (VLANs 20, 30, 99), access ports ether2 (VLAN 20) and ether3 (VLAN 30), management on VLAN 99 [[2a]]:
 
 ```routeros
 /interface/bridge add name=bridge1 frame-types=admit-only-vlan-tagged
@@ -48,10 +48,10 @@ Trunk on ether1 (VLANs 20, 30, 99), access ports ether2 (VLAN 20) and ether3 (VL
 
 | Line | Meaning |
 | --- | --- |
-| `pvid=20` with untagged frame type | Access port for VLAN 20; it is added as an untagged member automatically. [2] |
-| `/interface/bridge/vlan … tagged=ether1` | VLAN carried tagged on the trunk. [2] |
-| `tagged=ether1,bridge1 vlan-ids=99` | VLAN 99 also reaches the router's CPU (the bridge itself). [2][3] |
-| `/interface/vlan … MGMT` + address | How you manage the device on VLAN 99. [2] |
+| `pvid=20` with untagged frame type | Access port for VLAN 20; it is added as an untagged member automatically. [3] |
+| `/interface/bridge/vlan … tagged=ether1` | VLAN carried tagged on the trunk. [3] |
+| `tagged=ether1,bridge1 vlan-ids=99` | VLAN 99 also reaches the router's CPU (the bridge itself). [[2a]][3] |
+| `/interface/vlan … MGMT` + address | How you manage the device on VLAN 99. [[2a]] |
 | `vlan-filtering=yes` last | Filtering starts only after management works. [3] |
 
 ### Order matters
@@ -60,7 +60,7 @@ The manual warns not to enable VLAN filtering before management access is config
 
 ### Hardware
 
-On devices whose switch chip supports it, VLAN switching runs in hardware; on multi-chip devices it only does so between ports on the same chip. [2]
+On devices whose switch chip supports it, VLAN switching runs in hardware; on multi-chip devices it only does so between ports on the same chip. [[2b]]
 
 ### How it connects
 
@@ -96,7 +96,7 @@ flowchart LR
 
 ### Step 1 — Bridge and ports
 
-Enter the first four commands. [2]
+Enter the first four commands. [[2a]]
 
 ### Step 2 — VLAN table
 
@@ -106,13 +106,13 @@ Enter the three `/interface/bridge/vlan` commands, then:
 /interface/bridge/vlan/print
 ```
 
-Source: [2]
+Source: [3]
 
 The access ports appear as dynamic untagged members.
 
 ### Step 3 — Management VLAN
 
-Enter the MGMT VLAN interface and address commands. [2]
+Enter the MGMT VLAN interface and address commands. [[2a]]
 
 ### Step 4 — Enable filtering
 
@@ -120,7 +120,7 @@ Enter the MGMT VLAN interface and address commands. [2]
 /interface/bridge set bridge1 vlan-filtering=yes
 ```
 
-Source: [2]
+Source: [[2a]]
 
 Connect to `192.168.99.1` from a device tagged in VLAN 99 on the trunk (R1 from J.02 with a VLAN 99 interface).
 
@@ -172,9 +172,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `pvid=` + untagged frame types | Access port [2] |
-| `/interface/bridge/vlan tagged=` | Trunk membership [2] |
-| `tagged=…,bridge1` | Lets the router itself use the VLAN [2] |
+| `pvid=` + untagged frame types | Access port [[2a]] |
+| `/interface/bridge/vlan tagged=` | Trunk membership [[2a]] |
+| `tagged=…,bridge1` | Lets the router itself use the VLAN [[2a]] |
 | `vlan-filtering=yes` last | Avoid lockout [3] |
 
 ## 💡 Key Takeaways
@@ -184,10 +184,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/)
-2. [RouterOS Manual — Basic VLAN switching](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/): [[1]] Layer 2 VLAN switching
+2. [RouterOS Manual — Basic VLAN switching](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching/): [[2a]] Other devices without a built-in switch chip · [[2b]] Other devices with a built-in switch chip
 3. [RouterOS Manual — Bridge VLAN Table](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/)
 4. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/)
+
+[1]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#layer-2-vlan-switching "VLAN › Layer 2 VLAN switching"
+[2a]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching/#other-devices-without-a-built-in-switch-chip "Basic VLAN switching › Other devices without a built-in switch chip"
+[2b]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching/#other-devices-with-a-built-in-switch-chip "Basic VLAN switching › Other devices with a built-in switch chip"
 
 ---
 
