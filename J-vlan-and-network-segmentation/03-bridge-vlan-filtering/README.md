@@ -48,15 +48,15 @@ Trunk on ether1 (VLANs 20, 30, 99), access ports ether2 (VLAN 20) and ether3 (VL
 
 | Line | Meaning |
 | --- | --- |
-| `pvid=20` with untagged frame type | Access port for VLAN 20; it is added as an untagged member automatically. [3] |
-| `/interface/bridge/vlan … tagged=ether1` | VLAN carried tagged on the trunk. [3] |
-| `tagged=ether1,bridge1 vlan-ids=99` | VLAN 99 also reaches the router's CPU (the bridge itself). [[2a]][3] |
+| `pvid=20` with untagged frame type | Access port for VLAN 20; it is added as an untagged member automatically. [[3a]] |
+| `/interface/bridge/vlan … tagged=ether1` | VLAN carried tagged on the trunk. [[3b]] |
+| `tagged=ether1,bridge1 vlan-ids=99` | VLAN 99 also reaches the router's CPU (the bridge itself). [[2a]][[3a]] |
 | `/interface/vlan … MGMT` + address | How you manage the device on VLAN 99. [[2a]] |
-| `vlan-filtering=yes` last | Filtering starts only after management works. [3] |
+| `vlan-filtering=yes` last | Filtering starts only after management works. [[3a]] |
 
 ### Order matters
 
-The manual warns not to enable VLAN filtering before management access is configured, because you can be locked out. [3] It also warns against putting several VLAN IDs on one access-port entry, which leaks VLANs to access ports. [3] Changing `vlan-filtering` also restarts all bridge ports. [4]
+The manual warns not to enable VLAN filtering before management access is configured, because you can be locked out. [[3a]] It also warns against putting several VLAN IDs on one access-port entry, which leaks VLANs to access ports. [[3a]] Changing `vlan-filtering` also restarts all bridge ports. [[4a]]
 
 ### Hardware
 
@@ -106,7 +106,7 @@ Enter the three `/interface/bridge/vlan` commands, then:
 /interface/bridge/vlan/print
 ```
 
-Source: [3]
+Source: [[3a]]
 
 The access ports appear as dynamic untagged members.
 
@@ -158,9 +158,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Locked out after enabling filtering | Management VLAN missing on the bridge | Safe mode, or reset. [3] |
-| Access ports see each other's traffic | Several VLAN IDs in one access entry | One entry per access VLAN. [3] |
-| PVID seems ignored | Filtering not enabled yet | PVID only works with filtering on. [3] |
+| Locked out after enabling filtering | Management VLAN missing on the bridge | Safe mode, or reset. [[3a]] |
+| Access ports see each other's traffic | Several VLAN IDs in one access entry | One entry per access VLAN. [[3a]] |
+| PVID seems ignored | Filtering not enabled yet | PVID only works with filtering on. [[3a]] |
 
 ## 🚧 Limitations
 
@@ -175,7 +175,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `pvid=` + untagged frame types | Access port [[2a]] |
 | `/interface/bridge/vlan tagged=` | Trunk membership [[2a]] |
 | `tagged=…,bridge1` | Lets the router itself use the VLAN [[2a]] |
-| `vlan-filtering=yes` last | Avoid lockout [3] |
+| `vlan-filtering=yes` last | Avoid lockout [[3a]] |
 
 ## 💡 Key Takeaways
 
@@ -188,12 +188,15 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/): [[1]] Layer 2 VLAN switching
 2. [RouterOS Manual — Basic VLAN switching](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching/): [[2a]] Other devices without a built-in switch chip · [[2b]] Other devices with a built-in switch chip
-3. [RouterOS Manual — Bridge VLAN Table](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/)
-4. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/)
+3. [RouterOS Manual — Bridge VLAN Table](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/): [[3a]] Trunk/Access port setup · [[3b]] Background
+4. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[4a]] Bridge interface setup
 
 [1]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#layer-2-vlan-switching "VLAN › Layer 2 VLAN switching"
 [2a]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching/#other-devices-without-a-built-in-switch-chip "Basic VLAN switching › Other devices without a built-in switch chip"
 [2b]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching/#other-devices-with-a-built-in-switch-chip "Basic VLAN switching › Other devices with a built-in switch chip"
+[3a]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/#trunkaccess-port-setup "Bridge VLAN Table › Trunk/Access port setup"
+[3b]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/#background "Bridge VLAN Table › Background"
+[4a]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-interface-setup "Bridging and Switching › Bridge interface setup"
 
 ---
 
