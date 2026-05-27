@@ -47,6 +47,19 @@ When the WAN address changes (DHCP, PPPoE), match the WAN instead of a fixed add
 
 Source: [[1b]]
 
+### One connection, step by step
+
+The tester `192.168.1.20` opens port 8080 on the WAN address, here `192.168.1.50`:
+
+| Packet | Source | Destination |
+| --- | --- | --- |
+| Tester to router | `192.168.1.20` | `192.168.1.50:8080` |
+| Router to laptop, after dst-nat | `192.168.1.20` | `192.168.88.50:80` |
+| Laptop to router | `192.168.88.50:80` | `192.168.1.20` |
+| Router to tester, translation undone | `192.168.1.50:8080` | `192.168.1.20` |
+
+Only the destination changes on the way in, and the router undoes it for the reply. [[1c]] The laptop sees the real address of the tester. It must send its reply through the router, so the router has to be its default gateway.
+
 ### Firewall
 
 The default firewall accepts connections that were destination-NATed, so a port forward needs no extra filter rule on a default configuration. [[1b]] H.03's "drop new from WAN not DSTNATed" rule works the same way.
@@ -175,10 +188,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Types of NAT and chains · [[1b]] Destination NAT · [[1e]] CGNAT (NAT444)
+1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Types of NAT and chains · [[1b]] Destination NAT · [[1c]] Hairpin NAT · [[1e]] CGNAT (NAT444)
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#types-of-nat-and-chains "NAT › Types of NAT and chains"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#destination-nat "NAT › Destination NAT"
+[1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#hairpin-nat "NAT › Hairpin NAT"
 [1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#cgnat-nat444 "NAT › CGNAT (NAT444)"
 
 ---
