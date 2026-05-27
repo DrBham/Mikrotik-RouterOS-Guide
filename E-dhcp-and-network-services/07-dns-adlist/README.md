@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 The router's DNS resolver can block ad and tracker domains for every device on the LAN, using public block lists. This topic sizes the DNS cache, adds an adlist, tests a blocked name, and allows one name back.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Blocking at the router covers phones, TVs, and other devices where installing an ad blocker is not possible. It builds directly on the DNS features from B.08, E.03, and I.03.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [E.03 — DNS Static Entries and Forwarding](../03-dns-static-entries-and-forwarding/README.md) | Static and FWD entries. |
 | [I.03 — Redirect, Netmap, and NAT Helpers](../../I-network-address-translation/03-redirect-netmap-and-nat-helpers/README.md) | Forcing devices to use the router's DNS. |
 
-## Theory
+## 📚 Theory
 
 ### How blocking works
 
@@ -58,7 +60,7 @@ This topic  E.07 DNS Adlist
 Leads to    E.08 Back To Home
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -66,7 +68,7 @@ Leads to    E.08 Back To Home
 | Client | Laptop using `192.168.88.1` for DNS |
 | List | A small file-based list first (Step 2), then a URL list if memory allows |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Raise the cache
 
@@ -77,7 +79,7 @@ Leads to    E.08 Back To Home
 
 [1] Check free memory first and record it.
 
-`TODO` ![Step 1](images/cli/01-cache.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-cache.png`
 
 ### Step 2 — A small test list from a file
 
@@ -89,7 +91,7 @@ Leads to    E.08 Back To Home
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-file-list.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-file-list.png`
 
 ### Step 3 — Test
 
@@ -99,7 +101,7 @@ nslookup ads.example.net 192.168.88.1
 
 The answer is `0.0.0.0`. [1]
 
-`TODO` ![Step 3](images/cli/03-blocked.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-blocked.png`
 
 ### Step 4 — Allow one name
 
@@ -109,7 +111,7 @@ The answer is `0.0.0.0`. [1]
 
 [1] The name now resolves normally.
 
-`TODO` ![Step 4](images/cli/04-allow.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-allow.png`
 
 ### Step 5 — A public list (optional)
 
@@ -120,7 +122,7 @@ The answer is `0.0.0.0`. [1]
 
 [1] Watch memory with `/system/resource/print`. If the import stops, remove the list; it is too large for this device.
 
-`TODO` ![Step 5](images/cli/05-url-list.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-url-list.png`
 
 ### Verify (CLI)
 
@@ -131,7 +133,7 @@ The answer is `0.0.0.0`. [1]
 | `match-count` | Increases with blocked queries [1] | `TODO` |
 | Free memory after URL list | `TODO` | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/dns/adlist/remove [find]
@@ -139,7 +141,7 @@ The answer is `0.0.0.0`. [1]
 /file/remove adlist.txt
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -148,25 +150,25 @@ The answer is `0.0.0.0`. [1]
 
 **IP → DNS**: Cache Size `16384`.
 
-`TODO` ![Step 1](images/gui/01-cache.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-cache.png`
 
 ### Step 2 — Adlist
 
 **IP → DNS → Adlist → +**: File or URL.
 
-`TODO` ![Step 2](images/gui/02-adlist.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-adlist.png`
 
 ### Step 3 — Allow a name
 
 **IP → DNS → Static → +**: Name, Type `FWD`.
 
-`TODO` ![Step 3](images/gui/03-allow.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-allow.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -174,7 +176,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Some devices still see ads | They use another DNS server | I.03 redirect; check DHCP DNS. [1] |
 | Subdomains not blocked | Only exact names are blocked [1] | Add those names. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -184,12 +186,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | FWD static entry | Allow a name [1] |
 | `pause`, `reload` | Maintenance [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Size the cache before adding a list, especially on small devices.
 - Router-level blocking only works for devices that use the router's DNS.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
 2. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
@@ -198,4 +200,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [E.06 — Scheduler and Scripts](../06-scheduler-and-scripts/README.md) · **Next:** [E.08 — Back To Home](../08-back-to-home/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
