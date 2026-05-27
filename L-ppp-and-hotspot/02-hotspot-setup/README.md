@@ -80,6 +80,15 @@ Leads to    L.03 HotSpot Users and Profiles
 | Management | Laptop on ether2 (not on the HotSpot) |
 | Client | Phone on `LAB-Guest` |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream"] --- R["hAP lite<br/>HotSpot on wlan-guest"]
+    R -.-|"LAB-Guest<br/>192.168.99.1/24"| PH["Phone"]
+    R ---|"ether2, management"| PC["Laptop"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Remove the F.04 DHCP server
@@ -180,6 +189,10 @@ Remove the DHCP server, pool, and masquerade rule the wizard created (check `/ip
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -187,6 +200,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Lost WinBox access | HotSpot on your management interface [1] | Manage from ether2. |
 | No login page appears | Browser opened an HTTPS page | Open an `http://` page. [1] |
 | Rate limit not applied | FastTrack [1] | Chapter K. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The HotSpot cannot replace HTTPS pages; devices find the portal through their own HTTP check.
 
 ## ⚡ Quick Recap
 
