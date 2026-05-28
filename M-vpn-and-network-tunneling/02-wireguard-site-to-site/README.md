@@ -1,0 +1,75 @@
+<div align="center">
+
+# WireGuard Site-to-Site
+
+*Chapter M — VPN & Network Tunneling | Topic M.02*
+
+![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
+
+[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+
+**Status:** theory; the lab comes next
+
+</div>
+
+## 📝 Overview
+
+This topic joins two office LANs with an encrypted WireGuard tunnel, following the manual's site-to-site example: an interface and key pair on each router, a peer pointing at the other side, tunnel addresses, routes, and a firewall rule.
+
+## 🎯 Why This Matters
+
+WireGuard is simple, fast, and built into RouterOS 7. Two offices connected this way share printers, servers, and cameras as if they were one network, routed and encrypted.
+
+## 📋 Prerequisites
+
+| Topic | Why it is needed |
+| --- | --- |
+| [M.01 — VPN and Tunnel Concepts](../01-vpn-and-tunnel-concepts/README.md) | Keys and layer 3 tunnels. |
+| [G.01 — Static Routes](../../G-routing-fundamentals/01-static-routes/README.md) | Routes to the remote LAN. |
+| [H.02 — Protecting the Router](../../H-firewall-and-network-security/02-protecting-the-router/README.md) | Allowing the WireGuard port. |
+
+## 📚 Theory
+
+### Interface and keys
+
+Adding a WireGuard interface generates its key pair automatically; only public keys are exchanged between routers. [1] `listen-port` sets the UDP port, 13231 in the manual. [1]
+
+### Peers
+
+A peer is identified by its public key and the local interface. [1] `allowed-address` decides which traffic may go through the tunnel to that peer; `endpoint-address` and `endpoint-port` say where to reach it. [1]
+
+### Routing and firewall
+
+The tunnel gets its own small subnet, and each router needs a route to the other LAN through the WireGuard interface. [1] The router's input firewall must accept the WireGuard UDP port from the peer. [1]
+
+### The manual's Office 1 configuration
+
+```routeros
+/interface/wireguard add listen-port=13231 name=wireguard1
+/interface/wireguard/peers add allowed-address=10.1.101.0/24,10.255.255.2/32 endpoint-address=192.168.80.1 endpoint-port=13231 interface=wireguard1 public-key="<Office2-public-key>"
+/ip/address add address=10.255.255.1/30 interface=wireguard1
+/ip/route add dst-address=10.1.101.0/24 gateway=wireguard1
+/ip/firewall/filter add chain=input action=accept dst-port=13231 protocol=udp src-address=192.168.80.1 place-before=([find chain=input]->0)
+```
+
+Source: [1]
+
+Office 2 mirrors it with `allowed-address=10.1.202.0/24,10.255.255.1/32`, endpoint `192.168.90.1`, address `10.255.255.2/30`, and a route to `10.1.202.0/24`. [1]
+
+### How it connects
+
+```text
+Builds on   M.01 VPN and Tunnel Concepts · G.01 Static Routes · H.02 Protecting the Router
+This topic  M.02 WireGuard Site-to-Site
+Leads to    M.03 WireGuard Road Warrior
+```
+
+## 📖 References
+
+1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/)
+
+---
+
+**Previous:** [M.01 — VPN and Tunnel Concepts](../01-vpn-and-tunnel-concepts/README.md) · **Next:** [M.03 — WireGuard Road Warrior](../03-wireguard-road-warrior/README.md)
+
+[Back to the RouterOS Field Manual index](../../README.md)
