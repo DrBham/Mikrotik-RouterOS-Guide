@@ -45,17 +45,17 @@ An interface queue only handles traffic leaving that interface, so the WAN inter
 
 ### HTB
 
-RouterOS uses a modified Hierarchical Token Bucket (HTB) in simple queues and queue trees. [3] Each queue has a bucket of tokens; sending a packet spends tokens, and tokens spent by a child are also charged to its parent, so children borrow from parents. [3] Inner queues only distribute bandwidth; leaf queues hold the traffic. [3]
+RouterOS uses a modified Hierarchical Token Bucket (HTB) in simple queues and queue trees. [[3a]] Each queue has a bucket of tokens; sending a packet spends tokens, and tokens spent by a child are also charged to its parent, so children borrow from parents. [[3b]] Inner queues only distribute bandwidth; leaf queues hold the traffic. [[3c]]
 
-Rules of thumb from the manual: a parent's `limit-at` should be at least the sum of its children's, and its `max-limit` at least each child's `max-limit`. [3]
+Rules of thumb from the manual: a parent's `limit-at` should be at least the sum of its children's, and its `max-limit` at least each child's `max-limit`. [[3d]]
 
 ### Priority
 
-Priority runs from 1 (highest) to 8 (lowest). It only applies to leaf queues that have a `max-limit`, and `limit-at` is given out regardless of priority. [3]
+Priority runs from 1 (highest) to 8 (lowest). It only applies to leaf queues that have a `max-limit`, and `limit-at` is given out regardless of priority. [[3e]]
 
 ### FastTrack
 
-Mangle rules do not see FastTracked packets, and the default configuration FastTracks established connections. [3] Simple queues do not limit FastTracked traffic, and queue trees with `parent=global` do not either; queue trees attached to an interface do. [4][5]
+Mangle rules do not see FastTracked packets, and the default configuration FastTracks established connections. [[3h]] Simple queues do not limit FastTracked traffic, and queue trees with `parent=global` do not either; queue trees attached to an interface do. [[4]][5]
 
 ### How it connects
 
@@ -79,9 +79,9 @@ K.01 HTB, CIR/MIR ──► K.02 simple queues ──► K.03 PCQ fair sharing �
 | Item | Meaning |
 | --- | --- |
 | `limit-at` / `max-limit` | Guaranteed / maximum rate [[1a]] |
-| HTB | Parents lend tokens to children [3] |
-| Priority 1–8 | Leaf queues with max-limit only [3] |
-| FastTrack | Bypasses simple queues and `parent=global` trees [4][5] |
+| HTB | Parents lend tokens to children [[3b]] |
+| Priority 1–8 | Leaf queues with max-limit only [[3e]] |
+| FastTrack | Bypasses simple queues and `parent=global` trees [[4]][5] |
 
 ## 💡 Key Takeaways
 
@@ -94,14 +94,21 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Queues](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/): [[1a]] Rate limitation principles · [[1b]] Interface Queue
 2. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[2]] Forward
-3. [RouterOS Manual — HTB (Hierarchical Token Bucket)](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/)
-4. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/)
+3. [RouterOS Manual — HTB (Hierarchical Token Bucket)](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/): [[3a]] top of the page · [[3b]] Token bucket (red part of the diagram) · [[3c]] Queue structure · [[3d]] Dual limitation · [[3e]] Priority · [[3h]] Bucket size in action
+4. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[4]] Before you start: FastTrack
 5. [RouterOS Manual — Queue Tree](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/)
 6. [RouterOS Manual — Queue Types](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/)
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/#rate-limitation-principles "Queues › Rate limitation principles"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/#interface-queue "Queues › Interface Queue"
 [2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#forward "Packet Flow in RouterOS › Forward"
+[3a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/ "HTB (Hierarchical Token Bucket) › top of the page"
+[3b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#token-bucket-red-part-of-the-diagram "HTB (Hierarchical Token Bucket) › Token bucket (red part of the diagram)"
+[3c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#queue-structure "HTB (Hierarchical Token Bucket) › Queue structure"
+[3d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#dual-limitation "HTB (Hierarchical Token Bucket) › Dual limitation"
+[3e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#priority "HTB (Hierarchical Token Bucket) › Priority"
+[3h]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#bucket-size-in-action "HTB (Hierarchical Token Bucket) › Bucket size in action"
+[4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#before-you-start-fasttrack "Simple Queue › Before you start: FastTrack"
 
 ---
 
