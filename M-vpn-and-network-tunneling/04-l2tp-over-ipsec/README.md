@@ -1,0 +1,85 @@
+<div align="center">
+
+# L2TP over IPsec
+
+*Chapter M — VPN & Network Tunneling | Topic M.04*
+
+![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
+
+[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+
+**Status:** theory; the lab comes next
+
+</div>
+
+## 📝 Overview
+
+L2TP is a PPP-based tunnel that Windows, macOS, Android, and iOS support without extra apps. On its own it does not encrypt, so it is combined with IPsec. This topic builds an L2TP/IPsec server with PPP accounts from L.01 and a MikroTik client.
+
+## 🎯 Why This Matters
+
+When installing an app is not possible, L2TP/IPsec is often the VPN that works out of the box. It also reuses everything learned about PPP profiles and secrets.
+
+## 📋 Prerequisites
+
+| Topic | Why it is needed |
+| --- | --- |
+| [L.01 — PPPoE Server, Profiles, and Secrets](../../L-ppp-and-hotspot/01-pppoe-server-profiles-and-secrets/README.md) | PPP profiles and secrets. |
+| [M.01 — VPN and Tunnel Concepts](../01-vpn-and-tunnel-concepts/README.md) | Encryption and MTU. |
+
+## 📚 Theory
+
+### Server and client
+
+The manual's server: a pool, a PPP profile, a secret with `service=l2tp`, and the L2TP server enabled. [1]
+
+```routeros
+/ip/pool/add name=vpn-pool ranges=10.0.0.10-10.0.0.100
+/ppp/profile/add name=vpn local-address=10.0.0.1 remote-address=vpn-pool
+/ppp/secret/add name=alice password=Example-pass-1 profile=vpn service=l2tp
+/interface/l2tp-server/server/set enabled=yes default-profile=vpn
+```
+
+A RouterOS client [1]:
+
+```routeros
+/interface/l2tp-client/add name=l2tp-office connect-to=203.0.113.1 user=alice password=Example-pass-1 disabled=no
+```
+
+### Adding IPsec
+
+L2TP does not encrypt traffic, so the manual recommends IPsec on untrusted paths. [1] With `use-ipsec`, the server and client build the IPsec configuration themselves; both need the same `ipsec-secret`. [1] `use-ipsec=yes` accepts clients with or without IPsec; `required` refuses clients without it. [1]
+
+```routeros
+/interface/l2tp-server/server/set use-ipsec=required ipsec-secret=Example-ipsec-secret-1
+/interface/l2tp-client/set l2tp-office use-ipsec=yes ipsec-secret=Example-ipsec-secret-1
+```
+
+Source: [1]
+
+### Firewall
+
+The server's input chain must accept IKE (UDP 500 and 4500), ESP, and UDP 1701 when it comes through IPsec. [1]
+
+### MTU
+
+The default L2TP MTU is 1450. [1]
+
+### How it connects
+
+```text
+Builds on   L.01 PPPoE Server, Profiles, and Secrets · M.01 VPN and Tunnel Concepts
+This topic  M.04 L2TP over IPsec
+Leads to    M.05 EoIP and GRE Tunnels
+```
+
+## 📖 References
+
+1. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/)
+2. [RouterOS Manual — IPsec site-to-site](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/)
+
+---
+
+**Previous:** [M.03 — WireGuard Road Warrior](../03-wireguard-road-warrior/README.md) · **Next:** [M.05 — EoIP and GRE Tunnels](../05-eoip-and-gre-tunnels/README.md)
+
+[Back to the RouterOS Field Manual index](../../README.md)
