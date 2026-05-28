@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -114,6 +114,36 @@ The peer shows a recent handshake, and the ping crosses the tunnel.
 | Peer handshake | Recent |
 | LAN-to-LAN ping | Works |
 | Traceroute | One hop through the tunnel |
+
+## 🔄 Reset Before Method B
+
+On both routers:
+
+```routeros
+/ip/firewall/filter/remove [find dst-port=13231]
+/ip/route/remove [find gateway=wireguard1]
+/ip/address/remove [find interface=wireguard1]
+/interface/wireguard/peers/remove [find]
+/interface/wireguard/remove wireguard1
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Interface
+
+**WireGuard → WireGuard → +**: Listen Port `13231`. Copy the public key.
+
+### Step 2 — Peer
+
+**WireGuard → Peers → +**: Interface, Public Key, Endpoint, Endpoint Port, Allowed Address.
+
+### Step 3 — Address, route, firewall
+
+**IP → Addresses**, **IP → Routes**, **IP → Firewall → Filter Rules** as in Method A, rule at the top of `input`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
