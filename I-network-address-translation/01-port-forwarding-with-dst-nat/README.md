@@ -64,6 +64,12 @@ Only the destination changes on the way in, and the router undoes it for the rep
 
 The default firewall accepts connections that were destination-NATed, so a port forward needs no extra filter rule on a default configuration. [[1b]] H.03's "drop new from WAN not DSTNATed" rule works the same way.
 
+### What to expect in a test
+
+- **Counters stay small.** A NAT rule matches only the first packet of a connection, so it counts connections, not traffic. [[1d]]
+- **A changed rule seems to have no effect.** Connections that are already open keep their translation until they end. [[1d]] Close the browser tab or remove the connection before you test again.
+- **The port no longer reaches the router.** If you forward port 22, SSH to the WAN address opens the server, not the router. [[1b]]
+
 ### Risk
 
 The manual warns that a port forward opens the service to everyone on the internet. [[1b]] Restrict it with `src-address` or a source address list (H.04) when you can, and never forward management ports such as WinBox.
@@ -188,11 +194,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Types of NAT and chains · [[1b]] Destination NAT · [[1c]] Hairpin NAT · [[1e]] CGNAT (NAT444)
+1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Types of NAT and chains · [[1b]] Destination NAT · [[1c]] Hairpin NAT · [[1d]] top of the page · [[1e]] CGNAT (NAT444)
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#types-of-nat-and-chains "NAT › Types of NAT and chains"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#destination-nat "NAT › Destination NAT"
 [1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#hairpin-nat "NAT › Hairpin NAT"
+[1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/ "NAT › top of the page"
 [1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#cgnat-nat444 "NAT › CGNAT (NAT444)"
 
 ---
