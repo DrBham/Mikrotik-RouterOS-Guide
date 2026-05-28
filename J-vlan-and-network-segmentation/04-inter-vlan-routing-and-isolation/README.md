@@ -31,11 +31,11 @@ Separation is only real when the firewall enforces it. Without rules, VLANs are 
 
 ### Interface lists as roles
 
-Interface lists group interfaces for the firewall. [1] Putting each VLAN interface in a role list (`STAFF`, `GUEST`) lets rules refer to roles instead of interface names. [2]
+Interface lists group interfaces for the firewall. [[1a]] Putting each VLAN interface in a role list (`STAFF`, `GUEST`) lets rules refer to roles instead of interface names. [[2]]
 
 ### Forward rules
 
-Traffic between VLANs passes the `forward` chain, where rules are checked top to bottom and the first match decides. [1] The policy is written as: accept established/related first (H.03), then the specific allows, then a drop for everything else between internal networks.
+Traffic between VLANs passes the `forward` chain, where rules are checked top to bottom and the first match decides. [[1b]] The policy is written as: accept established/related first (H.03), then the specific allows, then a drop for everything else between internal networks.
 
 ### Example policy
 
@@ -80,7 +80,7 @@ flowchart LR
 /interface/list/member add list=GUEST interface=VLAN30
 ```
 
-[1][2]
+[[1c]][[2]]
 
 ### Step 2 — Forward policy
 
@@ -92,9 +92,9 @@ flowchart LR
 /ip/firewall/filter add chain=forward action=drop comment="Drop everything else"
 ```
 
-Source: [1]
+Source: [[1e]]
 
-The first two rules are the manual's standard start. [1]
+The first two rules are the manual's standard start. [[1e]]
 
 > [!WARNING]
 > The last rule also drops new connections from the WAN into the VLANs, which is the intended default. Add port-forward exceptions (Chapter I) above it if needed.
@@ -147,9 +147,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Nothing works after the drop rule | Established rule missing or below | Order matters. [1] |
-| Printer unreachable from staff | Allow rule below the drop | Move it up. [1] |
-| Replies from printer dropped | No established/related rule | Rule 1. [1] |
+| Nothing works after the drop rule | Established rule missing or below | Order matters. [[1b]] |
+| Printer unreachable from staff | Allow rule below the drop | Move it up. [[1b]] |
+| Replies from printer dropped | No established/related rule | Rule 1. [[1e]] |
 
 ## 🚧 Limitations
 
@@ -160,8 +160,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| Role interface lists | Rules by role [1][2] |
-| Established first, drop last | Default-deny between VLANs [1] |
+| Role interface lists | Rules by role [[1c]][[2]] |
+| Established first, drop last | Default-deny between VLANs [[1b]] |
 | Specific allows in between | The actual policy |
 
 ## 💡 Key Takeaways
@@ -171,8 +171,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
-2. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Build an IPv4 firewall · [[1b]] Chains and rule order · [[1c]] Keep a guest network away from the local network · [[1e]] Protect the devices of the local network
+2. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/): [[2]] interface/list
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv4-firewall "Filter › Build an IPv4 firewall"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#chains-and-rule-order "Filter › Chains and rule order"
+[1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#keep-a-guest-network-away-from-the-local-network "Filter › Keep a guest network away from the local network"
+[1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-devices-of-the-local-network "Filter › Protect the devices of the local network"
+[2]: https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list "interface/list › interface/list"
 
 ---
 
