@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -127,6 +127,34 @@ On mobile data, connect and open WinBox Mobile or ping `192.168.88.1`. On the ro
 | Handshake | Recent |
 | Phone reaches `192.168.88.1` | Yes |
 | WinBox port from internet | Still closed |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/interface/list/member/remove [find interface=wireguard1]
+/ip/firewall/filter/remove [find comment="allow WireGuard"]
+/interface/wireguard/peers/remove [find]
+/ip/address/remove [find interface=wireguard1]
+/interface/wireguard/remove wireguard1
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Interface, address, peer
+
+**WireGuard → +**, **IP → Addresses → +**, **WireGuard → Peers → +** as in Method A.
+
+### Step 2 — Client config
+
+Select the peer and use **Show Client Config** (if available in your WinBox version) to display a configuration the app can import. [1]
+
+### Step 3 — Firewall and list
+
+As in Method A Step 3.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
