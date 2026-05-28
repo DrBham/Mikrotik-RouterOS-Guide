@@ -55,6 +55,15 @@ Source: [[1b]]
 
 Some protocols send addresses and ports inside their data, which plain NAT does not change. RouterOS includes helpers for FTP, TFTP, IRC, H.323, SIP, PPTP, and RTSP under `/ip/firewall/service-port`. [[1c]] The SIP helper has options such as `sip-direct-media` (default on) and a one-hour `sip-timeout`. [[1c]]
 
+| Helper | Default | Ports |
+| --- | --- | --- |
+| `ftp`, `tftp` | On | 21, 69 |
+| `sip` | On | 5060, 5061 |
+| `h323`, `pptp` | On | Not listed |
+| `irc`, `rtsp` | Off | 6667, 554 |
+
+This is the state in the manual's output. [[1c]] FTP shows why a helper is needed: the client and the server agree on a second connection inside the first one. Without help, the router does not know that this second connection belongs to it. With the FTP helper, connection tracking gives it the state `related` (H.01).
+
 ### How it connects
 
 ```text
