@@ -30,18 +30,18 @@ Without queues, one large download can make video calls unusable for everyone. W
 
 ### Two limits
 
-| Term | Property | Meaning [1] |
+| Term | Property | Meaning [[1a]] |
 | --- | --- | --- |
 | CIR | `limit-at` | Committed rate: what a queue is guaranteed |
 | MIR | `max-limit` | Maximum rate: what it may get when the parent has spare bandwidth |
 
 ### Shaping and scheduling
 
-A shaper limits a flow to a rate and drops or delays the excess; a scheduler decides the order in which waiting packets leave. [1] RouterOS queues do both.
+A shaper limits a flow to a rate and drops or delays the excess; a scheduler decides the order in which waiting packets leave. [[1a]] RouterOS queues do both.
 
 ### Where queues run
 
-An interface queue only handles traffic leaving that interface, so the WAN interface's queue handles uploads. [1] In the packet flow, queue trees and simple queues come at the end of postrouting. [2]
+An interface queue only handles traffic leaving that interface, so the WAN interface's queue handles uploads. [[1b]] In the packet flow, queue trees and simple queues come at the end of postrouting. [[2]]
 
 ### HTB
 
@@ -72,13 +72,13 @@ K.01 HTB, CIR/MIR ──► K.02 simple queues ──► K.03 PCQ fair sharing �
 /queue/tree/print
 ```
 
-[1][6] `/queue/interface/print` shows the default queue of each interface.
+[[1b]][6] `/queue/interface/print` shows the default queue of each interface.
 
 ## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
-| `limit-at` / `max-limit` | Guaranteed / maximum rate [1] |
+| `limit-at` / `max-limit` | Guaranteed / maximum rate [[1a]] |
 | HTB | Parents lend tokens to children [3] |
 | Priority 1–8 | Leaf queues with max-limit only [3] |
 | FastTrack | Bypasses simple queues and `parent=global` trees [4][5] |
@@ -90,12 +90,18 @@ K.01 HTB, CIR/MIR ──► K.02 simple queues ──► K.03 PCQ fair sharing �
 
 ## 📖 References
 
-1. [RouterOS Manual — Queues](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/)
-2. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Queues](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/): [[1a]] Rate limitation principles · [[1b]] Interface Queue
+2. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[2]] Forward
 3. [RouterOS Manual — HTB (Hierarchical Token Bucket)](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/)
 4. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/)
 5. [RouterOS Manual — Queue Tree](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/)
 6. [RouterOS Manual — Queue Types](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/)
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/#rate-limitation-principles "Queues › Rate limitation principles"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/#interface-queue "Queues › Interface Queue"
+[2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#forward "Packet Flow in RouterOS › Forward"
 
 ---
 
