@@ -137,7 +137,7 @@ Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Redirect works but names fail | `allow-remote-requests=no` | Enable it. [[1a]] |
-| Some apps still bypass | They use DNS over HTTPS, not port 53 | Redirect cannot catch encrypted DNS. |
+| Some apps still bypass the router | They use DNS over HTTPS or DNS over TLS, which use other ports [[1a]] | A redirect cannot catch them. Turn off encrypted DNS in the app. |
 | VoIP one-way audio | SIP helper behaviour | Check `/ip/firewall/service-port` sip settings. [[1c]] |
 
 ## 🚧 Limitations
