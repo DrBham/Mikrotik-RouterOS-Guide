@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -58,6 +58,75 @@ Builds on   M.02 WireGuard Site-to-Site · E.05 IP Cloud and DDNS
 This topic  M.03 WireGuard Road Warrior
 Leads to    E.08 Back To Home
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Server | MikroTik hAP lite, H.02 firewall |
+| Client | Phone with the official WireGuard app, on mobile data |
+| Endpoint | DDNS name (E.05) or public address |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    PH["Phone, WireGuard app<br/>mobile data"] --- NET(("Internet"))
+    NET ---|"DDNS name or public address"| R["hAP lite<br/>WireGuard server"]
+    R --- LAN["Home LAN"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Interface and address
+
+```routeros
+/interface/wireguard add listen-port=13231 name=wireguard1
+/ip/address add address=192.168.100.1/24 interface=wireguard1
+```
+
+Source: [1]
+
+### Step 2 — Client keys and peer
+
+Create a tunnel in the phone app; it generates its own key pair. Copy the phone's public key into:
+
+```routeros
+/interface/wireguard/peers add allowed-address=192.168.100.2/32 interface=wireguard1 public-key="<phone-public-key>"
+```
+
+Source: [1]
+
+### Step 3 — Firewall and LAN membership
+
+```routeros
+/ip/firewall/filter add chain=input action=accept comment="allow WireGuard" dst-port=13231 protocol=udp place-before=([find chain=input]->0)
+/interface/list/member add interface=wireguard1 list=LAN
+```
+
+Source: [1]
+
+Add a port forward for UDP 13231 on the home router if the hAP lite is behind it.
+
+### Step 4 — Phone settings
+
+In the app: address `192.168.100.2/32`, DNS `192.168.100.1`; peer public key = router's public key; endpoint = DDNS name `:13231`; allowed IPs `192.168.88.0/24, 192.168.100.0/24`.
+
+### Step 5 — Test
+
+On mobile data, connect and open WinBox Mobile or ping `192.168.88.1`. On the router:
+
+```routeros
+/interface/wireguard/peers/print detail
+```
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Handshake | Recent |
+| Phone reaches `192.168.88.1` | Yes |
+| WinBox port from internet | Still closed |
 
 ## 📖 References
 
