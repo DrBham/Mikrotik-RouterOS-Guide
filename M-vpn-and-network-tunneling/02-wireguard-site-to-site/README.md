@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -63,6 +63,57 @@ Builds on   M.01 VPN and Tunnel Concepts · G.01 Static Routes · H.02 Protectin
 This topic  M.02 WireGuard Site-to-Site
 Leads to    M.03 WireGuard Road Warrior
 ```
+
+## 🧪 Lab Environment
+
+```text
+LAN 10.1.202.0/24 ─ [Office1 CHR] WAN 192.168.90.1 ─── WAN 192.168.80.1 [Office2 CHR] ─ LAN 10.1.101.0/24
+```
+
+| Item | Value |
+| --- | --- |
+| Routers | Two CHRs in GNS3, WANs on one shared segment |
+| Addresses | As in the manual's example |
+
+## 💻 Method A — CLI
+
+### Step 1 — Interfaces and public keys
+
+On both routers:
+
+```routeros
+/interface/wireguard add listen-port=13231 name=wireguard1
+:put [/interface/wireguard/get [find name=wireguard1] public-key]
+```
+
+Source: [1]
+
+Copy each router's public key.
+
+### Step 2 — Peers
+
+Office 1 and Office 2 peer commands from the theory section, with the other side's public key. [1]
+
+### Step 3 — Addresses, routes, firewall
+
+The address, route, and firewall lines on both routers. [1]
+
+### Step 4 — Test
+
+```routeros
+/interface/wireguard/peers/print detail
+/ping 10.1.101.1 src-address=10.1.202.1
+```
+
+The peer shows a recent handshake, and the ping crosses the tunnel.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Peer handshake | Recent |
+| LAN-to-LAN ping | Works |
+| Traceroute | One hop through the tunnel |
 
 ## 📖 References
 
