@@ -44,6 +44,21 @@ Source: [[1b]]
 
 With one VLAN interface and one address per VLAN on the trunk port, the router routes between the VLANs like between any two networks. The manual's example uses VLANs 2, 3, and 4 on ether1 with `10.10.20.1`, `10.10.30.1`, and `10.10.40.1`. [[1b]]
 
+### On a router with the default configuration
+
+This lab starts with an empty CHR. A home router needs two more decisions:
+
+- **The parent interface.** Never put a VLAN interface on a port that belongs to a bridge. The bridge receives the frames, so DHCP on the VLAN fails. Use the bridge as the parent. [[3]]
+- **The `LAN` list.** The default firewall drops connections to the router from interfaces outside this list. [[4a]] Clients of a new VLAN then get an address, because DHCP works without a firewall rule, but no DNS answers from the router. [[4b]]
+
+Put a VLAN you trust into the list:
+
+```routeros
+/interface/list/member/add list=LAN interface=VLAN20
+```
+
+A guest VLAN stays outside. J.04 shows the rules for it.
+
 ### Lab without a managed switch
 
 A second MikroTik device or a CHR can act as the "switch" side and carry the VLANs; a Windows laptop can also tag frames only if its network driver supports VLAN IDs. This lab uses two CHRs in GNS3 so no special hardware is needed.
@@ -138,6 +153,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | VLAN interface not running | Parent port down | Check ether1. |
+| VLAN is up, but its clients get no address | The parent is a bridge port | Use the bridge as the parent. [[3]] |
+| Clients get an address, but names do not resolve | The VLAN interface is not in the `LAN` list | Add it, or allow DNS as in J.04. [[4b]] |
 | PCs get no address | Switch side not tagging the VLAN on the trunk | Check J.03 on R2. |
 | PCs reach each other but you wanted isolation | Inter-VLAN routing is on by default | J.04 firewall. |
 
@@ -165,10 +182,15 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/): [[1a]] top of the page · [[1b]] Route between VLANs
 2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[2]] Setup
+3. [RouterOS Manual — Layer2 misconfiguration](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/layer2-misconfiguration/): [[3]] VLAN interface on a slave interface
+4. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[4a]] Protect the router · [[4b]] Keep a guest network away from the local network
 
 [1a]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/ "VLAN › top of the page"
 [1b]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#route-between-vlans "VLAN › Route between VLANs"
 [2]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#setup "DHCP Server › Setup"
+[3]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/layer2-misconfiguration/#vlan-interface-on-a-slave-interface "Layer2 misconfiguration › VLAN interface on a slave interface"
+[4a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router "Filter › Protect the router"
+[4b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#keep-a-guest-network-away-from-the-local-network "Filter › Keep a guest network away from the local network"
 
 ---
 
