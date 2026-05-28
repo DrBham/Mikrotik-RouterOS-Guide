@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -144,6 +144,33 @@ On both routers:
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| No handshake | Wrong public key, endpoint, or UDP port blocked | Check both peers and the input rule. [1] |
+| Handshake but no LAN traffic | `allowed-address` or route missing | Both must cover the remote LAN. [1] |
+| Some apps slow | Tunnel MTU | Lower MTU or clamp MSS (C.04). |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/interface/wireguard add listen-port=` | Interface + keys [1] |
+| Peer `public-key`, `endpoint-*` | Who and where [1] |
+| `allowed-address` | What may use the tunnel [1] |
+| Route + input rule | Make traffic enter; let handshakes in [1] |
+
+## 💡 Key Takeaways
+
+- Exchange only public keys.
+- `allowed-address` and routes must agree on both sides.
 
 ## 📖 References
 
