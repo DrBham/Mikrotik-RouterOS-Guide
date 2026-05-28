@@ -54,6 +54,21 @@ One packet is enough to list an address, and the source address of a packet can 
 
 RAW has only the `prerouting` and `output` chains and runs before connection tracking. [[2a]] It can `drop` early or mark traffic `notrack` to skip tracking; untracked traffic cannot be NATed, and the filter must accept the `untracked` state (the default configuration already does). [[2b]]
 
+### Floods and SYN attacks
+
+A rule can also list addresses by rate. The manual's DDoS example counts new connections for each pair of source and destination, and lists a pair that opens more than 32 per second. [[3a]] Know its limits:
+
+- A flood that fills your internet connection cannot be stopped on your router. Only the provider can filter it. [[3b]]
+- An attack from many sources that each stay below the rate is not detected. [[3c]]
+
+Against SYN floods on the router's own services, turn on SYN cookies. They are off by default. [[3d]]
+
+```routeros
+/ip/settings/set tcp-syncookies=yes
+```
+
+A RAW drop is stateless: it also drops the replies to connections that your own hosts open to a listed address. [[2c]]
+
 ### How it connects
 
 ```text
@@ -173,7 +188,8 @@ Trigger from the WAN side and watch **Address Lists** fill.
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Address Lists](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists/): [[1a]] top of the page · [[1b]] Static and dynamic entries · [[1c]] Timeouts · [[1d]] Block traffic from a list of addresses · [[1e]] Block hosts that probe a closed port · [[1f]] View, remove and export entries
-2. [RouterOS Manual — RAW](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw/): [[2a]] top of the page · [[2b]] Exclude traffic from connection tracking
+2. [RouterOS Manual — RAW](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw/): [[2a]] top of the page · [[2b]] Exclude traffic from connection tracking · [[2c]] Drop unwanted traffic before connection tracking
+3. [RouterOS Manual — DDoS protection](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/ddos-protection/): [[3a]] How the detection works · [[3b]] top of the page · [[3c]] Limits of the detection · [[3d]] Protect against SYN floods
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists/ "Address Lists › top of the page"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists/#static-and-dynamic-entries "Address Lists › Static and dynamic entries"
@@ -183,6 +199,11 @@ Each citation number opens the exact section of the source.
 [1f]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists/#view-remove-and-export-entries "Address Lists › View, remove and export entries"
 [2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw/ "RAW › top of the page"
 [2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw/#exclude-traffic-from-connection-tracking "RAW › Exclude traffic from connection tracking"
+[2c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw/#drop-unwanted-traffic-before-connection-tracking "RAW › Drop unwanted traffic before connection tracking"
+[3a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/ddos-protection/#how-the-detection-works "DDoS protection › How the detection works"
+[3b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/ddos-protection/ "DDoS protection › top of the page"
+[3c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/ddos-protection/#limits-of-the-detection "DDoS protection › Limits of the detection"
+[3d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/ddos-protection/#protect-against-syn-floods "DDoS protection › Protect against SYN floods"
 
 ---
 
