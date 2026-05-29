@@ -44,6 +44,15 @@ Source: [[1a]]
 
 The dstnat rule must also match connections coming from the LAN: rules limited with `in-interface-list=WAN` do not; rules using `dst-address-type=local` without an interface list, or a fixed `dst-address`, do. [[1b]]
 
+| Packet | Without hairpin NAT | With hairpin NAT |
+| --- | --- | --- |
+| Phone to WAN address | From `192.168.88.20` | From `192.168.88.20` |
+| Router to laptop | From `192.168.88.20` | From `192.168.88.1` |
+| Reply of the laptop | Directly to the phone, from `192.168.88.50` | To the router `192.168.88.1` |
+| What the phone receives | A reply from `192.168.88.50`: discarded | A reply from the WAN address: accepted |
+
+The steps follow the manual's example. [[1a]]
+
 ### Alternative: local DNS
 
 A static DNS entry (E.03) that makes the name resolve to the server's LAN address inside the LAN avoids hairpin NAT entirely.
