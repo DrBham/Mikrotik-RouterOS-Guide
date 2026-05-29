@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -169,6 +169,34 @@ Firewall rules as in Method A; on Windows: **Settings → VPN → Add**, type L2
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| No IPsec peer | UDP 500/4500 or ESP blocked | Firewall rules. [1] |
+| IPsec up, L2TP fails | UDP 1701 rule missing | Third rule. [1] |
+| Large transfers stall | MTU 1450 | MSS clamping. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- L2TP without IPsec does not encrypt traffic; this lesson requires IPsec.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/interface/l2tp-server/server/set enabled=yes` | L2TP server [1] |
+| `use-ipsec=required ipsec-secret=` | Encrypted only [1] |
+| Accept UDP 500, 4500, ESP, 1701 | Firewall [1] |
+| `/ppp/active`, `/ip/ipsec/active-peers` | Status [1][2] |
+
+## 💡 Key Takeaways
+
+- Never run L2TP without IPsec on the internet.
+- L2TP users are ordinary PPP secrets.
 
 ## 📖 References
 
