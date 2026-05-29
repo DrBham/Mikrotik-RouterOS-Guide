@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -139,6 +139,36 @@ On the server:
 | `/ppp/active` | alice connected |
 | IPsec active peer | Present |
 | Client without IPsec | Refused (`required`) [1] |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/firewall/filter/remove [find comment~"IKE|ESP|L2TP"]
+/interface/l2tp-server/server/set enabled=no use-ipsec=no
+/ppp/secret/remove alice
+/ppp/profile/remove vpn
+/ip/pool/remove vpn-pool
+```
+
+On the client: `/interface/l2tp-client/remove l2tp-office`.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Pool, profile, secret
+
+As in L.01, with Service `l2tp`.
+
+### Step 2 — L2TP server
+
+**PPP → Interface → L2TP Server**: Enabled, Default Profile `vpn`, Use IPsec `required`, IPsec Secret.
+
+### Step 3 — Firewall and client
+
+Firewall rules as in Method A; on Windows: **Settings → VPN → Add**, type L2TP/IPsec with pre-shared key.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
