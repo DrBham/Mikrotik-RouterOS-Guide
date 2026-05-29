@@ -86,10 +86,10 @@ A `!` before a parameter name in `set` unsets that parameter. [[2]] The rule sti
 ### Step 3 — Add the hairpin rule
 
 ```routeros
-/ip/firewall/nat add chain=srcnat action=masquerade protocol=tcp src-address=192.168.88.0/24 dst-address=192.168.88.50 out-interface-list=LAN comment="Hairpin NAT" place-before=0
+/ip/firewall/nat add chain=srcnat action=masquerade protocol=tcp src-address=192.168.88.0/24 dst-address=192.168.88.50 out-interface-list=LAN comment="Hairpin NAT"
 ```
 
-Source: [[1a]]
+This is the manual's rule with the lab addresses. [[1a]] The position does not matter: the default masquerade rule matches only traffic that leaves through the `WAN` list.
 
 ### Step 4 — Test again
 
@@ -117,7 +117,7 @@ Clear **In. Interface List** on the "Lab web server" rule.
 
 ### Step 2 — Hairpin rule
 
-**IP → Firewall → NAT → +**: Chain `srcnat`, Protocol `tcp`, Src. Address `192.168.88.0/24`, Dst. Address `192.168.88.50`, Out. Interface List `LAN`, Action `masquerade`. Move it to the top.
+**IP → Firewall → NAT → +**: Chain `srcnat`, Protocol `tcp`, Src. Address `192.168.88.0/24`, Dst. Address `192.168.88.50`, Out. Interface List `LAN`, Action `masquerade`.
 
 ### Verify (WinBox)
 
