@@ -73,7 +73,7 @@ flowchart LR
 
 ### Step 1 — Reproduce the problem
 
-From the phone on the LAN, open `http://<WAN-address>:8080`: it fails.
+From the phone on the LAN, open `http://<WAN-address>:8080`: it fails. The dstnat rule matches only the `WAN` list, so the connection ends at the router, where nothing listens on port 8080.
 
 ### Step 2 — Let the dstnat rule match LAN traffic
 
@@ -82,6 +82,8 @@ From the phone on the LAN, open `http://<WAN-address>:8080`: it fails.
 ```
 
 A `!` before a parameter name in `set` unsets that parameter. [[2]] The rule still requires `dst-address-type=local`, so it only matches connections to the router's own addresses. [[1b]]
+
+Try the page again. It still fails, now for the reason from the theory: the laptop answers the phone directly, and the phone discards the reply because it comes from the wrong address. [[1a]]
 
 ### Step 3 — Add the hairpin rule
 
