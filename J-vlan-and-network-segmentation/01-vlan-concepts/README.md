@@ -53,7 +53,9 @@ With bridge VLAN filtering, the bridge checks which VLANs each port may send and
 
 ### MTU
 
-The extra 4 bytes fit in the standard 1500-byte MTU on equipment that supports VLANs; the manual notes MTU 1496 as a workaround for some network cards. [[1c]]
+The tag makes the frame 4 bytes longer. The IP packet inside can still be 1500 bytes, so leave the MTU of a VLAN interface at 1500. RouterOS checks the size with `l2mtu`: a VLAN interface has the `l2mtu` of its parent minus 4 bytes. [[1c]]
+
+Some network cards cannot handle the longer frame. The manual names MTU 1496 as a workaround for them, but it causes fragmentation. [[1c]]
 
 ### How it connects
 
