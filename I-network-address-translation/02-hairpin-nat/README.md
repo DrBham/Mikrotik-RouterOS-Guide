@@ -157,6 +157,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [I.01 — Port Forwarding with dst-nat](../01-port-forwarding-with-dst-nat/README.md) · **Next:** I.03 — Redirect, Netmap, and NAT Helpers
+**Previous:** [I.01 — Port Forwarding with dst-nat](../01-port-forwarding-with-dst-nat/README.md) · **Next:** [I.03 — Redirect, Netmap, and NAT Helpers](../03-redirect-netmap-and-nat-helpers/README.md)
 
 [Back to the main learning journal](../../README.md)
