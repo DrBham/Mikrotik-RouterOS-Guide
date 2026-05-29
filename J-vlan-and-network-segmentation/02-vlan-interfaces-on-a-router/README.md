@@ -126,7 +126,7 @@ Run it once for `VLAN20` and once for `VLAN30`. [[2]]
 
 ### Step 4 — Test
 
-PC-20 gets `10.10.20.x`, PC-30 gets `10.10.30.x`, and each can ping the other through R1.
+PC-20 gets `10.10.20.x`, PC-30 gets `10.10.30.x`, and each can ping the other through R1. Two signs prove that a router is in between: the TTL of the replies is one lower than inside a VLAN, and a traceroute shows `10.10.20.1` as the first hop.
 
 ### Verify (CLI)
 
