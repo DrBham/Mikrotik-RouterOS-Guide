@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -61,6 +61,77 @@ Builds on   M.01 VPN and Tunnel Concepts · D.02 Bridge Ports and Host Table
 This topic  M.05 EoIP and GRE Tunnels
 Leads to    M.06 IPsec Site-to-Site
 ```
+
+## 🧪 Lab Environment
+
+```text
+LAN-A ─ [R1] 192.168.80.1 ─── 192.168.90.1 [R2] ─ LAN-B
+```
+
+| Item | Value |
+| --- | --- |
+| Routers | Two CHRs in GNS3 |
+| Part 1 (GRE) | LAN-A `10.1.101.0/24`, LAN-B `10.1.202.0/24` |
+| Part 2 (EoIP) | Both LANs in one subnet `10.1.1.0/24` via bridge1 |
+
+## 💻 Method A — CLI
+
+### Step 1 — GRE on both routers
+
+R1:
+
+```routeros
+/interface/gre/add name=myGre remote-address=192.168.90.1 local-address=192.168.80.1
+/ip/address/add address=172.16.1.1/30 interface=myGre
+/ip/route/add dst-address=10.1.202.0/24 gateway=172.16.1.2
+```
+
+R2:
+
+```routeros
+/interface/gre/add name=myGre remote-address=192.168.80.1 local-address=192.168.90.1
+/ip/address/add address=172.16.1.2/30 interface=myGre
+/ip/route/add dst-address=10.1.101.0/24 gateway=172.16.1.1
+```
+
+Source: [1]
+
+### Step 2 — Test GRE
+
+```routeros
+/ping 172.16.1.2
+/interface/gre/print where name=myGre
+```
+
+Source: [1]
+
+### Step 3 — EoIP with matching tunnel IDs
+
+R1: `/interface/eoip/add name=eoip-remote remote-address=192.168.90.1 tunnel-id=1`
+R2: `/interface/eoip/add name=eoip-main remote-address=192.168.80.1 tunnel-id=1`
+
+Source: [2]
+
+### Step 4 — Bridge EoIP into the LAN
+
+On each router, create `bridge1` with the LAN port and the EoIP interface, then address it:
+
+```routeros
+/interface/bridge/add name=bridge1
+/interface/bridge/port/add bridge=bridge1 interface=ether2
+/interface/bridge/port/add bridge=bridge1 interface=eoip-main
+/ip/address/add address=10.1.1.11/24 interface=bridge1
+```
+
+[2] (Use `eoip-remote` and `10.1.1.10/24` on R1.)
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| GRE running | `R` flag; ping 172.16.1.2 |
+| EoIP running | `R` flag on both ends [2] |
+| PC on LAN-A gets DHCP from R2 (one LAN) | Yes, if R2 serves DHCP |
 
 ## 📖 References
 
