@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -72,6 +72,73 @@ Builds on   L.01 PPPoE Server, Profiles, and Secrets · M.01 VPN and Tunnel Conc
 This topic  M.04 L2TP over IPsec
 Leads to    M.05 EoIP and GRE Tunnels
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Server | CHR or hAP lite, H.02 firewall |
+| Client | Second CHR (or Windows built-in VPN client) |
+| Server address | Documentation address `203.0.113.1` in commands; replace with yours |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    C["Client<br/>second CHR or Windows"] ---|"L2TP/IPsec"| S["Server<br/>CHR or hAP lite, 203.0.113.1"]
+    S --- LAN["Server LAN"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Server
+
+Enter the four server commands. [1]
+
+### Step 2 — Require IPsec
+
+```routeros
+/interface/l2tp-server/server/set use-ipsec=required ipsec-secret=Example-ipsec-secret-1
+```
+
+Source: [1]
+
+### Step 3 — Firewall
+
+```routeros
+/ip/firewall/filter add chain=input action=accept protocol=udp dst-port=500,4500 in-interface-list=WAN comment="accept IKE" place-before=0
+/ip/firewall/filter add chain=input action=accept protocol=ipsec-esp in-interface-list=WAN comment="accept IPsec ESP" place-before=0
+/ip/firewall/filter add chain=input action=accept protocol=udp dst-port=1701 ipsec-policy=in,ipsec in-interface-list=WAN comment="accept L2TP over IPsec" place-before=0
+```
+
+Source: [1]
+
+The manual places them before the default drop rule; `place-before=0` puts them at the top of the list.
+
+### Step 4 — Client and test
+
+On the client router:
+
+```routeros
+/interface/l2tp-client/add name=l2tp-office connect-to=203.0.113.1 user=alice password=Example-pass-1 use-ipsec=yes ipsec-secret=Example-ipsec-secret-1 disabled=no
+```
+
+On the server:
+
+```routeros
+/ppp/active/print
+/ip/ipsec/active-peers/print
+```
+
+[1][2]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| `/ppp/active` | alice connected |
+| IPsec active peer | Present |
+| Client without IPsec | Refused (`required`) [1] |
 
 ## 📖 References
 
