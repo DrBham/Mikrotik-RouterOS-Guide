@@ -64,6 +64,18 @@ Some protocols send addresses and ports inside their data, which plain NAT does 
 
 This is the state in the manual's output. [[1c]] FTP shows why a helper is needed: the client and the server agree on a second connection inside the first one. Without help, the router does not know that this second connection belongs to it. With the FTP helper, connection tracking gives it the state `related` (H.01).
 
+### UPnP
+
+With UPnP, an application asks the router for a port forward, and the router creates a dynamic dstnat rule. [[2a]] It is off by default. [[2a]]
+
+```routeros
+/ip/upnp/set enabled=yes
+/ip/upnp/interfaces/add interface=ether1 type=external
+/ip/upnp/interfaces/add interface=bridge type=internal
+```
+
+The price is control: any device on the internal interface can open a port without a login, even for another device. [[2b]] Leave it off unless you need it. To see what it opened, print the dynamic rules: `/ip/firewall/nat/print where dynamic`. [[2c]]
+
 ### How it connects
 
 ```text
@@ -173,10 +185,14 @@ Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Redirect DNS requests to the router · [[1b]] Map a public subnet to local addresses · [[1c]] NAT helpers
+2. [RouterOS Manual — UPnP](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/upnp/): [[2a]] top of the page · [[2b]] Security considerations · [[2c]] Configuration example
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#redirect-dns-requests-to-the-router "NAT › Redirect DNS requests to the router"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#map-a-public-subnet-to-local-addresses "NAT › Map a public subnet to local addresses"
 [1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#nat-helpers "NAT › NAT helpers"
+[2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/upnp/ "UPnP › top of the page"
+[2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/upnp/#security-considerations "UPnP › Security considerations"
+[2c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/upnp/#configuration-example "UPnP › Configuration example"
 
 ---
 
