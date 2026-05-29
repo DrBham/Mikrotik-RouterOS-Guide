@@ -61,7 +61,7 @@ A guest VLAN stays outside. J.04 shows the rules for it.
 
 ### Lab without a managed switch
 
-A second MikroTik device or a CHR can act as the "switch" side and carry the VLANs; a Windows laptop can also tag frames only if its network driver supports VLAN IDs. This lab uses two CHRs in GNS3 so no special hardware is needed.
+A workstation normally sends untagged frames, so something has to add the tags. [[5]] A second MikroTik device or a CHR can do it. This lab uses two CHRs in GNS3, so no special hardware is needed.
 
 ### How it connects
 
@@ -81,6 +81,18 @@ R2 ether1 trunk (20, 30) ─────── ether1 R1 (router role)
 | --- | --- |
 | R1, R2 | MikroTik CHR in GNS3 |
 | R2 switch config | From J.03 (or any VLAN-aware switch) |
+
+**Prepare R2.** Paste this into the GNS3 console of R2. It makes `ether1` the trunk and `ether2` and `ether3` the access ports. [[6]] J.03 explains every line.
+
+```routeros
+/interface/bridge/add name=bridge1
+/interface/bridge/port/add bridge=bridge1 interface=ether1 frame-types=admit-only-vlan-tagged
+/interface/bridge/port/add bridge=bridge1 interface=ether2 pvid=20 frame-types=admit-only-untagged-and-priority-tagged
+/interface/bridge/port/add bridge=bridge1 interface=ether3 pvid=30 frame-types=admit-only-untagged-and-priority-tagged
+/interface/bridge/vlan/add bridge=bridge1 tagged=ether1 vlan-ids=20
+/interface/bridge/vlan/add bridge=bridge1 tagged=ether1 vlan-ids=30
+/interface/bridge/set bridge1 vlan-filtering=yes
+```
 
 ## 💻 Method A — CLI
 
@@ -184,6 +196,8 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[2]] Setup
 3. [RouterOS Manual — Layer2 misconfiguration](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/layer2-misconfiguration/): [[3]] VLAN interface on a slave interface
 4. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[4a]] Protect the router · [[4b]] Keep a guest network away from the local network
+5. [RouterOS Manual — Bridge VLAN Table](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/): [[5]] Trunk/Access port setup
+6. [RouterOS Manual — Basic VLAN Switching](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching/): [[6]] Other devices without a built-in switch chip
 
 [1a]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/ "VLAN › top of the page"
 [1b]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#route-between-vlans "VLAN › Route between VLANs"
@@ -191,6 +205,8 @@ Each citation number opens the exact section of the source.
 [3]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/layer2-misconfiguration/#vlan-interface-on-a-slave-interface "Layer2 misconfiguration › VLAN interface on a slave interface"
 [4a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router "Filter › Protect the router"
 [4b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#keep-a-guest-network-away-from-the-local-network "Filter › Keep a guest network away from the local network"
+[5]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/#trunkaccess-port-setup "Bridge VLAN Table › Trunk/Access port setup"
+[6]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching/#other-devices-without-a-built-in-switch-chip "Basic VLAN Switching › Other devices without a built-in switch chip"
 
 ---
 
