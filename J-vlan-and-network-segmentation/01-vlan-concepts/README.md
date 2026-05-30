@@ -33,6 +33,22 @@ Offices separate staff, guests, cameras, and phones without buying a switch for 
 
 802.1Q inserts a 4-byte VLAN tag into the Ethernet header. [[1a]] Each VLAN is its own network and normally its own subnet; traffic between VLANs needs a router. [[1a]]
 
+The tag sits between the source MAC address and the type field. This is the start of a tagged broadcast frame:
+
+```text
+FFFFFFFFFFFF 00005E005301 8100 6063 0800 ...
+```
+
+| Bytes | Meaning |
+| --- | --- |
+| `FFFFFFFFFFFF` | Destination MAC address, here a broadcast |
+| `00005E005301` | Source MAC address (example address) |
+| `8100` | An 802.1Q tag follows |
+| `6063` | Priority 3 and VLAN ID 99 (hexadecimal `063`) |
+| `0800` | The type of the original frame, IPv4 |
+
+The manual decodes a frame in the same way. [[2a]] The priority is a 3-bit field with values from 0 to 7. [[3]]
+
 ### VLAN IDs
 
 The VLAN ID ranges from 1 to 4094. [[1a]] IDs 0, 1, and 4095 should not be used in generic setups. [[1a]]
@@ -97,13 +113,16 @@ J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bri
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/): [[1a]] 802.1Q · [[1c]] MTU · [[1d]] Route between VLANs
-2. [RouterOS Manual — Bridge VLAN Table](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/): [[2b]] Background · [[2c]] Trunk/Access port setup
+2. [RouterOS Manual — Bridge VLAN Table](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/): [[2a]] VLAN Tunnelling setup · [[2b]] Background · [[2c]] Trunk/Access port setup
+3. [RouterOS Manual — WMM and VLAN priority](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority/): [[3]] How VLAN priority works
 
 [1a]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#8021q "VLAN › 802.1Q"
 [1c]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#mtu "VLAN › MTU"
 [1d]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#route-between-vlans "VLAN › Route between VLANs"
+[2a]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/#vlan-tunnelling-setup "Bridge VLAN Table › VLAN Tunnelling setup"
 [2b]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/#background "Bridge VLAN Table › Background"
 [2c]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/#trunkaccess-port-setup "Bridge VLAN Table › Trunk/Access port setup"
+[3]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority/#how-vlan-priority-works "WMM and VLAN priority › How VLAN priority works"
 
 ---
 
