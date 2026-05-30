@@ -6,26 +6,28 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 B.04 ended with a question: what does a host do when the destination is not on its own network? It sends the packet to a gateway. This topic explains gateways, routing tables, the default route `0.0.0.0/0`, and how a router picks one route out of several.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 "Connected to Wi-Fi but no internet" is very often a missing or wrong default route or gateway. Every WAN setup in Chapter C ends with a default route, whether it comes from DHCP, a static entry, or PPPoE.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.04 — IPv4 Addresses and Subnet Masks](../04-ipv4-addresses-and-subnet-masks/README.md) | The local/remote decision. |
 | [B.05 — Subnetting and CIDR](../05-subnetting-and-cidr/README.md) | Prefix length and longest match. |
 
-## Theory
+## 📚 Theory
 
 ### Direct delivery or a gateway
 
@@ -73,7 +75,7 @@ B.07 default route ──► C.02 from DHCP ──► C.03 static ──► C.04
                     └► Chapter G static routing, Chapter N failover with check-gateway
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 ```routeros
 /ip/route/print
@@ -82,7 +84,7 @@ B.07 default route ──► C.02 from DHCP ──► C.03 static ──► C.04
 
 [2] With A.03 running you should see the connected LAN route, the connected wlan1 route, and a default route with the `d` (DHCP) flag and distance 1, added by the DHCP client. [8]
 
-`TODO` ![Route table](images/cli/01-route-table.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-route-table.png`
 
 ```routeros
 /tool/traceroute 8.8.8.8 count=1
@@ -93,7 +95,7 @@ B.07 default route ──► C.02 from DHCP ──► C.03 static ──► C.04
 > [!CAUTION]
 > **Privacy:** traceroute shows your ISP's routers and possibly your public address. Cover the hops after your home router. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Traceroute](images/cli/02-traceroute.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-traceroute.png`
 
 On the laptop:
 
@@ -104,9 +106,9 @@ route print -4
 
 The laptop's default route points to `192.168.88.1`.
 
-`TODO` ![Windows route](images/cli/03-windows-route.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-windows-route.png`
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -117,13 +119,13 @@ The laptop's default route points to `192.168.88.1`.
 | No route at all | Drop and ICMP network unreachable [5] |
 | TTL | Decreased per hop; traceroute relies on it [6][7] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - A host only needs to know its own network and one gateway.
 - The default route is the "everything else" route, chosen last.
 - Network unreachable means a router had no route, not even a default one.
 
-## References
+## 📖 References
 
 1. [RFC 1122 — Requirements for Internet Hosts, §3.3.1](https://www.rfc-editor.org/rfc/rfc1122)
 2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
@@ -138,4 +140,4 @@ The laptop's default route points to `192.168.88.1`.
 
 **Previous:** [B.06 — Public and Private IP Addresses](../06-public-and-private-ip-addresses/README.md) · **Next:** [B.08 — DNS Concepts](../08-dns-concepts/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
