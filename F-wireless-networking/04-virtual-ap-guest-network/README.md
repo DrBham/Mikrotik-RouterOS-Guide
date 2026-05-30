@@ -62,6 +62,15 @@ F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Ch
 | Starting state | F.02 complete, ether1 uplink, default firewall and NAT |
 | Guest subnet | `192.168.99.1/24` |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Home router"] ---|"ether1"| R["hAP lite"]
+    R -.-|"wlan1, main SSID<br/>192.168.88.0/24"| PH["Phone"]
+    R -.-|"virtual AP, guest SSID<br/>192.168.99.1/24"| G["Guest phone"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Guest security profile
@@ -154,6 +163,10 @@ F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Ch
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -161,6 +174,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Guest gets no address | DHCP server not on `wlan-guest` | Check the server interface. |
 | Guest has no internet | NAT limited to the LAN subnet | Add NAT for `192.168.99.0/24`. |
 | Guest can still reach the LAN | Drop rule below an accept rule | Move it up; first match wins. [2] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The guest network shares the one 2.4 GHz radio with the main network, so both share its airtime.
 
 ## ⚡ Quick Recap
 
