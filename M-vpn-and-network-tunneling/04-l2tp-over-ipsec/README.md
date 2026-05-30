@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 L2TP is a PPP-based tunnel that Windows, macOS, Android, and iOS support without extra apps. On its own it does not encrypt, so it is combined with IPsec. This topic builds an L2TP/IPsec server with PPP accounts from L.01 and a MikroTik client.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 When installing an app is not possible, L2TP/IPsec is often the VPN that works out of the box. It also reuses everything learned about PPP profiles and secrets.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [L.01 — PPPoE Server, Profiles, and Secrets](../../L-ppp-and-hotspot/01-pppoe-server-profiles-and-secrets/README.md) | PPP profiles and secrets. |
 | [M.01 — VPN and Tunnel Concepts](../01-vpn-and-tunnel-concepts/README.md) | Encryption and MTU. |
 
-## Theory
+## 📚 Theory
 
 ### Server and client
 
@@ -74,7 +76,7 @@ This topic  M.04 L2TP over IPsec
 Leads to    M.05 EoIP and GRE Tunnels
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -82,13 +84,13 @@ Leads to    M.05 EoIP and GRE Tunnels
 | Client | Second CHR (or Windows built-in VPN client) |
 | Server address | Documentation address `203.0.113.1` in commands; replace with yours |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Server
 
 Enter the four server commands. [1]
 
-`TODO` ![Step 1](images/cli/01-server.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-server.png`
 
 ### Step 2 — Require IPsec
 
@@ -101,7 +103,7 @@ Enter the four server commands. [1]
 > [!CAUTION]
 > **Privacy:** use your own secrets and cover them. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 2](images/cli/02-ipsec.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-ipsec.png`
 
 ### Step 3 — Firewall
 
@@ -113,7 +115,7 @@ Enter the four server commands. [1]
 
 [1] The manual places them before the default drop rule; `place-before=0` puts them at the top of the list.
 
-`TODO` ![Step 3](images/cli/03-firewall.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-firewall.png`
 
 ### Step 4 — Client and test
 
@@ -132,7 +134,7 @@ On the server:
 
 [1][2]
 
-`TODO` ![Step 4](images/cli/04-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-test.png`
 
 ### Verify (CLI)
 
@@ -142,7 +144,7 @@ On the server:
 | IPsec active peer | Present | `TODO` |
 | Client without IPsec | Refused (`required`) [1] | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/firewall/filter/remove [find comment~"IKE|ESP|L2TP"]
@@ -154,7 +156,7 @@ On the server:
 
 On the client: `/interface/l2tp-client/remove l2tp-office`.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -163,25 +165,25 @@ On the client: `/interface/l2tp-client/remove l2tp-office`.
 
 As in L.01, with Service `l2tp`.
 
-`TODO` ![Step 1](images/gui/01-ppp.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-ppp.png`
 
 ### Step 2 — L2TP server
 
 **PPP → Interface → L2TP Server**: Enabled, Default Profile `vpn`, Use IPsec `required`, IPsec Secret.
 
-`TODO` ![Step 2](images/gui/02-server.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-server.png`
 
 ### Step 3 — Firewall and client
 
 Firewall rules as in Method A; on Windows: **Settings → VPN → Add**, type L2TP/IPsec with pre-shared key.
 
-`TODO` ![Step 3](images/gui/03-client.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-client.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -189,7 +191,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | IPsec up, L2TP fails | UDP 1701 rule missing | Third rule. [1] |
 | Large transfers stall | MTU 1450 | MSS clamping. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -198,12 +200,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Accept UDP 500, 4500, ESP, 1701 | Firewall [1] |
 | `/ppp/active`, `/ip/ipsec/active-peers` | Status [1][2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Never run L2TP without IPsec on the internet.
 - L2TP users are ordinary PPP secrets.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/)
 2. [RouterOS Manual — IPsec site-to-site](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/)
@@ -212,4 +214,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [M.03 — WireGuard Road Warrior](../03-wireguard-road-warrior/README.md) · **Next:** [M.05 — EoIP and GRE Tunnels](../05-eoip-and-gre-tunnels/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
