@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -132,6 +132,24 @@ On each router, create `bridge1` with the LAN port and the EoIP interface, then 
 | GRE running | `R` flag; ping 172.16.1.2 |
 | EoIP running | `R` flag on both ends [2] |
 | PC on LAN-A gets DHCP from R2 (one LAN) | Yes, if R2 serves DHCP |
+
+## 🔄 Reset Before Method B
+
+Remove the bridges, EoIP and GRE interfaces, addresses, and routes on both routers.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — GRE
+
+**Interfaces → + → GRE Tunnel**: Local and Remote Address. Then the address and route.
+
+### Step 2 — EoIP
+
+**Interfaces → + → EoIP Tunnel**: Remote Address, Tunnel ID `1`. Add it to **Bridge → Ports**.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
