@@ -165,6 +165,6 @@ Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic
 
 ---
 
-**Previous:** [I.02 — Hairpin NAT](../02-hairpin-nat/README.md) · **Next:** Chapter J — VLAN & Network Segmentation
+**Previous:** [I.02 — Hairpin NAT](../02-hairpin-nat/README.md) · **Next:** [J.01 — VLAN Concepts](../../J-vlan-and-network-segmentation/01-vlan-concepts/README.md)
 
 [Back to the main learning journal](../../README.md)
