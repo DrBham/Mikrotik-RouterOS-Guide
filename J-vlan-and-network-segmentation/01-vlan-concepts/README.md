@@ -67,6 +67,25 @@ The VLAN ID ranges from 1 to 4094. [[1a]] IDs 0, 1, and 4095 should not be used 
 
 With bridge VLAN filtering, the bridge checks which VLANs each port may send and receive. `ingress-filtering` drops frames for VLANs a port is not a member of, and `frame-types` limits whether a port accepts tagged, untagged, or both. [[2c]] The manual recommends ingress filtering wherever possible. [[2c]]
 
+### Q-in-Q: a tag inside a tag
+
+A provider can carry the VLANs of a customer through its own network without changing them. It adds a second tag outside the first one [[1b]]:
+
+| Tag | Standard | Type value | Set by |
+| --- | --- | --- | --- |
+| Outer, service tag | IEEE 802.1ad | `0x88a8` | The provider |
+| Inner, customer tag | IEEE 802.1Q | `0x8100` | The customer |
+
+On a router port, put a VLAN interface on top of another one [[1b]]:
+
+```routeros
+/interface/vlan
+add name=svlan11 vlan-id=11 interface=ether1 use-service-tag=yes
+add name=svlan11-12 vlan-id=12 interface=svlan11
+```
+
+A bridge checks only the outer tag. With `ether-type=0x88a8` it treats a normal 802.1Q frame as untagged and adds the service tag around it. [[2a]]
+
 ### MTU
 
 The tag makes the frame 4 bytes longer. The IP packet inside can still be 1500 bytes, so leave the MTU of a VLAN interface at 1500. RouterOS checks the size with `l2mtu`: a VLAN interface has the `l2mtu` of its parent minus 4 bytes. [[1c]]
@@ -112,11 +131,12 @@ J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bri
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/): [[1a]] 802.1Q · [[1c]] MTU · [[1d]] Route between VLANs
+1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/): [[1a]] 802.1Q · [[1b]] Q-in-Q · [[1c]] MTU · [[1d]] Route between VLANs
 2. [RouterOS Manual — Bridge VLAN Table](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/): [[2a]] VLAN Tunnelling setup · [[2b]] Background · [[2c]] Trunk/Access port setup
 3. [RouterOS Manual — WMM and VLAN priority](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority/): [[3]] How VLAN priority works
 
 [1a]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#8021q "VLAN › 802.1Q"
+[1b]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#q-in-q "VLAN › Q-in-Q"
 [1c]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#mtu "VLAN › MTU"
 [1d]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#route-between-vlans "VLAN › Route between VLANs"
 [2a]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/#vlan-tunnelling-setup "Bridge VLAN Table › VLAN Tunnelling setup"
