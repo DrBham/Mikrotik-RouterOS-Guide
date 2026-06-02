@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -71,6 +71,68 @@ Builds on   M.01 VPN and Tunnel Concepts · H.01 Firewall Concepts and Packet Fl
 This topic  M.06 IPsec Site-to-Site
 Leads to    N.01 WAN Failover
 ```
+
+## 🧪 Lab Environment
+
+```text
+10.1.202.0/24 ─ [Office1] 203.0.113.1 ─── 203.0.113.2 [Office2] ─ 10.1.101.0/24
+```
+
+| Item | Value |
+| --- | --- |
+| Routers | Two CHRs in GNS3, H.02/H.03 firewall |
+| Addresses | As in the manual (documentation ranges) |
+
+## 💻 Method A — CLI
+
+### Step 1 — Phase 1 and 2, peer, identity
+
+The first four commands on Office 1, and the mirror on Office 2. [2]
+
+### Step 2 — Policy
+
+The policy line on both sides. [2]
+
+### Step 3 — NAT bypass
+
+Office 1:
+
+```routeros
+/ip/firewall/nat/add chain=srcnat action=accept place-before=0 src-address=10.1.202.0/24 dst-address=10.1.101.0/24
+```
+
+Office 2 with the addresses swapped. [2]
+
+### Step 4 — Firewall
+
+```routeros
+/ip/firewall/filter add chain=input action=accept protocol=udp dst-port=500,4500 src-address=203.0.113.2 comment="accept IKE" place-before=0
+/ip/firewall/filter add chain=input action=accept protocol=ipsec-esp src-address=203.0.113.2 comment="accept IPsec ESP" place-before=0
+```
+
+Source: [2]
+
+Use the other office's address on each side.
+
+### Step 5 — Check
+
+```routeros
+/ip/ipsec/active-peers/print
+/ip/ipsec/installed-sa/print
+/ping 10.1.101.1 src-address=10.1.202.1
+```
+
+Source: [2]
+
+The peer shows `established`.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Active peer | `established` [2] |
+| Installed SAs | Two (one per direction) |
+| LAN-to-LAN ping | Works |
 
 ## 📖 References
 
