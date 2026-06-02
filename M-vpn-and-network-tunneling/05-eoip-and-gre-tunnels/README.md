@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -150,6 +150,33 @@ Remove the bridges, EoIP and GRE interfaces, addresses, and routes on both route
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| EoIP not running | Tunnel IDs differ, or protocol 47 blocked | Match IDs; allow GRE. [2] |
+| Large frames fail | MTU 1476/1458 | Account for overhead. [1][2] |
+| Routing over GRE flaps with check-gateway | `arp` check on a GRE gateway | Do not use `arp` there. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- GRE and EoIP do not encrypt; add IPsec for untrusted paths.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| GRE | L3, IP only, 24 bytes [1] |
+| EoIP | L2, full Ethernet, matching `tunnel-id`, 42 bytes [2] |
+| `ipsec-secret` | Encrypt either [2] |
+
+## 💡 Key Takeaways
+
+- Route through GRE; bridge through EoIP.
+- Neither encrypts unless you add IPsec.
 
 ## 📖 References
 
