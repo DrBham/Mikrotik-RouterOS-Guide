@@ -62,6 +62,8 @@ The manual warns not to enable VLAN filtering before management access is config
 
 On devices whose switch chip supports it, VLAN switching runs in hardware; on multi-chip devices it only does so between ports on the same chip. [[2b]]
 
+The hAP lite has an Atheros 8227 switch chip on `ether1` to `ether4`. [[5]] This chip cannot combine bridge VLAN filtering with hardware offloading, so the CPU forwards all frames as soon as you turn filtering on. [[4b]] Everything works, but it costs CPU time. The next section shows the method the manual recommends for this chip.
+
 ### How it connects
 
 ```text
@@ -189,7 +191,8 @@ Each citation number opens the exact section of the source.
 1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/): [[1]] Layer 2 VLAN switching
 2. [RouterOS Manual — Basic VLAN switching](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching/): [[2a]] Other devices without a built-in switch chip · [[2b]] Other devices with a built-in switch chip
 3. [RouterOS Manual — Bridge VLAN Table](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/): [[3a]] Trunk/Access port setup · [[3b]] Background
-4. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[4a]] Bridge interface setup
+4. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[4a]] Bridge interface setup · [[4b]] Bridge VLAN filtering
+5. [RouterOS Manual — Switch Chip Features](https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/)
 
 [1]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#layer-2-vlan-switching "VLAN › Layer 2 VLAN switching"
 [2a]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching/#other-devices-without-a-built-in-switch-chip "Basic VLAN switching › Other devices without a built-in switch chip"
@@ -197,6 +200,8 @@ Each citation number opens the exact section of the source.
 [3a]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/#trunkaccess-port-setup "Bridge VLAN Table › Trunk/Access port setup"
 [3b]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table/#background "Bridge VLAN Table › Background"
 [4a]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-interface-setup "Bridging and Switching › Bridge interface setup"
+[4b]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-vlan-filtering "Bridging and Switching › Bridge VLAN filtering"
+[5]: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/ "Switch Chip Features › top of the page"
 
 ---
 
