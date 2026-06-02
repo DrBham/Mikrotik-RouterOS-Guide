@@ -31,15 +31,15 @@ A video call breaks up when someone uploads a large file. Prioritising the call'
 
 ### Mangle marks
 
-Mangle marks packets, connections, and routes; the marks exist only inside the router. [1] Marking the connection first and then its packets is cheaper than examining every packet. [1] `passthrough=no` stops processing further mangle rules for that packet. [1]
+Mangle marks packets, connections, and routes; the marks exist only inside the router. [[1a]] Marking the connection first and then its packets is cheaper than examining every packet. [[1b]] `passthrough=no` stops processing further mangle rules for that packet. [[1b]]
 
 ### Queue trees
 
-A queue tree selects traffic by `packet-mark`; its `parent` is an interface, `global`, or another queue. [2] `no-mark` matches packets without a mark. [2] Queue trees have no order: each packet goes to the queue with its mark. [2]
+A queue tree selects traffic by `packet-mark`; its `parent` is an interface, `global`, or another queue. [[2a]] `no-mark` matches packets without a mark. [[2a]] Queue trees have no order: each packet goes to the queue with its mark. [[2a]]
 
 ### FastTrack and queue trees
 
-FastTracked packets skip mangle and queues with `parent=global`; queues whose parent is an interface still limit them. [2] The manual restricts FastTrack to unmarked connections so marked traffic is queued: [2]
+FastTracked packets skip mangle and queues with `parent=global`; queues whose parent is an interface still limit them. [[2c]] The manual restricts FastTrack to unmarked connections so marked traffic is queued: [[2c]]
 
 ```routeros
 /ip/firewall/filter set [find action=fasttrack-connection] connection-mark=no-mark
@@ -55,9 +55,9 @@ FastTracked packets skip mangle and queues with `parent=global`; queues whose pa
 /queue/tree add name=upload-other parent=upload packet-mark=no-mark priority=8 limit-at=18M max-limit=20M
 ```
 
-Source: [2]
+Source: [[2d]]
 
-DSCP 46 is the value many VoIP phones put on voice packets; the manual's mangle page also shows a rule that sets it. [1]
+DSCP 46 is the value many VoIP phones put on voice packets; the manual's mangle page also shows a rule that sets it. [[1c]]
 
 ### How it connects
 
@@ -91,15 +91,15 @@ flowchart LR
 /ip/firewall/filter set [find action=fasttrack-connection] connection-mark=no-mark
 ```
 
-Source: [2]
+Source: [[2c]]
 
 ### Step 2 — Mangle rules
 
-Enter the two mangle rules. [2] Use your WAN interface list.
+Enter the two mangle rules. [[2d]] Use your WAN interface list.
 
 ### Step 3 — Queue tree
 
-Enter the three queue tree rules with your upload speed. [2]
+Enter the three queue tree rules with your upload speed. [[2d]]
 
 ### Step 4 — Test under load
 
@@ -110,7 +110,7 @@ Start a large upload from one device and a call from another.
 /ip/firewall/mangle/print stats
 ```
 
-Source: [2]
+Source: [[2d]]
 
 ### Verify (CLI)
 
@@ -148,7 +148,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Voice queue counts nothing | Traffic not marked DSCP 46, or FastTracked | Check mangle counters; Step 1. [2] |
+| Voice queue counts nothing | Traffic not marked DSCP 46, or FastTracked | Check mangle counters; Step 1. [[2d]] |
 | No effect on call quality | `max-limit` above the real link speed | Set it below; the queue must be the bottleneck. |
 | Priority ignored | Queue without `max-limit`, or not a leaf | Priority needs both. [3] |
 
@@ -162,10 +162,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `mark-connection` then `mark-packet` | Efficient marking [1] |
-| `/queue/tree … packet-mark=` | Queue by mark [2] |
-| `priority=1` + `limit-at` | Voice first, guaranteed share [2][3] |
-| FastTrack `connection-mark=no-mark` | Keep marked traffic queued [2] |
+| `mark-connection` then `mark-packet` | Efficient marking [[1b]] |
+| `/queue/tree … packet-mark=` | Queue by mark [[2a]] |
+| `priority=1` + `limit-at` | Voice first, guaranteed share [[2d]][3] |
+| FastTrack `connection-mark=no-mark` | Keep marked traffic queued [[2c]] |
 
 ## 💡 Key Takeaways
 
@@ -174,10 +174,19 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Mangle](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/)
-2. [RouterOS Manual — Queue Tree](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Mangle](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/): [[1a]] top of the page · [[1b]] Mark connections and packets · [[1c]] Set the DSCP value
+2. [RouterOS Manual — Queue Tree](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/): [[2a]] top of the page · [[2c]] Packet marks and FastTrack · [[2d]] Give priority to voice traffic
 3. [RouterOS Manual — HTB (Hierarchical Token Bucket)](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/)
 4. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/)
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/ "Mangle › top of the page"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#mark-connections-and-packets "Mangle › Mark connections and packets"
+[1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#set-the-dscp-value "Mangle › Set the DSCP value"
+[2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/ "Queue Tree › top of the page"
+[2c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/#packet-marks-and-fasttrack "Queue Tree › Packet marks and FastTrack"
+[2d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/#give-priority-to-voice-traffic "Queue Tree › Give priority to voice traffic"
 
 ---
 
