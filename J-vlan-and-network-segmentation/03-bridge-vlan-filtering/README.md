@@ -121,7 +121,7 @@ flowchart LR
 ```
 
 > [!WARNING]
-> Use safe mode (Ctrl+X). Keep a MAC WinBox session open from a port that you will not change.
+> Use safe mode (Ctrl+X). Work from `ether4` of the hAP lite or from the GNS3 console. `ether4` is not in the bridge, so filtering cannot lock it out. [[3a]]
 
 ## 💻 Method A — CLI
 
@@ -153,7 +153,13 @@ Enter the MGMT VLAN interface and address commands. [[2a]]
 
 Source: [[2a]]
 
-Connect to `192.168.99.1` from a device tagged in VLAN 99 on the trunk (R1 from J.02 with a VLAN 99 interface).
+Test the management address from R1 of J.02. It needs an interface in VLAN 99:
+
+```routeros
+/interface/vlan/add name=VLAN99 vlan-id=99 interface=ether1
+/ip/address/add address=192.168.99.2/24 interface=VLAN99
+/ping 192.168.99.1 count=3
+```
 
 ### Verify (CLI)
 
