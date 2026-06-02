@@ -128,7 +128,7 @@ Source: [[2d]]
 /ip/firewall/filter set [find action=fasttrack-connection] !connection-mark
 ```
 
-A `!` before a parameter name in `set` unsets that parameter, so the last line removes the `connection-mark` matcher from the FastTrack rule. [4]
+A `!` before a parameter name in `set` unsets that parameter, so the last line removes the `connection-mark` matcher from the FastTrack rule. [[4]]
 
 ## 🪟 Method B — WinBox (GUI)
 
@@ -150,7 +150,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | Voice queue counts nothing | Traffic not marked DSCP 46, or FastTracked | Check mangle counters; Step 1. [[2d]] |
 | No effect on call quality | `max-limit` above the real link speed | Set it below; the queue must be the bottleneck. |
-| Priority ignored | Queue without `max-limit`, or not a leaf | Priority needs both. [3] |
+| Priority ignored | Queue without `max-limit`, or not a leaf | Priority needs both. [[3]] |
 
 ## 🚧 Limitations
 
@@ -164,7 +164,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- |
 | `mark-connection` then `mark-packet` | Efficient marking [[1b]] |
 | `/queue/tree … packet-mark=` | Queue by mark [[2a]] |
-| `priority=1` + `limit-at` | Voice first, guaranteed share [[2d]][3] |
+| `priority=1` + `limit-at` | Voice first, guaranteed share [[2d]][[3]] |
 | FastTrack `connection-mark=no-mark` | Keep marked traffic queued [[2c]] |
 
 ## 💡 Key Takeaways
@@ -178,8 +178,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Mangle](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/): [[1a]] top of the page · [[1b]] Mark connections and packets · [[1c]] Set the DSCP value
 2. [RouterOS Manual — Queue Tree](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/): [[2a]] top of the page · [[2c]] Packet marks and FastTrack · [[2d]] Give priority to voice traffic
-3. [RouterOS Manual — HTB (Hierarchical Token Bucket)](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/)
-4. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/)
+3. [RouterOS Manual — HTB (Hierarchical Token Bucket)](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/): [[3]] Priority
+4. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[4]] Common commands
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/ "Mangle › top of the page"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#mark-connections-and-packets "Mangle › Mark connections and packets"
@@ -187,6 +187,8 @@ Each citation number opens the exact section of the source.
 [2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/ "Queue Tree › top of the page"
 [2c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/#packet-marks-and-fasttrack "Queue Tree › Packet marks and FastTrack"
 [2d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/#give-priority-to-voice-traffic "Queue Tree › Give priority to voice traffic"
+[3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#priority "HTB (Hierarchical Token Bucket) › Priority"
+[4]: https://manual.mikrotik.com/docs/developer-guides/scripting/#common-commands "Scripting (Common commands) › Common commands"
 
 ---
 
