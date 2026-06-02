@@ -64,6 +64,35 @@ On devices whose switch chip supports it, VLAN switching runs in hardware; on mu
 
 The hAP lite has an Atheros 8227 switch chip on `ether1` to `ether4`. [[5]] This chip cannot combine bridge VLAN filtering with hardware offloading, so the CPU forwards all frames as soon as you turn filtering on. [[4b]] Everything works, but it costs CPU time. The next section shows the method the manual recommends for this chip.
 
+### The switch chip method
+
+On devices such as the hAP lite, the manual sets up the same trunk and access ports in the switch chip. The bridge keeps `vlan-filtering=no`. [[2b]]
+
+```routeros
+/interface/bridge/add name=bridge1
+/interface/bridge/port/add bridge=bridge1 interface=ether1
+/interface/bridge/port/add bridge=bridge1 interface=ether2
+/interface/bridge/port/add bridge=bridge1 interface=ether3
+/interface/ethernet/switch/vlan/add ports=ether1,ether2 switch=switch1 vlan-id=20
+/interface/ethernet/switch/vlan/add ports=ether1,ether3 switch=switch1 vlan-id=30
+/interface/ethernet/switch/vlan/add ports=ether1,switch1-cpu switch=switch1 vlan-id=99
+/interface/vlan/add interface=bridge1 vlan-id=99 name=MGMT
+/ip/address/add address=192.168.99.1/24 interface=MGMT
+/interface/ethernet/switch/port/set ether1 vlan-mode=secure vlan-header=add-if-missing
+/interface/ethernet/switch/port/set ether2 vlan-mode=secure vlan-header=always-strip default-vlan-id=20
+/interface/ethernet/switch/port/set ether3 vlan-mode=secure vlan-header=always-strip default-vlan-id=30
+/interface/ethernet/switch/port/set switch1-cpu vlan-mode=secure vlan-header=leave-as-is
+```
+
+| Question | Bridge VLAN filtering | Switch chip |
+| --- | --- | --- |
+| Who forwards the frames on a hAP lite? | The CPU | The switch chip |
+| Where is the PVID? | `pvid` of the bridge port | `default-vlan-id` of the switch port |
+| How does the router reach a VLAN? | `bridge1` is a tagged member | `switch1-cpu` is a member |
+| Is it the same on every device? | Yes | No, it depends on the chip [[5]] |
+
+The lab below uses bridge VLAN filtering, because it also runs on CHR. Use the switch chip method when a hAP lite has to move a lot of traffic between its ports.
+
 ### How it connects
 
 ```text
