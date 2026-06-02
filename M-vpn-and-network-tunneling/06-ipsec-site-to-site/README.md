@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -133,6 +133,28 @@ The peer shows `established`.
 | Active peer | `established` [2] |
 | Installed SAs | Two (one per direction) |
 | LAN-to-LAN ping | Works |
+
+## 🔄 Reset Before Method B
+
+On both routers, remove the policy, identity, peer, proposal, profile, NAT bypass, and the two input rules.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — IPsec objects
+
+**IP → IPsec**: Profiles, Proposals, Peers, Identities, Policies tabs, with the same values.
+
+### Step 2 — NAT and firewall
+
+**IP → Firewall → NAT**: accept rule at the top. **Filter Rules**: IKE and ESP.
+
+### Step 3 — Status
+
+**IP → IPsec → Active Peers** and **Installed SAs**.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
