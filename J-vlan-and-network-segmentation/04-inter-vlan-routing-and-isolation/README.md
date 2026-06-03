@@ -37,6 +37,8 @@ Interface lists group interfaces for the firewall. [[1a]] Putting each VLAN inte
 
 Traffic between VLANs passes the `forward` chain, where rules are checked top to bottom and the first match decides. [[1b]] The policy is written as: accept established/related first (H.03), then the specific allows, then a drop for everything else between internal networks.
 
+A packet that matches no rule is accepted. [[1b]] A list of allows is therefore useless without a final drop. With that drop, everything you forgot is blocked, and you notice it at once. Without it, everything you forgot is open, and nobody notices.
+
 ### Example policy
 
 | From → To | Action |
