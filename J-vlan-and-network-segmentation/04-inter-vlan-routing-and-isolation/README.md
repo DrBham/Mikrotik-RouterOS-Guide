@@ -46,6 +46,18 @@ Traffic between VLANs passes the `forward` chain, where rules are checked top to
 | GUEST → STAFF | Drop |
 | Any → any else internal | Drop |
 
+### The router is still open
+
+`forward` rules protect the devices behind the router, not the router itself. [[1b]] A guest can still open the login page on `10.10.30.1`, and also on `10.10.20.1`, because both addresses belong to the router. Add rules in the `input` chain, too. Guests need only DNS from the router; DHCP works without a rule. [[1c]]
+
+```routeros
+/ip/firewall/filter/add chain=input action=accept protocol=udp dst-port=53 in-interface-list=GUEST comment="DNS for guests"
+/ip/firewall/filter/add chain=input action=accept protocol=tcp dst-port=53 in-interface-list=GUEST comment="DNS for guests"
+/ip/firewall/filter/add chain=input action=drop connection-state=new in-interface-list=GUEST comment="Guests may not open the router"
+```
+
+Enter them after Step 1, because they use the `GUEST` list. On a router with the default firewall, the last rule already exists in another form: it drops everything that does not come from the `LAN` list. [[1d]]
+
 ### How it connects
 
 ```text
@@ -134,6 +146,7 @@ The first two rules are the manual's standard start. [[1e]]
 
 ```routeros
 /ip/firewall/filter/remove [find chain=forward]
+/ip/firewall/filter/remove [find in-interface-list=GUEST]
 /interface/list/member/remove [find list=STAFF]
 /interface/list/member/remove [find list=GUEST]
 /interface/list/remove STAFF
@@ -184,13 +197,14 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Build an IPv4 firewall · [[1b]] Chains and rule order · [[1c]] Keep a guest network away from the local network · [[1e]] Protect the devices of the local network
+1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Build an IPv4 firewall · [[1b]] Chains and rule order · [[1c]] Keep a guest network away from the local network · [[1d]] Protect the router · [[1e]] Protect the devices of the local network
 2. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/): [[2]] interface/list
 3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3]] Masquerade
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv4-firewall "Filter › Build an IPv4 firewall"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#chains-and-rule-order "Filter › Chains and rule order"
 [1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#keep-a-guest-network-away-from-the-local-network "Filter › Keep a guest network away from the local network"
+[1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router "Filter › Protect the router"
 [1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-devices-of-the-local-network "Filter › Protect the devices of the local network"
 [2]: https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list "interface/list › interface/list"
 [3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
