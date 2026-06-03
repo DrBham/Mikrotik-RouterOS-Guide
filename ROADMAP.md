@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 66 lessons with their level and type. The [main page](README.md) explains how to start.
+All 72 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -160,7 +160,14 @@ Give users their own login, over PPPoE or on a portal page.
 
 Connect sites and phones over the internet with an encrypted tunnel.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [VPN and Tunnel Concepts](M-vpn-and-network-tunneling/01-vpn-and-tunnel-concepts/README.md) | Intermediate | Theory |
+| 02 | [WireGuard Site-to-Site](M-vpn-and-network-tunneling/02-wireguard-site-to-site/README.md) | Intermediate | Practice |
+| 03 | [WireGuard Road Warrior](M-vpn-and-network-tunneling/03-wireguard-road-warrior/README.md) | Intermediate | Practice |
+| 04 | [L2TP over IPsec](M-vpn-and-network-tunneling/04-l2tp-over-ipsec/README.md) | Intermediate | Practice |
+| 05 | [EoIP and GRE Tunnels](M-vpn-and-network-tunneling/05-eoip-and-gre-tunnels/README.md) | Intermediate | Practice |
+| 06 | [IPsec Site-to-Site](M-vpn-and-network-tunneling/06-ipsec-site-to-site/README.md) | Advanced | Practice |
 
 ## N — Load Balancing & High Availability
 
