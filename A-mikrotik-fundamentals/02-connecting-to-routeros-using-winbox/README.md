@@ -6,14 +6,16 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Lab%20recorded-16A34A)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** hAP lite (RB941-2nD), RouterOS 7.20.7, WinBox 4.5 · **Evidence:** recorded (2026-11-23)
 
 </div>
 
 > [!NOTE]
 > **Lab recorded.** Both walkthroughs were run on a hAP lite with RouterOS 7.20.7 and WinBox 4.5.
 
-## Overview
+## 📝 Overview
 
 Before a router can be configured, we need a way to reach it. This topic connects a laptop to a MikroTik hAP lite, logs in to the RouterOS command line over SSH, and then logs in again with WinBox.
 
@@ -23,17 +25,17 @@ After this topic you can:
 - Log in to the RouterOS CLI over SSH and run read-only commands.
 - Find the router in WinBox and log in by MAC address or IP address.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Every later topic starts with "log in to the router". If we cannot log in, we cannot configure anything. Knowing two ways in (MAC and IP) also matters for recovery: MikroTik documents MAC access for the first setup of a new router and for recovering a router whose IP settings are wrong or missing. [3]
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [A.01 — Introduction to MikroTik](../01-introduction-to-mikrotik/README.md) | Explains what RouterOS, WinBox, and the CLI are. |
 
-## Theory
+## 📚 Theory
 
 ### Which port to use
 
@@ -74,7 +76,7 @@ A.01 What RouterOS is ──► A.02 How to log in ──► A.03 Lab internet a
                                └── MAC access is the recovery path when IP settings break (used again in A.05 reset)
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -106,7 +108,7 @@ If the router was configured before, return it to the factory default configurat
 
 The reset also removes the current password. [7] Holding the button longer after the LED flashes starts other modes (CAPsMAN, Netinstall), so release it as soon as the LED starts flashing. [7]
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 In this method we reach the RouterOS command line directly over SSH, without WinBox. The console is available over serial, Telnet, SSH, or the WinBox terminal. [4]
 
@@ -198,11 +200,11 @@ Type `/quit`, or press Ctrl+D on an empty prompt. [4]
 | `/system/resource/print` | Board name and RouterOS version | `board-name: hAP lite`, `version: 7.20.7 (long-term)`, `architecture-name: smips` |
 | `/ip/address/print` | `192.168.88.1/24` on the LAN bridge [5] | `192.168.88.1/24` on `bridge` (`defconf`) |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Method A only read information, so the router is still in its starting state. **No reset is needed for this topic.** Later topics that change the configuration will reset here before Method B.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 ### Step 1 — Download WinBox
 
@@ -269,7 +271,7 @@ Click **New Terminal**. This is the same RouterOS console used in Method A, reac
 | IP login | WinBox main window opens | Main window opened |
 | System → Resources | Same board name and version as Method A | `hAP lite`, `smips`, 7.20.7 (long-term) |
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -279,7 +281,7 @@ Click **New Terminal**. This is the same RouterOS console used in Method A, reac
 | Login rejected with empty password | Device has a password on its label | Use the password printed on the label. [1] |
 | SSH closes with `auth timeout` | **Lab note:** the password was not entered in time | Run `ssh admin@192.168.88.1` again and enter the password promptly. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Value |
 | --- | --- |
@@ -292,13 +294,13 @@ Click **New Terminal**. This is the same RouterOS console used in Method A, reac
 | CLI navigation | `/` top level, `..` up, Tab completes, F1 help [4] |
 | Safe mode | Ctrl+X or F4 [4] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Connect the laptop to a LAN port, not ether1.
 - Prefer IP connections; keep MAC connections for first setup and recovery.
 - The CLI and WinBox manage the same router; they are two views of one configuration.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
 2. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/)
@@ -313,4 +315,4 @@ Click **New Terminal**. This is the same RouterOS console used in Method A, reac
 
 **Previous:** [A.01 — Introduction to MikroTik](../01-introduction-to-mikrotik/README.md) · **Next:** [A.03 — Lab Internet Access](../03-lab-internet-access/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
