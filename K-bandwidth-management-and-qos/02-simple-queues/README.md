@@ -31,15 +31,15 @@ Simple queues limit traffic by address with a single rule. This topic limits one
 
 ### Target and direction
 
-`target` is an address, network, or interface. "Upload" is traffic the target sends, and `max-limit=5M/25M` gives upload first, then download. [1]
+`target` is an address, network, or interface. "Upload" is traffic the target sends, and `max-limit=5M/25M` gives upload first, then download. [[1a]]
 
 ### Order
 
-The router checks simple queues from the top of the list, and a packet is handled by the first queue that matches it. [1] Specific queues must be above general ones, or added with `place-before`. [1]
+The router checks simple queues from the top of the list, and a packet is handled by the first queue that matches it. [[1a]] Specific queues must be above general ones, or added with `place-before`. [[1c]]
 
 ### FastTrack
 
-The default configuration's FastTrack rule bypasses simple queues. The manual disables it before using them [1]:
+The default configuration's FastTrack rule bypasses simple queues. The manual disables it before using them [[1d]]:
 
 ```routeros
 /ip/firewall/filter disable [find action=fasttrack-connection]
@@ -47,7 +47,7 @@ The default configuration's FastTrack rule bypasses simple queues. The manual di
 
 ### Parent and children
 
-Children of a parent share the parent's `max-limit`; `limit-at` is only effective between queues with the same parent. [1] The manual's example: [1]
+Children of a parent share the parent's `max-limit`; `limit-at` is only effective between queues with the same parent. [[1e]] The manual's example: [[1e]]
 
 ```routeros
 /queue/simple add name=lan target=192.168.88.0/24 max-limit=20M/100M
@@ -57,7 +57,7 @@ Children of a parent share the parent's `max-limit`; `limit-at` is only effectiv
 
 ### Time
 
-`time=8h-18h,mon,tue,wed,thu,fri` makes a queue active only during those hours. [1]
+`time=8h-18h,mon,tue,wed,thu,fri` makes a queue active only during those hours. [[1f]]
 
 ### How it connects
 
@@ -92,7 +92,7 @@ flowchart LR
 /ip/firewall/filter disable [find action=fasttrack-connection]
 ```
 
-Source: [1]
+Source: [[1d]]
 
 ### Step 2 — Limit one device
 
@@ -100,7 +100,7 @@ Source: [1]
 /queue/simple add name=laptop target=192.168.88.50/32 max-limit=5M/10M
 ```
 
-Source: [1]
+Source: [[1g]]
 
 Run a speed test: about 5 Mbps up, 10 Mbps down.
 
@@ -110,11 +110,11 @@ Run a speed test: about 5 Mbps up, 10 Mbps down.
 /queue/simple print stats where name=laptop
 ```
 
-Source: [1]
+Source: [[1h]]
 
 ### Step 4 — Parent and children
 
-Replace the queue with the manual's parent/child structure, adapted: `server` = `192.168.88.50/32`. Test while another device downloads. [1]
+Replace the queue with the manual's parent/child structure, adapted: `server` = `192.168.88.50/32`. Test while another device downloads. [[1e]]
 
 ### Step 5 — Time-based limit
 
@@ -122,7 +122,7 @@ Replace the queue with the manual's parent/child structure, adapted: `server` = 
 /queue/simple add name=work-hours target=192.168.88.0/24 max-limit=10M/50M time=8h-18h,mon,tue,wed,thu,fri
 ```
 
-Source: [1]
+Source: [[1f]]
 
 ### Verify (CLI)
 
@@ -160,9 +160,9 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| No limit | FastTrack on | Disable it. [1] |
-| Wrong queue matches | Order | Specific above general. [1] |
-| Upload and download swapped | Order in `max-limit` | Upload first. [1] |
+| No limit | FastTrack on | Disable it. [[1d]] |
+| Wrong queue matches | Order | Specific above general. [[1c]] |
+| Upload and download swapped | Order in `max-limit` | Upload first. [[1a]] |
 
 ## 🚧 Limitations
 
@@ -174,10 +174,10 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 | Item | Meaning |
 | --- | --- |
-| `target=` + `max-limit=up/down` | Basic limit [1] |
-| First match from top | Order [1] |
-| `parent=` + `limit-at` | Shared total with guarantees [1] |
-| `time=` | Active hours [1] |
+| `target=` + `max-limit=up/down` | Basic limit [[1g]] |
+| First match from top | Order [[1a]] |
+| `parent=` + `limit-at` | Shared total with guarantees [[1e]] |
+| `time=` | Active hours [[1f]] |
 
 ## 💡 Key Takeaways
 
@@ -186,7 +186,17 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 ## 📖 References
 
-1. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[1a]] top of the page · [[1c]] Give one device a different limit · [[1d]] Before you start: FastTrack · [[1e]] Guarantee a rate for one device · [[1f]] Limit at certain hours · [[1g]] Limit one device · [[1h]] Limit upload and download together
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/ "Simple Queue › top of the page"
+[1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#give-one-device-a-different-limit "Simple Queue › Give one device a different limit"
+[1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#before-you-start-fasttrack "Simple Queue › Before you start: FastTrack"
+[1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#guarantee-a-rate-for-one-device "Simple Queue › Guarantee a rate for one device"
+[1f]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-at-certain-hours "Simple Queue › Limit at certain hours"
+[1g]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-one-device "Simple Queue › Limit one device"
+[1h]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-upload-and-download-together "Simple Queue › Limit upload and download together"
 
 ---
 
