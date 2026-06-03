@@ -63,11 +63,22 @@ J.04 VLAN policy ──► Chapter K per-VLAN queues ──► Chapter L HotSpot
 
 ```mermaid
 flowchart LR
-    NET["WAN"] --- R1["R1<br/>VLAN20 STAFF, VLAN30 GUEST"]
+    NET["WAN"] ---|"ether2"| R1["R1<br/>VLAN20 STAFF, VLAN30 GUEST"]
     R1 ---|"trunk"| R2["R2<br/>switch role"]
     R2 ---|"VLAN 20"| P20["PC-20 staff"]
     R2 ---|"VLAN 30"| P30["PC-30 guest<br/>printer 10.10.30.50"]
 ```
+
+**Prepare the WAN on R1.** A CHR has no `WAN` list and no NAT rule. Connect `ether2` of R1 to a GNS3 NAT node, then enter:
+
+```routeros
+/ip/dhcp-client/add interface=ether2
+/interface/list/add name=WAN
+/interface/list/member/add list=WAN interface=ether2
+/ip/firewall/nat/add chain=srcnat action=masquerade out-interface-list=WAN comment="Masquerade to the internet"
+```
+
+The DHCP client also adds the default route (E.02). Masquerade gives the VLANs access through the address of the router. [[3]]
 
 ## 💻 Method A — CLI
 
@@ -175,12 +186,14 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Build an IPv4 firewall · [[1b]] Chains and rule order · [[1c]] Keep a guest network away from the local network · [[1e]] Protect the devices of the local network
 2. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/): [[2]] interface/list
+3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3]] Masquerade
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv4-firewall "Filter › Build an IPv4 firewall"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#chains-and-rule-order "Filter › Chains and rule order"
 [1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#keep-a-guest-network-away-from-the-local-network "Filter › Keep a guest network away from the local network"
 [1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-devices-of-the-local-network "Filter › Protect the devices of the local network"
 [2]: https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list "interface/list › interface/list"
+[3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
 
 ---
 
