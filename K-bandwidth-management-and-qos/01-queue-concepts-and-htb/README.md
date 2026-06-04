@@ -39,6 +39,17 @@ Without queues, one large download can make video calls unusable for everyone. W
 
 Traffic above the limit can be handled in two ways. A **shaper** (or dropper) discards the packets. A **scheduler** keeps them in the queue and sends them later. [[1a]] A RouterOS queue does both: it delays packets while there is space in the queue, and drops them when the queue is full. [[1a]]
 
+The size of the queue decides which of the two happens more often. In the manual's example, 1,610 packets meet a limit of 100 packets per step [[7a]]:
+
+| Queue | Dropped | Delayed |
+| --- | --- | --- |
+| No queue, pure shaper [[7b]] | 22.4% | None |
+| 10 packets, `default-small` [[7c]] | 19.9% | 5.0% |
+| 50 packets, `default` [[7d]] | 11.8% | 24.8% |
+| Endless queue, pure scheduler [[7e]] | None | 49.7% |
+
+A dropped packet makes TCP slow down. A delayed packet makes a game or a call react late. A longer queue is therefore not automatically better.
+
 ### Where queues run
 
 An interface queue only handles traffic leaving that interface, so the WAN interface's queue handles uploads. [[1b]] In the packet flow, queue trees and simple queues come at the end of postrouting. [[2]]
@@ -98,6 +109,7 @@ Each citation number opens the exact section of the source.
 4. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[4]] Before you start: FastTrack
 5. [RouterOS Manual — Queue Tree](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/): [[5a]] Packet marks and FastTrack · [[5b]] Limit an Internet connection
 6. [RouterOS Manual — Queue Types](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/): [[6]] Default queue types
+7. [RouterOS Manual — Queue size](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-size/): [[7a]] Example · [[7b]] 100% Shaper · [[7c]] Default-small queue type · [[7d]] Default queue type · [[7e]] 100% Scheduler
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/#rate-limitation-principles "Queues › Rate limitation principles"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/#interface-queue "Queues › Interface Queue"
@@ -112,6 +124,11 @@ Each citation number opens the exact section of the source.
 [5a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/#packet-marks-and-fasttrack "Queue Tree › Packet marks and FastTrack"
 [5b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/#limit-an-internet-connection "Queue Tree › Limit an Internet connection"
 [6]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/#default-queue-types "Queue Types › Default queue types"
+[7a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-size/#example "Queue size › Example"
+[7b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-size/#100-shaper "Queue size › 100% Shaper"
+[7c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-size/#default-small-queue-type "Queue size › Default-small queue type"
+[7d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-size/#default-queue-type "Queue size › Default queue type"
+[7e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-size/#100-scheduler "Queue size › 100% Scheduler"
 
 ---
 
