@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -70,6 +70,62 @@ Builds on   G.01 Static Routes · C.06 NAT Masquerade
 This topic  N.01 WAN Failover
 Leads to    N.02 PCC Load Balancing · N.04 Netwatch
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Router | CHR in GNS3 (or hAP lite with two uplinks) |
+| ISP1 | ether1, gateway `10.111.0.1` (CHR) |
+| ISP2 | ether2, gateway `10.112.0.1` (CHR) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    I1["ISP1 CHR<br/>10.111.0.1"] ---|"ether1"| R["Router"]
+    I2["ISP2 CHR<br/>10.112.0.1"] ---|"ether2"| R
+    R --- LAN["LAN"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Second WAN and NAT
+
+```routeros
+/interface/bridge/port remove [find interface=ether2]
+/interface/list/member add list=WAN interface=ether2
+/ip/firewall/nat add chain=srcnat action=masquerade out-interface=ether1
+/ip/firewall/nat add chain=srcnat action=masquerade out-interface=ether2
+```
+
+Source: [1]
+
+Add addresses for both links.
+
+### Step 2 — Method 1 routes
+
+Enter the two default routes with distances 1 and 2. [1]
+
+### Step 3 — Test Method 1
+
+Disconnect ISP1's gateway. Within about 20 seconds the distance-2 route becomes active. [1]
+
+```routeros
+/ip/route/print where dst-address=0.0.0.0/0
+```
+
+### Step 4 — Method 2 routes
+
+Remove the Method 1 routes and add the four Method 2 routes. [1] Now break ISP1's upstream instead of its gateway; failover still happens.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Both up | Distance-1 route active |
+| ISP1 gateway down | Distance-2 active (~20 s) [1] |
+| ISP1 upstream down (Method 2) | Distance-2 active |
 
 ## 📖 References
 
