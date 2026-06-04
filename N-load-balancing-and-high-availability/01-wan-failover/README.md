@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -126,6 +126,24 @@ Remove the Method 1 routes and add the four Method 2 routes. [1] Now break ISP1'
 | Both up | Distance-1 route active |
 | ISP1 gateway down | Distance-2 active (~20 s) [1] |
 | ISP1 upstream down (Method 2) | Distance-2 active |
+
+## 🔄 Reset Before Method B
+
+Remove the failover routes and the ether2 NAT rule; return ether2 to the bridge if needed.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Routes
+
+**IP → Routes → +**: Gateway, Distance, Check Gateway `ping`; for Method 2, also Scope and Target Scope.
+
+### Step 2 — Test
+
+Disconnect ISP1 and watch the route flags change.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
