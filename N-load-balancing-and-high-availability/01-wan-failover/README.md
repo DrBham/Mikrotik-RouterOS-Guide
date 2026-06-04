@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -144,6 +144,32 @@ Disconnect ISP1 and watch the route flags change.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| No failover when ISP1's internet fails | Only the gateway is checked | Method 2. [1] |
+| Method 2 routes inactive | Host routes left at scope 30 | `scope=10`. [1] |
+| Backup works, internet still fails | No NAT on ether2 | Step 1. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| Distance 1 / 2 + `check-gateway=ping` | Basic failover [1] |
+| Host routes `scope=10` + `target-scope=11` | Check the internet, not the gateway [1] |
+| One masquerade per WAN | NAT [1] |
+
+## 💡 Key Takeaways
+
+- Check something beyond the ISP's router to detect real outages.
+- Expect existing connections to drop at the switch-over.
 
 ## 📖 References
 
