@@ -64,6 +64,19 @@ Rules of thumb from the manual: a parent's `limit-at` should be at least the sum
 
 Priority runs from 1 (highest) to 8 (lowest). It only applies to leaf queues that have a `max-limit`, and `limit-at` is given out regardless of priority. [[3e]]
 
+### An example with numbers
+
+Three clients want as much as they can get on a 10 Mbit/s link. Every queue has `max-limit=10M`:
+
+| Queue | Case 1: `limit-at`, priority | Gets | Case 2: `limit-at`, priority | Gets |
+| --- | --- | --- | --- | --- |
+| Client A | 6M, 1 | 6 Mbit/s | 2M, 3 | 2 Mbit/s |
+| Client B | 2M, 3 | 2 Mbit/s | 2M, 1 | 6 Mbit/s |
+| Client C | 2M, 5 | 2 Mbit/s | 2M, 5 | 2 Mbit/s |
+
+- **Case 1:** the guarantees add up to 10 Mbit/s, so nothing is left to share and priority has no effect. [[3f]]
+- **Case 2:** the guarantees add up to 6 Mbit/s. The remaining 4 Mbit/s go to the client with the highest priority. [[3g]]
+
 ### FastTrack
 
 Mangle rules do not see FastTracked packets, and the default configuration FastTracks established connections. [[3h]] Simple queues do not limit FastTracked traffic, [[4]] and queue trees with `parent=global` do not either. [[5a]] Queue trees attached to an interface do. [[5b]]
@@ -105,7 +118,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Queues](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/): [[1a]] Rate limitation principles · [[1b]] Interface Queue
 2. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[2]] Forward
-3. [RouterOS Manual — HTB (Hierarchical Token Bucket)](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/): [[3a]] top of the page · [[3b]] Token bucket (red part of the diagram) · [[3c]] Queue structure · [[3d]] Dual limitation · [[3e]] Priority · [[3h]] Bucket size in action
+3. [RouterOS Manual — HTB (Hierarchical Token Bucket)](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/): [[3a]] top of the page · [[3b]] Token bucket (red part of the diagram) · [[3c]] Queue structure · [[3d]] Dual limitation · [[3e]] Priority · [[3f]] Example 1: Usual case · [[3g]] Example 2: Usual case with max-limit · [[3h]] Bucket size in action
 4. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[4]] Before you start: FastTrack
 5. [RouterOS Manual — Queue Tree](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/): [[5a]] Packet marks and FastTrack · [[5b]] Limit an Internet connection
 6. [RouterOS Manual — Queue Types](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/): [[6]] Default queue types
@@ -119,6 +132,8 @@ Each citation number opens the exact section of the source.
 [3c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#queue-structure "HTB (Hierarchical Token Bucket) › Queue structure"
 [3d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#dual-limitation "HTB (Hierarchical Token Bucket) › Dual limitation"
 [3e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#priority "HTB (Hierarchical Token Bucket) › Priority"
+[3f]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#example-1-usual-case "HTB (Hierarchical Token Bucket) › Example 1: Usual case"
+[3g]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#example-2-usual-case-with-max-limit "HTB (Hierarchical Token Bucket) › Example 2: Usual case with max-limit"
 [3h]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#bucket-size-in-action "HTB (Hierarchical Token Bucket) › Bucket size in action"
 [4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#before-you-start-fasttrack "Simple Queue › Before you start: FastTrack"
 [5a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/#packet-marks-and-fasttrack "Queue Tree › Packet marks and FastTrack"
