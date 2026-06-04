@@ -37,7 +37,7 @@ Without queues, one large download can make video calls unusable for everyone. W
 
 ### Shaping and scheduling
 
-A shaper limits a flow to a rate and drops or delays the excess; a scheduler decides the order in which waiting packets leave. [[1a]] RouterOS queues do both.
+Traffic above the limit can be handled in two ways. A **shaper** (or dropper) discards the packets. A **scheduler** keeps them in the queue and sends them later. [[1a]] A RouterOS queue does both: it delays packets while there is space in the queue, and drops them when the queue is full. [[1a]]
 
 ### Where queues run
 
@@ -55,7 +55,7 @@ Priority runs from 1 (highest) to 8 (lowest). It only applies to leaf queues tha
 
 ### FastTrack
 
-Mangle rules do not see FastTracked packets, and the default configuration FastTracks established connections. [[3h]] Simple queues do not limit FastTracked traffic, and queue trees with `parent=global` do not either; queue trees attached to an interface do. [[4]][[5a]]
+Mangle rules do not see FastTracked packets, and the default configuration FastTracks established connections. [[3h]] Simple queues do not limit FastTracked traffic, [[4]] and queue trees with `parent=global` do not either. [[5a]] Queue trees attached to an interface do. [[5b]]
 
 ### How it connects
 
@@ -96,7 +96,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[2]] Forward
 3. [RouterOS Manual — HTB (Hierarchical Token Bucket)](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/): [[3a]] top of the page · [[3b]] Token bucket (red part of the diagram) · [[3c]] Queue structure · [[3d]] Dual limitation · [[3e]] Priority · [[3h]] Bucket size in action
 4. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[4]] Before you start: FastTrack
-5. [RouterOS Manual — Queue Tree](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/): [[5a]] Packet marks and FastTrack
+5. [RouterOS Manual — Queue Tree](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/): [[5a]] Packet marks and FastTrack · [[5b]] Limit an Internet connection
 6. [RouterOS Manual — Queue Types](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/): [[6]] Default queue types
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/#rate-limitation-principles "Queues › Rate limitation principles"
@@ -110,6 +110,7 @@ Each citation number opens the exact section of the source.
 [3h]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#bucket-size-in-action "HTB (Hierarchical Token Bucket) › Bucket size in action"
 [4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#before-you-start-fasttrack "Simple Queue › Before you start: FastTrack"
 [5a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/#packet-marks-and-fasttrack "Queue Tree › Packet marks and FastTrack"
+[5b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/#limit-an-internet-connection "Queue Tree › Limit an Internet connection"
 [6]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/#default-queue-types "Queue Types › Default queue types"
 
 ---
