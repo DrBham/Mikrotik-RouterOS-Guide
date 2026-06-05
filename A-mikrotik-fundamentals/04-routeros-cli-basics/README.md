@@ -127,6 +127,8 @@ print
 /
 ```
 
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 Then type `/ip/` and press Tab twice to list the submenus, and press F1 inside `/ip/address`. [[1i]]
 
 ### Step 2 — Read the interface list
@@ -134,6 +136,8 @@ Then type `/ip/` and press Tab twice to list the submenus, and press F1 inside `
 ```routeros
 /interface/print
 ```
+
+CLI reference: [`/interface`](https://manual.mikrotik.com/docs/cli-reference/interface/#interface)
 
 Read the flag legend at the top of the output and find `R` (running) on ether2, the port your laptop uses. [[1b]]
 
@@ -143,6 +147,8 @@ Read the flag legend at the top of the output and find `R` (running) on ether2, 
 /interface/set ether3 comment="spare LAN port"
 /interface/print
 ```
+
+CLI reference: [`/interface`](https://manual.mikrotik.com/docs/cli-reference/interface/#interface)
 
 The comment appears above the item. We used the name `ether3`, not a number. [[1j]]
 
@@ -155,6 +161,8 @@ The comment appears above the item. We used the name `ether3`, not a number. [[1
 /interface/enable [find comment="spare LAN port"]
 ```
 
+CLI reference: [`/interface`](https://manual.mikrotik.com/docs/cli-reference/interface/#interface)
+
 `find` picks the item by a property, so this works even if the item numbers change. [[1g]] After `disable`, the interface shows the `X` flag. [[1b]]
 
 ### Step 5 — Undo a change
@@ -164,6 +172,8 @@ The comment appears above the item. We used the name `ether3`, not a number. [[1
 /undo
 /interface/print
 ```
+
+CLI reference: [`/system/history`](https://manual.mikrotik.com/docs/cli-reference/system/history/#system-history) · [`/undo`](https://manual.mikrotik.com/docs/cli-reference/undo/#undo) · [`/interface`](https://manual.mikrotik.com/docs/cli-reference/interface/#interface)
 
 `/undo` reverts the most recent change. [[2]] Run it until the comment from Step 3 is gone.
 
