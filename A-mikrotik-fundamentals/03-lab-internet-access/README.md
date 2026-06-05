@@ -219,6 +219,13 @@ If the masquerade rule uses `out-interface=ether1` instead, add a rule for wlan1
 /ip/firewall/nat/add chain=srcnat out-interface=wlan1 action=masquerade
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `chain=srcnat` | Holds the rules that rewrite the source of a connection, applied as packets leave. |
+| `action=masquerade` | Rewrites the source to the current address of the outgoing interface. |
+
+Full argument list: [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
+
 #### Step 8 — Test from the router
 
 ```routeros
