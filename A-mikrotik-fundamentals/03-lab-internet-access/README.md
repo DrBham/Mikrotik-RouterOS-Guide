@@ -84,10 +84,17 @@ Chapter B explains the theory (IP addressing, gateway, DHCP, NAT), and Chapter C
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Uplink (Option 2) | Home Wi-Fi or phone hotspot, 2.4 GHz |
 | Laptop | Connected to **ether2** |
 | Starting state | Factory default configuration ([reset steps](../02-connecting-to-routeros-using-winbox/README.md#starting-state-reset-to-defaults)) |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Set Adapter 1 to **NAT**, see the [virtual lab](../05-default-configuration-and-reset/README.md#a-virtual-lab-with-the-same-ports). `ether1` then has internet access, and nothing else is needed. The Wi-Fi option does not exist. |
+| hAP lite | ✅ Yes | Both options work. |
 
 **Topology**
 
