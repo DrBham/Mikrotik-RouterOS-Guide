@@ -30,18 +30,18 @@ Cafés, boarding houses, and offices want "everyone gets the same share" without
 
 ### Queue types
 
-A queue's `queue` setting chooses its algorithm, or queue type. Types include FIFO (`pfifo`, `bfifo`), `sfq`, `pcq`, `codel`, `fq-codel`, and `cake`. [1] A simple queue has two types (upload and download); a queue tree has one. [1]
+A queue's `queue` setting chooses its algorithm, or queue type. Types include FIFO (`pfifo`, `bfifo`), `sfq`, `pcq`, `codel`, `fq-codel`, and `cake`. [[1a]] A simple queue has two types (upload and download); a queue tree has one. [[1b]]
 
 ### PCQ
 
-PCQ gives every device on a network its own speed limit with one queue. [2] It splits traffic into sub-streams by a classifier and limits each sub-stream to `pcq-rate`. [2]
+PCQ gives every device on a network its own speed limit with one queue. [[2a]] It splits traffic into sub-streams by a classifier and limits each sub-stream to `pcq-rate`. [[2a]]
 
 | Direction | `pcq-classifier` | Why |
 | --- | --- | --- |
-| Download | `dst-address` | Downloads are addressed to the LAN device [2] |
-| Upload | `src-address` | Uploads come from the LAN device [2] |
+| Download | `dst-address` | Downloads are addressed to the LAN device [[2b]] |
+| Upload | `src-address` | Uploads come from the LAN device [[2b]] |
 
-`pcq-limit` is the queue size in KiB, not a speed. [2] RouterOS also ships default types `pcq-upload-default` and `pcq-download-default`. [1]
+`pcq-limit` is the queue size in KiB, not a speed. [[2b]] RouterOS also ships default types `pcq-upload-default` and `pcq-download-default`. [[1d]]
 
 ### The manual's example
 
@@ -51,9 +51,9 @@ PCQ gives every device on a network its own speed limit with one queue. [2] It s
 /queue/simple add name=lan-pcq target=192.168.88.0/24 queue=PCQ_upload/PCQ_download
 ```
 
-Source: [2]
+Source: [[2b]]
 
-FastTrack must be disabled first, as in K.02. [2]
+FastTrack must be disabled first, as in K.02. [[2c]]
 
 ### How it connects
 
@@ -88,7 +88,7 @@ flowchart LR
 /ip/firewall/filter disable [find action=fasttrack-connection]
 ```
 
-Source: [2]
+Source: [[2c]]
 
 ### Step 2 — Queue types
 
@@ -97,7 +97,7 @@ Source: [2]
 /queue/type add name=PCQ_upload kind=pcq pcq-rate=5M pcq-classifier=src-address
 ```
 
-Source: [2]
+Source: [[2b]]
 
 ### Step 3 — One queue for the LAN
 
@@ -105,7 +105,7 @@ Source: [2]
 /queue/simple add name=lan-pcq target=192.168.88.0/24 queue=PCQ_upload/PCQ_download
 ```
 
-Source: [2]
+Source: [[2d]]
 
 ### Step 4 — Test with two devices
 
@@ -115,7 +115,7 @@ Run speed tests on both devices at the same time, then on one alone. Each is cap
 /queue/simple print stats
 ```
 
-Source: [2]
+Source: [[2d]]
 
 ### Verify (CLI)
 
@@ -150,9 +150,9 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| All devices share 10 Mbps total | Classifier wrong (e.g. none) | Use `dst-address` / `src-address`. [2] |
-| No limit | FastTrack on | Disable it. [2] |
-| Upload and download swapped | Order in `queue=` | Upload type first. [2] |
+| All devices share 10 Mbps total | Classifier wrong (e.g. none) | Use `dst-address` / `src-address`. [[2b]] |
+| No limit | FastTrack on | Disable it. [[2c]] |
+| Upload and download swapped | Order in `queue=` | Upload type first. [[2d]] |
 
 ## 🚧 Limitations
 
@@ -164,10 +164,10 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 | Item | Meaning |
 | --- | --- |
-| `kind=pcq pcq-rate=` | Per-sub-stream limit [2] |
-| `pcq-classifier=dst-address` / `src-address` | Per device, down / up [2] |
-| `pcq-limit` | Queue size, not speed [2] |
-| `queue=UP/DOWN` | Simple queue types [2] |
+| `kind=pcq pcq-rate=` | Per-sub-stream limit [[2b]] |
+| `pcq-classifier=dst-address` / `src-address` | Per device, down / up [[2b]] |
+| `pcq-limit` | Queue size, not speed [[2b]] |
+| `queue=UP/DOWN` | Simple queue types [[2d]] |
 
 ## 💡 Key Takeaways
 
@@ -176,8 +176,18 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 ## 📖 References
 
-1. [RouterOS Manual — Queue Types](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/)
-2. [RouterOS Manual — PCQ example](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Queue Types](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/): [[1a]] Kinds · [[1b]] top of the page · [[1d]] Default queue types
+2. [RouterOS Manual — PCQ example](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example/): [[2a]] top of the page · [[2b]] Step 1: add PCQ in Queue Types · [[2c]] Limit every device on a LAN · [[2d]] Simple Queues option
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/#kinds "Queue Types › Kinds"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/ "Queue Types › top of the page"
+[1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/#default-queue-types "Queue Types › Default queue types"
+[2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example/ "PCQ example › top of the page"
+[2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example/#step-1-add-pcq-in-queue-types "PCQ example › Step 1: add PCQ in Queue Types"
+[2c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example/#limit-every-device-on-a-lan "PCQ example › Limit every device on a LAN"
+[2d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example/#simple-queues-option "PCQ example › Simple Queues option"
 
 ---
 
