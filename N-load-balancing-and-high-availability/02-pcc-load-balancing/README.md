@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -163,6 +163,34 @@ Remove the mangle rules, address list, routing tables and their routes, and the 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| LAN cannot reach the router or local subnets | Connected networks not excluded | Step 2. [1] |
+| All traffic on one ISP | FastTrack, or rules not in prerouting | Exclude marked traffic from FastTrack; check chains. [1] |
+| HotSpot users broken | PCC is incompatible with HotSpot [1] | Do not combine them. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- PCC does not work together with HotSpot.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `per-connection-classifier=both-addresses:2/0` | Group connections [1] |
+| mark-connection → mark-routing | Turn groups into tables [1] |
+| One table + default route per ISP | Where each group goes [1] |
+| ConnectedNetworks accept | Keep local traffic local [1] |
+
+## 💡 Key Takeaways
+
+- PCC balances connections, not packets, so sessions stay on one line.
+- Always exclude local networks before marking.
 
 ## 📖 References
 
