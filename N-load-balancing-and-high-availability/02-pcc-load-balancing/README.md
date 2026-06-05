@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -68,6 +68,83 @@ Builds on   G.02 Policy Routing · K.04 Queue Tree with Mangle · N.01 WAN Failo
 This topic  N.02 PCC Load Balancing
 Leads to    N.03 VRRP Gateway Redundancy
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Router | CHR in GNS3 |
+| ISP1 | `ether_ISP1` `10.10.4.100/24`, gateway `10.10.4.1` |
+| ISP2 | `ether_ISP2` `10.10.5.100/24`, gateway `10.10.5.1` |
+| LAN | `ether_LAN` `192.168.100.1/24` |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    I1["ISP1<br/>10.10.4.1"] ---|"ether_ISP1 10.10.4.100/24"| R["CHR<br/>PCC"]
+    I2["ISP2<br/>10.10.5.1"] ---|"ether_ISP2 10.10.5.100/24"| R
+    R ---|"ether_LAN 192.168.100.1/24"| LAN["LAN"]
+```
+
+Rename interfaces with `/interface/set ether1 name=ether_ISP1` etc. to match the manual.
+
+## 💻 Method A — CLI
+
+### Step 1 — Addresses and tables
+
+```routeros
+/ip/address add address=10.10.4.100/24 interface=ether_ISP1
+/ip/address add address=10.10.5.100/24 interface=ether_ISP2
+/ip/address add address=192.168.100.1/24 interface=ether_LAN
+/routing/table add name=ISP1_table fib
+/routing/table add name=ISP2_table fib
+```
+
+Source: [1]
+
+### Step 2 — Exclude connected networks
+
+```routeros
+/ip/firewall/address-list add address=10.10.4.0/24 list=ConnectedNetworks
+/ip/firewall/address-list add address=10.10.5.0/24 list=ConnectedNetworks
+/ip/firewall/address-list add address=192.168.100.0/24 list=ConnectedNetworks
+/ip/firewall/mangle add chain=prerouting action=accept dst-address-list=ConnectedNetworks
+/ip/firewall/mangle add chain=output action=accept dst-address-list=ConnectedNetworks
+```
+
+Source: [1]
+
+### Step 3 — Classify and route
+
+Enter the four mangle rules and four routes from the theory section, plus the input/output rules from the manual's full example. [1]
+
+### Step 4 — NAT
+
+```routeros
+/ip/firewall/nat add chain=srcnat action=masquerade out-interface=ether_ISP1
+/ip/firewall/nat add chain=srcnat action=masquerade out-interface=ether_ISP2
+```
+
+Source: [1]
+
+### Step 5 — Watch the split
+
+Generate many connections from LAN hosts (several browser tabs or downloads), then:
+
+```routeros
+/ip/firewall/mangle/print stats
+/ip/firewall/connection/print
+```
+
+Source: [1]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Mark counters | Roughly even between ISP1 and ISP2 |
+| One ISP down | All new connections use the other (check-gateway) |
 
 ## 📖 References
 
