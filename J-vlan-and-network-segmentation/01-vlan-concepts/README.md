@@ -97,6 +97,6 @@ J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bri
 
 ---
 
-**Previous:** [I.03 — Redirect, Netmap, and NAT Helpers](../../I-network-address-translation/03-redirect-netmap-and-nat-helpers/README.md) · **Next:** J.02 — VLAN Interfaces on a Router
+**Previous:** [I.03 — Redirect, Netmap, and NAT Helpers](../../I-network-address-translation/03-redirect-netmap-and-nat-helpers/README.md) · **Next:** [J.02 — VLAN Interfaces on a Router](../02-vlan-interfaces-on-a-router/README.md)
 
 [Back to the main learning journal](../../README.md)
