@@ -66,6 +66,12 @@ Most menus share the same commands: `add`, `edit`, `find`, `move`, `print`, `rem
 /interface/vlan/set vlan10,vlan20 mtu=1400
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `mtu=1400` | Largest IP packet the VLAN interface sends, here 1400 bytes. |
+
+Full argument list: [`/interface/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/vlan/#interface-vlan)
+
 Names are more stable than numbers, and the manual says not to use item numbers in scripts. Use `find` instead, which selects items by their properties. [[1g]]
 
 ### Flags
