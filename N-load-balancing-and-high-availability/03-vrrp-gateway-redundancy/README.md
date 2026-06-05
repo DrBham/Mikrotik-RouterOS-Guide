@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -63,6 +63,68 @@ Builds on   B.07 Gateway and Default Route · B.03 Ethernet, MAC Addresses, and 
 This topic  N.03 VRRP Gateway Redundancy
 Leads to    N.04 Netwatch
 ```
+
+## 🧪 Lab Environment
+
+```text
+          ┌── R1 ether5 192.168.1.2  (priority 200) ──┐
+LAN ──────┤        virtual 192.168.1.1                 ├── upstream
+          └── R2 ether5 192.168.1.3  (priority 100) ──┘
+```
+
+| Item | Value |
+| --- | --- |
+| Routers | Two CHRs in GNS3 |
+| Client | VPCS with gateway `192.168.1.1` |
+
+## 💻 Method A — CLI
+
+### Step 1 — Real addresses
+
+R1: `/ip/address add address=192.168.1.2/24 interface=ether5`
+R2: `/ip/address add address=192.168.1.3/24 interface=ether5`
+
+Source: [1]
+
+### Step 2 — VRRP interfaces
+
+R1:
+
+```routeros
+/interface/vrrp add name=vrrp1 interface=ether5 priority=200
+/ip/address add address=192.168.1.1/32 interface=vrrp1
+```
+
+R2:
+
+```routeros
+/interface/vrrp add name=vrrp1 interface=ether5
+/ip/address add address=192.168.1.1/32 interface=vrrp1
+```
+
+Source: [1]
+
+### Step 3 — Check roles
+
+```routeros
+/interface/vrrp print
+```
+
+Source: [1]
+
+R1 is master, R2 backup.
+
+### Step 4 — Fail over
+
+Run a continuous ping from the client to `192.168.1.1`, then shut down R1. R2 becomes master; the ping loses only a few replies. Start R1 again; it takes back the master role (preemption).
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Normal | R1 master |
+| R1 down | R2 master; gateway keeps answering |
+| R1 back | R1 master again [1] |
 
 ## 📖 References
 
