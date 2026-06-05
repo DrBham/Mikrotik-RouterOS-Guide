@@ -125,6 +125,8 @@ Use this if you can run a cable from your home router or ISP modem.
 /ip/dhcp-client/print
 ```
 
+CLI reference: [`/ip/dhcp-client`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client)
+
 4. Test from the laptop:
 
 ```powershell
@@ -151,6 +153,8 @@ Before changing anything, see how the default configuration handles NAT and inte
 /ip/firewall/nat/print
 ```
 
+CLI reference: [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
+
 Note which interface list the masquerade rule uses (for example `out-interface-list=WAN`) and which interfaces are members of that list.
 
 The hAP family uses the AP Router default configuration. [[2a]] Its script creates the interface lists `WAN` and `LAN`, adds ether1 to `WAN` and the bridge to `LAN`, and adds a masquerade rule with `out-interface-list=WAN` and the comment `defconf: masquerade`. [[12]] `/system/default-configuration/print` shows the exact default script of your device. [[2b]]
@@ -161,6 +165,8 @@ The hAP family uses the AP Router default configuration. [[2a]] Its script creat
 /interface/wireless/scan wlan1
 ```
 
+CLI reference: [`/interface/wireless/scan`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/scan/#interface-wireless-scan)
+
 Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** to stop. [[10a]] Running a scan takes wlan1 off the air while it runs. [[4b]]
 
 #### Step 3 — Create a security profile
@@ -168,6 +174,8 @@ Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** t
 ```routeros
 /interface/wireless/security-profiles/add name=uplink mode=dynamic-keys authentication-types=wpa2-psk wpa2-pre-shared-key="YOUR_WIFI_PASSWORD"
 ```
+
+CLI reference: [`/interface/wireless/security-profiles`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles/#interface-wireless-security-profiles)
 
 | Parameter | Meaning |
 | --- | --- |
@@ -181,6 +189,8 @@ Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** t
 ```routeros
 /interface/bridge/port/remove [find interface=wlan1]
 ```
+
+CLI reference: [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port)
 
 The bridge port menu is `/interface/bridge/port`. [[8]] `find` selects the entry by its properties instead of by item number. [[10b]] wlan1 is about to become the WAN side, so it must no longer be part of the LAN.
 
@@ -196,12 +206,16 @@ This replaces the MikroTik's own Wi-Fi access point with a client connection. Th
 /interface/wireless/registration-table/print
 ```
 
+CLI reference: [`/interface/wireless`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless) · [`/interface/wireless/registration-table`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/registration-table/#interface-wireless-registration-table)
+
 #### Step 6 — Add a DHCP client on wlan1
 
 ```routeros
 /ip/dhcp-client/add interface=wlan1
 /ip/dhcp-client/print
 ```
+
+CLI reference: [`/ip/dhcp-client`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client)
 
 Wait until the wlan1 entry shows `bound`. [[7]] The router now has an address from the upstream network, a default route, and DNS servers. [[7]]
 
@@ -232,6 +246,8 @@ Full argument list: [`/interface/list/member`](https://manual.mikrotik.com/docs/
 /ping 8.8.8.8 count=4
 /ping google.com count=4
 ```
+
+CLI reference: [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping)
 
 The first test checks routing; the second also checks DNS. [[1d]]
 
