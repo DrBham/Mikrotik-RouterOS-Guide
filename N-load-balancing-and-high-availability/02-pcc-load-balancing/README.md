@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -145,6 +145,24 @@ Source: [1]
 | --- | --- |
 | Mark counters | Roughly even between ISP1 and ISP2 |
 | One ISP down | All new connections use the other (check-gateway) |
+
+## 🔄 Reset Before Method B
+
+Remove the mangle rules, address list, routing tables and their routes, and the two NAT rules.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Tables and routes
+
+**Routing → Tables**, **IP → Routes** as in Method A.
+
+### Step 2 — Mangle
+
+**IP → Firewall → Mangle → +**: Advanced tab → Per Connection Classifier `both addresses`, `2/0` and `2/1`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
