@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Normal routing looks only at the destination. Policy routing also looks at who is sending, which interface the packet came in on, or a mark set by the firewall, and can send that traffic through a different routing table. This topic sends one LAN device out of a second uplink while everyone else uses the first.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 With two internet connections, you may want a server or a VoIP phone on the stable line and everything else on the fast one. Policy routing is how RouterOS makes that choice, and the same tools are used for load balancing in Chapter N.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [G.01 — Static Routes](../01-static-routes/README.md) | Routes and distance. |
 | [C.06 — NAT Masquerade](../../C-basic-internet-connectivity/06-nat-masquerade/README.md) | NAT per uplink. |
 
-## Theory
+## 📚 Theory
 
 ### Routing tables
 
@@ -57,7 +59,7 @@ Each uplink needs its own masquerade rule so that replies come back through the 
 G.02 tables + rules ──► Chapter N PCC load balancing ──► Chapter M routing traffic into tunnels
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -69,7 +71,7 @@ G.02 tables + rules ──► Chapter N PCC load balancing ──► Chapter M r
 > [!NOTE]
 > `TODO` document how the second uplink is provided in your lab.
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 The commands follow the manual's multi-WAN example. [1]
 
@@ -81,7 +83,7 @@ The commands follow the manual's multi-WAN example. [1]
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-table.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-table.png`
 
 ### Step 2 — Default route in that table
 
@@ -91,7 +93,7 @@ The commands follow the manual's multi-WAN example. [1]
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-route.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-route.png`
 
 ### Step 3 — Rule for one device
 
@@ -101,7 +103,7 @@ The commands follow the manual's multi-WAN example. [1]
 
 [1]
 
-`TODO` ![Step 3](images/cli/03-rule.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-rule.png`
 
 ### Step 4 — NAT on the second uplink
 
@@ -111,7 +113,7 @@ The commands follow the manual's multi-WAN example. [1]
 
 [1]
 
-`TODO` ![Step 4](images/cli/04-nat.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-nat.png`
 
 ### Step 5 — Test
 
@@ -120,7 +122,7 @@ From `192.168.88.50` and from another LAN device, open a "what is my IP" page or
 > [!CAUTION]
 > **Privacy:** cover public addresses. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 5](images/cli/05-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-test.png`
 
 ### Verify (CLI)
 
@@ -130,7 +132,7 @@ From `192.168.88.50` and from another LAN device, open a "what is my IP" page or
 | Other devices | WAN1 gateway | `TODO` |
 | WAN2 down | `.50` falls back to `main` (because of `action=lookup`) [1] | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /routing/rule/remove [find table=to-wan2]
@@ -139,7 +141,7 @@ From `192.168.88.50` and from another LAN device, open a "what is my IP" page or
 /routing/table/remove [find name=to-wan2]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -148,25 +150,25 @@ From `192.168.88.50` and from another LAN device, open a "what is my IP" page or
 
 **Routing → Tables → +**: Name `to-wan2`, FIB ticked.
 
-`TODO` ![Step 1](images/gui/01-table.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-table.png`
 
 ### Step 2 — Route
 
 **IP → Routes → +**: Dst `0.0.0.0/0`, Gateway `10.20.0.1`, Routing Table `to-wan2`.
 
-`TODO` ![Step 2](images/gui/02-route.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-route.png`
 
 ### Step 3 — Rule and NAT
 
 **Routing → Rules → +**: Src. Address `192.168.88.50/32`, Action `lookup`, Table `to-wan2`. Then the NAT rule.
 
-`TODO` ![Step 3](images/gui/03-rule-nat.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-rule-nat.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -174,7 +176,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Rule ignored | Mangle routing mark overrides it [2] | Check mangle rules. |
 | Some connections ignore the table | FastTrack (main table only) [2] | Exclude marked traffic from FastTrack. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -183,12 +185,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `/routing/rule/add … action=lookup table=` | Choose a table by source etc. [1] |
 | `mark-routing` in mangle | Choose a table by any match [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Policy routing = extra tables + a rule or mark that picks them.
 - Every uplink needs its own NAT.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Policy Routing](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing/)
 2. [RouterOS Manual — Mangle](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/)
@@ -197,4 +199,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [G.01 — Static Routes](../01-static-routes/README.md) · **Next:** [H.01 — Firewall Concepts and Packet Flow](../../H-firewall-and-network-security/01-firewall-concepts-and-packet-flow/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
