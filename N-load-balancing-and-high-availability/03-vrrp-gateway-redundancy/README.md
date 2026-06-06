@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -125,6 +125,24 @@ Run a continuous ping from the client to `192.168.1.1`, then shut down R1. R2 be
 | Normal | R1 master |
 | R1 down | R2 master; gateway keeps answering |
 | R1 back | R1 master again [1] |
+
+## 🔄 Reset Before Method B
+
+Remove the VRRP interfaces and their addresses on both routers.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — VRRP interface
+
+**Interfaces → + → VRRP**: Interface `ether5`, VRID `1`, Priority (200 on R1).
+
+### Step 2 — Virtual address
+
+**IP → Addresses → +**: `192.168.1.1/32` on `vrrp1`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
