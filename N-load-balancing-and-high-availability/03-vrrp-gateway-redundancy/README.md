@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -143,6 +143,34 @@ Remove the VRRP interfaces and their addresses on both routers.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| "No IPv4 address!" | No real address on the parent | Step 1. [1] |
+| Both routers master | Advertisements not seen (filtered or different VRID) | Allow protocol 112; match VRID. [1] |
+| Traffic to the virtual address dropped | `rp-filter=strict` | Use `loose`. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- Each router needs its own real address on the parent interface for VRRP to work.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/interface/vrrp add interface=` | VRRP group member [1] |
+| Virtual address on vrrp interface | Shared gateway [1] |
+| Highest priority = master | Default 100 [1] |
+| `sync-connection-tracking` | Keep sessions on failover [1] |
+
+## 💡 Key Takeaways
+
+- VRRP makes the gateway address survive a router failure.
+- Each router still needs its own real address.
 
 ## 📖 References
 
