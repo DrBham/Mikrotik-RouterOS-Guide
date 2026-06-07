@@ -6,26 +6,28 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 Network Address Translation (NAT) rewrites the addresses in a packet as it passes through a router. It is how a whole LAN of private addresses (B.06) reaches the internet through one address, and how a service inside the LAN can be published to the outside. This topic explains basic NAT, NAPT, source NAT, destination NAT, and masquerade.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 A.03 Step 7 was the moment the laptop could finally browse: wlan1 joined the NAT rule. Without NAT, the home router would receive packets from `192.168.88.x`, a network it knows nothing about, and the replies would never come back.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.06 — Public and Private IP Addresses](../06-public-and-private-ip-addresses/README.md) | Why private addresses cannot go to the internet. |
 | [B.02 — OSI and TCP/IP Models](../02-osi-and-tcp-ip-models/README.md) | Transport ports. |
 
-## Theory
+## 📚 Theory
 
 ### Why NAT exists
 
@@ -80,7 +82,7 @@ B.10 dstnat            ──► Chapter I port forwarding and hairpin NAT
 B.10 conntrack         ──► Chapter H firewall uses the same connection states
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 ```routeros
 /ip/firewall/nat/print
@@ -97,9 +99,9 @@ The manual's general form of a masquerade rule is:
 
 [3] (The manual's example also limits `src-address` to the LAN subnet.)
 
-`TODO` ![NAT in RouterOS](images/cli/01-nat-and-connections.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-nat-and-connections.png`
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -110,13 +112,13 @@ The manual's general form of a masquerade rule is:
 | First packet only | Conntrack applies the rest [3][4] |
 | CGN | No public address at home, no port forwarding [5] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - A home router does NAPT: many private hosts, one WAN address, told apart by port.
 - Use `masquerade` on DHCP or PPPoE WAN links and `src-nat` on fixed ones.
 - NAT depends on connection tracking.
 
-## References
+## 📖 References
 
 1. [RFC 2663 — IP Network Address Translator Terminology and Considerations, §1–§3](https://www.rfc-editor.org/rfc/rfc2663)
 2. [RFC 3022 — Traditional IP Network Address Translator, §2.1–§2.2](https://www.rfc-editor.org/rfc/rfc3022)
@@ -128,4 +130,4 @@ The manual's general form of a masquerade rule is:
 
 **Previous:** [B.09 — DHCP Concepts](../09-dhcp-concepts/README.md) · **Next:** [B.11 — Static IP Configuration](../11-static-ip-configuration/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
