@@ -31,9 +31,9 @@ It is a common home request, and it shows in a friendly way how RouterOS combine
 
 ### Profiles and devices
 
-A profile (`/ip/kid-control`) sets the allowed hours for each day and a `rate-limit`. Devices (`/ip/kid-control/device`) are matched to a profile by MAC address; the router finds their IPv4 address through the ARP table. [1]
+A profile (`/ip/kid-control`) sets the allowed hours for each day and a `rate-limit`. Devices (`/ip/kid-control/device`) are matched to a profile by MAC address; the router finds their IPv4 address through the ARP table. [[1a]]
 
-| Setting | Meaning [1] |
+| Setting | Meaning [[1b]] |
 | --- | --- |
 | `mon` … `sun` | Allowed hours that day; `mon=""` blocks the whole day |
 | Days not set | Defaults: 7h–21h Mon–Thu, 7h–22h Fri, 6h–22h Sat, 6h–21h Sun |
@@ -42,11 +42,11 @@ A profile (`/ip/kid-control`) sets the allowed hours for each day and a `rate-li
 
 ### How it is enforced
 
-The router adds dynamic firewall rules (`jump to kid-control rules` in the forward chain) and, for rate limits, dynamic simple queues. Blocked devices get reject rules. [1]
+The router adds dynamic firewall rules (`jump to kid-control rules` in the forward chain) and, for rate limits, dynamic simple queues. Blocked devices get reject rules. [[1c]]
 
 ### Limitations
 
-Matching is by MAC address, and many phones use random MACs. Time comes from the router clock. Kid Control is IPv4 only. Removing a profile leaves its devices behind, so remove them too. [1]
+Matching is by MAC address, and many phones use random MACs. Time comes from the router clock. Kid Control is IPv4 only. Removing a profile leaves its devices behind, so remove them too. [[1b]]
 
 ### The manual's example
 
@@ -55,7 +55,7 @@ Matching is by MAC address, and many phones use random MACs. Time comes from the
 /ip/kid-control/device add name=Tablet user=Anna mac-address=00:00:5E:00:53:63
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### How it connects
 
@@ -89,7 +89,7 @@ flowchart LR
 /ip/kid-control add name=Lab mon=16h-20h tue=16h-20h wed=16h-20h thu=16h-20h fri=16h-20h sat=9h-21h sun=9h-21h rate-limit=5M
 ```
 
-Source: [1]
+Source: [[1b]]
 
 Adjust today's hours so the phone is currently outside them, for the test.
 
@@ -100,7 +100,7 @@ Adjust today's hours so the phone is currently outside them, for the test.
 /ip/kid-control/device/print
 ```
 
-Source: [1]
+Source: [[1b]]
 
 Use the phone's real MAC.
 
@@ -114,7 +114,7 @@ Outside the hours, the phone has no internet. Change today's hours to include no
 /ip/kid-control/device/print stats
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Step 4 — Pause and resume
 
@@ -123,7 +123,7 @@ Source: [1]
 /ip/kid-control/resume Lab
 ```
 
-Source: [1]
+Source: [[1d]]
 
 ### Verify (CLI)
 
@@ -131,7 +131,7 @@ Source: [1]
 | --- | --- |
 | Outside hours | No internet |
 | Inside hours | ~5 Mbps |
-| Paused | Blocked until resume [1] |
+| Paused | Blocked until resume [[1d]] |
 
 ## 🔄 Reset Before Method B
 
@@ -140,7 +140,7 @@ Source: [1]
 /ip/kid-control/remove Lab
 ```
 
-Source: [1]
+Source: [[1d]]
 
 ## 🪟 Method B — WinBox (GUI)
 
@@ -160,8 +160,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Device not affected | Random MAC on the phone [1] | Turn off MAC randomisation for this network. |
-| Wrong hours | Router clock or time zone [1] | E.04. |
+| Device not affected | Random MAC on the phone [[1b]] | Turn off MAC randomisation for this network. |
+| Wrong hours | Router clock or time zone [[1b]] | E.04. |
 | Limit ignored | FastTrack bypassing queues | Chapter K. |
 
 ## 🚧 Limitations
@@ -174,10 +174,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/ip/kid-control add name= mon= … rate-limit=` | Profile [1] |
-| `/ip/kid-control/device add user= mac-address=` | Device [1] |
-| `pause` / `resume` | Block now / restore [1] |
-| IPv4 only, MAC-based | Limits [1] |
+| `/ip/kid-control add name= mon= … rate-limit=` | Profile [[1b]] |
+| `/ip/kid-control/device add user= mac-address=` | Device [[1b]] |
+| `pause` / `resume` | Block now / restore [[1d]] |
+| IPv4 only, MAC-based | Limits [[1b]] |
 
 ## 💡 Key Takeaways
 
@@ -186,7 +186,14 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Kid Control](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Kid Control](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/): [[1a]] top of the page · [[1b]] Limit the devices of a child · [[1c]] How the router blocks and limits · [[1d]] Pause and resume
+
+[1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/ "Kid Control › top of the page"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/#limit-the-devices-of-a-child "Kid Control › Limit the devices of a child"
+[1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/#how-the-router-blocks-and-limits "Kid Control › How the router blocks and limits"
+[1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/#pause-and-resume "Kid Control › Pause and resume"
 
 ---
 
