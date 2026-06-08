@@ -177,6 +177,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [J.01 — VLAN Concepts](../01-vlan-concepts/README.md) · **Next:** J.03 — Bridge VLAN Filtering
+**Previous:** [J.01 — VLAN Concepts](../01-vlan-concepts/README.md) · **Next:** [J.03 — Bridge VLAN Filtering](../03-bridge-vlan-filtering/README.md)
 
 [Back to the main learning journal](../../README.md)
