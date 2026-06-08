@@ -31,21 +31,21 @@ Per-user login, per-user speed, and the ability to disconnect a user are what a 
 
 ### Profiles and secrets
 
-| Object | Holds [1] |
+| Object | Holds [[1a]] |
 | --- | --- |
 | Profile (`/ppp/profile`) | Settings shared by many users: `local-address`, `remote-address`, `rate-limit`, `only-one`, `dns-server`, `address-list` |
 | Secret (`/ppp/secret`) | One user: name, password, `service`, `profile`, optional fixed `remote-address` |
 | Active (`/ppp/active`) | Users connected now |
 
-`local-address` and `remote-address` in a profile can be an address or the name of an IP pool; a secret's address overrides the profile. [1] Settings are combined in the order: secret, then the secret's profile, then the server's default profile. [1]
+`local-address` and `remote-address` in a profile can be an address or the name of an IP pool; a secret's address overrides the profile. [[1b]] Settings are combined in the order: secret, then the secret's profile, then the server's default profile. [[1b]]
 
 ### Rate limit and sessions
 
-`rate-limit=5M/10M` is upload/download, and the router adds a dynamic simple queue for each connected user. [1] `only-one=yes` refuses a second session of the same user across all PPP servers. [1]
+`rate-limit=5M/10M` is upload/download, and the router adds a dynamic simple queue for each connected user. [[1c]] `only-one=yes` refuses a second session of the same user across all PPP servers. [[1d]]
 
 ### The PPPoE server
 
-The server runs on the client-facing interface, which must not have an IP address or a DHCP server, or devices could use the network without logging in. [2] The built-in PPP profiles set `change-tcp-mss=yes`, which avoids the 1492-byte MTU problem from C.04. [2]
+The server runs on the client-facing interface, which must not have an IP address or a DHCP server, or devices could use the network without logging in. [[2a]] The built-in PPP profiles set `change-tcp-mss=yes`, which avoids the 1492-byte MTU problem from C.04. [[2b]]
 
 ```routeros
 /ip/pool/add name=pppoe-pool ranges=10.0.0.10-10.0.0.100
@@ -54,7 +54,7 @@ The server runs on the client-facing interface, which must not have an IP addres
 /interface/pppoe-server/server/add service-name=internet interface=ether3 default-profile=subscribers disabled=no
 ```
 
-Source: [2]
+Source: [[2a]]
 
 ### How it connects
 
@@ -91,7 +91,7 @@ flowchart LR
 
 ### Step 2 — Pool, profile, secret, server
 
-Enter the four commands from the theory section. [2]
+Enter the four commands from the theory section. [[2a]]
 
 ### Step 3 — Speed and single session
 
@@ -99,7 +99,7 @@ Enter the four commands from the theory section. [2]
 /ppp/profile/set subscribers rate-limit=5M/10M only-one=yes
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Step 4 — NAT for subscribers
 
@@ -118,7 +118,7 @@ On Windows: **Settings → Network & internet → Dial-up → Set up a new conne
 /queue/simple/print
 ```
 
-Source: [1]
+Source: [[1c]]
 
 The session and its dynamic queue appear.
 
@@ -128,7 +128,7 @@ The session and its dynamic queue appear.
 /ppp/active/remove [find name=alice]
 ```
 
-Source: [1]
+Source: [[1l]]
 
 ### Verify (CLI)
 
@@ -136,7 +136,7 @@ Source: [1]
 | --- | --- |
 | Client address | From `10.0.0.10–100` |
 | Speed | ~5/10 Mbps |
-| Second login as alice | Refused (`only-one`) [1] |
+| Second login as alice | Refused (`only-one`) [[1d]] |
 
 ## 🔄 Reset Before Method B
 
@@ -171,8 +171,8 @@ Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Client cannot find the server | Wrong interface, or ether3 still in the bridge | Step 1. |
-| Users bypass login | ether3 has an IP or DHCP | Remove them. [2] |
-| Some websites hang | MTU 1492 | Use a profile with `change-tcp-mss=yes`. [2] |
+| Users bypass login | ether3 has an IP or DHCP | Remove them. [[2a]] |
+| Some websites hang | MTU 1492 | Use a profile with `change-tcp-mss=yes`. [[2b]] |
 
 ## 🚧 Limitations
 
@@ -184,10 +184,10 @@ Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**
 
 | Item | Meaning |
 | --- | --- |
-| Profile | Shared settings, pools, `rate-limit` [1] |
-| Secret | One user account [1] |
-| `/ppp/active` | Who is connected; remove to disconnect [1] |
-| Server interface | No IP, no DHCP [2] |
+| Profile | Shared settings, pools, `rate-limit` [[1c]] |
+| Secret | One user account [[1k]] |
+| `/ppp/active` | Who is connected; remove to disconnect [[1l]] |
+| Server interface | No IP, no DHCP [[2a]] |
 
 ## 💡 Key Takeaways
 
@@ -196,9 +196,20 @@ Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**
 
 ## 📖 References
 
-1. [RouterOS Manual — PPP AAA](https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/)
-2. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — PPP AAA](https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/): [[1a]] top of the page · [[1b]] How the settings are combined · [[1c]] Limit the speed · [[1d]] Allow one session for each user · [[1k]] Create a profile and a user · [[1l]] See and disconnect users
+2. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/): [[2a]] Run a PPPoE server · [[2b]] Send full-size packets
 3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
+
+[1a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/ "PPP AAA › top of the page"
+[1b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#how-the-settings-are-combined "PPP AAA › How the settings are combined"
+[1c]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#limit-the-speed "PPP AAA › Limit the speed"
+[1d]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#allow-one-session-for-each-user "PPP AAA › Allow one session for each user"
+[1k]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#create-a-profile-and-a-user "PPP AAA › Create a profile and a user"
+[1l]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#see-and-disconnect-users "PPP AAA › See and disconnect users"
+[2a]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#run-a-pppoe-server "PPPoE › Run a PPPoE server"
+[2b]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#send-full-size-packets "PPPoE › Send full-size packets"
 
 ---
 
