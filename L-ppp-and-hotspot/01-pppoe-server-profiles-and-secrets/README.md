@@ -107,7 +107,7 @@ Source: [[1c]]
 /ip/firewall/nat add chain=srcnat action=masquerade src-address=10.0.0.0/24 out-interface-list=WAN comment="PPPoE subscribers"
 ```
 
-Source: [3]
+Source: [[3]]
 
 ### Step 5 — Connect a client
 
@@ -200,7 +200,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — PPP AAA](https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/): [[1a]] top of the page · [[1b]] How the settings are combined · [[1c]] Limit the speed · [[1d]] Allow one session for each user · [[1k]] Create a profile and a user · [[1l]] See and disconnect users
 2. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/): [[2a]] Run a PPPoE server · [[2b]] Send full-size packets
-3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
+3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3]] Masquerade
 
 [1a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/ "PPP AAA › top of the page"
 [1b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#how-the-settings-are-combined "PPP AAA › How the settings are combined"
@@ -210,6 +210,7 @@ Each citation number opens the exact section of the source.
 [1l]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#see-and-disconnect-users "PPP AAA › See and disconnect users"
 [2a]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#run-a-pppoe-server "PPPoE › Run a PPPoE server"
 [2b]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#send-full-size-packets "PPPoE › Send full-size packets"
+[3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
 
 ---
 
