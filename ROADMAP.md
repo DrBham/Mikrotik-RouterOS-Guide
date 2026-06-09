@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 72 lessons with their level and type. The [main page](README.md) explains how to start.
+All 76 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -173,7 +173,12 @@ Connect sites and phones over the internet with an encrypted tunnel.
 
 Keep the internet running when a line or a router fails.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [WAN Failover](N-load-balancing-and-high-availability/01-wan-failover/README.md) | Intermediate | Theory + Practice |
+| 02 | [PCC Load Balancing](N-load-balancing-and-high-availability/02-pcc-load-balancing/README.md) | Advanced | Theory + Practice |
+| 03 | [VRRP Gateway Redundancy](N-load-balancing-and-high-availability/03-vrrp-gateway-redundancy/README.md) | Advanced | Theory + Practice |
+| 04 | [Netwatch](N-load-balancing-and-high-availability/04-netwatch/README.md) | Intermediate | Practice |
 
 ## O — Dynamic Routing
 
