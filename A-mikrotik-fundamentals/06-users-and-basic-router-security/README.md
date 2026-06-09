@@ -83,8 +83,15 @@ A.06 own user + fewer services ──► Chapter H firewall builds the next laye
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | Default configuration with A.03 internet access |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. Without it, a CHR has no firewall at all, and its services listen on every port. [[2e]] |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
