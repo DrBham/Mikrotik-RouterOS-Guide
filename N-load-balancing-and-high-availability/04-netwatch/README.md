@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -103,6 +103,26 @@ Stop the laptop's web server, wait about 10 seconds, then:
 | --- | --- |
 | Web server stopped | Status down; log entry |
 | Web server started | Status up |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/tool/netwatch/remove [find]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Netwatch entry
+
+**Tools → Netwatch → +**: Host, Type, and the Up/Down scripts.
+
+### Step 2 — Observe
+
+Watch the Status column and **Log**.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
