@@ -146,7 +146,11 @@ Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the fi
 /ip/service/print
 ```
 
-[[2c]][[4c]]
+| Parameter | What it does here |
+| --- | --- |
+| `strong-crypto=yes` | Allows only the stronger ciphers, HMAC algorithms, and key exchange sizes. |
+
+Full argument list: [`/ip/service`](https://manual.mikrotik.com/docs/cli-reference/ip/service/#ip-service) · [`/ip/ssh`](https://manual.mikrotik.com/docs/cli-reference/ip/ssh/#ip-ssh) · Source: [[2c]][[4c]]
 
 ### Step 6 — Disable other unused features
 
@@ -157,7 +161,14 @@ Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the fi
 /ip/upnp/set enabled=no
 ```
 
-Source: [[2g]]
+| Parameter | What it does here |
+| --- | --- |
+| `enabled=no` | Stops the router from answering bandwidth tests. |
+| `enabled=no` | Keeps the web proxy off. |
+| `enabled=no` | Keeps the SOCKS proxy off. |
+| `enabled=no` | Keeps UPnP off, so devices in the LAN cannot open ports by themselves. |
+
+Full argument list: [`/tool/bandwidth-server`](https://manual.mikrotik.com/docs/cli-reference/tool/bandwidth-server/#tool-bandwidth-server) · [`/ip/proxy`](https://manual.mikrotik.com/docs/cli-reference/ip/proxy/#ip-proxy) · [`/ip/socks`](https://manual.mikrotik.com/docs/cli-reference/ip/socks/#ip-socks) · [`/ip/upnp`](https://manual.mikrotik.com/docs/cli-reference/ip/upnp/#ip-upnp) · Source: [[2g]]
 
 MAC access stays allowed on `LAN` so the recovery path from A.02 keeps working. [[3c]]
 
