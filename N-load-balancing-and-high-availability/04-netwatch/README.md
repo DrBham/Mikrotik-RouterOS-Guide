@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -123,6 +123,32 @@ Watch the Status column and **Log**.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Script does nothing | Needs a policy netwatch does not have [1] | Use commands within read/write/test/reboot. |
+| Flapping up/down | Thresholds too tight | Relax `thr-*` values or interval. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Netwatch reports only whether each watched host is up or down; finding the cause still needs the tools from C.07.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/tool/netwatch/add host= type=` | Probe a host or service [1] |
+| `up-script`, `down-script` | React to changes [1] |
+| `print stats` | Current status [1] |
+
+## 💡 Key Takeaways
+
+- Netwatch watches services, not just gateways.
+- Keep scripts small and log every change.
 
 ## 📖 References
 
