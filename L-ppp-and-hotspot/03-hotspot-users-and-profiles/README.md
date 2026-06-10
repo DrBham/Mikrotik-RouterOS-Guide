@@ -30,13 +30,13 @@ Voucher Wi-Fi is exactly this: accounts with a time or data limit and a speed pr
 
 ### User profiles
 
-A user profile holds settings shared by many users. The manual's example [1]:
+A user profile holds settings shared by many users. The manual's example [[1a]]:
 
 ```routeros
 /ip/hotspot/user/profile add name=guest rate-limit=512k/2M session-timeout=1h shared-users=1 address-list=hotspot-guests
 ```
 
-| Setting | Meaning [1] |
+| Setting | Meaning [[1a]] |
 | --- | --- |
 | `rate-limit=512k/2M` | Upload, then download |
 | `session-timeout=1h` | Session length |
@@ -45,27 +45,27 @@ A user profile holds settings shared by many users. The manual's example [1]:
 
 ### Users and totals
 
-Users can have their own limits, such as total time and total data: [1]
+Users can have their own limits, such as total time and total data: [[1b]]
 
 ```routeros
 /ip/hotspot/user add name=daypass password=ChangeMe-3 limit-uptime=1d limit-bytes-total=2G
 ```
 
-`/ip/hotspot/user/reset-counters daypass` resets the totals. [1]
+`/ip/hotspot/user/reset-counters daypass` resets the totals. [[1b]]
 
 ### Login methods
 
-The HotSpot profile's `login-by` decides how users log in; the default is `cookie,http-chap`. [1] Other methods include `mac` (log in by MAC address) and `trial`. [1] The manual warns that a MAC address is easy to copy, so MAC login is for devices that cannot show a login page. [1]
+The HotSpot profile's `login-by` decides how users log in; the default is `cookie,http-chap`. [[1c]] Other methods include `mac` (log in by MAC address) and `trial`. [[1d]] The manual warns that a MAC address is easy to copy, so MAC login is for devices that cannot show a login page. [[1e]]
 
 ### IP bindings
 
-An IP binding with `type=bypassed` lets one device use the network without logging in, for example a printer. [1]
+An IP binding with `type=bypassed` lets one device use the network without logging in, for example a printer. [[1g]]
 
 ```routeros
 /ip/hotspot/ip-binding add mac-address=00:00:5E:00:53:20 type=bypassed comment="office printer"
 ```
 
-Source: [1]
+Source: [[1g]]
 
 ### How it connects
 
@@ -99,7 +99,7 @@ flowchart LR
 /ip/hotspot/user/profile add name=guest rate-limit=512k/2M session-timeout=1h shared-users=1 address-list=hotspot-guests
 ```
 
-Source: [1]
+Source: [[1a]]
 
 ### Step 2 — Users
 
@@ -108,11 +108,11 @@ Source: [1]
 /ip/hotspot/user add name=daypass password=ChangeMe-3 limit-uptime=1d limit-bytes-total=2G
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### Step 3 — Test shared-users
 
-Log in as `guest1` on phone 1, then on phone 2. The second login fails because only one session is allowed. [1]
+Log in as `guest1` on phone 1, then on phone 2. The second login fails because only one session is allowed. [[1a]]
 
 ### Step 4 — Bypass a device
 
@@ -120,7 +120,7 @@ Log in as `guest1` on phone 1, then on phone 2. The second login fails because o
 /ip/hotspot/ip-binding add mac-address=00:00:5E:00:53:20 type=bypassed comment="lab bypass"
 ```
 
-Source: [1]
+Source: [[1g]]
 
 Use phone 2's MAC. It now reaches the internet without logging in.
 
@@ -130,7 +130,7 @@ Use phone 2's MAC. It now reaches the internet without logging in.
 /ip/hotspot/profile set hsprof1 login-by=cookie,http-chap,trial trial-uptime-limit=30m trial-uptime-reset=1d
 ```
 
-Source: [1]
+Source: [[1d]]
 
 The login page now offers a free 30-minute trial.
 
@@ -175,8 +175,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| "no more sessions are allowed for user" | `shared-users` reached [1] | Expected; raise it if needed. |
-| Rate limit ignored | FastTrack [1] | Chapter K. |
+| "no more sessions are allowed for user" | `shared-users` reached [[1a]] | Expected; raise it if needed. |
+| Rate limit ignored | FastTrack [[1h]] | Chapter K. |
 | Phone keeps asking to log in | Randomised MAC changed | Disable MAC randomisation for that network. |
 
 ## 🚧 Limitations
@@ -189,10 +189,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| User profile | `rate-limit`, `session-timeout`, `shared-users` [1] |
-| `limit-uptime`, `limit-bytes-total` | Per-user totals [1] |
-| `login-by` | Login methods incl. `mac`, `trial` [1] |
-| IP binding `bypassed` | No login for a device [1] |
+| User profile | `rate-limit`, `session-timeout`, `shared-users` [[1a]] |
+| `limit-uptime`, `limit-bytes-total` | Per-user totals [[1b]] |
+| `login-by` | Login methods incl. `mac`, `trial` [[1c]] |
+| IP binding `bypassed` | No login for a device [[1g]] |
 
 ## 💡 Key Takeaways
 
@@ -201,7 +201,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/): [[1a]] Limit the data rate and the session time · [[1b]] Limit the total time and traffic of a user · [[1c]] Select the login methods · [[1d]] Give trial access · [[1e]] Log in devices by MAC address · [[1g]] Devices: IP bindings · [[1h]] Before you start
+
+[1a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#limit-the-data-rate-and-the-session-time "HotSpot (Captive portal) › Limit the data rate and the session time"
+[1b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#limit-the-total-time-and-traffic-of-a-user "HotSpot (Captive portal) › Limit the total time and traffic of a user"
+[1c]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#select-the-login-methods "HotSpot (Captive portal) › Select the login methods"
+[1d]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#give-trial-access "HotSpot (Captive portal) › Give trial access"
+[1e]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#log-in-devices-by-mac-address "HotSpot (Captive portal) › Log in devices by MAC address"
+[1g]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#devices-ip-bindings "HotSpot (Captive portal) › Devices: IP bindings"
+[1h]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#before-you-start "HotSpot (Captive portal) › Before you start"
 
 ---
 
