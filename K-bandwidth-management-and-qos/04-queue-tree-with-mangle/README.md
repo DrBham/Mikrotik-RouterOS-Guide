@@ -73,7 +73,7 @@ Leads to    N.02 PCC Load Balancing
 | --- | --- |
 | Router | MikroTik hAP lite or CHR, WAN `ether1` |
 | Upload link | Set `max-limit` a little below your real upload speed |
-| Voice source | A softphone or a test that sets DSCP 46 |
+| Voice source | An IP phone or softphone that sends DSCP 46, or any phone marked by its address (Step 2) |
 
 **Topology**
 
@@ -95,11 +95,17 @@ Source: [[2c]]
 
 ### Step 2 — Mangle rules
 
-Enter the two mangle rules. [[2d]] Use your WAN interface list.
+Enter the two mangle rules. [[2d]] They use the `WAN` interface list of the default configuration.
+
+Not every app sets DSCP 46. If the first rule counts nothing during a call, mark the connections by the address of the phone instead [[1b]]:
+
+```routeros
+/ip/firewall/mangle/add chain=forward src-address=192.168.88.60 connection-mark=no-mark action=mark-connection new-connection-mark=voice
+```
 
 ### Step 3 — Queue tree
 
-Enter the three queue tree rules with your upload speed. [[2d]]
+Enter the three queue tree rules with your upload speed. [[2d]] The parent has to be the interface where uploads leave the router. If your WAN is `wlan1` (A.03), write `parent=wlan1`.
 
 ### Step 4 — Test under load
 
