@@ -39,7 +39,7 @@ A queue tree selects traffic by `packet-mark`; its `parent` is an interface, `gl
 
 ### FastTrack and queue trees
 
-FastTracked packets skip mangle and queues with `parent=global`; queues whose parent is an interface still limit them. [[2c]] The manual restricts FastTrack to unmarked connections so marked traffic is queued: [[2c]]
+FastTracked packets skip mangle and queues with `parent=global`. [[2c]] Queues whose parent is an interface still limit them. [[2b]] The manual restricts FastTrack to unmarked connections so marked traffic is queued: [[2c]]
 
 ```routeros
 /ip/firewall/filter set [find action=fasttrack-connection] connection-mark=no-mark
@@ -183,7 +183,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Mangle](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/): [[1a]] top of the page · [[1b]] Mark connections and packets · [[1c]] Set the DSCP value
-2. [RouterOS Manual — Queue Tree](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/): [[2a]] top of the page · [[2c]] Packet marks and FastTrack · [[2d]] Give priority to voice traffic
+2. [RouterOS Manual — Queue Tree](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/): [[2a]] top of the page · [[2b]] Limit an Internet connection · [[2c]] Packet marks and FastTrack · [[2d]] Give priority to voice traffic
 3. [RouterOS Manual — HTB (Hierarchical Token Bucket)](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/): [[3]] Priority
 4. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[4]] Common commands
 
@@ -191,6 +191,7 @@ Each citation number opens the exact section of the source.
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#mark-connections-and-packets "Mangle › Mark connections and packets"
 [1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#set-the-dscp-value "Mangle › Set the DSCP value"
 [2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/ "Queue Tree › top of the page"
+[2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/#limit-an-internet-connection "Queue Tree › Limit an Internet connection"
 [2c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/#packet-marks-and-fasttrack "Queue Tree › Packet marks and FastTrack"
 [2d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/#give-priority-to-voice-traffic "Queue Tree › Give priority to voice traffic"
 [3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#priority "HTB (Hierarchical Token Bucket) › Priority"
