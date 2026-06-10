@@ -115,11 +115,15 @@ flowchart LR
 /ip/service/print
 ```
 
+CLI reference: [`/user`](https://manual.mikrotik.com/docs/cli-reference/user/#user) · [`/user/group`](https://manual.mikrotik.com/docs/cli-reference/user/group/#user-group) · [`/ip/service`](https://manual.mikrotik.com/docs/cli-reference/ip/service/#ip-service)
+
 ### Step 2 — Create your own administrator
 
 ```routeros
 /user/add name=netadmin group=full password="YOUR_STRONG_PASSWORD"
 ```
+
+CLI reference: [`/user`](https://manual.mikrotik.com/docs/cli-reference/user/#user)
 
 The password is mandatory. [[1d]] Use your own name instead of `netadmin` and a password that follows the rules above. [[2b]]
 
@@ -135,7 +139,9 @@ Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the fi
 /user/print
 ```
 
-[[2f]][[1d]] `admin` now shows the `X` flag.
+CLI reference: [`/user`](https://manual.mikrotik.com/docs/cli-reference/user/#user) · Source: [[2f]][[1d]]
+
+`admin` now shows the `X` flag.
 
 ### Step 5 — Turn off unused services
 
