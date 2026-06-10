@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -60,6 +60,22 @@ Large networks are split into areas so that each router only holds detailed info
 
 ```text
 O.01 concepts ──► O.02 single-area OSPF ──► O.03 areas and default route ──► O.04 BGP between ASes
+```
+
+## 🔍 How It Appears in RouterOS
+
+| Protocol | Menus |
+| --- | --- |
+| OSPF | `/routing/ospf/instance`, `/routing/ospf/area`, `/routing/ospf/interface-template` [5] |
+| RIP | `/routing/rip/instance`, `/routing/rip/interface-template` [2][7] |
+| BGP | `/routing/bgp/instance`, `/routing/bgp/connection`, `/routing/bgp/session` [4] |
+
+> [!WARNING]
+> BGP is not supported on SMIPS devices such as the hAP lite. [4] Use CHR in GNS3 for this chapter.
+
+```routeros
+/routing/ospf/instance/print
+/ip/route/print
 ```
 
 ## 📖 References
