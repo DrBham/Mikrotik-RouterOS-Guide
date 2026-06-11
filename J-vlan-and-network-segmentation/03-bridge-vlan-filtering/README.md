@@ -63,6 +63,14 @@ The manual warns not to enable VLAN filtering before management access is config
 
 On devices whose switch chip supports it, VLAN switching runs in hardware; on multi-chip devices it only does so between ports on the same chip. [2] `TODO` record whether the hAP lite offloads it.
 
+### How it connects
+
+```text
+Builds on   J.01 VLAN Concepts · A.04 RouterOS CLI Basics
+This topic  J.03 Bridge VLAN Filtering
+Leads to    J.04 Inter-VLAN Routing and Isolation
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -180,6 +188,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [J.02 — VLAN Interfaces on a Router](../02-vlan-interfaces-on-a-router/README.md) · **Next:** J.04 — Inter-VLAN Routing and Isolation
+**Previous:** [J.02 — VLAN Interfaces on a Router](../02-vlan-interfaces-on-a-router/README.md) · **Next:** [J.04 — Inter-VLAN Routing and Isolation](../04-inter-vlan-routing-and-isolation/README.md)
 
 [Back to the main learning journal](../../README.md)
