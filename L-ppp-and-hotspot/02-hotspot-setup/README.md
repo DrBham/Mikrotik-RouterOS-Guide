@@ -31,11 +31,11 @@ Cafés, hotels, schools, and voucher-based Wi-Fi all work this way. RouterOS inc
 
 ### What the HotSpot does
 
-A device on a HotSpot interface gets an IP address and can resolve DNS names, but every HTTP web page it opens is replaced by the login page; other traffic is rejected until login. [1] Users can be authenticated from a local list or RADIUS, and limited by time, traffic, and rate. [1]
+A device on a HotSpot interface gets an IP address and can resolve DNS names, but every HTTP web page it opens is replaced by the login page; other traffic is rejected until login. [[1a]] Users can be authenticated from a local list or RADIUS, and limited by time, traffic, and rate. [[1a]]
 
 ### Before you start
 
-| Point | From the manual [1] |
+| Point | From the manual [[1d]] |
 | --- | --- |
 | IPv4 only | HotSpot works with IPv4. |
 | One server per interface | Use a bridge to cover several ports. |
@@ -44,21 +44,21 @@ A device on a HotSpot interface gets an IP address and can resolve DNS names, bu
 
 ### The setup wizard
 
-`/ip/hotspot/setup` asks for the interface, the network address, masquerading, the address pool, a certificate, an SMTP server, DNS servers, a DNS name, and a first user. [1] It creates a HotSpot profile, the server, a user, and a masquerade rule. [1]
+`/ip/hotspot/setup` asks for the interface, the network address, masquerading, the address pool, a certificate, an SMTP server, DNS servers, a DNS name, and a first user. [[1e]] It creates a HotSpot profile, the server, a user, and a masquerade rule. [[1e]]
 
 ### HTTPS
 
-Modern browsers open HTTPS pages, which the HotSpot cannot replace; devices usually detect the portal with their own HTTP check. Logging in over HTTPS needs a certificate valid for the HotSpot's DNS name and trusted by devices. [1]
+Modern browsers open HTTPS pages, which the HotSpot cannot replace; devices usually detect the portal with their own HTTP check. Logging in over HTTPS needs a certificate valid for the HotSpot's DNS name and trusted by devices. [[1f]]
 
 ### Walled garden
 
-The walled garden lists sites that can be opened without logging in, for example a payment page. [1]
+The walled garden lists sites that can be opened without logging in, for example a payment page. [[1g]]
 
 ```routeros
 /ip/hotspot/walled-garden add dst-host=example.com
 ```
 
-Source: [1]
+Source: [[1g]]
 
 ### How it connects
 
@@ -98,7 +98,7 @@ The wizard creates its own DHCP server and pool. Remove the F.04 ones on `wlan-g
 /ip/hotspot/setup
 ```
 
-Source: [1]
+Source: [[1e]]
 
 Answer: interface `wlan-guest`, local address `192.168.99.1/24`, masquerade yes, pool `192.168.99.10-192.168.99.254`, certificate none, SMTP `0.0.0.0`, DNS `192.168.99.1`, DNS name `hotspot.lan`, user `guest1` with a password.
 
@@ -110,7 +110,7 @@ Answer: interface `wlan-guest`, local address `192.168.99.1/24`, masquerade yes,
 /ip/hotspot/user print
 ```
 
-Source: [1]
+Source: [[1e]]
 
 ### Step 4 — Log in from the phone
 
@@ -121,7 +121,7 @@ Join `LAB-Guest`, open any `http://` page (or wait for the phone's login prompt)
 /ip/hotspot/active print
 ```
 
-Source: [1]
+Source: [[1h]]
 
 ### Step 5 — Walled garden
 
@@ -129,7 +129,7 @@ Source: [1]
 /ip/hotspot/walled-garden add dst-host=example.com
 ```
 
-Source: [1]
+Source: [[1g]]
 
 Log out and check that `http://example.com` opens without login.
 
@@ -174,9 +174,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Lost WinBox access | HotSpot on your management interface [1] | Manage from ether2. |
-| No login page appears | Browser opened an HTTPS page | Open an `http://` page. [1] |
-| Rate limit not applied | FastTrack [1] | Chapter K. |
+| Lost WinBox access | HotSpot on your management interface [[1d]] | Manage from ether2. |
+| No login page appears | Browser opened an HTTPS page | Open an `http://` page. [[1b]] |
+| Rate limit not applied | FastTrack [[1d]] | Chapter K. |
 
 ## 🚧 Limitations
 
@@ -188,10 +188,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/ip/hotspot/setup` | Wizard: profile, server, user, NAT [1] |
-| `/ip/hotspot/active` | Logged-in users [1] |
-| `/ip/hotspot/host` | All devices seen on the HotSpot [1] |
-| Walled garden | Sites allowed before login [1] |
+| `/ip/hotspot/setup` | Wizard: profile, server, user, NAT [[1e]] |
+| `/ip/hotspot/active` | Logged-in users [[1h]] |
+| `/ip/hotspot/host` | All devices seen on the HotSpot [[1h]] |
+| Walled garden | Sites allowed before login [[1g]] |
 
 ## 💡 Key Takeaways
 
@@ -200,7 +200,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/): [[1a]] top of the page · [[1b]] What a device can do before login · [[1d]] Before you start · [[1e]] Set up a HotSpot · [[1f]] Log in over HTTPS · [[1g]] Sites: walled garden · [[1h]] Hosts and sessions
+
+[1a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/ "HotSpot (Captive portal) › top of the page"
+[1b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#what-a-device-can-do-before-login "HotSpot (Captive portal) › What a device can do before login"
+[1d]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#before-you-start "HotSpot (Captive portal) › Before you start"
+[1e]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#set-up-a-hotspot "HotSpot (Captive portal) › Set up a HotSpot"
+[1f]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#log-in-over-https "HotSpot (Captive portal) › Log in over HTTPS"
+[1g]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#sites-walled-garden "HotSpot (Captive portal) › Sites: walled garden"
+[1h]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#hosts-and-sessions "HotSpot (Captive portal) › Hosts and sessions"
 
 ---
 
