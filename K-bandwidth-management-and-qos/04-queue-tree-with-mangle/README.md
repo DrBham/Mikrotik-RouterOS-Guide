@@ -155,7 +155,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Voice queue counts nothing | Traffic not marked DSCP 46, or FastTracked | Check mangle counters; Step 1. [[2d]] |
-| No effect on call quality | `max-limit` above the real link speed | Set it below; the queue must be the bottleneck. |
+| No effect on call quality | `max-limit` is above the real speed of the line, so packets wait at the provider and not in your queue | Set it a little below the measured speed. [[5]] |
 | Priority ignored | Queue without `max-limit`, or not a leaf | Priority needs both. [[3]] |
 
 ## 🚧 Limitations
@@ -186,6 +186,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Queue Tree](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/): [[2a]] top of the page · [[2b]] Limit an Internet connection · [[2c]] Packet marks and FastTrack · [[2d]] Give priority to voice traffic
 3. [RouterOS Manual — HTB (Hierarchical Token Bucket)](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/): [[3]] Priority
 4. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[4]] Common commands
+5. [RouterOS Manual — CoDel and FQ-CoDel](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/): [[5]] Limit an Internet connection with FQ-CoDel
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/ "Mangle › top of the page"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#mark-connections-and-packets "Mangle › Mark connections and packets"
@@ -196,6 +197,7 @@ Each citation number opens the exact section of the source.
 [2d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/#give-priority-to-voice-traffic "Queue Tree › Give priority to voice traffic"
 [3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#priority "HTB (Hierarchical Token Bucket) › Priority"
 [4]: https://manual.mikrotik.com/docs/developer-guides/scripting/#common-commands "Scripting (Common commands) › Common commands"
+[5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/#limit-an-internet-connection-with-fq-codel "CoDel and FQ-CoDel › Limit an Internet connection with FQ-CoDel"
 
 ---
 
