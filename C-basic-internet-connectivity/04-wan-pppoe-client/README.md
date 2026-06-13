@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Many fibre and DSL providers authenticate customers with PPPoE: the router logs in with a user name and password and receives its address that way. This topic configures a RouterOS PPPoE client. Because most learners have no PPPoE line to practise on, the lab also builds a small PPPoE "ISP" on a Cloud Hosted Router (CHR).
 
-## Why This Matters
+## 🎯 Why This Matters
 
 When a provider's modem is set to bridge mode, the MikroTik must dial PPPoE itself. PPPoE also changes two things you learned earlier: the WAN interface is a new virtual interface, not ether1, and its MTU is smaller than 1500.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [C.02 — WAN via DHCP Client](../02-wan-dhcp-client/README.md) | WAN list and testing. |
 | [B.03 — Ethernet, MAC Addresses, and ARP](../../B-network-fundamentals/03-ethernet-mac-and-arp/README.md) | Ethernet MTU 1500. |
 
-## Theory
+## 📚 Theory
 
 ### PPP over Ethernet
 
@@ -58,7 +60,7 @@ This topic  C.04 WAN via PPPoE Client
 Leads to    L.01 PPPoE Server, Profiles, and Secrets
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -83,9 +85,9 @@ These are the manual's server commands. [1]
 
 Do not give the server interface an IP address or a DHCP server. [1]
 
-`TODO` ![ISP side](images/cli/00-isp-server.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/00-isp-server.png`
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Scan for PPPoE servers
 
@@ -95,7 +97,7 @@ Do not give the server interface an IP address or a DHCP server. [1]
 
 [1] The `internet` service from the CHR should appear.
 
-`TODO` ![Step 1](images/cli/01-scan.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-scan.png`
 
 ### Step 2 — Add the client
 
@@ -108,7 +110,7 @@ Do not give the server interface an IP address or a DHCP server. [1]
 > [!CAUTION]
 > **Privacy:** with a real ISP, cover the user name and password. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 2](images/cli/02-client-add.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-client-add.png`
 
 ### Step 3 — Check the session
 
@@ -118,7 +120,7 @@ Do not give the server interface an IP address or a DHCP server. [1]
 
 Expect `status: connected` and `mtu: 1492`. [1]
 
-`TODO` ![Step 3](images/cli/03-monitor.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-monitor.png`
 
 ### Step 4 — Make it the WAN
 
@@ -130,7 +132,7 @@ Expect `status: connected` and `mtu: 1492`. [1]
 
 [1] The address from the pool and a default route via `pppoe-out1` appear.
 
-`TODO` ![Step 4](images/cli/04-wan-list.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-wan-list.png`
 
 ### Verify (CLI)
 
@@ -141,16 +143,16 @@ Expect `status: connected` and `mtu: 1492`. [1]
 | Default route | Via `pppoe-out1` | `TODO` |
 | Ping CHR `10.0.0.1` | Replies | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /interface/pppoe-client/remove pppoe-out1
 /interface/list/member/remove [find interface=pppoe-out1]
 ```
 
-`TODO` ![Reset](images/gui/00-reset.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/00-reset.png`
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -159,25 +161,25 @@ Expect `status: connected` and `mtu: 1492`. [1]
 
 **PPP → Interface → + → PPPoE Client**. General: Interface `ether1`. Dial Out: User `alice`, Password, tick **Use Peer DNS** and **Add Default Route**. **OK**.
 
-`TODO` ![Step 1](images/gui/01-client.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-client.png`
 
 ### Step 2 — Check the status
 
 Open the client and look at **Status**: connected, MTU 1492.
 
-`TODO` ![Step 2](images/gui/02-status.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-status.png`
 
 ### Step 3 — Make it the WAN
 
 **Interfaces → Interface List → +**: List `WAN`, Interface `pppoe-out1`.
 
-`TODO` ![Step 3](images/gui/03-wan-list.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-wan-list.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -186,7 +188,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Ping works, some websites hang | MTU 1492 | MSS clamping (`change-tcp-mss`) in the PPP profile. [1] |
 | LAN has no internet after switching to PPPoE | NAT still points at ether1 | Put `pppoe-out1` in the `WAN` list. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -196,13 +198,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 | WAN list | `pppoe-out1`, not ether1 [1] |
 | `scan` | Find PPPoE servers [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - With PPPoE, the WAN is the virtual `pppoe-out1` interface.
 - The PPPoE MTU is 1492, which explains a class of "half-working" internet problems.
 - A CHR makes a good practice ISP.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/)
 2. [RouterOS CLI Reference — interface/pppoe-client](https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/)
@@ -211,4 +213,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [C.03 — WAN via Static IP, Route, and DNS](../03-wan-static-ip-route-and-dns/README.md) · **Next:** [C.05 — LAN Bridge, IP, and DHCP Server](../05-lan-bridge-ip-and-dhcp-server/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
