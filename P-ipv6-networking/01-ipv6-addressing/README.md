@@ -6,26 +6,28 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 IPv6 replaces IPv4's 32-bit addresses with 128-bit ones and changes several habits learned in Chapter B: there is no broadcast, every interface has a link-local address, and ARP is replaced by Neighbor Discovery. This topic covers the address format and types.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 More ISPs deliver IPv6 every year, and devices prefer it when it is available. Reading IPv6 addresses and knowing which ones are local, global, or for documentation is the starting point for P.02–P.04.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.04 — IPv4 Addresses and Subnet Masks](../../B-network-fundamentals/04-ipv4-addresses-and-subnet-masks/README.md) | Prefixes and masks. |
 | [B.06 — Public and Private IP Addresses](../../B-network-fundamentals/06-public-and-private-ip-addresses/README.md) | Special ranges. |
 
-## Theory
+## 📚 Theory
 
 ### 128 bits
 
@@ -67,7 +69,7 @@ A global address is a global routing prefix, then a subnet ID, then the interfac
 P.01 addresses ──► P.02 Neighbor Discovery and SLAAC ──► P.03 DHCPv6 prefix delegation ──► P.04 IPv6 firewall
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 ```routeros
 /ipv6/address/print
@@ -75,12 +77,12 @@ P.01 addresses ──► P.02 Neighbor Discovery and SLAAC ──► P.03 DHCPv6
 
 Flags include `L` for link-local, `G` for global, and `D` for dynamic. [5] Every enabled interface shows an `fe80::` address.
 
-`TODO` ![IPv6 addresses](images/cli/01-ipv6-addresses.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-ipv6-addresses.png`
 
 > [!CAUTION]
 > **Privacy:** global IPv6 addresses often contain your public prefix and can contain the device MAC (EUI-64). Cover them. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -90,12 +92,12 @@ Flags include `L` for link-local, `G` for global, and `D` for dynamic. [5] Every
 | `fc00::/7` / `2001:db8::/32` | ULA / documentation [3][4] |
 | `/64` | Usual subnet size [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Every IPv6 interface has at least two addresses: link-local and usually global.
 - Use `2001:db8::/32` in examples, never real prefixes.
 
-## References
+## 📖 References
 
 1. [RFC 8200 — Internet Protocol, Version 6 (IPv6) Specification](https://www.rfc-editor.org/rfc/rfc8200)
 2. [RFC 4291 — IP Version 6 Addressing Architecture](https://www.rfc-editor.org/rfc/rfc4291)
@@ -107,4 +109,4 @@ Flags include `L` for link-local, `G` for global, and `D` for dynamic. [5] Every
 
 **Previous:** [O.04 — BGP Basics](../../O-dynamic-routing/04-bgp-basics/README.md) · **Next:** [P.02 — Neighbor Discovery and SLAAC](../02-neighbor-discovery-and-slaac/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
