@@ -37,6 +37,22 @@ Mangle marks packets, connections, and routes; the marks exist only inside the r
 
 A queue tree selects traffic by `packet-mark`; its `parent` is an interface, `global`, or another queue. [[2a]] `no-mark` matches packets without a mark. [[2a]] Queue trees have no order: each packet goes to the queue with its mark. [[2a]]
 
+| Question | Simple queue (K.02) | Queue tree |
+| --- | --- | --- |
+| How is traffic selected? | By address, network, or interface | By packet mark |
+| How many directions? | Both in one entry | One for each entry |
+| Does the order matter? | Yes, the first match wins [[6a]] | No |
+| Is FastTracked traffic limited? | No [[6b]] | Yes, when the parent is an interface [[2b]] |
+
+The smallest useful tree limits the whole connection. It needs no mangle rules, and FastTrack can stay on [[2b]]:
+
+```routeros
+/queue/tree/add name=upload parent=ether1 packet-mark=no-mark max-limit=20M
+/queue/tree/add name=download parent=bridge packet-mark=no-mark max-limit=100M
+```
+
+Upload leaves the router through the WAN interface, download leaves through the bridge. Do not add it together with the voice example below, because both use the name `upload`.
+
 ### FastTrack and queue trees
 
 FastTracked packets skip mangle and queues with `parent=global`. [[2c]] Queues whose parent is an interface still limit them. [[2b]] The manual restricts FastTrack to unmarked connections so marked traffic is queued: [[2c]]
@@ -187,6 +203,7 @@ Each citation number opens the exact section of the source.
 3. [RouterOS Manual — HTB (Hierarchical Token Bucket)](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/): [[3]] Priority
 4. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[4]] Common commands
 5. [RouterOS Manual — CoDel and FQ-CoDel](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/): [[5]] Limit an Internet connection with FQ-CoDel
+6. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[6a]] top of the page · [[6b]] Before you start: FastTrack
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/ "Mangle › top of the page"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#mark-connections-and-packets "Mangle › Mark connections and packets"
@@ -198,6 +215,8 @@ Each citation number opens the exact section of the source.
 [3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/#priority "HTB (Hierarchical Token Bucket) › Priority"
 [4]: https://manual.mikrotik.com/docs/developer-guides/scripting/#common-commands "Scripting (Common commands) › Common commands"
 [5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/#limit-an-internet-connection-with-fq-codel "CoDel and FQ-CoDel › Limit an Internet connection with FQ-CoDel"
+[6a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/ "Simple Queue › top of the page"
+[6b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#before-you-start-fasttrack "Simple Queue › Before you start: FastTrack"
 
 ---
 
