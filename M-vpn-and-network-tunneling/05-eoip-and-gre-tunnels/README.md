@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 EoIP and GRE are lightweight tunnels without built-in encryption. GRE carries IP packets between two routed networks; EoIP carries whole Ethernet frames so two sites can share one bridged LAN. This topic builds a GRE tunnel first, then an EoIP tunnel bridged into the LAN.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 GRE is the standard tunnel between vendors and is often combined with IPsec or routing protocols. EoIP is how MikroTik networks stretch one LAN across a link, for example to extend a network over a point-to-point wireless bridge.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [M.01 — VPN and Tunnel Concepts](../01-vpn-and-tunnel-concepts/README.md) | Layer 2 vs layer 3, MTU. |
 | [D.02 — Bridge Ports and Host Table](../../D-interface-and-bridge/02-bridge-ports-and-host-table/README.md) | Bridging the EoIP interface. |
 
-## Theory
+## 📚 Theory
 
 ### GRE
 
@@ -63,7 +65,7 @@ This topic  M.05 EoIP and GRE Tunnels
 Leads to    M.06 IPsec Site-to-Site
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 ```text
 LAN-A ─ [R1] 192.168.80.1 ─── 192.168.90.1 [R2] ─ LAN-B
@@ -75,7 +77,7 @@ LAN-A ─ [R1] 192.168.80.1 ─── 192.168.90.1 [R2] ─ LAN-B
 | Part 1 (GRE) | LAN-A `10.1.101.0/24`, LAN-B `10.1.202.0/24` |
 | Part 2 (EoIP) | Both LANs in one subnet `10.1.1.0/24` via bridge1 |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — GRE on both routers
 
@@ -97,7 +99,7 @@ R2:
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-gre.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-gre.png`
 
 ### Step 2 — Test GRE
 
@@ -108,7 +110,7 @@ R2:
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-gre-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-gre-test.png`
 
 ### Step 3 — EoIP with matching tunnel IDs
 
@@ -117,7 +119,7 @@ R2: `/interface/eoip/add name=eoip-main remote-address=192.168.80.1 tunnel-id=1`
 
 [2]
 
-`TODO` ![Step 3](images/cli/03-eoip.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-eoip.png`
 
 ### Step 4 — Bridge EoIP into the LAN
 
@@ -132,7 +134,7 @@ On each router, create `bridge1` with the LAN port and the EoIP interface, then 
 
 [2] (Use `eoip-remote` and `10.1.1.10/24` on R1.)
 
-`TODO` ![Step 4](images/cli/04-eoip-bridge.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-eoip-bridge.png`
 
 ### Verify (CLI)
 
@@ -142,11 +144,11 @@ On each router, create `bridge1` with the LAN port and the EoIP interface, then 
 | EoIP running | `R` flag on both ends [2] | `TODO` |
 | PC on LAN-A gets DHCP from R2 (one LAN) | Yes, if R2 serves DHCP | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Remove the bridges, EoIP and GRE interfaces, addresses, and routes on both routers.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -155,19 +157,19 @@ Remove the bridges, EoIP and GRE interfaces, addresses, and routes on both route
 
 **Interfaces → + → GRE Tunnel**: Local and Remote Address. Then the address and route.
 
-`TODO` ![Step 1](images/gui/01-gre.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-gre.png`
 
 ### Step 2 — EoIP
 
 **Interfaces → + → EoIP Tunnel**: Remote Address, Tunnel ID `1`. Add it to **Bridge → Ports**.
 
-`TODO` ![Step 2](images/gui/02-eoip.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-eoip.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -175,7 +177,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Large frames fail | MTU 1476/1458 | Account for overhead. [1][2] |
 | Routing over GRE flaps with check-gateway | `arp` check on a GRE gateway | Do not use `arp` there. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -183,12 +185,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | EoIP | L2, full Ethernet, matching `tunnel-id`, 42 bytes [2] |
 | `ipsec-secret` | Encrypt either [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Route through GRE; bridge through EoIP.
 - Neither encrypts unless you add IPsec.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — GRE](https://manual.mikrotik.com/docs/virtual-private-networks/gre/)
 2. [RouterOS Manual — EoIP](https://manual.mikrotik.com/docs/virtual-private-networks/eoip/)
@@ -197,4 +199,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [M.04 — L2TP over IPsec](../04-l2tp-over-ipsec/README.md) · **Next:** [M.06 — IPsec Site-to-Site](../06-ipsec-site-to-site/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
