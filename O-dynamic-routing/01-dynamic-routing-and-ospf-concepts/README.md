@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -77,6 +77,21 @@ O.01 concepts ──► O.02 single-area OSPF ──► O.03 areas and default r
 /routing/ospf/instance/print
 /ip/route/print
 ```
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| RIP | Hops, max 15 [1][2] |
+| OSPF | Link state, areas, cost [3] |
+| BGP | Path vector, TCP 179, between ASes [4] |
+| Area 0.0.0.0 | OSPF backbone [6] |
+| Hello 10 s / dead 40 s | OSPF neighbour timers [5] |
+
+## 💡 Key Takeaways
+
+- Use OSPF inside your network, BGP between networks.
+- OSPF neighbours must agree on area, subnet, and timers.
 
 ## 📖 References
 
