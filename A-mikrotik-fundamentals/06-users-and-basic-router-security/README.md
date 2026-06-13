@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 A router reset to defaults has one account, `admin`, and several management services. This topic creates a personal administrator account, retires `admin`, and switches off the management services and discovery features the lab does not need, following MikroTik's own hardening guide.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 `admin` is the user name every attacker tries first, and every open management service is one more way in. MikroTik's guide recommends changing the default user name, using strong passwords, keeping management off the internet, and disabling what you do not use. [2] Doing this early means every later lab runs on a router you control.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [A.04 — RouterOS CLI Basics](../04-routeros-cli-basics/README.md) | `set`, `find`, safe mode. |
 | [A.05 — Default Configuration and Reset](../05-default-configuration-and-reset/README.md) | The way back if you lock yourself out. |
 
-## Theory
+## 📚 Theory
 
 ### Users and groups
 
@@ -80,7 +82,7 @@ The default firewall already blocks management access from the WAN side, and Mik
 A.06 own user + fewer services ──► Chapter H firewall builds the next layer of protection
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -91,7 +93,7 @@ A.06 own user + fewer services ──► Chapter H firewall builds the next laye
 > [!WARNING]
 > Do the steps in order. Never disable `admin` before you have logged in successfully with the new account. If you lock yourself out, use the reset button (A.05).
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Look at users, groups, and services
 
@@ -101,7 +103,7 @@ A.06 own user + fewer services ──► Chapter H firewall builds the next laye
 /ip/service/print
 ```
 
-`TODO` ![Step 1](images/cli/01-users-groups-services.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-users-groups-services.png`
 
 ### Step 2 — Create your own administrator
 
@@ -114,13 +116,13 @@ The password is mandatory. [1] Use your own name instead of `netadmin` and a pas
 > [!CAUTION]
 > **Privacy:** cover the password in the screenshot. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 2](images/cli/02-user-add.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-user-add.png`
 
 ### Step 3 — Log in as the new user
 
 Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the first session open until this works.
 
-`TODO` ![Step 3](images/cli/03-new-user-login.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-new-user-login.png`
 
 ### Step 4 — Disable `admin` and restrict your user
 
@@ -132,7 +134,7 @@ Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the fi
 
 [2][1] `admin` now shows the `X` flag.
 
-`TODO` ![Step 4](images/cli/04-disable-admin.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-disable-admin.png`
 
 ### Step 5 — Turn off unused services
 
@@ -145,7 +147,7 @@ Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the fi
 
 [2][4]
 
-`TODO` ![Step 5](images/cli/05-services.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-services.png`
 
 ### Step 6 — Disable other unused features
 
@@ -158,7 +160,7 @@ Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the fi
 
 [2] MAC access stays allowed on `LAN` so the recovery path from A.02 keeps working. [3]
 
-`TODO` ![Step 6](images/cli/06-features-off.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/06-features-off.png`
 
 ### Verify (CLI)
 
@@ -169,13 +171,13 @@ Open a second PowerShell window and run `ssh netadmin@192.168.88.1`. Keep the fi
 | `/ip/service/print` | telnet, ftp, www, api disabled | `TODO` |
 | Internet from laptop | Still works | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Reset to the default configuration with the reset button (A.05), log in as `admin`, and repeat A.03 if you need internet access while following Method B.
 
-`TODO` ![Reset](images/gui/00-after-reset.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/00-after-reset.png`
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -184,37 +186,37 @@ Reset to the default configuration with the reset button (A.05), log in as `admi
 
 **System → Users → +**: Name `netadmin`, Group `full`, password twice. [1]
 
-`TODO` ![Step 1](images/gui/01-user-add.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-user-add.png`
 
 ### Step 2 — Log in as the new user
 
 Open a second WinBox window and log in as `netadmin`.
 
-`TODO` ![Step 2](images/gui/02-new-user-login.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-new-user-login.png`
 
 ### Step 3 — Disable `admin` and restrict your user
 
 In **System → Users**, disable `admin`. Open `netadmin` and set **Allowed Address** to `192.168.88.0/24`. [1]
 
-`TODO` ![Step 3](images/gui/03-disable-admin.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-disable-admin.png`
 
 ### Step 4 — Turn off unused services
 
 **IP → Services**: disable telnet, ftp, www, and api. Open winbox and ssh and set **Available From** to `192.168.88.0/24`. [4][2]
 
-`TODO` ![Step 4](images/gui/04-services.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/04-services.png`
 
 ### Step 5 — Disable other unused features
 
 **Tools → BTest Server**: disable. **IP → Proxy**, **IP → SOCKS**, **IP → UPnP**: make sure each is disabled. [2]
 
-`TODO` ![Step 5](images/gui/05-features-off.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/05-features-off.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Services**.
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -223,7 +225,7 @@ Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Ser
 | WinBox cannot connect by IP | `available-from` excludes the laptop [2] | Use MAC WinBox from the LAN [3] and fix the setting. |
 | Password with `$` rejected or changed | Special characters not escaped [2] | Escape `"`, `\`, `$` with `\`. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -234,13 +236,13 @@ Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Ser
 | `available-from=` | Limit a service to a network [2] |
 | MAC-WinBox on `LAN` only | Default; keeps recovery possible [3] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Log in with the new account before disabling `admin`.
 - Disable what you do not use and limit the rest to the LAN.
 - Management from the internet belongs behind a VPN, not on an open port.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — User](https://manual.mikrotik.com/docs/authentication-authorization-accounting/user/)
 2. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/)
@@ -251,4 +253,4 @@ Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Ser
 
 **Previous:** [A.05 — Default Configuration and Reset](../05-default-configuration-and-reset/README.md) · **Next:** [A.07 — Backup, Export, and Restore](../07-backup-export-and-restore/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
