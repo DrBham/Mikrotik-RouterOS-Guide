@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Queue trees select traffic by packet mark instead of address, so they can prioritise by type of traffic. This topic marks voice traffic with mangle and gives it priority on the upload link, following the manual's example.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 A video call breaks up when someone uploads a large file. Prioritising the call's packets on the upload link fixes that, and the same pattern works for games, VoIP, or remote desktop.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [K.01 — Queue Concepts and HTB](../01-queue-concepts-and-htb/README.md) | HTB and priority. |
 | [H.01 — Firewall Concepts and Packet Flow](../../H-firewall-and-network-security/01-firewall-concepts-and-packet-flow/README.md) | Where mangle runs. |
 
-## Theory
+## 📚 Theory
 
 ### Mangle marks
 
@@ -66,7 +68,7 @@ This topic  K.04 Queue Tree with Mangle
 Leads to    N.02 PCC Load Balancing
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -74,7 +76,7 @@ Leads to    N.02 PCC Load Balancing
 | Upload link | Set `max-limit` a little below your real upload speed |
 | Voice source | A softphone or a test that sets DSCP 46 (`TODO` tool) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Exclude marked traffic from FastTrack
 
@@ -88,13 +90,13 @@ Leads to    N.02 PCC Load Balancing
 
 Enter the two mangle rules. [2] Use your WAN interface list.
 
-`TODO` ![Step 2](images/cli/02-mangle.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-mangle.png`
 
 ### Step 3 — Queue tree
 
 Enter the three queue tree rules with your upload speed. [2]
 
-`TODO` ![Step 3](images/cli/03-tree.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-tree.png`
 
 ### Step 4 — Test under load
 
@@ -107,7 +109,7 @@ Start a large upload from one device and a call from another.
 
 [2]
 
-`TODO` ![Step 4](images/cli/04-stats.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-stats.png`
 
 ### Verify (CLI)
 
@@ -116,7 +118,7 @@ Start a large upload from one device and a call from another.
 | Voice counters | Increase during the call | `TODO` |
 | Call quality during upload | Clear | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /queue/tree/remove [find]
@@ -127,7 +129,7 @@ Start a large upload from one device and a call from another.
 
 A `!` before a parameter name in `set` unsets that parameter, so the last line removes the `connection-mark` matcher from the FastTrack rule. [4]
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -136,19 +138,19 @@ A `!` before a parameter name in `set` unsets that parameter, so the last line r
 
 **IP → Firewall → Mangle → +**: the two rules.
 
-`TODO` ![Step 1](images/gui/01-mangle.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-mangle.png`
 
 ### Step 2 — Queue tree
 
 **Queues → Queue Tree → +**: `upload` (parent ether1), `upload-voice` (parent upload, packet mark voice, priority 1), `upload-other` (packet mark no-mark, priority 8).
 
-`TODO` ![Step 2](images/gui/02-tree.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-tree.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -156,7 +158,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | No effect on call quality | `max-limit` above the real link speed | Set it below; the queue must be the bottleneck. |
 | Priority ignored | Queue without `max-limit`, or not a leaf | Priority needs both. [3] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -165,12 +167,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `priority=1` + `limit-at` | Voice first, guaranteed share [2][3] |
 | FastTrack `connection-mark=no-mark` | Keep marked traffic queued [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Queue trees prioritise kinds of traffic; simple queues limit devices.
 - The queue only helps if it is the slowest point on the link.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Mangle](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/)
 2. [RouterOS Manual — Queue Tree](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree/)
@@ -181,4 +183,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [K.03 — PCQ Fair Sharing](../03-pcq-fair-sharing/README.md) · **Next:** [K.05 — Kid Control](../05-kid-control/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
