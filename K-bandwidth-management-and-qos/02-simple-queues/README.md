@@ -114,7 +114,16 @@ Source: [[1h]]
 
 ### Step 4 — Parent and children
 
-Replace the queue with the manual's parent/child structure, adapted: `server` = `192.168.88.50/32`. Test while another device downloads. [[1e]]
+Replace the queue with the manual's structure. The laptop takes the place of the server [[1e]]:
+
+```routeros
+/queue/simple/remove [find name=laptop]
+/queue/simple/add name=lan target=192.168.88.0/24 max-limit=20M/100M
+/queue/simple/add name=server parent=lan target=192.168.88.50/32 limit-at=5M/20M max-limit=20M/100M
+/queue/simple/add name=others parent=lan target=192.168.88.0/24 limit-at=15M/80M max-limit=20M/100M
+```
+
+Set the limit of `lan` a little below the speed you really measure. The queue has to build up in your router, not at the provider. [[2]] Then test the laptop while another device downloads.
 
 ### Step 5 — Time-based limit
 
@@ -194,6 +203,7 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[1a]] top of the page · [[1c]] Give one device a different limit · [[1d]] Before you start: FastTrack · [[1e]] Guarantee a rate for one device · [[1f]] Limit at certain hours · [[1g]] Limit one device · [[1h]] Limit upload and download together
+2. [RouterOS Manual — CoDel and FQ-CoDel](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/): [[2]] Limit an Internet connection with FQ-CoDel
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/ "Simple Queue › top of the page"
 [1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#give-one-device-a-different-limit "Simple Queue › Give one device a different limit"
@@ -202,6 +212,7 @@ Each citation number opens the exact section of the source.
 [1f]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-at-certain-hours "Simple Queue › Limit at certain hours"
 [1g]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-one-device "Simple Queue › Limit one device"
 [1h]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-upload-and-download-together "Simple Queue › Limit upload and download together"
+[2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/#limit-an-internet-connection-with-fq-codel "CoDel and FQ-CoDel › Limit an Internet connection with FQ-CoDel"
 
 ---
 
