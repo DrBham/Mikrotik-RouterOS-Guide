@@ -69,6 +69,14 @@ Client ── broadcast ──► Relay (hAP lite) ── unicast ──► Cent
 | Link | hAP lite ether4 `192.168.0.2/24` ↔ CHR |
 | RouterOS versions | `TODO` |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    PC["Laptop<br/>DHCP client"] ---|"ether3<br/>192.168.1.1/24"| R["hAP lite<br/>DHCP relay"]
+    R ---|"ether4 192.168.0.2/24"| S["CHR<br/>DHCP server 192.168.0.1/24"]
+```
+
 > [!NOTE]
 > `TODO` draw the topology and document how the CHR is connected to the hAP lite (second NIC or USB adapter bridged in VirtualBox/GNS3).
 
@@ -164,6 +172,10 @@ Remove the relay on the hAP lite and the server on the CHR:
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -171,6 +183,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | No address on the laptop | Relay still disabled | `disabled=no`. [1] |
 | Server ignores relayed requests | `relay=` missing or wrong on the server | Must equal the relay's `local-address`. [1] |
 | Offer sent but never arrives | Server has no route back to the relay network | Add the route. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The DHCP server runs on a CHR; how it connects to the hAP lite is still to be documented.
 
 ## ⚡ Quick Recap
 
