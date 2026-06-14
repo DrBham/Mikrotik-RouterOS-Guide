@@ -174,6 +174,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [J.03 — Bridge VLAN Filtering](../03-bridge-vlan-filtering/README.md) · **Next:** Chapter K — Bandwidth Management & QoS
+**Previous:** [J.03 — Bridge VLAN Filtering](../03-bridge-vlan-filtering/README.md) · **Next:** [K.01 — Queue Concepts and HTB](../../K-bandwidth-management-and-qos/01-queue-concepts-and-htb/README.md)
 
 [Back to the main learning journal](../../README.md)
