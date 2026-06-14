@@ -118,11 +118,16 @@ Replace the queue with the manual's parent/child structure, adapted: `server` = 
 
 ### Step 5 — Time-based limit
 
+Remove the queues of Step 4 first. The `lan` queue has the same target and stands above, so it would take all packets, and `work-hours` would never limit anything. [[1a]]
+
 ```routeros
+/queue/simple/remove [find]
 /queue/simple add name=work-hours target=192.168.88.0/24 max-limit=10M/50M time=8h-18h,mon,tue,wed,thu,fri
+/queue/simple/print where name=work-hours
+/system/clock/print
 ```
 
-Source: [[1f]]
+Outside the time range, the flag `I` stands in front of the name, and the queue limits nothing. The queue uses the clock of the router (E.04). [[1f]]
 
 ### Verify (CLI)
 
