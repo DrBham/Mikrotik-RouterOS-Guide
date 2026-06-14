@@ -94,6 +94,14 @@ A.05 Reset to empty    ──► Chapter C builds the gateway by hand
 | WinBox version | `TODO` |
 | Laptop | On ether2 |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+```
+
 > [!WARNING]
 > Both resets erase the A.03 internet setup. Save this page on your phone first. After the topic, reset to defaults and repeat A.03.
 
@@ -209,6 +217,10 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 | After empty reset | IP → Addresses is empty | `TODO` |
 | After Step 5 | Default configuration back | `TODO` |
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -217,6 +229,12 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 | Neighbors list empty | Cable on ether1, or MAC session unreliable [5] | Use ether2; retry the MAC connection. |
 | Router came up in CAPs or Netinstall mode | Reset button held too long [2] | Repeat, releasing as soon as the USR LED flashes. |
 | Internet stopped working | The reset removed the A.03 setup | Repeat A.03. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- A reset cannot be undone with Ctrl+X or `/undo`; take a backup (A.07) first.
 
 ## ⚡ Quick Recap
 
