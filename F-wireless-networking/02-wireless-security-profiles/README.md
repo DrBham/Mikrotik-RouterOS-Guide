@@ -67,6 +67,15 @@ F.02 who has the key ──► F.03 which devices are allowed ──► F.04 sep
 | RouterOS version | `TODO` |
 | Starting state | F.01 Method A complete |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Home router"] ---|"ether1"| R["hAP lite"]
+    R -.-|"wlan1 AP, WPA2-PSK"| PH["Phone"]
+    R ---|"ether2"| PC["Laptop<br/>WinBox"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Look at the profiles
@@ -138,12 +147,22 @@ F.02 who has the key ──► F.03 which devices are allowed ──► F.04 sep
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Phone says "authentication problem" | Wrong key or old saved network | Forget the network on the phone and reconnect. |
 | Old devices cannot join | They do not support WPA2 | Replace them; do not weaken the AP. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- WPA2 with a long random key is the strongest option on this device, because WPA3 is not available.
 
 ## ⚡ Quick Recap
 
