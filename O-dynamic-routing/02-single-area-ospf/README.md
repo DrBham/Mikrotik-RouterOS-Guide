@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -121,6 +121,30 @@ Disable the R1–R2 link. After the dead interval (40 s by default [2]), R1 reac
 | Neighbours | Two per router |
 | LAN routes | Learned by OSPF |
 | R1–R2 down | Path via R3 |
+
+## 🔄 Reset Before Method B
+
+On each router:
+
+```routeros
+/routing/ospf/interface-template/remove [find]
+/routing/ospf/area/remove [find]
+/routing/ospf/instance/remove [find]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Instance, area, templates
+
+**Routing → OSPF**: Instances, Areas, Interface Templates tabs, same values as Method A.
+
+### Step 2 — Neighbours and routes
+
+**Routing → OSPF → Neighbors**; **IP → Routes**.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
