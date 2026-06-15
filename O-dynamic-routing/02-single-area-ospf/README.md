@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -54,6 +54,73 @@ Builds on   O.01 Dynamic Routing and OSPF Concepts · G.01 Static Routes
 This topic  O.02 Single-Area OSPF
 Leads to    O.03 OSPF Areas and Default Route
 ```
+
+## 🧪 Lab Environment
+
+```text
+           R1 (1.1.1.1)  LAN 10.1.1.0/24
+          /            \
+ 10.0.12.0/30        10.0.13.0/30
+        /                \
+ R2 (2.2.2.2) ──10.0.23.0/30── R3 (3.3.3.3)
+ LAN 10.2.2.0/24               LAN 10.3.3.0/24
+```
+
+| Item | Value |
+| --- | --- |
+| Routers | Three CHRs in GNS3 |
+| Addresses | `.1` on the lower-numbered router of each link |
+
+## 💻 Method A — CLI
+
+### Step 1 — Addresses
+
+Configure the links and LANs on each router as in the diagram, with no static routes.
+
+### Step 2 — OSPF on each router
+
+R1 (change the router ID on R2 and R3):
+
+```routeros
+/routing/ospf/instance add name=v2inst version=2 router-id=1.1.1.1
+/routing/ospf/area add name=backbone_v2 area-id=0.0.0.0 instance=v2inst
+/routing/ospf/interface-template add networks=10.0.0.0/16 area=backbone_v2
+/routing/ospf/interface-template add networks=10.1.1.0/24 area=backbone_v2
+```
+
+Source: [1]
+
+The `10.0.0.0/16` template covers all three transit links; the second template adds the LAN (use `10.2.2.0/24` and `10.3.3.0/24` on R2 and R3).
+
+### Step 3 — Neighbours and routes
+
+```routeros
+/routing/ospf/neighbor/print
+/ip/route/print where ospf
+```
+
+The `/routing/ospf/neighbor` menu lists the active OSPF neighbours. A neighbour in the `Full` state is fully adjacent. [4] In `/ip/route`, routes added by OSPF carry the `o` (`ospf`) flag. [5] The manual filters the route list by a flag the same way, with `/ip/route print where static`. [6]
+
+> [!NOTE]
+> The manual does not print `where ospf` verbatim. The filter applies the documented flag to the documented `where` pattern.
+
+Each router should have two neighbours and routes to the two remote LANs.
+
+### Step 4 — Break a link
+
+Disable the R1–R2 link. After the dead interval (40 s by default [2]), R1 reaches `10.2.2.0/24` via R3.
+
+```routeros
+/tool/traceroute 10.2.2.1 count=1
+```
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Neighbours | Two per router |
+| LAN routes | Learned by OSPF |
+| R1–R2 down | Path via R3 |
 
 ## 📖 References
 
