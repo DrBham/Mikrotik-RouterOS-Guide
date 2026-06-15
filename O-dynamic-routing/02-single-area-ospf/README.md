@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -145,6 +145,32 @@ On each router:
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| No neighbour | Different area, subnet, mask, or timers | They must match. [2] |
+| Neighbour up, LAN missing | LAN not in an interface template | Add it. [1] |
+| Duplicate router IDs | Same `router-id` on two routers | Set unique IDs. [3] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/routing/ospf/instance add router-id=` | OSPF process [1] |
+| `/routing/ospf/area add area-id=0.0.0.0` | Backbone [1] |
+| `/routing/ospf/interface-template add networks= area=` | Where OSPF runs [1] |
+
+## 💡 Key Takeaways
+
+- Three objects: instance, area, interface template.
+- OSPF reroutes around a failed link without manual changes.
 
 ## 📖 References
 
