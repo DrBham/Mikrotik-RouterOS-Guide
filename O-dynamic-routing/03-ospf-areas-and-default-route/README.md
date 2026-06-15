@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -73,6 +73,73 @@ Builds on   O.02 Single-Area OSPF
 This topic  O.03 OSPF Areas and Default Route
 Leads to    O.04 BGP Basics
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Routers | O.02 lab; R1 also gets an internet uplink (`ether4`, DHCP) |
+| Area 1 | R3's LAN moves to area 1 (`10.3.0.0/16`, with `10.3.3.0/24` and `10.3.4.0/24`) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    NET["Internet"] ---|"ether4, DHCP"| R1["R1<br/>default route into OSPF"]
+    R1 --- R2["R2"]
+    R1 --- R3["R3, ABR"]
+    R2 --- R3
+    R3 ---|"area 1, range 10.3.0.0/16"| A1["10.3.3.0/24<br/>10.3.4.0/24"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Internet on R1 and default origination
+
+R1:
+
+```routeros
+/ip/dhcp-client/add interface=ether4
+/routing/ospf/instance set v2inst originate-default=if-installed
+```
+
+Source: [1]
+
+R2 and R3 now learn `0.0.0.0/0` from OSPF.
+
+### Step 2 — Area 1 on R3
+
+R3:
+
+```routeros
+/routing/ospf/area add name=area1 area-id=1.1.1.1 type=default instance=v2inst
+/routing/ospf/interface-template remove [find networks=10.3.3.0/24]
+/routing/ospf/interface-template add networks=10.3.0.0/16 area=area1
+```
+
+Source: [1]
+
+Add a second LAN `10.3.4.1/24` on R3 so the summary has two routes to replace.
+
+### Step 3 — Summarise on the ABR
+
+R3:
+
+```routeros
+/routing/ospf/area/range add prefix=10.3.0.0/16 area=area1 advertise=yes
+```
+
+Source: [1]
+
+R1 and R2 now see one `10.3.0.0/16` route instead of two `/24`s.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| R2 default route | Learned from OSPF |
+| R1/R2 routes to area 1 | One `10.3.0.0/16` |
+| R1 uplink down | Default route withdrawn (`if-installed`) [1] |
 
 ## 📖 References
 
