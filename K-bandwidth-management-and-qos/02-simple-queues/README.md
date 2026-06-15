@@ -33,6 +33,10 @@ Simple queues limit traffic by address with a single rule. This topic limits one
 
 `target` is an address, network, or interface. "Upload" is traffic the target sends, and `max-limit=5M/25M` gives upload first, then download. [[1a]]
 
+One queue for a network gives all its devices one shared limit. [[1b]] For a separate limit per device, use PCQ (K.03).
+
+Do not choose a target that contains both ends of the traffic. The queue then counts everything as download, and the upload limit has no effect. [[1a]]
+
 ### Order
 
 The router checks simple queues from the top of the list, and a packet is handled by the first queue that matches it. [[1a]] Specific queues must be above general ones, or added with `place-before`. [[1c]]
@@ -202,10 +206,11 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[1a]] top of the page · [[1c]] Give one device a different limit · [[1d]] Before you start: FastTrack · [[1e]] Guarantee a rate for one device · [[1f]] Limit at certain hours · [[1g]] Limit one device · [[1h]] Limit upload and download together
+1. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[1a]] top of the page · [[1b]] Limit a network · [[1c]] Give one device a different limit · [[1d]] Before you start: FastTrack · [[1e]] Guarantee a rate for one device · [[1f]] Limit at certain hours · [[1g]] Limit one device · [[1h]] Limit upload and download together
 2. [RouterOS Manual — CoDel and FQ-CoDel](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/): [[2]] Limit an Internet connection with FQ-CoDel
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/ "Simple Queue › top of the page"
+[1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-a-network "Simple Queue › Limit a network"
 [1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#give-one-device-a-different-limit "Simple Queue › Give one device a different limit"
 [1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#before-you-start-fasttrack "Simple Queue › Before you start: FastTrack"
 [1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#guarantee-a-rate-for-one-device "Simple Queue › Guarantee a rate for one device"
