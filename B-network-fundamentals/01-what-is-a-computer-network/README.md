@@ -74,7 +74,7 @@ RouterOS automatically creates a connected route for each IP network on an enabl
 /ip/route/print where connect
 ```
 
-Source: [[4]]
+CLI reference: [`/interface`](https://manual.mikrotik.com/docs/cli-reference/interface/#interface) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · Source: [[4]]
 
 Expect one connected route for the LAN bridge and one for wlan1.
 
