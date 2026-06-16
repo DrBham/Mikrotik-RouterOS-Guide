@@ -70,6 +70,14 @@ H.04 lists + RAW ──► Chapter I restrict port forwards to a source list ─
 | Starting state | H.02 + H.03 complete |
 | Test host | A device on the upstream (WAN) network |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    T["Test host<br/>on the upstream network"] ---|"WAN"| R["hAP lite<br/>address lists, RAW"]
+    R ---|"LAN 192.168.88.0/24"| PC["Laptop"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — A trusted list
@@ -152,6 +160,10 @@ The port test adds the device to `port-scanners`; after that even ping fails.
 
 Trigger from the WAN side and watch **Address Lists** fill.
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -159,6 +171,12 @@ Trigger from the WAN side and watch **Address Lists** fill.
 | You blocked yourself | Your address not in `trusted` | Remove it from the list; add it to `trusted`. [1] |
 | List empty after reboot | Dynamic entries are not saved [1] | Expected. |
 | NAT broken for some traffic | `notrack` used on NATed traffic [2] | Do not notrack traffic that needs NAT. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Untracked traffic cannot be NATed, so RAW `notrack` rules must not cover traffic that needs NAT.
 
 ## ⚡ Quick Recap
 
