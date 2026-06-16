@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 The gateway from C.02–C.06 works. This topic teaches how to prove it, and how to find the fault when it does not, using three RouterOS tools: ping, traceroute, and torch. The practice part breaks the lab on purpose, one layer at a time, and finds each fault.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 "No internet" is the most common complaint in networking. A fixed order of tests turns it from guessing into a short checklist, and each test points at one layer from Chapter B.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [C.06 — NAT Masquerade](../06-nat-masquerade/README.md) | A complete gateway to test. |
 | [B.07 — Gateway and Default Route](../../B-network-fundamentals/07-gateway-and-default-route/README.md) | TTL and unreachable messages. |
 
-## Theory
+## 📚 Theory
 
 ### Ping
 
@@ -64,7 +66,7 @@ This topic  C.07 Verify and Troubleshoot Connectivity
 Leads to    D.01 Ethernet Interfaces and MTU · Q.04 Traffic Flow
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -72,7 +74,7 @@ Leads to    D.01 Ethernet Interfaces and MTU · Q.04 Traffic Flow
 | RouterOS version | `TODO` |
 | Starting state | C.02 + C.05 + C.06 complete and working |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Baseline: all tests pass
 
@@ -89,7 +91,7 @@ Run the seven tests from the table. On the router:
 > [!CAUTION]
 > **Privacy:** traceroute shows your provider's routers and may show your public address. Cover the hops after your own upstream router. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 1](images/cli/01-baseline.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-baseline.png`
 
 ### Step 2 — Watch traffic with torch
 
@@ -101,7 +103,7 @@ While the laptop pings `8.8.8.8` continuously (`ping -t 8.8.8.8`):
 
 [3] Stop with Ctrl+C. Then run it on the WAN interface and compare the source address: on the WAN side it is the router's address, because of NAT.
 
-`TODO` ![Step 2](images/cli/02-torch.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-torch.png`
 
 ### Step 3 — Break DNS
 
@@ -111,7 +113,7 @@ While the laptop pings `8.8.8.8` continuously (`ping -t 8.8.8.8`):
 
 Re-run tests 5–7: 5 and 6 pass, 7 fails. Restore with `allow-remote-requests=yes`. [4]
 
-`TODO` ![Step 3](images/cli/03-break-dns.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-break-dns.png`
 
 ### Step 4 — Break NAT
 
@@ -122,7 +124,7 @@ Re-run tests 5–7: 5 and 6 pass, 7 fails. Restore with `allow-remote-requests=y
 
 Tests 1–5 pass, 6 fails. Torch on the WAN now shows the laptop's private source address leaving the router. Re-enable the rule. [5][6]
 
-`TODO` ![Step 4](images/cli/04-break-nat.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-break-nat.png`
 
 ### Step 5 — Break the default route
 
@@ -134,7 +136,7 @@ For a DHCP WAN:
 
 Test 3 passes, test 4 fails with no reply or network unreachable. Set it back to `yes`. [7]
 
-`TODO` ![Step 5](images/cli/05-break-route.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-break-route.png`
 
 ### Verify (CLI)
 
@@ -145,13 +147,13 @@ Test 3 passes, test 4 fails with no reply or network unreachable. Set it back to
 | No default route | 4 | `TODO` |
 | All restored | None | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Make sure every fault from Method A is reverted and all seven tests pass again.
 
-`TODO` ![Reset](images/gui/00-all-pass.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/00-all-pass.png`
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -160,25 +162,25 @@ Make sure every fault from Method A is reverted and all seven tests pass again.
 
 **Tools → Ping**: `8.8.8.8`, then `google.com`. **Tools → Traceroute**: `8.8.8.8`.
 
-`TODO` ![Step 1](images/gui/01-ping-traceroute.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-ping-traceroute.png`
 
 ### Step 2 — Torch
 
 **Tools → Torch**: Interface `bridge-lan`, **Start**, while the laptop pings.
 
-`TODO` ![Step 2](images/gui/02-torch.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-torch.png`
 
 ### Step 3 — Break and fix NAT
 
 In **IP → Firewall → NAT**, disable the masquerade rule; in **Connections**, remove all. Test from the laptop, then enable the rule again.
 
-`TODO` ![Step 3](images/gui/03-break-nat.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-break-nat.png`
 
 ### Verify (WinBox)
 
 Same table as [Verify (CLI)](#verify-cli), for the faults you reproduced.
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 This topic is the troubleshooting guide for Chapter C. Real problems met while doing the labs are added here.
 
@@ -189,7 +191,7 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 | Torch shows traffic in but nothing out | Firewall drop or no route | Torch sees packets before the firewall. [3] |
 | `TODO` real problems from the lab | | |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Tool | Shows |
 | --- | --- |
@@ -198,13 +200,13 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 | `/tool/torch iface` | Live flows on one interface [3] |
 | Seven tests | Local, gateway, route, DNS, NAT, LAN DNS |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Test in layer order; the first failure names the fault.
 - Router online but LAN offline points to NAT or LAN DNS.
 - Torch shows traffic even when the firewall drops it.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/)
 2. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/)
@@ -218,4 +220,4 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 
 **Previous:** [C.06 — NAT Masquerade](../06-nat-masquerade/README.md) · **Next:** [D.01 — Ethernet Interfaces and MTU](../../D-interface-and-bridge/01-ethernet-interfaces-and-mtu/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
