@@ -64,6 +64,14 @@ I.01 forward ──► I.02 hairpin ──► E.03 split DNS as the alternative
 | Starting state | I.01 rule in place, server `192.168.88.50:80` |
 | Client | Second LAN device, e.g. a phone on Wi-Fi |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    C["Second LAN device"] ---|"to the WAN address"| R["hAP lite<br/>hairpin NAT"]
+    R ---|"back into the LAN"| S["Web server<br/>192.168.88.50:80"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Reproduce the problem
@@ -133,12 +141,22 @@ Clear **In. Interface List** on the "Lab web server" rule.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Still fails from the LAN | dstnat still limited to WAN | Step 2. [1] |
 | Works, but server sees every LAN user as the router | Expected side effect of masquerade | Use split DNS (E.03) if the real source matters. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Hairpin NAT makes LAN traffic pass through the router, which adds load on a small device.
 
 ## ⚡ Quick Recap
 
