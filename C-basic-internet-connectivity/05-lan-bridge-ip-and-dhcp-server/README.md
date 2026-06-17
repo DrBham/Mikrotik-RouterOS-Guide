@@ -6,22 +6,24 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 The router is online (C.02–C.04). Now the LAN side: join ether2–ether4 in a bridge, give the bridge the LAN address, run a DHCP server so clients configure themselves, and let the router answer their DNS queries.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 This is the half of the default configuration that every client depends on. Without it, a laptop plugged into the router gets `169.254.x.x` (B.06) and cannot even reach the router by IP.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
@@ -29,7 +31,7 @@ This is the half of the default configuration that every client depends on. With
 | [B.03 — Ethernet, MAC Addresses, and ARP](../../B-network-fundamentals/03-ethernet-mac-and-arp/README.md) | Bridges. |
 | [B.09 — DHCP Concepts](../../B-network-fundamentals/09-dhcp-concepts/README.md) | Pool, options, leases. |
 
-## Theory
+## 📚 Theory
 
 ### The bridge
 
@@ -61,7 +63,7 @@ This topic  C.05 LAN Bridge, IP, and DHCP Server
 Leads to    C.06 NAT Masquerade · D.02 Bridge Ports and Host Table · E.01 DHCP Static Leases and Options · F.04 Virtual AP Guest Network · J.02 VLAN Interfaces on a Router
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -73,7 +75,7 @@ Leads to    C.06 NAT Masquerade · D.02 Bridge Ports and Host Table · E.01 DHCP
 > [!WARNING]
 > Adding ether2 to the bridge can interrupt the MAC WinBox session for a moment. Reconnect from Neighbors if it drops.
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Create the bridge and add ports
 
@@ -87,7 +89,7 @@ Leads to    C.06 NAT Masquerade · D.02 Bridge Ports and Host Table · E.01 DHCP
 
 [1][5]
 
-`TODO` ![Step 1](images/cli/01-bridge.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-bridge.png`
 
 ### Step 2 — Add the LAN address and list membership
 
@@ -98,7 +100,7 @@ Leads to    C.06 NAT Masquerade · D.02 Bridge Ports and Host Table · E.01 DHCP
 
 [2][6]
 
-`TODO` ![Step 2](images/cli/02-address-list.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-address-list.png`
 
 ### Step 3 — Create the DHCP server
 
@@ -112,7 +114,7 @@ The manual's manual-build commands, adapted to this lab's names and pool: [2]
 
 Alternatively, run `/ip/dhcp-server/setup` and answer its prompts. [2]
 
-`TODO` ![Step 3](images/cli/03-dhcp-server.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-dhcp-server.png`
 
 ### Step 4 — Let the router answer DNS for the LAN
 
@@ -122,7 +124,7 @@ Alternatively, run `/ip/dhcp-server/setup` and answer its prompts. [2]
 
 [3]
 
-`TODO` ![Step 4](images/cli/04-dns.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-dns.png`
 
 ### Step 5 — Test from the laptop
 
@@ -144,7 +146,7 @@ And on the router:
 > [!CAUTION]
 > **Privacy:** the lease list shows the laptop's MAC address and host name. Cover them. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 5](images/cli/05-laptop-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-laptop-test.png`
 
 ### Verify (CLI)
 
@@ -155,7 +157,7 @@ And on the router:
 | `nslookup` via 192.168.88.1 | Answer returned [3] | `TODO` |
 | `ping 8.8.8.8` from laptop | Fails (no NAT yet) | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Remove what Method A added, keeping the WAN from C.02:
 
@@ -171,9 +173,9 @@ Remove what Method A added, keeping the WAN from C.02:
 
 Removing the bridge also removes its ports. Reconnect by MAC if needed.
 
-`TODO` ![Reset](images/gui/00-reset.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/00-reset.png`
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -182,37 +184,37 @@ Removing the bridge also removes its ports. Reconnect by MAC if needed.
 
 **Bridge → Bridge → +**: Name `bridge-lan`. **Bridge → Ports → +** three times: ether2, ether3, ether4.
 
-`TODO` ![Step 1](images/gui/01-bridge.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-bridge.png`
 
 ### Step 2 — Address and LAN list
 
 **IP → Addresses → +**: `192.168.88.1/24` on `bridge-lan`. **Interfaces → Interface List → +**: List `LAN`, Interface `bridge-lan`.
 
-`TODO` ![Step 2](images/gui/02-address-list.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-address-list.png`
 
 ### Step 3 — DHCP server
 
 **IP → DHCP Server → DHCP Setup**: interface `bridge-lan`, address space `192.168.88.0/24`, gateway `192.168.88.1`, pool `192.168.88.10-192.168.88.254`, DNS `192.168.88.1`. [2]
 
-`TODO` ![Step 3](images/gui/03-dhcp-setup.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-dhcp-setup.png`
 
 ### Step 4 — DNS
 
 **IP → DNS**: tick **Allow Remote Requests**. [3]
 
-`TODO` ![Step 4](images/gui/04-dns.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/04-dns.png`
 
 ### Step 5 — Test
 
 Renew the laptop's address and repeat the tests from Method A. Check **IP → DHCP Server → Leases**.
 
-`TODO` ![Step 5](images/gui/05-test.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/05-test.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -221,7 +223,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `nslookup` times out | `allow-remote-requests=no` | Step 4. [3] |
 | Address conflict reported | Pool includes a static address | Keep the router and static devices outside the pool. [2] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -231,13 +233,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `allow-remote-requests=yes` | Router answers LAN DNS [3] |
 | `LAN` list member | The bridge, not each port [4] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - The bridge is the LAN; addresses and the DHCP server belong on it.
 - The DHCP network entry is where the client's gateway and DNS come from.
 - After this topic the LAN works locally; it reaches the internet only after NAT.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/)
 2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
@@ -250,4 +252,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [C.04 — WAN via PPPoE Client](../04-wan-pppoe-client/README.md) · **Next:** [C.06 — NAT Masquerade](../06-nat-masquerade/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
