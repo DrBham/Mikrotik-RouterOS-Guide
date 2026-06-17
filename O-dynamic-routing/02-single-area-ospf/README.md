@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 This topic replaces the static routes of G.01 with OSPF. Three routers in a triangle share their LANs through the backbone area, and when one link fails, traffic takes the other way automatically.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 The triangle is the smallest network where dynamic routing clearly wins: with static routes, a link failure needs manual changes; with OSPF it does not.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [O.01 — Dynamic Routing and OSPF Concepts](../01-dynamic-routing-and-ospf-concepts/README.md) | Areas, router ID, neighbours. |
 | [G.01 — Static Routes](../../G-routing-fundamentals/01-static-routes/README.md) | The lab being replaced. |
 
-## Theory
+## 📚 Theory
 
 ### RouterOS 7 OSPF in three objects
 
@@ -56,7 +58,7 @@ This topic  O.02 Single-Area OSPF
 Leads to    O.03 OSPF Areas and Default Route
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 ```text
            R1 (1.1.1.1)  LAN 10.1.1.0/24
@@ -72,13 +74,13 @@ Leads to    O.03 OSPF Areas and Default Route
 | Routers | Three CHRs in GNS3, `TODO` version |
 | Addresses | `.1` on the lower-numbered router of each link |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Addresses
 
 Configure the links and LANs on each router as in the diagram, with no static routes.
 
-`TODO` ![Step 1](images/cli/01-addresses.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-addresses.png`
 
 ### Step 2 — OSPF on each router
 
@@ -93,7 +95,7 @@ R1 (change the router ID on R2 and R3):
 
 [1] The `10.0.0.0/16` template covers all three transit links; the second template adds the LAN (use `10.2.2.0/24` and `10.3.3.0/24` on R2 and R3).
 
-`TODO` ![Step 2](images/cli/02-ospf.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-ospf.png`
 
 ### Step 3 — Neighbours and routes
 
@@ -109,7 +111,7 @@ The `/routing/ospf/neighbor` menu lists the active OSPF neighbours. A neighbour 
 
 Each router should have two neighbours and routes to the two remote LANs.
 
-`TODO` ![Step 3](images/cli/03-neighbours.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-neighbours.png`
 
 ### Step 4 — Break a link
 
@@ -119,7 +121,7 @@ Disable the R1–R2 link. After the dead interval (40 s by default [2]), R1 reac
 /tool/traceroute 10.2.2.1 count=1
 ```
 
-`TODO` ![Step 4](images/cli/04-reroute.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-reroute.png`
 
 ### Verify (CLI)
 
@@ -129,7 +131,7 @@ Disable the R1–R2 link. After the dead interval (40 s by default [2]), R1 reac
 | LAN routes | Learned by OSPF | `TODO` |
 | R1–R2 down | Path via R3 | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 On each router:
 
@@ -139,7 +141,7 @@ On each router:
 /routing/ospf/instance/remove [find]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -148,19 +150,19 @@ On each router:
 
 **Routing → OSPF**: Instances, Areas, Interface Templates tabs, same values as Method A.
 
-`TODO` ![Step 1](images/gui/01-ospf.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-ospf.png`
 
 ### Step 2 — Neighbours and routes
 
 **Routing → OSPF → Neighbors**; **IP → Routes**.
 
-`TODO` ![Step 2](images/gui/02-status.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-status.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -168,7 +170,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Neighbour up, LAN missing | LAN not in an interface template | Add it. [1] |
 | Duplicate router IDs | Same `router-id` on two routers | Set unique IDs. [3] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -176,12 +178,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `/routing/ospf/area add area-id=0.0.0.0` | Backbone [1] |
 | `/routing/ospf/interface-template add networks= area=` | Where OSPF runs [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Three objects: instance, area, interface template.
 - OSPF reroutes around a failed link without manual changes.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — OSPF Neighbor Relationship](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/)
 2. [RouterOS Manual — OSPF Neighbor Relationship (timers)](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/)
@@ -194,4 +196,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [O.01 — Dynamic Routing and OSPF Concepts](../01-dynamic-routing-and-ospf-concepts/README.md) · **Next:** [O.03 — OSPF Areas and Default Route](../03-ospf-areas-and-default-route/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
