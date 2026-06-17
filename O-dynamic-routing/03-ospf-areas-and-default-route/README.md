@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -140,6 +140,24 @@ R1 and R2 now see one `10.3.0.0/16` route instead of two `/24`s.
 | R2 default route | Learned from OSPF |
 | R1/R2 routes to area 1 | One `10.3.0.0/16` |
 | R1 uplink down | Default route withdrawn (`if-installed`) [1] |
+
+## 🔄 Reset Before Method B
+
+Undo Steps 1–3 (remove the range, area1 template and area, set `originate-default=never`).
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Default origination
+
+**Routing → OSPF → Instances → v2inst**: Originate Default `if-installed`.
+
+### Step 2 — Area and range
+
+**Routing → OSPF → Areas → +** `area1`; **Area Ranges → +** `10.3.0.0/16`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
