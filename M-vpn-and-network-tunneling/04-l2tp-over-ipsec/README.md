@@ -84,6 +84,14 @@ Leads to    M.05 EoIP and GRE Tunnels
 | Client | Second CHR (or Windows built-in VPN client) |
 | Server address | Documentation address `203.0.113.1` in commands; replace with yours |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    C["Client<br/>second CHR or Windows"] ---|"L2TP/IPsec"| S["Server<br/>CHR or hAP lite, 203.0.113.1"]
+    S --- LAN["Server LAN"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Server
@@ -183,6 +191,10 @@ Firewall rules as in Method A; on Windows: **Settings → VPN → Add**, type L2
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -190,6 +202,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | No IPsec peer | UDP 500/4500 or ESP blocked | Firewall rules. [1] |
 | IPsec up, L2TP fails | UDP 1701 rule missing | Third rule. [1] |
 | Large transfers stall | MTU 1450 | MSS clamping. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- L2TP without IPsec does not encrypt traffic; this lesson requires IPsec.
 
 ## ⚡ Quick Recap
 
