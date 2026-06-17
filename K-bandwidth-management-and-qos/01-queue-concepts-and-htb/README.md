@@ -99,6 +99,6 @@ K.01 HTB, CIR/MIR ──► K.02 simple queues ──► K.03 PCQ fair sharing �
 
 ---
 
-**Previous:** [J.04 — Inter-VLAN Routing and Isolation](../../J-vlan-and-network-segmentation/04-inter-vlan-routing-and-isolation/README.md) · **Next:** K.02 — Simple Queues
+**Previous:** [J.04 — Inter-VLAN Routing and Isolation](../../J-vlan-and-network-segmentation/04-inter-vlan-routing-and-isolation/README.md) · **Next:** [K.02 — Simple Queues](../02-simple-queues/README.md)
 
 [Back to the main learning journal](../../README.md)
