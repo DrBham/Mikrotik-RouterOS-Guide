@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -158,6 +158,33 @@ Undo Steps 1–3 (remove the range, area1 template and area, set `originate-defa
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| No default in OSPF | R1 has no default route itself (`if-installed`) | Check R1's DHCP client. [1] |
+| Area 1 routes missing | R3 not connected to the backbone | An ABR needs a backbone interface. [2] |
+| Summary not shown | Range on the wrong router | Configure it on the ABR. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `originate-default=if-installed` | Share the default route [1] |
+| `area-id=1.1.1.1` | Non-backbone area [1] |
+| `/routing/ospf/area/range` | Summarise on the ABR [1] |
+| `type=stub`, `no-summaries` | Fewer routes in an area [1] |
+
+## 💡 Key Takeaways
+
+- Only the edge router needs a static default; OSPF spreads it.
+- Summarise at area borders to keep tables small.
 
 ## 📖 References
 
