@@ -32,6 +32,17 @@ Cafés, boarding houses, and offices want "everyone gets the same share" without
 
 A queue's `queue` setting chooses its algorithm, or queue type. Types include FIFO (`pfifo`, `bfifo`), `sfq`, `pcq`, `codel`, `fq-codel`, and `cake`. [[1a]] A simple queue has two types (upload and download); a queue tree has one. [[1b]]
 
+| Type | How it treats the packets | Good for |
+| --- | --- | --- |
+| `pfifo`, `bfifo` | One line, first in, first out. When it is full, new packets are dropped. [[3]] | One device or one server |
+| `red` | One line that drops packets at random before it is full [[4]] | Telling senders early to slow down |
+| `sfq` | A line for each flow; the flows take turns [[5]] | Sharing fairly without a rate for each device |
+| `pcq` | A line for each address or port, each with its own rate limit [[6a]] | The same limit or share for each device |
+| `fq-codel` | A line for each flow; drops packets that wait too long [[7]] | A shared internet connection with little delay |
+| `cake` | A line for each flow and each host, with its own shaper [[8]] | The same, with more settings |
+
+The difference is easy to feel. While one transfer filled a 20 Mbps limit, a ping from another device took about 30 ms with a FIFO queue of 50 packets, and about 1 ms with PCQ, FQ-CoDel, or CAKE. [[1c]]
+
 ### PCQ
 
 PCQ gives every device on a network its own speed limit with one queue. [[2a]] It splits traffic into sub-streams by a classifier and limits each sub-stream to `pcq-rate`. [[2a]]
@@ -178,16 +189,29 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Queue Types](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/): [[1a]] Kinds · [[1b]] top of the page · [[1d]] Default queue types
+1. [RouterOS Manual — Queue Types](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/): [[1a]] Kinds · [[1b]] top of the page · [[1c]] How the kinds differ under load · [[1d]] Default queue types
 2. [RouterOS Manual — PCQ example](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example/): [[2a]] top of the page · [[2b]] Step 1: add PCQ in Queue Types · [[2c]] Limit every device on a LAN · [[2d]] Simple Queues option
+3. [RouterOS Manual — FIFO queue types](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo/)
+4. [RouterOS Manual — RED](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/red/)
+5. [RouterOS Manual — SFQ](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/sfq/)
+6. [RouterOS Manual — PCQ](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq/): [[6a]] top of the page
+7. [RouterOS Manual — CoDel and FQ-CoDel](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/)
+8. [RouterOS Manual — CAKE](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/cake/)
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/#kinds "Queue Types › Kinds"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/ "Queue Types › top of the page"
+[1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/#how-the-kinds-differ-under-load "Queue Types › How the kinds differ under load"
 [1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/#default-queue-types "Queue Types › Default queue types"
 [2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example/ "PCQ example › top of the page"
 [2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example/#step-1-add-pcq-in-queue-types "PCQ example › Step 1: add PCQ in Queue Types"
 [2c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example/#limit-every-device-on-a-lan "PCQ example › Limit every device on a LAN"
 [2d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example/#simple-queues-option "PCQ example › Simple Queues option"
+[3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo/ "FIFO queue types › top of the page"
+[4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/red/ "RED › top of the page"
+[5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/sfq/ "SFQ › top of the page"
+[6a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq/ "PCQ › top of the page"
+[7]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/ "CoDel and FQ-CoDel › top of the page"
+[8]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/cake/ "CAKE › top of the page"
 
 ---
 
