@@ -60,6 +60,14 @@ Children of a parent share the parent's `max-limit`; `limit-at` is only effectiv
 
 `time=8h-18h,mon,tue,wed,thu,fri` makes a queue active only during those hours. [1]
 
+### How it connects
+
+```text
+Builds on   K.01 Queue Concepts and HTB · E.01 DHCP Static Leases and Options
+This topic  K.02 Simple Queues
+Leads to    K.03 PCQ Fair Sharing · K.05 Kid Control
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -183,6 +191,6 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 ---
 
-**Previous:** [K.01 — Queue Concepts and HTB](../01-queue-concepts-and-htb/README.md) · **Next:** K.03 — PCQ Fair Sharing
+**Previous:** [K.01 — Queue Concepts and HTB](../01-queue-concepts-and-htb/README.md) · **Next:** [K.03 — PCQ Fair Sharing](../03-pcq-fair-sharing/README.md)
 
 [Back to the main learning journal](../../README.md)
