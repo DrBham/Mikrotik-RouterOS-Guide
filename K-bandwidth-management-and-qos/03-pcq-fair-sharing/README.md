@@ -66,6 +66,21 @@ Source: [[2b]]
 
 FastTrack must be disabled first, as in K.02. [[2c]]
 
+### Share the line instead of capping each device
+
+With `pcq-rate=0`, a sub-stream has no limit of its own. All active devices share the `max-limit` of the queue, and a device that is alone gets all of it. The default types already work this way [[6b]]:
+
+```routeros
+/queue/simple/add name=lan target=192.168.88.0/24 max-limit=20M/100M queue=pcq-upload-default/pcq-download-default
+```
+
+| | `pcq-rate=10M` | `pcq-rate=0` with `max-limit=100M` |
+| --- | --- | --- |
+| One active device | 10 Mbps | 100 Mbps |
+| Four active devices | 10 Mbps each | About 25 Mbps each |
+
+PCQ counts packets, not bytes, so a device that sends larger packets gets a larger part. [[6b]]
+
 ### How it connects
 
 ```text
@@ -194,7 +209,7 @@ Each citation number opens the exact section of the source.
 3. [RouterOS Manual — FIFO queue types](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo/)
 4. [RouterOS Manual — RED](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/red/)
 5. [RouterOS Manual — SFQ](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/sfq/)
-6. [RouterOS Manual — PCQ](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq/): [[6a]] top of the page
+6. [RouterOS Manual — PCQ](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq/): [[6a]] top of the page · [[6b]] Share a rate equally between devices
 7. [RouterOS Manual — CoDel and FQ-CoDel](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/)
 8. [RouterOS Manual — CAKE](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/cake/)
 
@@ -210,6 +225,7 @@ Each citation number opens the exact section of the source.
 [4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/red/ "RED › top of the page"
 [5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/sfq/ "SFQ › top of the page"
 [6a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq/ "PCQ › top of the page"
+[6b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq/#share-a-rate-equally-between-devices "PCQ › Share a rate equally between devices"
 [7]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/ "CoDel and FQ-CoDel › top of the page"
 [8]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/cake/ "CAKE › top of the page"
 
