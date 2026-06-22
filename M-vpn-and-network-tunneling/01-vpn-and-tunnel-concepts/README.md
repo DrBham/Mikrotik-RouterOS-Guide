@@ -33,12 +33,12 @@ Branch offices, working from home, and managing routers safely all depend on tun
 
 | Type | Carries | RouterOS examples |
 | --- | --- | --- |
-| Layer 3 | IP packets only; each side is a separate subnet, joined by routes | GRE carries IPv4 and IPv6 only. [1] WireGuard. [2] |
+| Layer 3 | IP packets only; each side is a separate subnet, joined by routes | GRE carries IPv4 and IPv6 only. [[1a]] WireGuard. [[2a]] |
 | Layer 2 | Whole Ethernet frames, including broadcasts; both sides can be one bridged LAN | EoIP carries full Ethernet frames over IP. [3] |
 
 ### Encryption
 
-GRE and EoIP do not encrypt; both can be protected with an `ipsec-secret`. [3][4] L2TP does not encrypt either, and the manual says to use IPsec on untrusted paths. [5] WireGuard and IPsec encrypt by design. [2][4]
+GRE and EoIP do not encrypt; both can be protected with an `ipsec-secret`. [3][4] L2TP does not encrypt either, and the manual says to use IPsec on untrusted paths. [5] WireGuard and IPsec encrypt by design. [[2b]][4]
 
 ### Overhead and MTU
 
@@ -46,7 +46,7 @@ Every tunnel adds headers, which lowers the usable MTU:
 
 | Tunnel | Overhead | MTU on a 1500-byte path |
 | --- | --- | --- |
-| GRE over IPv4 | 24 bytes | 1476 [1] |
+| GRE over IPv4 | 24 bytes | 1476 [[1b]] |
 | EoIP | 42 bytes | 1458 [3] |
 | L2TP | | 1450 default [5] |
 
@@ -54,7 +54,7 @@ Fragmentation or MSS clamping (C.04) handles the difference.
 
 ### Keys and peers
 
-WireGuard identifies each peer by its public key; the private key never leaves the router, and only public keys are exchanged. [2] IPsec uses a pre-shared key or certificates, with phase 1 and phase 2 parameters that must match on both sides. [4]
+WireGuard identifies each peer by its public key; the private key never leaves the router, and only public keys are exchanged. [[2c]] IPsec uses a pre-shared key or certificates, with phase 1 and phase 2 parameters that must match on both sides. [4]
 
 ### Which to choose
 
@@ -75,9 +75,9 @@ M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpo
 
 | Tunnel | Menu |
 | --- | --- |
-| WireGuard | `/interface/wireguard`, `/interface/wireguard/peers` [2] |
+| WireGuard | `/interface/wireguard`, `/interface/wireguard/peers` [[2c]] |
 | L2TP | `/interface/l2tp-server`, `/interface/l2tp-client` [5] |
-| EoIP / GRE | `/interface/eoip`, `/interface/gre` [3][1] |
+| EoIP / GRE | `/interface/eoip`, `/interface/gre` [3][[1a]] |
 | IPsec | `/ip/ipsec/...` [4] |
 
 ```routeros
@@ -88,10 +88,10 @@ M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpo
 
 | Item | Meaning |
 | --- | --- |
-| L3 tunnel | Routed; IP only [1] |
+| L3 tunnel | Routed; IP only [[1a]] |
 | L2 tunnel | Bridged; full Ethernet [3] |
 | GRE/EoIP/L2TP | No encryption without IPsec [3][4][5] |
-| Overhead | Lower MTU: GRE 1476, EoIP 1458 [1][3] |
+| Overhead | Lower MTU: GRE 1476, EoIP 1458 [[1b]][3] |
 
 ## 💡 Key Takeaways
 
@@ -100,11 +100,19 @@ M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpo
 
 ## 📖 References
 
-1. [RouterOS Manual — GRE](https://manual.mikrotik.com/docs/virtual-private-networks/gre/)
-2. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — GRE](https://manual.mikrotik.com/docs/virtual-private-networks/gre/): [[1a]] top of the page · [[1b]] How the tunnel works
+2. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[2a]] The vrf parameter in the WireGuard context · [[2b]] top of the page · [[2c]] WireGuard interface configuration
 3. [RouterOS Manual — EoIP](https://manual.mikrotik.com/docs/virtual-private-networks/eoip/)
 4. [RouterOS Manual — IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/)
 5. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/)
+
+[1a]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/ "GRE › top of the page"
+[1b]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/#how-the-tunnel-works "GRE › How the tunnel works"
+[2a]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#the-vrf-parameter-in-the-wireguard-context "WireGuard › The vrf parameter in the WireGuard context"
+[2b]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/ "WireGuard › top of the page"
+[2c]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#wireguard-interface-configuration "WireGuard › WireGuard interface configuration"
 
 ---
 
