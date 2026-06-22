@@ -97,9 +97,11 @@ Enter the four commands from the theory section. [[2a]]
 
 ```routeros
 /ppp/profile/set subscribers rate-limit=5M/10M only-one=yes
+/ip/firewall/filter/add chain=forward action=accept connection-state=established,related src-address=10.0.0.0/24 comment="Subscribers: no FastTrack" place-before=[find comment="defconf: fasttrack"]
+/ip/firewall/filter/add chain=forward action=accept connection-state=established,related dst-address=10.0.0.0/24 comment="Subscribers: no FastTrack" place-before=[find comment="defconf: fasttrack"]
 ```
 
-Source: [[1c]]
+The limit works with a simple queue, and simple queues do not limit FastTracked connections. [[1c]] The two rules accept the packets of the subscribers before the FastTrack rule sees them. [[4]] A changed limit applies when the user connects again. [[1c]]
 
 ### Step 4 — NAT for subscribers
 
@@ -173,6 +175,7 @@ Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**
 | Client cannot find the server | Wrong interface, or ether3 still in the bridge | Step 1. |
 | Users bypass login | ether3 has an IP or DHCP | Remove them. [[2a]] |
 | Some websites hang | MTU 1492 | Use a profile with `change-tcp-mss=yes`. [[2b]] |
+| The speed is not limited | FastTrack takes the connections, or the user was connected before the change | Check the two rules of Step 3, then connect again. [[1c]] |
 
 ## 🚧 Limitations
 
@@ -201,6 +204,7 @@ Each citation number opens the exact section of the source.
 1. [RouterOS Manual — PPP AAA](https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/): [[1a]] top of the page · [[1b]] How the settings are combined · [[1c]] Limit the speed · [[1d]] Allow one session for each user · [[1k]] Create a profile and a user · [[1l]] See and disconnect users
 2. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/): [[2a]] Run a PPPoE server · [[2b]] Send full-size packets
 3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3]] Masquerade
+4. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[4]] Exclude a host from FastTrack
 
 [1a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/ "PPP AAA › top of the page"
 [1b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#how-the-settings-are-combined "PPP AAA › How the settings are combined"
@@ -211,6 +215,7 @@ Each citation number opens the exact section of the source.
 [2a]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#run-a-pppoe-server "PPPoE › Run a PPPoE server"
 [2b]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#send-full-size-packets "PPPoE › Send full-size packets"
 [3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
+[4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#exclude-a-host-from-fasttrack "Packet Flow in RouterOS › Exclude a host from FastTrack"
 
 ---
 
