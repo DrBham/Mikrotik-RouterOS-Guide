@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -70,6 +70,14 @@ A global address is a global routing prefix, then a subnet ID, then the interfac
 ```text
 P.01 addresses ──► P.02 Neighbor Discovery and SLAAC ──► P.03 DHCPv6 prefix delegation ──► P.04 IPv6 firewall
 ```
+
+## 🔍 How It Appears in RouterOS
+
+```routeros
+/ipv6/address/print
+```
+
+Flags include `L` for link-local, `G` for global, and `D` for dynamic. [5] Every enabled interface shows an `fe80::` address.
 
 ## 📖 References
 
