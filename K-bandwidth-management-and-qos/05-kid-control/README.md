@@ -68,6 +68,19 @@ This topic  K.05 Kid Control
 Leads to    L.01 PPPoE Server, Profiles, and Secrets
 ```
 
+### Read a mixed profile
+
+This profile has a limit of 3 Mbps and uses all kinds of settings [[1e]]:
+
+| Setting | Result on that day |
+| --- | --- |
+| `mon=""` | No access |
+| `tur-tue="00:00-24h"` | Access from 7:00 to 21:00 (the default) without a rate limit |
+| `tur-thu="11:00-22:00"` | Access from 7:00 to 21:00, limited until 11:00 only |
+| `sat="18:30-22:00"` | Access from 18:30 to 22:00, limited |
+
+A `tur-` range never opens the internet by itself. It only removes the limit inside the allowed hours.
+
 ## 🧪 Lab Environment
 
 | Item | Value |
@@ -191,12 +204,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Kid Control](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/): [[1a]] top of the page · [[1b]] Limit the devices of a child · [[1c]] How the router blocks and limits · [[1d]] Pause and resume
+1. [RouterOS Manual — Kid Control](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/): [[1a]] top of the page · [[1b]] Limit the devices of a child · [[1c]] How the router blocks and limits · [[1d]] Pause and resume · [[1e]] Hours without a rate limit
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/ "Kid Control › top of the page"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/#limit-the-devices-of-a-child "Kid Control › Limit the devices of a child"
 [1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/#how-the-router-blocks-and-limits "Kid Control › How the router blocks and limits"
 [1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/#pause-and-resume "Kid Control › Pause and resume"
+[1e]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control/#hours-without-a-rate-limit "Kid Control › Hours without a rate limit"
 
 ---
 
