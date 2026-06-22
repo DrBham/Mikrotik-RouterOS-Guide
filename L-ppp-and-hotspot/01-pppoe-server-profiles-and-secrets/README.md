@@ -96,12 +96,14 @@ Enter the four commands from the theory section. [[2a]]
 ### Step 3 — Speed and single session
 
 ```routeros
-/ppp/profile/set subscribers rate-limit=5M/10M only-one=yes
+/ppp/profile/set subscribers rate-limit=5M/10M only-one=yes dns-server=1.1.1.1
 /ip/firewall/filter/add chain=forward action=accept connection-state=established,related src-address=10.0.0.0/24 comment="Subscribers: no FastTrack" place-before=[find comment="defconf: fasttrack"]
 /ip/firewall/filter/add chain=forward action=accept connection-state=established,related dst-address=10.0.0.0/24 comment="Subscribers: no FastTrack" place-before=[find comment="defconf: fasttrack"]
 ```
 
 The limit works with a simple queue, and simple queues do not limit FastTracked connections. [[1c]] The two rules accept the packets of the subscribers before the FastTrack rule sees them. [[4]] A changed limit applies when the user connects again. [[1c]]
+
+`dns-server` is sent to the client during the login. [[1k]] Do not enter `10.0.0.1` here: with the default firewall, a subscriber can only ping the router, so its DNS server would not answer. [[1i]]
 
 ### Step 4 — NAT and firewall for subscribers
 
@@ -156,7 +158,7 @@ Source: [[1l]]
 
 ### Step 1 — Pool and profile
 
-**IP → Pool → +**; **PPP → Profiles → +**: Local Address `10.0.0.1`, Remote Address `pppoe-pool`, Limits tab: Rate Limit `5M/10M`, Only One `yes`.
+**IP → Pool → +**; **PPP → Profiles → +**: Local Address `10.0.0.1`, Remote Address `pppoe-pool`, DNS Server `1.1.1.1`; Limits tab: Rate Limit `5M/10M`, Only One `yes`.
 
 ### Step 2 — Secret
 
