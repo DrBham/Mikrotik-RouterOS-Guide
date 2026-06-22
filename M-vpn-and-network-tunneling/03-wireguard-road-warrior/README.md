@@ -39,13 +39,13 @@ This is the safe way to manage the router and reach home devices from outside: t
 /interface/list/member add interface=wireguard1 list=LAN
 ```
 
-Source: [1]
+Source: [[1a]]
 
-Each client gets one `/32` in `allowed-address`. Adding `wireguard1` to the `LAN` list lets clients manage the router and reach the LAN under the H.02 rules. [1]
+Each client gets one `/32` in `allowed-address`. Adding `wireguard1` to the `LAN` list lets clients manage the router and reach the LAN under the H.02 rules. [[1a]]
 
 ### Client configuration
 
-`/interface/wireguard/peers/show-client-config` shows a configuration for a peer that a client app can import. [1]
+`/interface/wireguard/peers/show-client-config` shows a configuration for a peer that a client app can import. [[1b]]
 
 ### Reachability
 
@@ -85,7 +85,7 @@ flowchart LR
 /ip/address add address=192.168.100.1/24 interface=wireguard1
 ```
 
-Source: [1]
+Source: [[1e]]
 
 ### Step 2 — Client keys and peer
 
@@ -95,7 +95,7 @@ Create a tunnel in the phone app; it generates its own key pair. Copy the phone'
 /interface/wireguard/peers add allowed-address=192.168.100.2/32 interface=wireguard1 public-key="<phone-public-key>"
 ```
 
-Source: [1]
+Source: [[1e]]
 
 ### Step 3 — Firewall and LAN membership
 
@@ -104,7 +104,7 @@ Source: [1]
 /interface/list/member add interface=wireguard1 list=LAN
 ```
 
-Source: [1]
+Source: [[1a]]
 
 Add a port forward for UDP 13231 on the home router if the hAP lite is behind it.
 
@@ -146,7 +146,7 @@ On mobile data, connect and open WinBox Mobile or ping `192.168.88.1`. On the ro
 
 ### Step 2 — Client config
 
-Select the peer and use **Show Client Config** (if available in your WinBox version) to display a configuration the app can import. [1]
+Select the peer and use **Show Client Config** (if available in your WinBox version) to display a configuration the app can import. [[1b]]
 
 ### Step 3 — Firewall and list
 
@@ -161,7 +161,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | No handshake from mobile data | UDP 13231 not reachable (home router, CGN) | Port forward upstream; see B.06. |
-| Connected but cannot reach LAN | Phone's allowed IPs too narrow, or wireguard1 not in `LAN` | Fix both. [1] |
+| Connected but cannot reach LAN | Phone's allowed IPs too narrow, or wireguard1 not in `LAN` | Fix both. [[1a]] |
 | Names do not resolve | DNS not set in the app | DNS `192.168.100.1`. |
 
 ## 🚧 Limitations
@@ -174,9 +174,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| One `/32` per client in `allowed-address` | Road-warrior peers [1] |
-| `wireguard1` in `LAN` | Clients treated as LAN [1] |
-| `show-client-config` | Export for the app [1] |
+| One `/32` per client in `allowed-address` | Road-warrior peers [[1e]] |
+| `wireguard1` in `LAN` | Clients treated as LAN [[1a]] |
+| `show-client-config` | Export for the app [[1b]] |
 
 ## 💡 Key Takeaways
 
@@ -185,7 +185,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[1a]] Firewall considerations · [[1b]] Exporting client configurations · [[1e]] RouterOS configuration
+
+[1a]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#firewall-considerations-1 "WireGuard › Firewall considerations"
+[1b]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#exporting-client-configurations "WireGuard › Exporting client configurations"
+[1e]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#routeros-configuration "WireGuard › RouterOS configuration"
 
 ---
 
