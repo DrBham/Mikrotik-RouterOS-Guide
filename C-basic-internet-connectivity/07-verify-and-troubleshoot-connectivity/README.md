@@ -74,6 +74,15 @@ Leads to    D.01 Ethernet Interfaces and MTU · Q.04 Traffic Flow
 | RouterOS version | `TODO` |
 | Starting state | C.02 + C.05 + C.06 complete and working |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"WAN (C.02)"| R["hAP lite<br/>ping, traceroute, torch"]
+    R ---|"bridge-lan<br/>192.168.88.0/24"| PC["Laptop"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Baseline: all tests pass
@@ -180,6 +189,10 @@ In **IP → Firewall → NAT**, disable the masquerade rule; in **Connections**,
 
 Same table as [Verify (CLI)](#verify-cli), for the faults you reproduced.
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 This topic is the troubleshooting guide for Chapter C. Real problems met while doing the labs are added here.
@@ -190,6 +203,12 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 | Traceroute stops at hop 1 with "packet filtered" | Firewall on the first router | Check its filter rules. [2] |
 | Torch shows traffic in but nothing out | Firewall drop or no route | Torch sees packets before the firewall. [3] |
 | `TODO` real problems from the lab | | |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The faults are introduced one at a time; real outages can combine several of them.
 
 ## ⚡ Quick Recap
 
