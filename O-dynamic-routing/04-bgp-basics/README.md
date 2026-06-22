@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -166,6 +166,35 @@ Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [5] The manual fi
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Session not established | TCP 179 blocked, wrong address, or peer not directly connected | Firewall; eBGP needs `multihop` for non-adjacent peers. [2] |
+| Established but no routes | Nothing advertised | `output.network` (Step 3). [1] |
+| Route rejected | Own ASN in the path | Loop prevention. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- BGP is not supported on SMIPS devices such as the hAP lite, so this lesson needs CHR or a larger router.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| AS / ASN | Administrative domain and its number [1] |
+| eBGP / iBGP | Different / same AS [1] |
+| TCP 179 | BGP transport [1] |
+| `local.role=ebgp` | Mandatory role [2] |
+| `/routing/bgp/session print` | Status [2] |
+
+## 💡 Key Takeaways
+
+- BGP connects networks run by different organisations.
+- An established session does not advertise anything until you tell it to.
 
 ## 📖 References
 
