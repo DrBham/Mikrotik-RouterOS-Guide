@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -66,6 +66,85 @@ Builds on   O.01 Dynamic Routing and OSPF Concepts
 This topic  O.04 BGP Basics
 Leads to    P.01 IPv6 Addressing
 ```
+
+## 🧪 Lab Environment
+
+```text
+AS 65531  R1 192.168.1.1 ──── 192.168.1.2 R2  AS 65532
+          LAN 10.1.1.0/24                 LAN 10.2.2.0/24
+```
+
+| Item | Value |
+| --- | --- |
+| Routers | Two CHRs in GNS3 |
+| ASNs | Private 65531 and 65532 (from the manual) |
+
+## 💻 Method A — CLI
+
+### Step 1 — Instances and connections
+
+R1:
+
+```routeros
+/routing/bgp/instance add name=myInstance as=65531
+/routing/bgp/connection add name=toR2 remote.address=192.168.1.2 instance=myInstance local.role=ebgp
+```
+
+R2:
+
+```routeros
+/routing/bgp/instance add name=myInstance as=65532
+/routing/bgp/connection add name=toR1 remote.address=192.168.1.1 instance=myInstance local.role=ebgp
+```
+
+Source: [2]
+
+### Step 2 — Session
+
+```routeros
+/routing/bgp/session print
+```
+
+Source: [2]
+
+The session shows the `E` (established) flag.
+
+### Step 3 — Advertise the LAN
+
+Advertise each LAN with the connection's `output.network` setting. [1] Its value is the name of an address list. BGP sends a network from the list only if a matching route exists in the routing table. [3] The connected LAN route is that matching route. Address list entries take a `list` name and an `address` prefix. [4]
+
+R1:
+
+```routeros
+/ip/firewall/address-list add list=bgp-networks address=10.1.1.0/24
+/routing/bgp/connection set toR2 output.network=bgp-networks
+```
+
+R2:
+
+```routeros
+/ip/firewall/address-list add list=bgp-networks address=10.2.2.0/24
+/routing/bgp/connection set toR1 output.network=bgp-networks
+```
+
+### Step 4 — Check routes
+
+```routeros
+/ip/route/print where bgp
+```
+
+Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [5] The manual filters the route list by a flag the same way, with `/ip/route print where static`. [6] R1 should have `10.2.2.0/24` from BGP.
+
+> [!NOTE]
+> The manual does not print `where bgp` verbatim. The filter applies the documented flag to the documented `where` pattern.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Session | Established |
+| Routes | Remote LAN via BGP |
+| LAN-to-LAN ping | Works |
 
 ## 📖 References
 
