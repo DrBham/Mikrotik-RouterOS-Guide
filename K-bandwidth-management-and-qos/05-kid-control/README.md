@@ -46,7 +46,10 @@ The router adds dynamic firewall rules (`jump to kid-control rules` in the forwa
 
 ### Limitations
 
-Matching is by MAC address, and many phones use random MACs. Time comes from the router clock. Kid Control is IPv4 only. Removing a profile leaves its devices behind, so remove them too. [[1b]]
+- **MAC address.** Many phones use a random address for each network. When the address changes, the profile no longer matches. [[1b]]
+- **Clock.** The hours follow the clock of the router. A wrong time zone shifts them. [[1b]]
+- **IPv4 only.** Kid Control works with the IPv4 address of the device. [[1b]] If your network also has IPv6 internet access, the device can use it outside the hours. Check that before you rely on it (P.04).
+- **Clean up twice.** Removing a profile leaves its devices behind, so remove them too. [[1d]]
 
 ### The manual's example
 
