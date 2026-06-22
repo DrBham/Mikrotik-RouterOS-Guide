@@ -162,7 +162,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | Device not affected | Random MAC on the phone [[1b]] | Turn off MAC randomisation for this network. |
 | Wrong hours | Router clock or time zone [[1b]] | E.04. |
-| Limit ignored | FastTrack bypassing queues | Chapter K. |
+| Limit ignored | The time is inside a `tur-` range, or the phone has a new MAC address | Check the profile and the device list. FastTrack is not the reason: the rules of Kid Control come before the FastTrack rule. [[1c]] |
 
 ## 🚧 Limitations
 
