@@ -135,7 +135,7 @@ Source: [[2d]]
 
 ### Step 4 — Test with two devices
 
-Run speed tests on both devices at the same time, then on one alone. Each is capped at about 10/5 Mbps in both cases.
+Run speed tests on both devices at the same time, then on one alone. Each is capped at about 10/5 Mbps in both cases, if your internet connection is fast enough for both. In the output, look at `pcq-queues`: it shows how many devices upload and download at the moment. [[2d]]
 
 ```routeros
 /queue/simple print stats
@@ -149,6 +149,7 @@ Source: [[2d]]
 | --- | --- |
 | One device | ~10 down / 5 up |
 | Two devices together | Each ~10 / 5 |
+| `pcq-queues` while both devices are busy | `2/2` or more |
 
 ## 🔄 Reset Before Method B
 
