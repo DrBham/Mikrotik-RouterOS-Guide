@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -78,6 +78,21 @@ P.01 addresses ──► P.02 Neighbor Discovery and SLAAC ──► P.03 DHCPv6
 ```
 
 Flags include `L` for link-local, `G` for global, and `D` for dynamic. [5] Every enabled interface shows an `fe80::` address.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| 128 bits, hex groups, `::` once | Format [1][2] |
+| No broadcast | Multicast instead [2] |
+| `fe80::/10` | Link-local, on every interface [2] |
+| `fc00::/7` / `2001:db8::/32` | ULA / documentation [3][4] |
+| `/64` | Usual subnet size [2] |
+
+## 💡 Key Takeaways
+
+- Every IPv6 interface has at least two addresses: link-local and usually global.
+- Use `2001:db8::/32` in examples, never real prefixes.
 
 ## 📖 References
 
