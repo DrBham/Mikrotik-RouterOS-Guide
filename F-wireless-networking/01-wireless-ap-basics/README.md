@@ -6,28 +6,30 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 A.03 used the hAP lite's radio as a client. This chapter uses it the usual way, as an access point (AP) for phones and laptops. This first topic covers the radio settings: mode, band, channel width, frequency, country, and SSID, and how to see connected clients.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Most "slow Wi-Fi" complaints are radio problems: a crowded channel, the wrong width, or a country setting that limits power. These settings come before security and guest networks, because nothing above them works well if the radio is badly configured.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [A.03 — Lab Internet Access](../../A-mikrotik-fundamentals/03-lab-internet-access/README.md) | The legacy `wireless` package and station mode. |
 
-## Theory
+## 📚 Theory
 
 ### Which driver
 
@@ -68,7 +70,7 @@ The SSID defaults to the router identity. `hide-ssid=yes` removes it from beacon
 F.01 radio ──► F.02 security ──► F.03 who may connect ──► F.04 guest network
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -78,7 +80,7 @@ F.01 radio ──► F.02 security ──► F.03 who may connect ──► F.04
 | Client | Phone |
 | Uplink | ether1 to the home router (wlan1 cannot be AP and A.03 station at once) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Read the current settings
 
@@ -91,7 +93,7 @@ F.01 radio ──► F.02 security ──► F.03 who may connect ──► F.04
 > [!CAUTION]
 > **Privacy:** cover the MAC address and, if personal, the SSID. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 1](images/cli/01-wireless-print.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-wireless-print.png`
 
 ### Step 2 — Survey the air
 
@@ -101,7 +103,7 @@ F.01 radio ──► F.02 security ──► F.03 who may connect ──► F.04
 
 [3] Note which frequencies nearby networks use. The scan briefly disconnects clients.
 
-`TODO` ![Step 2](images/cli/02-scan.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-scan.png`
 
 ### Step 3 — Configure the AP
 
@@ -111,7 +113,7 @@ F.01 radio ──► F.02 security ──► F.03 who may connect ──► F.04
 
 [3] Choose the least busy frequency from Step 2 and your own country (press Tab after `country=` for the list).
 
-`TODO` ![Step 3](images/cli/03-ap-settings.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-ap-settings.png`
 
 ### Step 4 — Connect a phone and read the registration table
 
@@ -121,7 +123,7 @@ F.01 radio ──► F.02 security ──► F.03 who may connect ──► F.04
 
 [3]
 
-`TODO` ![Step 4](images/cli/04-registration.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-registration.png`
 
 ### Verify (CLI)
 
@@ -131,11 +133,11 @@ F.01 radio ──► F.02 security ──► F.03 who may connect ──► F.04
 | Registration table | Phone listed with signal | `TODO` |
 | Phone gets `192.168.88.x` | Yes (wlan1 is in the LAN bridge) | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Reset to the default configuration (A.05) so the radio returns to its defaults.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -144,25 +146,25 @@ Reset to the default configuration (A.05) so the radio returns to its defaults.
 
 **Wireless → wlan1 → Scan**.
 
-`TODO` ![Step 1](images/gui/01-scan.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-scan.png`
 
 ### Step 2 — Wireless tab
 
 Mode `ap bridge`, Band `2GHz-B/G/N`, Channel Width `20MHz`, Frequency, SSID, Country.
 
-`TODO` ![Step 2](images/gui/02-wireless-tab.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-wireless-tab.png`
 
 ### Step 3 — Registration
 
 **Wireless → Registration**.
 
-`TODO` ![Step 3](images/gui/03-registration.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-registration.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -170,7 +172,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Slow, unstable Wi-Fi | Crowded channel or 40 MHz width | Scan; use 20 MHz on a quieter channel. [1][3] |
 | Phone connects but gets no address | wlan1 not in the LAN bridge | Check bridge ports (D.02). |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -180,12 +182,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `registration-table` | Connected clients [3] |
 | `hide-ssid` | Not a security feature [3] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Scan before choosing a channel; on 2.4 GHz prefer 20 MHz.
 - Set the correct country so the radio follows local rules.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Wireless](https://manual.mikrotik.com/docs/wireless/)
 2. [RouterOS Manual — 802.11 a/b/g/n](https://manual.mikrotik.com/docs/wireless/abgn/)
@@ -196,4 +198,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [E.08 — Back To Home](../../E-dhcp-and-network-services/08-back-to-home/README.md) · **Next:** [F.02 — Wireless Security Profiles](../02-wireless-security-profiles/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
