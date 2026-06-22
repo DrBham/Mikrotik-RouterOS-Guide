@@ -5,7 +5,7 @@
 **Step-by-step MikroTik RouterOS lessons, from the first login to VPN and dynamic routing. Every lab is shown twice: in the CLI and in WinBox.**
 
 ![RouterOS](https://img.shields.io/badge/MikroTik-RouterOS%20v7-293239?style=flat-square&logo=mikrotik&logoColor=white)
-![Lessons](https://img.shields.io/badge/Lessons-76-2563EB?style=flat-square)
+![Lessons](https://img.shields.io/badge/Lessons-80-2563EB?style=flat-square)
 ![License](https://img.shields.io/badge/License-CC%20BY%204.0-64748B?style=flat-square)
 
 [Start here](#-start-here) · [Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md)
@@ -69,7 +69,7 @@ The labs use two kinds of routers:
 
 ## 🧭 Lessons
 
-76 lessons in 14 chapters. 16 explain theory only, 60 have a lab.
+80 lessons in 15 chapters. 17 explain theory only, 63 have a lab.
 
 | Chapter | Lessons | You learn to |
 | :--- | :---: | :--- |
@@ -87,7 +87,7 @@ The labs use two kinds of routers:
 | [L — PPP & HotSpot](ROADMAP.md#l--ppp--hotspot) | 3 | Give users their own login, over PPPoE or on a portal page |
 | [M — VPN & Network Tunneling](ROADMAP.md#m--vpn--network-tunneling) | 6 | Connect sites and phones over the internet with an encrypted tunnel |
 | [N — Load Balancing & High Availability](ROADMAP.md#n--load-balancing--high-availability) | 4 | Keep the internet running when a line or a router fails |
-| O — Dynamic Routing | planned | Let routers learn routes from each other with OSPF and BGP |
+| [O — Dynamic Routing](ROADMAP.md#o--dynamic-routing) | 4 | Let routers learn routes from each other with OSPF and BGP |
 | P — IPv6 Networking | planned | Address, configure, and protect an IPv6 network |
 | Q — Network Monitoring & Troubleshooting | planned | Read logs, graphs, flows, and packets, and measure speed |
 
@@ -126,7 +126,7 @@ Mikrotik-RouterOS-Guide/
 │   │   └── README.md
 │   └── ...
 ├── B-network-fundamentals/
-└── ...                     chapters C to N
+└── ...                     chapters C to O
 ```
 
 ## 🚧 Limitations

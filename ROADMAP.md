@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 76 lessons with their level and type. The [main page](README.md) explains how to start.
+All 80 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -184,7 +184,12 @@ Keep the internet running when a line or a router fails.
 
 Let routers learn routes from each other with OSPF and BGP.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [Dynamic Routing and OSPF Concepts](O-dynamic-routing/01-dynamic-routing-and-ospf-concepts/README.md) | Advanced | Theory |
+| 02 | [Single-Area OSPF](O-dynamic-routing/02-single-area-ospf/README.md) | Advanced | Practice |
+| 03 | [OSPF Areas and Default Route](O-dynamic-routing/03-ospf-areas-and-default-route/README.md) | Advanced | Practice |
+| 04 | [BGP Basics](O-dynamic-routing/04-bgp-basics/README.md) | Advanced | Theory + Practice |
 
 ## P — IPv6 Networking
 
