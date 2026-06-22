@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 SNMP counts how much traffic passes an interface; Traffic Flow says who talked to whom. RouterOS exports flow records in NetFlow and IPFIX formats to a collector. This topic enables Traffic Flow and sends it to a collector on the laptop.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 "Who is using all the bandwidth?" is answered by flows, not by interface counters. Torch (C.07) shows this live on the router; Traffic Flow keeps a history on another machine.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [C.07 — Verify and Troubleshoot Connectivity](../../C-basic-internet-connectivity/07-verify-and-troubleshoot-connectivity/README.md) | Torch, the live equivalent. |
 | [Q.03 — SNMP Monitoring](../03-snmp-monitoring/README.md) | Monitoring basics. |
 
-## Theory
+## 📚 Theory
 
 ### What is exported
 
@@ -56,14 +58,14 @@ This topic  Q.04 Traffic Flow
 Leads to    Q.05 Packet Sniffer and Wireshark
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite, `TODO` version, A.03 |
 | Collector | Laptop `192.168.88.50`, UDP 2055, NetFlow v9 collector (`TODO` tool) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Enable and add a target
 
@@ -74,7 +76,7 @@ Leads to    Q.05 Packet Sniffer and Wireshark
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-enable.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-enable.png`
 
 ### Step 2 — Monitor the export
 
@@ -84,7 +86,7 @@ Leads to    Q.05 Packet Sniffer and Wireshark
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-monitor.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-monitor.png`
 
 ### Step 3 — Read flows on the collector
 
@@ -93,7 +95,7 @@ Browse a few websites from a phone, then look at the collector's top talkers.
 > [!CAUTION]
 > **Privacy:** flows show visited addresses and public IPs. Cover them. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 3](images/cli/03-collector.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-collector.png`
 
 ### Verify (CLI)
 
@@ -102,14 +104,14 @@ Browse a few websites from a phone, then look at the collector's top talkers.
 | Monitor | Flows being exported | `TODO` |
 | Collector | Records from the phone's address | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/traffic-flow/target/remove [find]
 /ip/traffic-flow/set enabled=no
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -118,20 +120,20 @@ Browse a few websites from a phone, then look at the collector's top talkers.
 
 **IP → Traffic Flow**: Enabled. **Targets → +**: Address `192.168.88.50`, Port `2055`, Version `9`.
 
-`TODO` ![Step 1](images/gui/01-traffic-flow.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-traffic-flow.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | No flows at the collector | Laptop firewall blocks UDP 2055, or wrong version | Match version and port. [1] |
 | Bridged LAN traffic missing | Hardware offload bypasses the CPU [1] | Expected. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -140,12 +142,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | NetFlow v1/v5/v9, IPFIX | Formats [1] |
 | CPU traffic only | Offloaded traffic is invisible [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Flows answer "who talked to whom"; counters only say "how much".
 - Flow data is personal data; protect the collector.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Traffic Flow](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/)
 
@@ -153,4 +155,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [Q.03 — SNMP Monitoring](../03-snmp-monitoring/README.md) · **Next:** [Q.05 — Packet Sniffer and Wireshark](../05-packet-sniffer-and-wireshark/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
