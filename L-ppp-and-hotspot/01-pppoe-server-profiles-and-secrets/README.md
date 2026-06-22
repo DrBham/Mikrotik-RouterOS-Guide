@@ -103,13 +103,15 @@ Enter the four commands from the theory section. [[2a]]
 
 The limit works with a simple queue, and simple queues do not limit FastTracked connections. [[1c]] The two rules accept the packets of the subscribers before the FastTrack rule sees them. [[4]] A changed limit applies when the user connects again. [[1c]]
 
-### Step 4 — NAT for subscribers
+### Step 4 — NAT and firewall for subscribers
 
 ```routeros
-/ip/firewall/nat add chain=srcnat action=masquerade src-address=10.0.0.0/24 out-interface-list=WAN comment="PPPoE subscribers"
+/ip/firewall/nat/print where action=masquerade
+/ip/firewall/filter/add chain=forward action=drop connection-state=new src-address=10.0.0.0/24 out-interface-list=LAN comment="Subscribers: not into the LAN" place-before=[find comment="defconf: fasttrack"]
 ```
 
-Source: [[3]]
+- **NAT:** nothing to add. The default rule translates everything that leaves through the `WAN` list, also the packets of the subscribers. [[3]] Without the default configuration, create the list and the rule first (C.06).
+- **Firewall:** with the default rules, a connected user can reach all devices of the LAN. [[1i]] The drop rule follows the manual's example for a guest network. [[5]]
 
 ### Step 5 — Connect a client
 
@@ -143,7 +145,7 @@ Source: [[1l]]
 ## 🔄 Reset Before Method B
 
 ```routeros
-/ip/firewall/nat/remove [find comment="PPPoE subscribers"]
+/ip/firewall/filter/remove [find comment~"^Subscribers"]
 /interface/pppoe-server/server/remove [find]
 /ppp/secret/remove alice
 /ppp/profile/remove subscribers
@@ -162,7 +164,7 @@ Source: [[1l]]
 
 ### Step 3 — Server
 
-**PPP → PPPoE Servers → +**: Service Name `internet`, Interface `ether3`, Default Profile `subscribers`.
+**PPP → PPPoE Servers → +**: Service Name `internet`, Interface `ether3`, Default Profile `subscribers`. Then add the three filter rules of Method A under **IP → Firewall → Filter Rules** and drag them above the FastTrack rule.
 
 ### Verify (WinBox)
 
@@ -201,21 +203,24 @@ Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — PPP AAA](https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/): [[1a]] top of the page · [[1b]] How the settings are combined · [[1c]] Limit the speed · [[1d]] Allow one session for each user · [[1k]] Create a profile and a user · [[1l]] See and disconnect users
+1. [RouterOS Manual — PPP AAA](https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/): [[1a]] top of the page · [[1b]] How the settings are combined · [[1c]] Limit the speed · [[1d]] Allow one session for each user · [[1i]] Filter the traffic of users · [[1k]] Create a profile and a user · [[1l]] See and disconnect users
 2. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/): [[2a]] Run a PPPoE server · [[2b]] Send full-size packets
 3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3]] Masquerade
 4. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[4]] Exclude a host from FastTrack
+5. [RouterOS Manual — Firewall Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[5]] Keep a guest network away from the local network
 
 [1a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/ "PPP AAA › top of the page"
 [1b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#how-the-settings-are-combined "PPP AAA › How the settings are combined"
 [1c]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#limit-the-speed "PPP AAA › Limit the speed"
 [1d]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#allow-one-session-for-each-user "PPP AAA › Allow one session for each user"
+[1i]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#filter-the-traffic-of-users "PPP AAA › Filter the traffic of users"
 [1k]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#create-a-profile-and-a-user "PPP AAA › Create a profile and a user"
 [1l]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#see-and-disconnect-users "PPP AAA › See and disconnect users"
 [2a]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#run-a-pppoe-server "PPPoE › Run a PPPoE server"
 [2b]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#send-full-size-packets "PPPoE › Send full-size packets"
 [3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#masquerade "NAT › Masquerade"
 [4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#exclude-a-host-from-fasttrack "Packet Flow in RouterOS › Exclude a host from FastTrack"
+[5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#keep-a-guest-network-away-from-the-local-network "Firewall Filter › Keep a guest network away from the local network"
 
 ---
 
