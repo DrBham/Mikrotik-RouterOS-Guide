@@ -32,15 +32,15 @@ WireGuard is simple, fast, and built into RouterOS 7. Two offices connected this
 
 ### Interface and keys
 
-Adding a WireGuard interface generates its key pair automatically; only public keys are exchanged between routers. [1] `listen-port` sets the UDP port, 13231 in the manual. [1]
+Adding a WireGuard interface generates its key pair automatically; only public keys are exchanged between routers. [[1a]] `listen-port` sets the UDP port, 13231 in the manual. [[1b]]
 
 ### Peers
 
-A peer is identified by its public key and the local interface. [1] `allowed-address` decides which traffic may go through the tunnel to that peer; `endpoint-address` and `endpoint-port` say where to reach it. [1]
+A peer is identified by its public key and the local interface. [[1c]] `allowed-address` decides which traffic may go through the tunnel to that peer; `endpoint-address` and `endpoint-port` say where to reach it. [[1c]]
 
 ### Routing and firewall
 
-The tunnel gets its own small subnet, and each router needs a route to the other LAN through the WireGuard interface. [1] The router's input firewall must accept the WireGuard UDP port from the peer. [1]
+The tunnel gets its own small subnet, and each router needs a route to the other LAN through the WireGuard interface. [[1e]] The router's input firewall must accept the WireGuard UDP port from the peer. [[1f]]
 
 ### The manual's Office 1 configuration
 
@@ -52,9 +52,9 @@ The tunnel gets its own small subnet, and each router needs a route to the other
 /ip/firewall/filter add chain=input action=accept dst-port=13231 protocol=udp src-address=192.168.80.1 place-before=([find chain=input]->0)
 ```
 
-Source: [1]
+Source: [[1c]]
 
-Office 2 mirrors it with `allowed-address=10.1.202.0/24,10.255.255.1/32`, endpoint `192.168.90.1`, address `10.255.255.2/30`, and a route to `10.1.202.0/24`. [1]
+Office 2 mirrors it with `allowed-address=10.1.202.0/24,10.255.255.1/32`, endpoint `192.168.90.1`, address `10.255.255.2/30`, and a route to `10.1.202.0/24`. [[1e]]
 
 ### How it connects
 
@@ -86,17 +86,17 @@ On both routers:
 :put [/interface/wireguard/get [find name=wireguard1] public-key]
 ```
 
-Source: [1]
+Source: [[1b]]
 
 Copy each router's public key.
 
 ### Step 2 — Peers
 
-Office 1 and Office 2 peer commands from the theory section, with the other side's public key. [1]
+Office 1 and Office 2 peer commands from the theory section, with the other side's public key. [[1c]]
 
 ### Step 3 — Addresses, routes, firewall
 
-The address, route, and firewall lines on both routers. [1]
+The address, route, and firewall lines on both routers. [[1e]]
 
 ### Step 4 — Test
 
@@ -149,8 +149,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| No handshake | Wrong public key, endpoint, or UDP port blocked | Check both peers and the input rule. [1] |
-| Handshake but no LAN traffic | `allowed-address` or route missing | Both must cover the remote LAN. [1] |
+| No handshake | Wrong public key, endpoint, or UDP port blocked | Check both peers and the input rule. [[1f]] |
+| Handshake but no LAN traffic | `allowed-address` or route missing | Both must cover the remote LAN. [[1e]] |
 | Some apps slow | Tunnel MTU | Lower MTU or clamp MSS (C.04). |
 
 ## 🚧 Limitations
@@ -162,10 +162,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/interface/wireguard add listen-port=` | Interface + keys [1] |
-| Peer `public-key`, `endpoint-*` | Who and where [1] |
-| `allowed-address` | What may use the tunnel [1] |
-| Route + input rule | Make traffic enter; let handshakes in [1] |
+| `/interface/wireguard add listen-port=` | Interface + keys [[1b]] |
+| Peer `public-key`, `endpoint-*` | Who and where [[1c]] |
+| `allowed-address` | What may use the tunnel [[1c]] |
+| Route + input rule | Make traffic enter; let handshakes in [[1f]] |
 
 ## 💡 Key Takeaways
 
@@ -174,7 +174,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[1a]] RouterOS configuration · [[1b]] WireGuard interface configuration · [[1c]] Peer configuration · [[1e]] IP and routing configuration · [[1f]] Firewall considerations
+
+[1a]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#routeros-configuration "WireGuard › RouterOS configuration"
+[1b]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#wireguard-interface-configuration "WireGuard › WireGuard interface configuration"
+[1c]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#peer-configuration "WireGuard › Peer configuration"
+[1e]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#ip-and-routing-configuration "WireGuard › IP and routing configuration"
+[1f]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#firewall-considerations "WireGuard › Firewall considerations"
 
 ---
 
