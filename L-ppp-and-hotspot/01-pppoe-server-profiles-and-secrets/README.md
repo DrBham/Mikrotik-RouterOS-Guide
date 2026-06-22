@@ -43,6 +43,19 @@ Per-user login, per-user speed, and the ability to disconnect a user are what a 
 
 `rate-limit=5M/10M` is upload/download, and the router adds a dynamic simple queue for each connected user. [[1c]] `only-one=yes` refuses a second session of the same user across all PPP servers. [[1d]]
 
+### More settings for one user or many
+
+| Setting | Where | What it does |
+| --- | --- | --- |
+| `remote-address=10.0.0.5` | Secret | Always the same address for this user [[1e]] |
+| `routes="192.168.50.0/24 10.0.0.5 1"` | Secret | Adds a route to the network behind the user while the user is connected [[1e]] |
+| `limit-bytes-in`, `limit-bytes-out` | Secret | Disconnects the user after this much upload or download in one session [[1f]] |
+| `caller-id` | Secret | Accepts the user only from one address. For PPPoE this is a MAC address in capital letters. [[1g]] |
+| `address-list` | Profile | Puts the address of each connected user in a firewall address list [[1h]] |
+| `incoming-filter` | Profile | Sends the packets of the user to your own firewall chain [[1i]] |
+
+With many routers, the users can live on a RADIUS server. The router asks it about every user that has no secret of its own. [[1j]]
+
 ### The PPPoE server
 
 The server runs on the client-facing interface, which must not have an IP address or a DHCP server, or devices could use the network without logging in. [[2a]] The built-in PPP profiles set `change-tcp-mss=yes`, which avoids the 1492-byte MTU problem from C.04. [[2b]]
@@ -205,7 +218,7 @@ Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — PPP AAA](https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/): [[1a]] top of the page · [[1b]] How the settings are combined · [[1c]] Limit the speed · [[1d]] Allow one session for each user · [[1i]] Filter the traffic of users · [[1k]] Create a profile and a user · [[1l]] See and disconnect users
+1. [RouterOS Manual — PPP AAA](https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/): [[1a]] top of the page · [[1b]] How the settings are combined · [[1c]] Limit the speed · [[1d]] Allow one session for each user · [[1e]] Give a user a fixed address and a route · [[1f]] Limit the traffic of a session · [[1g]] Restrict where a user connects from · [[1h]] Put the addresses of users in an address list · [[1i]] Filter the traffic of users · [[1j]] Authenticate users with RADIUS · [[1k]] Create a profile and a user · [[1l]] See and disconnect users
 2. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/): [[2a]] Run a PPPoE server · [[2b]] Send full-size packets
 3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3]] Masquerade
 4. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[4]] Exclude a host from FastTrack
@@ -215,7 +228,12 @@ Each citation number opens the exact section of the source.
 [1b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#how-the-settings-are-combined "PPP AAA › How the settings are combined"
 [1c]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#limit-the-speed "PPP AAA › Limit the speed"
 [1d]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#allow-one-session-for-each-user "PPP AAA › Allow one session for each user"
+[1e]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#give-a-user-a-fixed-address-and-a-route "PPP AAA › Give a user a fixed address and a route"
+[1f]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#limit-the-traffic-of-a-session "PPP AAA › Limit the traffic of a session"
+[1g]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#restrict-where-a-user-connects-from "PPP AAA › Restrict where a user connects from"
+[1h]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#put-the-addresses-of-users-in-an-address-list "PPP AAA › Put the addresses of users in an address list"
 [1i]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#filter-the-traffic-of-users "PPP AAA › Filter the traffic of users"
+[1j]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#authenticate-users-with-radius "PPP AAA › Authenticate users with RADIUS"
 [1k]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#create-a-profile-and-a-user "PPP AAA › Create a profile and a user"
 [1l]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#see-and-disconnect-users "PPP AAA › See and disconnect users"
 [2a]: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/#run-a-pppoe-server "PPPoE › Run a PPPoE server"
