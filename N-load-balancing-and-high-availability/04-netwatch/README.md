@@ -59,6 +59,16 @@ N.04 Netwatch ──► E.06 scripts ──► Chapter Q logs and alerts
 | Device | MikroTik hAP lite, `TODO` version, default configuration + A.03 |
 | LAN server | Laptop `192.168.88.50` |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["LAN server<br/>192.168.88.50"]
+    UP --- H(("Internet host"))
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Watch the internet
@@ -128,12 +138,22 @@ Watch the Status column and **Log**.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Script does nothing | Needs a policy netwatch does not have [1] | Use commands within read/write/test/reboot. |
 | Flapping up/down | Thresholds too tight | Relax `thr-*` values or interval. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Netwatch reports only whether each watched host is up or down; finding the cause still needs the tools from C.07.
 
 ## ⚡ Quick Recap
 
