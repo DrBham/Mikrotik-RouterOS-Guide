@@ -54,6 +54,14 @@ PCQ gives every device on a network its own speed limit with one queue. [2] It s
 
 [2] FastTrack must be disabled first, as in K.02. [2]
 
+### How it connects
+
+```text
+Builds on   K.02 Simple Queues
+This topic  K.03 PCQ Fair Sharing
+Leads to    K.04 Queue Tree with Mangle
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -169,6 +177,6 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 ---
 
-**Previous:** [K.02 — Simple Queues](../02-simple-queues/README.md) · **Next:** K.04 — Queue Tree with Mangle
+**Previous:** [K.02 — Simple Queues](../02-simple-queues/README.md) · **Next:** [K.04 — Queue Tree with Mangle](../04-queue-tree-with-mangle/README.md)
 
 [Back to the main learning journal](../../README.md)
