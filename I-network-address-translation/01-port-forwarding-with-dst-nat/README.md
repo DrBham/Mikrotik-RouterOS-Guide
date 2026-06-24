@@ -76,6 +76,14 @@ I.01 dst-nat ──► I.02 hairpin NAT (reach the forward from inside) ──�
 | Server | Laptop `192.168.88.50` (static lease), running a web server on port 80 |
 | Tester | A phone or PC on the upstream network |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    T["Tester<br/>on the upstream network"] ---|"WAN address, port 80"| R["hAP lite<br/>dst-nat"]
+    R ---|"LAN"| S["Laptop web server<br/>192.168.88.50:80"]
+```
+
 Start a simple web server on the laptop, for example with Python: `python -m http.server 80` in an empty folder.
 
 ## 💻 Method A — CLI
@@ -149,6 +157,10 @@ Same as Method A Step 3.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -156,6 +168,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Works from upstream, not from the internet | Home router NAT in front, or ISP CGN (B.06) | Forward on the home router too, or use a VPN (Chapter M). |
 | Works from outside, not from inside the LAN | Needs hairpin NAT | I.02. |
 | Counter increases, page does not load | Laptop firewall blocks port 80 | Allow it in Windows Defender Firewall. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The WAN sits behind the home router's NAT, so the test comes from the upstream network, not the real internet.
 
 ## ⚡ Quick Recap
 
