@@ -38,7 +38,7 @@ Branch offices, working from home, and managing routers safely all depend on tun
 
 ### Encryption
 
-GRE and EoIP do not encrypt; both can be protected with an `ipsec-secret`. [[3b]][[4a]] L2TP does not encrypt either, and the manual says to use IPsec on untrusted paths. [5] WireGuard and IPsec encrypt by design. [[2b]][[4b]]
+GRE and EoIP do not encrypt; both can be protected with an `ipsec-secret`. [[3b]][[4a]] L2TP does not encrypt either, and the manual says to use IPsec on untrusted paths. [[5a]] WireGuard and IPsec encrypt by design. [[2b]][[4b]]
 
 ### Overhead and MTU
 
@@ -48,7 +48,7 @@ Every tunnel adds headers, which lowers the usable MTU:
 | --- | --- | --- |
 | GRE over IPv4 | 24 bytes | 1476 [[1b]] |
 | EoIP | 42 bytes | 1458 [[3c]] |
-| L2TP | | 1450 default [5] |
+| L2TP | | 1450 default [[5b]] |
 
 Fragmentation or MSS clamping (C.04) handles the difference.
 
@@ -76,7 +76,7 @@ M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpo
 | Tunnel | Menu |
 | --- | --- |
 | WireGuard | `/interface/wireguard`, `/interface/wireguard/peers` [[2c]] |
-| L2TP | `/interface/l2tp-server`, `/interface/l2tp-client` [5] |
+| L2TP | `/interface/l2tp-server`, `/interface/l2tp-client` [[5c]] |
 | EoIP / GRE | `/interface/eoip`, `/interface/gre` [[3a]][[1a]] |
 | IPsec | `/ip/ipsec/...` [[4d]] |
 
@@ -90,7 +90,7 @@ M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpo
 | --- | --- |
 | L3 tunnel | Routed; IP only [[1a]] |
 | L2 tunnel | Bridged; full Ethernet [[3a]] |
-| GRE/EoIP/L2TP | No encryption without IPsec [[3b]][[4a]][5] |
+| GRE/EoIP/L2TP | No encryption without IPsec [[3b]][[4a]][[5a]] |
 | Overhead | Lower MTU: GRE 1476, EoIP 1458 [[1b]][[3c]] |
 
 ## 💡 Key Takeaways
@@ -106,7 +106,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[2a]] The vrf parameter in the WireGuard context · [[2b]] top of the page · [[2c]] WireGuard interface configuration
 3. [RouterOS Manual — EoIP](https://manual.mikrotik.com/docs/virtual-private-networks/eoip/): [[3a]] top of the page · [[3b]] Encrypting the tunnel · [[3c]] How the tunnel works
 4. [RouterOS Manual — IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/): [[4a]] Choose a setup · [[4b]] top of the page · [[4c]] How IKE works · [[4d]] The configuration menus
-5. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/)
+5. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/): [[5a]] top of the page · [[5b]] Send large packets and bridge Ethernet · [[5c]] Set up a server and a client
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/ "GRE › top of the page"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/#how-the-tunnel-works "GRE › How the tunnel works"
@@ -120,6 +120,9 @@ Each citation number opens the exact section of the source.
 [4b]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/ "IPsec › top of the page"
 [4c]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/#how-ike-works "IPsec › How IKE works"
 [4d]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/#the-configuration-menus "IPsec › The configuration menus"
+[5a]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/ "L2TP › top of the page"
+[5b]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#send-large-packets-and-bridge-ethernet "L2TP › Send large packets and bridge Ethernet"
+[5c]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#set-up-a-server-and-a-client "L2TP › Set up a server and a client"
 
 ---
 
