@@ -63,6 +63,14 @@ Leads to    Q.01 Logs and Remote Syslog
 | Device | P.03 customer router, `TODO` version |
 | LAN | Global prefix from P.03 |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    ISP["ISP: CHR R1"] ---|"to-R1"| CE["Customer router<br/>IPv6 input and forward chains"]
+    CE ---|"global /64 from P.03"| PC["LAN devices"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Safe mode and address list
@@ -170,6 +178,10 @@ From the WAN side (R1 in P.03), try to connect to a TCP port on a LAN host's glo
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -177,6 +189,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | IPv6 stops working entirely | ICMPv6 dropped, breaking ND | Accept ICMPv6. [1] |
 | Prefix lost after a while | DHCPv6 (UDP 546) dropped on input | Accept it from `fe80::/10`. [1] |
 | Locked out | Management address not in `allowed` | Safe mode. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- ICMPv6 carries Neighbor Discovery, so it cannot be dropped the way some IPv4 ICMP can.
 
 ## ⚡ Quick Recap
 
