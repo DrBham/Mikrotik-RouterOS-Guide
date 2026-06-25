@@ -100,6 +100,8 @@ An address in RouterOS is entered as an address with a prefix length; RouterOS c
 /ip/address/print detail
 ```
 
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 | Field | Meaning [[5]] |
 | --- | --- |
 | `address` | Address and prefix, e.g. `192.168.88.1/24` |
