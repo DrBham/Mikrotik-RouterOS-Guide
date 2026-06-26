@@ -58,6 +58,14 @@ FastTracked packets skip mangle and queues with `parent=global`; queues whose pa
 
 [2] DSCP 46 is the value many VoIP phones put on voice packets; the manual's mangle page also shows a rule that sets it. [1]
 
+### How it connects
+
+```text
+Builds on   K.01 Queue Concepts and HTB · H.01 Firewall Concepts and Packet Flow
+This topic  K.04 Queue Tree with Mangle
+Leads to    N.02 PCC Load Balancing
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -171,6 +179,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [K.03 — PCQ Fair Sharing](../03-pcq-fair-sharing/README.md) · **Next:** Chapter L — PPP & Hotspot
+**Previous:** [K.03 — PCQ Fair Sharing](../03-pcq-fair-sharing/README.md) · **Next:** [K.05 — Kid Control](../05-kid-control/README.md)
 
 [Back to the main learning journal](../../README.md)
