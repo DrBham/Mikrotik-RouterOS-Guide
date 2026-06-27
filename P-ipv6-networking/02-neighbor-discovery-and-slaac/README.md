@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -53,6 +53,76 @@ Builds on   P.01 IPv6 Addressing · B.03 Ethernet, MAC Addresses, and ARP
 This topic  P.02 Neighbor Discovery and SLAAC
 Leads to    P.03 DHCPv6 Prefix Delegation
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite, default configuration |
+| Prefix | ULA `fd00:88::/64` (works without ISP IPv6) |
+| Client | Laptop on ether2 |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    R["hAP lite<br/>fd00:88::/64, router advertisements"] ---|"ether2"| PC["Laptop<br/>SLAAC address"]
+```
+
+> [!NOTE]
+> A ULA prefix gives working IPv6 inside the LAN without internet IPv6. P.03 adds a global prefix from the ISP. Choose a random ULA Global ID as RFC 4193 recommends; `fd00:88::` is a simple lab example.
+
+## 💻 Method A — CLI
+
+### Step 1 — Look at link-local addresses
+
+```routeros
+/ipv6/address/print
+```
+
+Source: [4]
+
+### Step 2 — Add a LAN prefix
+
+```routeros
+/ipv6/address/add address=fd00:88::1/64 interface=bridge advertise=yes
+```
+
+Source: [4]
+
+### Step 3 — Advertise DNS
+
+```routeros
+/ipv6/nd/print
+/ipv6/nd/set [find interface=all] advertise-dns=yes
+```
+
+Source: [5]
+
+### Step 4 — Laptop
+
+```powershell
+ipconfig
+ping fd00:88::1
+```
+
+The laptop shows a `fd00:88::` address it built itself, and the router's link-local address as the IPv6 default gateway.
+
+### Step 5 — The neighbour table
+
+```routeros
+/ipv6/neighbor/print
+```
+
+`/ipv6/neighbor` lists the nodes discovered by IPv6 Neighbor Discovery, with their address, MAC address, and interface. [6] The laptop appears with its link-local and ULA addresses.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Laptop IPv6 | `fd00:88::…` from SLAAC [3] |
+| Laptop gateway | Router `fe80::` address |
+| Ping `fd00:88::1` | Replies |
 
 ## 📖 References
 
