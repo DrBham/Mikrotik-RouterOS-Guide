@@ -97,9 +97,11 @@ flowchart LR
 
 ```routeros
 /ip/hotspot/user/profile add name=guest rate-limit=512k/2M session-timeout=1h shared-users=1 address-list=hotspot-guests
+/ip/firewall/filter/add chain=forward action=accept connection-state=established,related src-address-list=hotspot-guests comment="HotSpot guests: no FastTrack" place-before=[find comment="defconf: fasttrack"]
+/ip/firewall/filter/add chain=forward action=accept connection-state=established,related dst-address-list=hotspot-guests comment="HotSpot guests: no FastTrack" place-before=[find comment="defconf: fasttrack"]
 ```
 
-Source: [[1a]]
+The rate limit of a user is a simple queue, and simple queues do not limit FastTracked connections. [[1h]] The two rules follow the manual's exclusion of a host [[2]], with the address list of the profile in place of one address.
 
 ### Step 2 — Users
 
@@ -150,6 +152,7 @@ The login page now offers a free 30-minute trial.
 /ip/hotspot/user/remove [find name=guest1]
 /ip/hotspot/user/remove [find name=daypass]
 /ip/hotspot/user/profile/remove guest
+/ip/firewall/filter/remove [find comment="HotSpot guests: no FastTrack"]
 /ip/hotspot/profile set hsprof1 login-by=cookie,http-chap
 ```
 
@@ -176,7 +179,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | "no more sessions are allowed for user" | `shared-users` reached [[1a]] | Expected; raise it if needed. |
-| Rate limit ignored | FastTrack [[1h]] | Chapter K. |
+| Rate limit ignored | FastTrack takes the connections [[1h]] | Check the two rules of Step 1. |
 | Phone keeps asking to log in | Randomised MAC changed | Disable MAC randomisation for that network. |
 
 ## 🚧 Limitations
@@ -204,6 +207,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/): [[1a]] Limit the data rate and the session time · [[1b]] Limit the total time and traffic of a user · [[1c]] Select the login methods · [[1d]] Give trial access · [[1e]] Log in devices by MAC address · [[1g]] Devices: IP bindings · [[1h]] Before you start
+2. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[2]] Exclude a host from FastTrack
 
 [1a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#limit-the-data-rate-and-the-session-time "HotSpot (Captive portal) › Limit the data rate and the session time"
 [1b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#limit-the-total-time-and-traffic-of-a-user "HotSpot (Captive portal) › Limit the total time and traffic of a user"
@@ -212,6 +216,7 @@ Each citation number opens the exact section of the source.
 [1e]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#log-in-devices-by-mac-address "HotSpot (Captive portal) › Log in devices by MAC address"
 [1g]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#devices-ip-bindings "HotSpot (Captive portal) › Devices: IP bindings"
 [1h]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#before-you-start "HotSpot (Captive portal) › Before you start"
+[2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#exclude-a-host-from-fasttrack "Packet Flow in RouterOS › Exclude a host from FastTrack"
 
 ---
 
