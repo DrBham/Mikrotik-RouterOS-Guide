@@ -88,9 +88,24 @@ flowchart LR
 
 ## 💻 Method A — CLI
 
-### Step 1 — Remove the F.04 DHCP server
+### Step 1 — Check the requirements
 
-The wizard creates its own DHCP server and pool. Remove the F.04 ones on `wlan-guest` first (F.04 reset section, DHCP lines only).
+```routeros
+/system/package/print where name=hotspot
+/system/device-mode/print
+/ip/dhcp-server/print where interface=wlan-guest
+```
+
+- **Package.** On SMIPS devices such as the hAP lite, HotSpot is a separate package. [[2]] If it is missing, install it from the router. It needs internet access and reboots at the end [[3]]:
+
+```routeros
+/system/package/update/check-for-updates
+/system/package/enable hotspot
+/system/package/apply-changes
+```
+
+- **Device mode.** `hotspot` must be `yes`. [[1d]] The mode `home` does not allow it. [[4a]] Run `/system/device-mode/update hotspot=yes`, and confirm it within the shown time with the button or by cutting the power. [[4b]]
+- **DHCP.** Keep the DHCP server of F.04. The wizard offers its pool. [[1e]]
 
 ### Step 2 — Run the wizard
 
@@ -148,9 +163,10 @@ Log out and check that `http://example.com` opens without login.
 /ip/hotspot/profile/remove [find name!=default]
 /ip/hotspot/user/remove [find]
 /ip/hotspot/walled-garden/remove [find]
+/ip/firewall/nat/remove [find comment="masquerade hotspot network"]
 ```
 
-Remove the DHCP server, pool, and masquerade rule the wizard created (check `/ip/dhcp-server/print` and `/ip/firewall/nat/print`).
+The last command removes the NAT rule of the wizard. Keep the DHCP server and the pool, because they belong to F.04.
 
 ## 🪟 Method B — WinBox (GUI)
 
@@ -175,6 +191,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Lost WinBox access | HotSpot on your management interface [[1d]] | Manage from ether2. |
+| `/ip/hotspot` does not exist or cannot be enabled | The package is missing, or device mode blocks it | Step 1. |
 | No login page appears | Browser opened an HTTPS page | Open an `http://` page. [[1b]] |
 | Rate limit not applied | FastTrack [[1d]] | Chapter K. |
 
@@ -203,6 +220,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/): [[1a]] top of the page · [[1b]] What a device can do before login · [[1d]] Before you start · [[1e]] Set up a HotSpot · [[1f]] Log in over HTTPS · [[1g]] Sites: walled garden · [[1h]] Hosts and sessions
+2. [RouterOS Manual — Feature Support Based on Architecture](https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/): [[2]] Feature Support by Architecture
+3. [RouterOS Manual — Packages](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/): [[3]] Install a package from the router
+4. [RouterOS Manual — Device mode](https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/): [[4a]] Available device-mode modes · [[4b]] Change device-mode
 
 [1a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/ "HotSpot (Captive portal) › top of the page"
 [1b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#what-a-device-can-do-before-login "HotSpot (Captive portal) › What a device can do before login"
@@ -211,6 +231,10 @@ Each citation number opens the exact section of the source.
 [1f]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#log-in-over-https "HotSpot (Captive portal) › Log in over HTTPS"
 [1g]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#sites-walled-garden "HotSpot (Captive portal) › Sites: walled garden"
 [1h]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#hosts-and-sessions "HotSpot (Captive portal) › Hosts and sessions"
+[2]: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/#feature-support-by-architecture "Feature Support Based on Architecture › Feature Support by Architecture"
+[3]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/#install-a-package-from-the-router "Packages › Install a package from the router"
+[4a]: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/#available-device-mode-modes "Device mode › Available device-mode modes"
+[4b]: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/#change-device-mode "Device mode › Change device-mode"
 
 ---
 
