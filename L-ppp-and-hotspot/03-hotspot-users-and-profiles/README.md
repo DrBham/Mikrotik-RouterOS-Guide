@@ -53,6 +53,15 @@ Users can have their own limits, such as total time and total data: [[1b]]
 
 `/ip/hotspot/user/reset-counters daypass` resets the totals. [[1b]]
 
+### Which limit does what?
+
+| Limit | Counts | When it is reached |
+| --- | --- | --- |
+| `session-timeout` in the profile | One session | The user is logged out and can log in again [[1b]] |
+| `limit-uptime` of the user | All sessions together | Logged out; a new login fails with `has reached uptime limit` [[1b]] |
+| `limit-bytes-total` of the user | All sessions together | Logged out; a new login fails with `has reached traffic limit` [[1b]] |
+| `shared-users` in the profile | Devices at the same time | One more device is refused with `no more sessions are allowed for user` [[1a]] |
+
 ### Login methods
 
 The HotSpot profile's `login-by` decides how users log in; the default is `cookie,http-chap`. [[1c]] Other methods include `mac` (log in by MAC address) and `trial`. [[1d]] The manual warns that a MAC address is easy to copy, so MAC login is for devices that cannot show a login page. [[1e]]
