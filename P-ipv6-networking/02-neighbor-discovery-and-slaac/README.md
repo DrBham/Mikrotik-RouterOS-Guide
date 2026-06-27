@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -123,6 +123,27 @@ The laptop shows a `fd00:88::` address it built itself, and the router's link-lo
 | Laptop IPv6 | `fd00:88::…` from SLAAC [3] |
 | Laptop gateway | Router `fe80::` address |
 | Ping `fd00:88::1` | Replies |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ipv6/address/remove [find address="fd00:88::1/64"]
+/ipv6/nd/set [find interface=all] advertise-dns=no
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Address
+
+**IPv6 → Addresses → +**: `fd00:88::1/64`, Interface `bridge`, Advertise ticked.
+
+### Step 2 — ND
+
+**IPv6 → ND → all**: Advertise DNS.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
