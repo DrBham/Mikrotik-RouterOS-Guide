@@ -66,6 +66,16 @@ Users can have their own limits, such as total time and total data: [[1b]]
 
 The HotSpot profile's `login-by` decides how users log in; the default is `cookie,http-chap`. [[1c]] Other methods include `mac` (log in by MAC address) and `trial`. [[1d]] The manual warns that a MAC address is easy to copy, so MAC login is for devices that cannot show a login page. [[1e]]
 
+| Method | How the user logs in [[1c]] | Watch out |
+| --- | --- | --- |
+| `http-chap` | Name and password on the login page | The page needs JavaScript |
+| `http-pap` | Name and password on the login page | The password is sent as plain text |
+| `https` | As `http-pap`, over HTTPS | Needs a certificate that the devices trust |
+| `cookie` | Automatically, with a browser cookie | Only after an earlier login |
+| `mac-cookie` | Automatically, by the MAC address after one login | Suits phones that come and go [[1f]] |
+| `mac` | Automatically, if a user with the MAC address as its name exists | A MAC address is easy to copy [[1e]] |
+| `trial` | A link on the login page, no account | Ends after `trial-uptime-limit` [[1d]] |
+
 ### IP bindings
 
 An IP binding with `type=bypassed` lets one device use the network without logging in, for example a printer. [[1g]]
@@ -215,7 +225,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/): [[1a]] Limit the data rate and the session time · [[1b]] Limit the total time and traffic of a user · [[1c]] Select the login methods · [[1d]] Give trial access · [[1e]] Log in devices by MAC address · [[1g]] Devices: IP bindings · [[1h]] Before you start
+1. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/): [[1a]] Limit the data rate and the session time · [[1b]] Limit the total time and traffic of a user · [[1c]] Select the login methods · [[1d]] Give trial access · [[1e]] Log in devices by MAC address · [[1f]] Remember devices with a MAC cookie · [[1g]] Devices: IP bindings · [[1h]] Before you start
 2. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[2]] Exclude a host from FastTrack
 
 [1a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#limit-the-data-rate-and-the-session-time "HotSpot (Captive portal) › Limit the data rate and the session time"
@@ -223,6 +233,7 @@ Each citation number opens the exact section of the source.
 [1c]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#select-the-login-methods "HotSpot (Captive portal) › Select the login methods"
 [1d]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#give-trial-access "HotSpot (Captive portal) › Give trial access"
 [1e]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#log-in-devices-by-mac-address "HotSpot (Captive portal) › Log in devices by MAC address"
+[1f]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#remember-devices-with-a-mac-cookie "HotSpot (Captive portal) › Remember devices with a MAC cookie"
 [1g]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#devices-ip-bindings "HotSpot (Captive portal) › Devices: IP bindings"
 [1h]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#before-you-start "HotSpot (Captive portal) › Before you start"
 [2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#exclude-a-host-from-fasttrack "Packet Flow in RouterOS › Exclude a host from FastTrack"
