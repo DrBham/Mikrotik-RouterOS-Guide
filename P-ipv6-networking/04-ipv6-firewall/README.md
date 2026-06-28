@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -144,6 +144,23 @@ From the WAN side (R1 in P.03), try to connect to a TCP port on a LAN host's glo
 | LAN → internet over IPv6 | Works |
 | WAN → LAN host TCP | Dropped |
 | DHCPv6-PD after reboot | Still bound (UDP 546 accepted) |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ipv6/firewall/filter/remove [find]
+/ipv6/firewall/address-list/remove [find list=allowed]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Address list and rules
+
+**IPv6 → Firewall → Address Lists** and **Filter Rules**, same order as Method A, in safe mode.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
