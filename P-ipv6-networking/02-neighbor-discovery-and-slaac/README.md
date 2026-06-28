@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -144,6 +144,35 @@ The laptop shows a `fd00:88::` address it built itself, and the router's link-lo
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Laptop gets no IPv6 | `advertise=no`, or prefix not `/64` | SLAAC needs an advertised `/64`. [4] |
+| Address but no gateway | `ra-lifetime=0` | Router not advertised as default. [5] |
+| Address shows "duplicate" | DAD found a conflict [3] | Change the address. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The lab uses a ULA prefix, which works without IPv6 from the ISP but does not reach the IPv6 internet.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| RS / RA / NS / NA | ND messages [1] |
+| SLAAC | Prefix from RA + own interface ID [3] |
+| DAD | Check uniqueness first [3] |
+| `advertise=yes` | Offer the prefix [4] |
+| `advertise-dns` | DNS via RA [5] |
+
+## 💡 Key Takeaways
+
+- IPv6 clients configure themselves from router advertisements.
+- The default gateway in IPv6 is the router's link-local address.
 
 ## 📖 References
 
