@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -52,6 +52,98 @@ Builds on   H.02 Protecting the Router · P.03 DHCPv6 Prefix Delegation
 This topic  P.04 IPv6 Firewall
 Leads to    Q.01 Logs and Remote Syslog
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | P.03 customer router |
+| LAN | Global prefix from P.03 |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    ISP["ISP: CHR R1"] ---|"to-R1"| CE["Customer router<br/>IPv6 input and forward chains"]
+    CE ---|"global /64 from P.03"| PC["LAN devices"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Safe mode and address list
+
+Press Ctrl+X, then add the `allowed` list entries for link-local, your delegated prefix, and your ULA. [1]
+
+```routeros
+/ipv6/firewall/address-list
+add list=allowed address=fe80::/10 comment="Link-local"
+add list=allowed address=2001:db8::/62 comment="Public prefix"
+add list=allowed address=fd00:88::/64 comment="ULA prefix"
+```
+
+This is the manual's block. [1] Only the two prefixes are changed: the manual uses `2001:db8:1::/48` and `fd12:672e:6f65:8899::/64` and says to replace them with your prefixes. This lab uses the delegated prefix from P.03 (`2001:db8::/62`) and the ULA from P.02 (`fd00:88::/64`).
+
+### Step 2 — Input chain
+
+Enter the manual's IPv6 input rules in order. [1]
+
+```routeros
+/ipv6/firewall/filter
+add chain=input action=accept \
+    connection-state=established,related,untracked \
+    comment="Accept established, related, untracked"
+add chain=input action=drop connection-state=invalid \
+    comment="Drop invalid"
+add chain=input action=accept protocol=icmpv6 comment="Accept ICMPv6"
+add chain=input action=accept protocol=udp dst-port=33434-33534 \
+    comment="Accept UDP traceroute"
+add chain=input action=accept protocol=udp dst-port=546 \
+    src-address=fe80::/10 \
+    comment="Accept DHCPv6 client prefix delegation"
+add chain=input action=drop src-address=fe80::/10 \
+    in-interface-list=WAN log=yes log-prefix=dropLL_from_public \
+    comment="Drop link-local from the internet"
+add chain=input action=accept src-address-list=allowed \
+    in-interface-list=LAN \
+    comment="Accept from the allowed addresses"
+add chain=input action=drop comment="Drop everything else"
+```
+
+These lines are copied unchanged from the manual. [1]
+
+### Step 3 — Forward chain
+
+```routeros
+/ipv6/firewall/filter
+add chain=forward action=accept \
+    connection-state=established,related,untracked \
+    comment="Accept established, related, untracked"
+add chain=forward action=drop connection-state=invalid \
+    log=yes log-prefix=ipv6,invalid comment="Drop invalid"
+add chain=forward action=accept protocol=icmpv6 \
+    in-interface-list=LAN comment="Accept ICMPv6 from the LAN"
+add chain=forward action=accept src-address-list=allowed \
+    in-interface-list=LAN comment="Accept new connections from the LAN"
+add chain=forward action=drop comment="Drop everything else"
+```
+
+These lines are copied unchanged from the manual's forward block. [1]
+
+### Step 4 — Test
+
+From the WAN side (R1 in P.03), try to connect to a TCP port on a LAN host's global address: blocked. The forward chain accepts ICMPv6 only from the LAN, so a ping started on the WAN side is dropped too. [1] From the LAN, browsing over IPv6 works.
+
+```routeros
+/ipv6/firewall/filter/print stats
+```
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| LAN → internet over IPv6 | Works |
+| WAN → LAN host TCP | Dropped |
+| DHCPv6-PD after reboot | Still bound (UDP 546 accepted) |
 
 ## 📖 References
 
