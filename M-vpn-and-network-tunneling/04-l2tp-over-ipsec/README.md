@@ -31,7 +31,7 @@ When installing an app is not possible, L2TP/IPsec is often the VPN that works o
 
 ### Server and client
 
-The manual's server: a pool, a PPP profile, a secret with `service=l2tp`, and the L2TP server enabled. [1]
+The manual's server: a pool, a PPP profile, a secret with `service=l2tp`, and the L2TP server enabled. [[1a]]
 
 ```routeros
 /ip/pool/add name=vpn-pool ranges=10.0.0.10-10.0.0.100
@@ -40,7 +40,7 @@ The manual's server: a pool, a PPP profile, a secret with `service=l2tp`, and th
 /interface/l2tp-server/server/set enabled=yes default-profile=vpn
 ```
 
-A RouterOS client [1]:
+A RouterOS client [[1a]]:
 
 ```routeros
 /interface/l2tp-client/add name=l2tp-office connect-to=203.0.113.1 user=alice password=Example-pass-1 disabled=no
@@ -48,22 +48,22 @@ A RouterOS client [1]:
 
 ### Adding IPsec
 
-L2TP does not encrypt traffic, so the manual recommends IPsec on untrusted paths. [1] With `use-ipsec`, the server and client build the IPsec configuration themselves; both need the same `ipsec-secret`. [1] `use-ipsec=yes` accepts clients with or without IPsec; `required` refuses clients without it. [1]
+L2TP does not encrypt traffic, so the manual recommends IPsec on untrusted paths. [[1b]] With `use-ipsec`, the server and client build the IPsec configuration themselves; both need the same `ipsec-secret`. [[1c]] `use-ipsec=yes` accepts clients with or without IPsec; `required` refuses clients without it. [[1c]]
 
 ```routeros
 /interface/l2tp-server/server/set use-ipsec=required ipsec-secret=Example-ipsec-secret-1
 /interface/l2tp-client/set l2tp-office use-ipsec=yes ipsec-secret=Example-ipsec-secret-1
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Firewall
 
-The server's input chain must accept IKE (UDP 500 and 4500), ESP, and UDP 1701 when it comes through IPsec. [1]
+The server's input chain must accept IKE (UDP 500 and 4500), ESP, and UDP 1701 when it comes through IPsec. [[1d]]
 
 ### MTU
 
-The default L2TP MTU is 1450. [1]
+The default L2TP MTU is 1450. [[1e]]
 
 ### How it connects
 
@@ -93,7 +93,7 @@ flowchart LR
 
 ### Step 1 — Server
 
-Enter the four server commands. [1]
+Enter the four server commands. [[1a]]
 
 ### Step 2 — Require IPsec
 
@@ -101,7 +101,7 @@ Enter the four server commands. [1]
 /interface/l2tp-server/server/set use-ipsec=required ipsec-secret=Example-ipsec-secret-1
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Step 3 — Firewall
 
@@ -111,7 +111,7 @@ Source: [1]
 /ip/firewall/filter add chain=input action=accept protocol=udp dst-port=1701 ipsec-policy=in,ipsec in-interface-list=WAN comment="accept L2TP over IPsec" place-before=0
 ```
 
-Source: [1]
+Source: [[1d]]
 
 The manual places them before the default drop rule; `place-before=0` puts them at the top of the list.
 
@@ -130,7 +130,7 @@ On the server:
 /ip/ipsec/active-peers/print
 ```
 
-[1][2]
+[[1a]][[2]]
 
 ### Verify (CLI)
 
@@ -138,7 +138,7 @@ On the server:
 | --- | --- |
 | `/ppp/active` | alice connected |
 | IPsec active peer | Present |
-| Client without IPsec | Refused (`required`) [1] |
+| Client without IPsec | Refused (`required`) [[1c]] |
 
 ## 🔄 Reset Before Method B
 
@@ -174,9 +174,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| No IPsec peer | UDP 500/4500 or ESP blocked | Firewall rules. [1] |
-| IPsec up, L2TP fails | UDP 1701 rule missing | Third rule. [1] |
-| Large transfers stall | MTU 1450 | MSS clamping. [1] |
+| No IPsec peer | UDP 500/4500 or ESP blocked | Firewall rules. [[1d]] |
+| IPsec up, L2TP fails | UDP 1701 rule missing | Third rule. [[1d]] |
+| Large transfers stall | MTU 1450 | MSS clamping. [[1e]] |
 
 ## 🚧 Limitations
 
@@ -188,10 +188,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/interface/l2tp-server/server/set enabled=yes` | L2TP server [1] |
-| `use-ipsec=required ipsec-secret=` | Encrypted only [1] |
-| Accept UDP 500, 4500, ESP, 1701 | Firewall [1] |
-| `/ppp/active`, `/ip/ipsec/active-peers` | Status [1][2] |
+| `/interface/l2tp-server/server/set enabled=yes` | L2TP server [[1a]] |
+| `use-ipsec=required ipsec-secret=` | Encrypted only [[1c]] |
+| Accept UDP 500, 4500, ESP, 1701 | Firewall [[1d]] |
+| `/ppp/active`, `/ip/ipsec/active-peers` | Status [[1a]][[2]] |
 
 ## 💡 Key Takeaways
 
@@ -200,8 +200,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/)
-2. [RouterOS Manual — IPsec site-to-site](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/): [[1a]] Set up a server and a client · [[1b]] top of the page · [[1c]] Protect the tunnel with IPsec · [[1d]] Allow L2TP in the firewall · [[1e]] Send large packets and bridge Ethernet
+2. [RouterOS Manual — IPsec site-to-site](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/): [[2]] Check the tunnel
+
+[1a]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#set-up-a-server-and-a-client "L2TP › Set up a server and a client"
+[1b]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/ "L2TP › top of the page"
+[1c]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#protect-the-tunnel-with-ipsec "L2TP › Protect the tunnel with IPsec"
+[1d]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#allow-l2tp-in-the-firewall "L2TP › Allow L2TP in the firewall"
+[1e]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#send-large-packets-and-bridge-ethernet "L2TP › Send large packets and bridge Ethernet"
+[2]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#check-the-tunnel "IPsec site-to-site › Check the tunnel"
 
 ---
 
