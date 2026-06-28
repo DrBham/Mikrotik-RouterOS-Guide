@@ -115,7 +115,21 @@ flowchart LR
 
 Source: [[1e]]
 
-Answer: interface `wlan-guest`, local address `192.168.99.1/24`, masquerade yes, pool `192.168.99.10-192.168.99.254`, certificate none, SMTP `0.0.0.0`, DNS `192.168.99.1`, DNS name `hotspot.lan`, user `guest1` with a password.
+The wizard asks these questions:
+
+| Question | Answer in this lab |
+| --- | --- |
+| `hotspot interface` | `wlan-guest` |
+| `local address of network` | `192.168.99.1/24` (offered) |
+| `masquerade network` | `yes` |
+| `address pool of network` | The offered pool of F.04 |
+| `select certificate` | `none` |
+| `ip address of smtp server` | `0.0.0.0` |
+| `dns servers` | A resolver outside this router, for example `1.1.1.1` |
+| `dns name` | `hotspot.lan` |
+| `name of local hotspot user` | `user1`, then a password |
+
+The answer to `dns servers` is written to `/ip/dns`. Do not enter the address of this router, or it would ask itself. [[1e]]
 
 ### Step 3 — Inspect what was created
 
@@ -129,7 +143,7 @@ Source: [[1e]]
 
 ### Step 4 — Log in from the phone
 
-Join `LAB-Guest`, open any `http://` page (or wait for the phone's login prompt), and log in as `guest1`. Then:
+Join `LAB-Guest`, open any `http://` page (or wait for the phone's login prompt), and log in as `user1`. Then:
 
 ```routeros
 /ip/hotspot/host print
