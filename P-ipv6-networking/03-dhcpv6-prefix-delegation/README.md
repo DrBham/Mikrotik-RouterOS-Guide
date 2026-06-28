@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -153,6 +153,34 @@ On the laptop, `ipconfig` shows a `2001:db8:…` address.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Client stays `searching...` | No DHCPv6 server, or WAN firewall drops UDP 546 | Allow DHCPv6 from `fe80::/10` (P.04). [5] |
+| Pool empty | `request=address` instead of `prefix` | Use `prefix`. [3] |
+| LAN has addresses, no internet | No IPv6 default route on the router | `add-default-route=yes` or ISP RA. [3] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- The ISP is simulated with documentation prefixes, not a real provider delegation.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `request=prefix pool-name=` | Receive a delegated prefix [3] |
+| `from-pool=` + `::1/64` | Make a LAN subnet [4] |
+| `advertise=yes` | Clients use SLAAC [4] |
+| `add-default-route` | Off by default [3] |
+
+## 💡 Key Takeaways
+
+- The ISP delegates a prefix; the router splits it into `/64` LANs.
+- Global IPv6 addresses show your prefix. Hide them before you share an output.
 
 ## 📖 References
 
