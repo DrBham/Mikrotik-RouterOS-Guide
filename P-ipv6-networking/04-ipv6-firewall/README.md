@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -161,6 +161,34 @@ From the WAN side (R1 in P.03), try to connect to a TCP port on a LAN host's glo
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| IPv6 stops working entirely | ICMPv6 dropped, breaking ND | Accept ICMPv6. [1] |
+| Prefix lost after a while | DHCPv6 (UDP 546) dropped on input | Accept it from `fe80::/10`. [1] |
+| Locked out | Management address not in `allowed` | Safe mode. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- ICMPv6 carries Neighbor Discovery, so it cannot be dropped the way some IPv4 ICMP can.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| No NAT in IPv6 | Firewall is the only barrier |
+| Accept ICMPv6 | ND depends on it [1] |
+| Accept UDP 546 from `fe80::/10` | Prefix delegation [1] |
+| Forward: new from LAN only | Default deny inbound [1] |
+
+## 💡 Key Takeaways
+
+- Every IPv6-enabled router needs an IPv6 firewall, not just an IPv4 one.
+- Never drop all ICMPv6.
 
 ## 📖 References
 
