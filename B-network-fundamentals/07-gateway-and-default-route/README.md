@@ -90,7 +90,7 @@ With A.03 running you should see the connected LAN route, the connected wlan1 ro
 /tool/traceroute 8.8.8.8 count=1
 ```
 
-Source: [[7b]]
+CLI reference: [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · [`/tool/traceroute`](https://manual.mikrotik.com/docs/cli-reference/tool/traceroute/#tool-traceroute) · Source: [[7b]]
 
 The first hop is the home router (your A.03 uplink gateway). The hAP lite does not show itself because the probe starts there.
 
