@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 80 lessons with their level and type. The [main page](README.md) explains how to start.
+All 84 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -195,7 +195,12 @@ Let routers learn routes from each other with OSPF and BGP.
 
 Address, configure, and protect an IPv6 network.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [IPv6 Addressing](P-ipv6-networking/01-ipv6-addressing/README.md) | Intermediate | Theory |
+| 02 | [Neighbor Discovery and SLAAC](P-ipv6-networking/02-neighbor-discovery-and-slaac/README.md) | Intermediate | Theory + Practice |
+| 03 | [DHCPv6 Prefix Delegation](P-ipv6-networking/03-dhcpv6-prefix-delegation/README.md) | Intermediate | Practice |
+| 04 | [IPv6 Firewall](P-ipv6-networking/04-ipv6-firewall/README.md) | Intermediate | Practice |
 
 ## Q — Network Monitoring & Troubleshooting
 
