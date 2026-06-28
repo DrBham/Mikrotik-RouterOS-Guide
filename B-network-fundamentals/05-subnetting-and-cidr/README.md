@@ -104,7 +104,14 @@ Optional exercise on a spare port (ether3 has no cable, so nothing is affected):
 /ip/address/remove [find comment="B.05 exercise"]
 ```
 
-[[6]][[5b]] The `network` column shows `10.10.10.0`, the start of the `/30`. The connected route appears once the interface is running.
+| Parameter | What it does here |
+| --- | --- |
+| `address=10.10.10.1/30` | The router's address and prefix length on that interface. |
+| `interface=ether3` | The interface that gets the address. |
+
+Full argument list: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · Source: [[6]][[5b]]
+
+The `network` column shows `10.10.10.0`, the start of the `/30`. The connected route appears once the interface is running.
 
 ## ⚡ Quick Recap
 
