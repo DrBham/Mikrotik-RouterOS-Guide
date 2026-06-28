@@ -48,7 +48,7 @@ A device on a HotSpot interface gets an IP address and can resolve DNS names, bu
 
 ### HTTPS
 
-Modern browsers open HTTPS pages, which the HotSpot cannot replace; devices usually detect the portal with their own HTTP check. Logging in over HTTPS needs a certificate valid for the HotSpot's DNS name and trusted by devices. [[1f]]
+The login page appears only for HTTP requests. A page of another site over HTTPS is rejected. [[1b]] Phones and laptops therefore test a new network themselves. A common method is an HTTP request to a known page of the vendor: any other answer than the expected one means that a portal is present. [[5]] Logging in over HTTPS needs a certificate valid for the HotSpot's DNS name and trusted by devices. [[1f]]
 
 ### Walled garden
 
@@ -237,6 +237,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Feature Support Based on Architecture](https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/): [[2]] Feature Support by Architecture
 3. [RouterOS Manual — Packages](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/): [[3]] Install a package from the router
 4. [RouterOS Manual — Device mode](https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/): [[4a]] Available device-mode modes · [[4b]] Change device-mode
+5. [RFC 8952 — Captive Portal Architecture](https://www.rfc-editor.org/rfc/rfc8952.html): [[5]] §appendix.a ppendix A. Existing Captive Portal Detection Implementations
 
 [1a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/ "HotSpot (Captive portal) › top of the page"
 [1b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#what-a-device-can-do-before-login "HotSpot (Captive portal) › What a device can do before login"
@@ -249,6 +250,7 @@ Each citation number opens the exact section of the source.
 [3]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/#install-a-package-from-the-router "Packages › Install a package from the router"
 [4a]: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/#available-device-mode-modes "Device mode › Available device-mode modes"
 [4b]: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/#change-device-mode "Device mode › Change device-mode"
+[5]: https://www.rfc-editor.org/rfc/rfc8952.html#section-appendix.a "Captive Portal Architecture › §appendix.a ppendix A. Existing Captive Portal Detection Implementations"
 
 ---
 
