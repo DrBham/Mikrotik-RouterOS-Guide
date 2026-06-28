@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -64,6 +64,74 @@ Builds on   P.02 Neighbor Discovery and SLAAC · B.09 DHCP Concepts
 This topic  P.03 DHCPv6 Prefix Delegation
 Leads to    P.04 IPv6 Firewall
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| ISP | CHR R1, interface `to-CE-routers` |
+| Customer | hAP lite or CHR, WAN `to-R1` (ether1), LAN `to-clients` (bridge) |
+| Prefix | `2001:db8::/62` (documentation) |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    ISP["ISP: CHR R1<br/>to-CE-routers, 2001:db8::/62"] ---|"DHCPv6-PD"| CE["Customer router<br/>to-R1 (ether1)"]
+    CE ---|"to-clients bridge, /64 from pool"| PC["Laptop<br/>SLAAC"]
+```
+
+Rename interfaces to match the manual, or adapt the names.
+
+## 💻 Method A — CLI
+
+### Step 1 — ISP side
+
+On R1, the two ISP commands. [2]
+
+### Step 2 — DHCPv6 client
+
+On the customer router:
+
+```routeros
+/ipv6/dhcp-client add interface=to-R1 request=prefix pool-name=my-ipv6
+/ipv6/dhcp-client print
+/ipv6/pool print
+```
+
+Source: [2]
+
+Status `bound` and a dynamic pool `my-ipv6`.
+
+### Step 3 — LAN address from the pool
+
+```routeros
+/ipv6/address add address=::1/64 from-pool=my-ipv6 interface=to-clients advertise=yes
+/ipv6/address print
+```
+
+[2][4]
+
+### Step 4 — Check on R1 and the laptop
+
+On R1:
+
+```routeros
+/ipv6/dhcp-server/binding print
+```
+
+Source: [2]
+
+On the laptop, `ipconfig` shows a `2001:db8:…` address.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| DHCPv6 client | `bound` [3] |
+| Pool | Dynamic `my-ipv6` |
+| LAN address | `2001:db8:…::1/64` |
+| Laptop | Global address by SLAAC |
 
 ## 📖 References
 
