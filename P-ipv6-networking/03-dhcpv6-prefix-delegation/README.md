@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -132,6 +132,27 @@ On the laptop, `ipconfig` shows a `2001:db8:…` address.
 | Pool | Dynamic `my-ipv6` |
 | LAN address | `2001:db8:…::1/64` |
 | Laptop | Global address by SLAAC |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ipv6/address/remove [find from-pool=my-ipv6]
+/ipv6/dhcp-client/remove [find]
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — DHCPv6 client
+
+**IPv6 → DHCP Client → +**: Interface `to-R1`, Request `prefix`, Pool Name `my-ipv6`.
+
+### Step 2 — Address from pool
+
+**IPv6 → Addresses → +**: Address `::1/64`, From Pool `my-ipv6`, Interface `to-clients`, Advertise.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
