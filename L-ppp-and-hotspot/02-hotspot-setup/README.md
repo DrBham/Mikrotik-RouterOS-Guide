@@ -33,6 +33,17 @@ Cafés, hotels, schools, and voucher-based Wi-Fi all work this way. RouterOS inc
 
 A device on a HotSpot interface gets an IP address and can resolve DNS names, but every HTTP web page it opens is replaced by the login page; other traffic is rejected until login. [[1a]] Users can be authenticated from a local list or RADIUS, and limited by time, traffic, and rate. [[1a]]
 
+### What happens before login
+
+| The device sends | The HotSpot does [[1b]] |
+| --- | --- |
+| A DNS request | Answers it |
+| An HTTP request to a walled garden site | Lets it pass |
+| Any other HTTP request | Shows the login page |
+| Anything else, also a ping to the router | Rejects it |
+
+The HotSpot adds its own dynamic rules and places them before your rules. [[1c]] That is why DNS and the login page work even when the interface is not in the `LAN` list. Your own rules for these packets belong in the chains `pre-hotspot` and `pre-hs-input`. [[1c]]
+
 ### Before you start
 
 | Point | From the manual [[1d]] |
@@ -233,7 +244,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/): [[1a]] top of the page · [[1b]] What a device can do before login · [[1d]] Before you start · [[1e]] Set up a HotSpot · [[1f]] Log in over HTTPS · [[1g]] Sites: walled garden · [[1h]] Hosts and sessions
+1. [RouterOS Manual — HotSpot (Captive portal)](https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/): [[1a]] top of the page · [[1b]] What a device can do before login · [[1c]] Firewall rules that HotSpot adds · [[1d]] Before you start · [[1e]] Set up a HotSpot · [[1f]] Log in over HTTPS · [[1g]] Sites: walled garden · [[1h]] Hosts and sessions
 2. [RouterOS Manual — Feature Support Based on Architecture](https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/): [[2]] Feature Support by Architecture
 3. [RouterOS Manual — Packages](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages/): [[3]] Install a package from the router
 4. [RouterOS Manual — Device mode](https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/): [[4a]] Available device-mode modes · [[4b]] Change device-mode
@@ -241,6 +252,7 @@ Each citation number opens the exact section of the source.
 
 [1a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/ "HotSpot (Captive portal) › top of the page"
 [1b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#what-a-device-can-do-before-login "HotSpot (Captive portal) › What a device can do before login"
+[1c]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#firewall-rules-that-hotspot-adds "HotSpot (Captive portal) › Firewall rules that HotSpot adds"
 [1d]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#before-you-start "HotSpot (Captive portal) › Before you start"
 [1e]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#set-up-a-hotspot "HotSpot (Captive portal) › Set up a HotSpot"
 [1f]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/#log-in-over-https "HotSpot (Captive portal) › Log in over HTTPS"
