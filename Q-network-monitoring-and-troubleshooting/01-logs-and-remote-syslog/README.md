@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -53,6 +53,79 @@ Debug messages can contain secrets; the manual warns, for example, that `ssh,deb
 ```text
 Q.01 logs ──► Q.02 resources and graphs ──► Q.03 SNMP ──► Q.05 packet capture when logs are not enough
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite, default configuration + A.03 |
+| Syslog server | Laptop `192.168.88.50` running a free syslog receiver |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop 192.168.88.50<br/>syslog receiver"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Read and filter the log
+
+```routeros
+/log/print where topics~"interface|dhcp"
+/log/print follow-only where topics~"critical"
+```
+
+Source: [1]
+
+Unplug and replug a LAN cable while the second command runs (Ctrl+C to stop).
+
+### Step 2 — A separate debug buffer
+
+```routeros
+/system/logging/action/add name=dhcpdebug target=memory memory-lines=2000
+/system/logging/add topics=dhcp,debug action=dhcpdebug
+/log/print where buffer=dhcpdebug
+```
+
+Source: [1]
+
+Renew the laptop's address (`ipconfig /renew`) and read the DHCP conversation.
+
+### Step 3 — Keep logs across reboots
+
+```routeros
+/system/logging/add topics=info action=disk
+/file/print
+```
+
+Source: [1]
+
+Reboot, then check that `log.0.txt` still holds entries from before the reboot.
+
+### Step 4 — Send warnings to a syslog server
+
+```routeros
+/system/logging/action/set remote remote=192.168.88.50 remote-log-format=syslog
+/system/logging/add topics=warning action=remote
+/log/warning "syslog test"
+```
+
+Source: [1]
+
+The message appears in the laptop's syslog receiver.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Filtered print | Only interface/DHCP lines |
+| Debug buffer | DORA messages for the laptop |
+| After reboot | Old entries in `log.0.txt` |
+| Syslog receiver | "syslog test" received |
 
 ## 📖 References
 
