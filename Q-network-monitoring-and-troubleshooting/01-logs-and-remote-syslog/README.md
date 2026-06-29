@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -126,6 +126,36 @@ The message appears in the laptop's syslog receiver.
 | Debug buffer | DORA messages for the laptop |
 | After reboot | Old entries in `log.0.txt` |
 | Syslog receiver | "syslog test" received |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/system/logging/remove [find action=dhcpdebug]
+/system/logging/action/remove dhcpdebug
+/system/logging/remove [find action=disk]
+/system/logging/remove [find action=remote]
+/system/logging/action/set remote remote=0.0.0.0
+```
+
+Source: [1]
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Log window
+
+Open **Log** and type `dhcp` in the filter box.
+
+### Step 2 — Actions and rules
+
+**System → Logging → Actions → +**: `dhcpdebug`, Type `memory`, Lines `2000`. **Rules → +**: Topics `dhcp`, `debug`, Action `dhcpdebug`.
+
+### Step 3 — Remote
+
+Edit the `remote` action: Remote Address `192.168.88.50`, format `syslog`. Add a rule for `warning` to it.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
