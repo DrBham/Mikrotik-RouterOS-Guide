@@ -57,6 +57,14 @@ The server runs on the client-facing interface, which must not have an IP addres
 
 [2]
 
+### How it connects
+
+```text
+Builds on   C.04 WAN via PPPoE Client · K.01 Queue Concepts and HTB
+This topic  L.01 PPPoE Server, Profiles, and Secrets
+Leads to    M.04 L2TP over IPsec
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -196,6 +204,6 @@ Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**
 
 ---
 
-**Previous:** [K.04 — Queue Tree with Mangle](../../K-bandwidth-management-and-qos/04-queue-tree-with-mangle/README.md) · **Next:** L.02 — HotSpot Setup
+**Previous:** [K.05 — Kid Control](../../K-bandwidth-management-and-qos/05-kid-control/README.md) · **Next:** [L.02 — HotSpot Setup](../02-hotspot-setup/README.md)
 
 [Back to the main learning journal](../../README.md)
