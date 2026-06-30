@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -58,6 +58,71 @@ Builds on   A.08 Upgrading RouterOS and Packages · K.01 Queue Concepts and HTB
 This topic  Q.02 Resources, Profiler, and Graphing
 Leads to    Q.03 SNMP Monitoring · Q.06 Bandwidth Test
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite, A.03 + A.06 |
+| Laptop | `192.168.88.50` |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop 192.168.88.50"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Baseline
+
+```routeros
+/system/resource/print
+/system/resource/cpu/print
+```
+
+Source: [1]
+
+### Step 2 — Load the CPU and watch
+
+Start a large download on the laptop, then:
+
+```routeros
+/system/resource/monitor duration=10
+```
+
+Source: [1]
+
+### Step 3 — Find the cause
+
+```routeros
+/tool/profile cpu=total duration=5
+```
+
+Source: [2]
+
+Note which classifiers use the most CPU during the download.
+
+### Step 4 — Turn on graphs
+
+```routeros
+/ip/service/enable www
+/ip/service/set www available-from=192.168.88.0/24
+/tool/graphing/interface/add interface=ether1 allow-address=192.168.88.50/32
+/tool/graphing/resource/add allow-address=192.168.88.50/32
+```
+
+[3][5] After a few minutes, open `http://192.168.88.1/graphs/` on the laptop.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| `/graphs/` from laptop | Interface and resource graphs |
+| `/graphs/` from another address | Refused (`allow-address`) |
 
 ## 📖 References
 
