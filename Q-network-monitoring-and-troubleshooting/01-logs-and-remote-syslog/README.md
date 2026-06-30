@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -156,6 +156,34 @@ Edit the `remote` action: Remote Address `192.168.88.50`, format `syslog`. Add a
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Log empty after reboot | Only the memory action is used [1] | Add a disk or remote action. |
+| Rule never matches | Entry lacks one of the listed topics [1] | A rule needs all its topics. |
+| Syslog receiver gets nothing | Laptop firewall blocks UDP 514 | Allow it on the laptop. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Logs kept in RAM are lost on reboot unless they are written to disk or sent to syslog.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/log/print where topics~"…"` | Filter the log [1] |
+| `/system/logging` / `/action` | Rules / destinations [1] |
+| `memory`, `disk`, `remote` | RAM, files, syslog [1] |
+| `debug` topics | Off by default; may contain secrets [1] |
+
+## 💡 Key Takeaways
+
+- Memory logs vanish on reboot; send important topics to disk or a syslog server.
+- Turn debug on for one topic at a time, and never send it off the router.
 
 ## 📖 References
 
