@@ -85,7 +85,7 @@ The router has its own caching DNS resolver, and the default configuration alrea
 :put [:resolve mikrotik.com]
 ```
 
-Source: [[3c]]
+CLI reference: [`/ip/dns`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/#ip-dns) · [`/ip/dns/cache`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/cache/#ip-dns-cache) · Source: [[3c]]
 
 `allow-remote-requests=yes` makes the router answer DNS queries on port 53 from other devices, which is what lets the LAN use `192.168.88.1` as its DNS server. [[3d]]
 
