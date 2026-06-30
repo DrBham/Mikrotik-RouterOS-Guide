@@ -31,7 +31,7 @@ GRE is the standard tunnel between vendors and is often combined with IPsec or r
 
 ### GRE
 
-GRE is a layer-3 tunnel that carries only IPv4 and IPv6 packets. [1] It is stateless, with a keepalive of 10 seconds and 10 retries by default. [1] It adds 24 bytes over IPv4, so the tunnel MTU on a 1500-byte link is 1476. [1] The manual's two-site example: [1]
+GRE is a layer-3 tunnel that carries only IPv4 and IPv6 packets. [[1a]] It is stateless, with a keepalive of 10 seconds and 10 retries by default. [[1b]] It adds 24 bytes over IPv4, so the tunnel MTU on a 1500-byte link is 1476. [[1b]] The manual's two-site example: [[1c]]
 
 ```routeros
 /interface/gre/add name=myGre remote-address=192.168.90.1 local-address=192.168.80.1
@@ -41,18 +41,18 @@ GRE is a layer-3 tunnel that carries only IPv4 and IPv6 packets. [1] It is state
 
 ### EoIP
 
-EoIP is a MikroTik protocol that carries full Ethernet frames, including broadcasts and non-IP traffic, over IP using GRE encapsulation (IP protocol 47). [2] Both ends must use the same `tunnel-id`. [2] It adds 42 bytes, giving an MTU of 1458 on a 1500-byte path. [2] Each EoIP interface on a bridge needs its own MAC address. [2]
+EoIP is a MikroTik protocol that carries full Ethernet frames, including broadcasts and non-IP traffic, over IP using GRE encapsulation (IP protocol 47). [[2a]] Both ends must use the same `tunnel-id`. [[2a]] It adds 42 bytes, giving an MTU of 1458 on a 1500-byte path. [[2a]] Each EoIP interface on a bridge needs its own MAC address. [[2b]]
 
 ```routeros
 /interface/eoip/add name=eoip-remote remote-address=10.0.0.2 tunnel-id=1
 /interface/bridge/port/add bridge=bridge1 interface=eoip-remote
 ```
 
-Source: [2]
+Source: [[2c]]
 
 ### Encryption
 
-Both tunnels can be encrypted with `ipsec-secret` on both ends; for EoIP, `allow-fast-path=no` must be set first. [2]
+Both tunnels can be encrypted with `ipsec-secret` on both ends; for EoIP, `allow-fast-path=no` must be set first. [[2e]]
 
 ### How it connects
 
@@ -94,7 +94,7 @@ R2:
 /ip/route/add dst-address=10.1.101.0/24 gateway=172.16.1.1
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Step 2 — Test GRE
 
@@ -103,14 +103,14 @@ Source: [1]
 /interface/gre/print where name=myGre
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Step 3 — EoIP with matching tunnel IDs
 
 R1: `/interface/eoip/add name=eoip-remote remote-address=192.168.90.1 tunnel-id=1`
 R2: `/interface/eoip/add name=eoip-main remote-address=192.168.80.1 tunnel-id=1`
 
-Source: [2]
+Source: [[2c]]
 
 ### Step 4 — Bridge EoIP into the LAN
 
@@ -123,14 +123,14 @@ On each router, create `bridge1` with the LAN port and the EoIP interface, then 
 /ip/address/add address=10.1.1.11/24 interface=bridge1
 ```
 
-[2] (Use `eoip-remote` and `10.1.1.10/24` on R1.)
+[[2c]] (Use `eoip-remote` and `10.1.1.10/24` on R1.)
 
 ### Verify (CLI)
 
 | Check | Expected result |
 | --- | --- |
 | GRE running | `R` flag; ping 172.16.1.2 |
-| EoIP running | `R` flag on both ends [2] |
+| EoIP running | `R` flag on both ends [[2a]] |
 | PC on LAN-A gets DHCP from R2 (one LAN) | Yes, if R2 serves DHCP |
 
 ## 🔄 Reset Before Method B
@@ -155,9 +155,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| EoIP not running | Tunnel IDs differ, or protocol 47 blocked | Match IDs; allow GRE. [2] |
-| Large frames fail | MTU 1476/1458 | Account for overhead. [1][2] |
-| Routing over GRE flaps with check-gateway | `arp` check on a GRE gateway | Do not use `arp` there. [1] |
+| EoIP not running | Tunnel IDs differ, or protocol 47 blocked | Match IDs; allow GRE. [[2f]] |
+| Large frames fail | MTU 1476/1458 | Account for overhead. [[1b]][[2a]] |
+| Routing over GRE flaps with check-gateway | `arp` check on a GRE gateway | Do not use `arp` there. [[1b]] |
 
 ## 🚧 Limitations
 
@@ -169,9 +169,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| GRE | L3, IP only, 24 bytes [1] |
-| EoIP | L2, full Ethernet, matching `tunnel-id`, 42 bytes [2] |
-| `ipsec-secret` | Encrypt either [2] |
+| GRE | L3, IP only, 24 bytes [[1b]] |
+| EoIP | L2, full Ethernet, matching `tunnel-id`, 42 bytes [[2a]] |
+| `ipsec-secret` | Encrypt either [[2e]] |
 
 ## 💡 Key Takeaways
 
@@ -180,8 +180,19 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — GRE](https://manual.mikrotik.com/docs/virtual-private-networks/gre/)
-2. [RouterOS Manual — EoIP](https://manual.mikrotik.com/docs/virtual-private-networks/eoip/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — GRE](https://manual.mikrotik.com/docs/virtual-private-networks/gre/): [[1a]] top of the page · [[1b]] How the tunnel works · [[1c]] Example: connect two sites
+2. [RouterOS Manual — EoIP](https://manual.mikrotik.com/docs/virtual-private-networks/eoip/): [[2a]] How the tunnel works · [[2b]] MAC addresses · [[2c]] Example: bridge two sites over a wireless link · [[2e]] Encrypting the tunnel · [[2f]] Troubleshooting
+
+[1a]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/ "GRE › top of the page"
+[1b]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/#how-the-tunnel-works "GRE › How the tunnel works"
+[1c]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/#example-connect-two-sites "GRE › Example: connect two sites"
+[2a]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/#how-the-tunnel-works "EoIP › How the tunnel works"
+[2b]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/#mac-addresses "EoIP › MAC addresses"
+[2c]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/#example-bridge-two-sites-over-a-wireless-link "EoIP › Example: bridge two sites over a wireless link"
+[2e]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/#encrypting-the-tunnel "EoIP › Encrypting the tunnel"
+[2f]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/#troubleshooting "EoIP › Troubleshooting"
 
 ---
 
