@@ -1,0 +1,74 @@
+<div align="center">
+
+# Resources, Profiler, and Graphing
+
+*Chapter Q — Network Monitoring & Troubleshooting | Topic Q.02*
+
+![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
+
+[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+
+**Status:** theory; the lab comes next
+
+</div>
+
+## 📝 Overview
+
+When a router feels slow, the question is whether it is the router or the network. This topic reads CPU and memory, finds which process uses the CPU with the profiler, and turns on graphs for interface traffic and resources over time.
+
+## 🎯 Why This Matters
+
+The hAP lite has one 650 MHz core and 32 MB of RAM. [4] Firewall rules, queues, or a packet capture can saturate it, and only the resource tools show it.
+
+## 📋 Prerequisites
+
+| Topic | Why it is needed |
+| --- | --- |
+| [A.08 — Upgrading RouterOS and Packages](../../A-mikrotik-fundamentals/08-upgrading-routeros-and-packages/README.md) | `/system/resource/print` basics. |
+| [K.01 — Queue Concepts and HTB](../../K-bandwidth-management-and-qos/01-queue-concepts-and-htb/README.md) | What loads the CPU. |
+
+## 📚 Theory
+
+### Resources
+
+`/system/resource/print` shows the version, uptime, CPU load, memory, and storage; `/system/resource/monitor` shows CPU and memory live; `/system/resource/cpu/print` gives a per-core load summary. [1]
+
+### Profiler
+
+`/tool/profile` shows which parts of RouterOS use the CPU, grouped by classifiers such as `console`, `wireless`, `bridging`, and `firewall`. [2] `cpu=total` is the default; `cpu=all` or a core number shows individual cores. [2]
+
+### Graphing
+
+Nothing is graphed by default; rules for interfaces, resources, and queues are added under `/tool/graphing`. [3] Graphs are served by the router's web service at `/graphs/`, with averages kept for a day, week, month, and year. [3] The default `allow-address` is `0.0.0.0/0`, so always restrict it. [3]
+
+```routeros
+/tool/graphing/interface/add interface=ether1 allow-address=192.168.88.10/32
+/tool/graphing/resource/add allow-address=192.168.88.10/32
+```
+
+Source: [3]
+
+> [!NOTE]
+> A.06 disabled the `www` service. Graphs need it, so this lab re-enables it for the LAN only (Step 4).
+
+### How it connects
+
+```text
+Builds on   A.08 Upgrading RouterOS and Packages · K.01 Queue Concepts and HTB
+This topic  Q.02 Resources, Profiler, and Graphing
+Leads to    Q.03 SNMP Monitoring · Q.06 Bandwidth Test
+```
+
+## 📖 References
+
+1. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/)
+2. [RouterOS Manual — Profiler](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/)
+3. [RouterOS Manual — Graphing](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/)
+4. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
+5. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/)
+
+---
+
+**Previous:** [Q.01 — Logs and Remote Syslog](../01-logs-and-remote-syslog/README.md) · **Next:** [Q.03 — SNMP Monitoring](../03-snmp-monitoring/README.md)
+
+[Back to the RouterOS Field Manual index](../../README.md)
