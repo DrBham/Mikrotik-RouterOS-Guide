@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -123,6 +123,32 @@ Note which classifiers use the most CPU during the download.
 | --- | --- |
 | `/graphs/` from laptop | Interface and resource graphs |
 | `/graphs/` from another address | Refused (`allow-address`) |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/tool/graphing/interface/remove [find]
+/tool/graphing/resource/remove [find]
+/ip/service/disable www
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Resources
+
+**System → Resources**, and the CPU graph in the WinBox status bar.
+
+### Step 2 — Profile
+
+**Tools → Profile → Start**.
+
+### Step 3 — Graphing
+
+**Tools → Graphing → Interface Rules → +** and **Resource Rules → +**, Allow Address `192.168.88.50/32`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
