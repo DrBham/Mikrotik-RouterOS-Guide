@@ -88,6 +88,8 @@ A RouterOS DHCP server is three objects working together: an address pool, a net
 /ip/dhcp-server/lease/print
 ```
 
+CLI reference: [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool) · [`/ip/dhcp-server/network`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/network/#ip-dhcp-server-network) · [`/ip/dhcp-server`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/#ip-dhcp-server) · [`/ip/dhcp-server/lease`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/lease/#ip-dhcp-server-lease)
+
 The pool must not include the router's own address. [[3c]] Leases learned dynamically disappear when they expire or are released; static leases stay. [[3e]]
 
 ### DHCP client (WAN)
@@ -95,6 +97,8 @@ The pool must not include the router's own address. [[3c]] Leases learned dynami
 ```routeros
 /ip/dhcp-client/print detail
 ```
+
+CLI reference: [`/ip/dhcp-client`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client)
 
 The status goes through `searching...` and `requesting...` to `bound`. [[5]] `add-default-route=yes` (the default) installs a default route from the router option, with distance 1, and `use-peer-dns=yes` passes the DNS servers to the router's resolver. [[4]][[5]]
 
