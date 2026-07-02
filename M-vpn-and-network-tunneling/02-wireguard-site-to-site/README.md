@@ -77,6 +77,28 @@ LAN 10.1.202.0/24 ─ [Office1 CHR] WAN 192.168.90.1 ─── WAN 192.168.80.1 
 
 ## 💻 Method A — CLI
 
+### Before you start — addresses
+
+Two empty CHRs have no addresses yet. `ether1` is the link between the routers, and `ether2` is the LAN.
+
+Office 1:
+
+```routeros
+/ip/address/add address=192.168.90.1/20 interface=ether1
+/ip/address/add address=10.1.202.1/24 interface=ether2
+```
+
+Office 2:
+
+```routeros
+/ip/address/add address=192.168.80.1/20 interface=ether1
+/ip/address/add address=10.1.101.1/24 interface=ether2
+```
+
+The manual only gives the addresses. The mask `/20` is our choice for this lab: `192.168.80.0/20` contains both WAN addresses, so the routers reach each other without a provider router (B.04). Connect a PC to `ether2` on each side, so that the LAN interfaces are running.
+
+Check the link before you build the tunnel: `/ping 192.168.80.1` on Office 1.
+
 ### Step 1 — Interfaces and public keys
 
 On both routers:
