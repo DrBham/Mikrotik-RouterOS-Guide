@@ -61,6 +61,14 @@ The walled garden lists sites that can be opened without logging in, for example
 
 [1]
 
+### How it connects
+
+```text
+Builds on   F.04 Virtual AP Guest Network · B.09 DHCP Concepts
+This topic  L.02 HotSpot Setup
+Leads to    L.03 HotSpot Users and Profiles
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -198,6 +206,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [L.01 — PPPoE Server, Profiles, and Secrets](../01-pppoe-server-profiles-and-secrets/README.md) · **Next:** L.03 — HotSpot Users and Profiles
+**Previous:** [L.01 — PPPoE Server, Profiles, and Secrets](../01-pppoe-server-profiles-and-secrets/README.md) · **Next:** [L.03 — HotSpot Users and Profiles](../03-hotspot-users-and-profiles/README.md)
 
 [Back to the main learning journal](../../README.md)
