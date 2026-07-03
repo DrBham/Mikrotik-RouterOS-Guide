@@ -31,22 +31,22 @@ A second line is only useful if traffic moves to it automatically. Checking only
 
 ### Method 1: distance and check-gateway
 
-The route with the lower distance is used while it is active. With `check-gateway=ping`, the router pings the gateway; if it stops answering, the route becomes inactive and the next distance takes over, in about 20 seconds with default timing. [1]
+The route with the lower distance is used while it is active. With `check-gateway=ping`, the router pings the gateway; if it stops answering, the route becomes inactive and the next distance takes over, in about 20 seconds with default timing. [[1a]]
 
 ```routeros
 /ip/route add distance=1 gateway=10.111.0.1 check-gateway=ping
 /ip/route add distance=2 gateway=10.112.0.1 check-gateway=ping
 ```
 
-Source: [1]
+Source: [[1a]]
 
 ### The limitation
 
-A gateway that answers does not prove the provider has internet access. [1]
+A gateway that answers does not prove the provider has internet access. [[1b]]
 
 ### Method 2: check a host behind each link
 
-The manual's second method pins one public host to each link with a host route of `scope=10`, then uses that host as a recursive gateway for the default route with `target-scope=11`. If the host stops answering through that link, the default route through it fails over. [1]
+The manual's second method pins one public host to each link with a host route of `scope=10`, then uses that host as a recursive gateway for the default route with `target-scope=11`. If the host stops answering through that link, the default route through it fails over. [[1c]]
 
 ```routeros
 /ip/route add dst-address=8.8.8.8 scope=10 gateway=10.111.0.1
@@ -55,13 +55,13 @@ The manual's second method pins one public host to each link with a host route o
 /ip/route add distance=2 gateway=8.8.4.4 target-scope=11 check-gateway=ping
 ```
 
-Source: [1]
+Source: [[1c]]
 
-Static routes have scope 30 by default, which is why the host routes need `scope=10` to be usable as gateways. [1]
+Static routes have scope 30 by default, which is why the host routes need `scope=10` to be usable as gateways. [[1c]]
 
 ### NAT and open connections
 
-Each WAN needs its own masquerade rule. [1] Connections open at the moment of failover can break. [1]
+Each WAN needs its own masquerade rule. [[1g]] Connections open at the moment of failover can break. [[1h]]
 
 ### How it connects
 
@@ -99,17 +99,17 @@ flowchart LR
 /ip/firewall/nat add chain=srcnat action=masquerade out-interface=ether2
 ```
 
-Source: [1]
+Source: [[1g]]
 
 Add addresses for both links.
 
 ### Step 2 — Method 1 routes
 
-Enter the two default routes with distances 1 and 2. [1]
+Enter the two default routes with distances 1 and 2. [[1a]]
 
 ### Step 3 — Test Method 1
 
-Disconnect ISP1's gateway. Within about 20 seconds the distance-2 route becomes active. [1]
+Disconnect ISP1's gateway. Within about 20 seconds the distance-2 route becomes active. [[1a]]
 
 ```routeros
 /ip/route/print where dst-address=0.0.0.0/0
@@ -117,14 +117,14 @@ Disconnect ISP1's gateway. Within about 20 seconds the distance-2 route becomes 
 
 ### Step 4 — Method 2 routes
 
-Remove the Method 1 routes and add the four Method 2 routes. [1] Now break ISP1's upstream instead of its gateway; failover still happens.
+Remove the Method 1 routes and add the four Method 2 routes. [[1c]] Now break ISP1's upstream instead of its gateway; failover still happens.
 
 ### Verify (CLI)
 
 | Check | Expected result |
 | --- | --- |
 | Both up | Distance-1 route active |
-| ISP1 gateway down | Distance-2 active (~20 s) [1] |
+| ISP1 gateway down | Distance-2 active (~20 s) [[1a]] |
 | ISP1 upstream down (Method 2) | Distance-2 active |
 
 ## 🔄 Reset Before Method B
@@ -149,9 +149,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| No failover when ISP1's internet fails | Only the gateway is checked | Method 2. [1] |
-| Method 2 routes inactive | Host routes left at scope 30 | `scope=10`. [1] |
-| Backup works, internet still fails | No NAT on ether2 | Step 1. [1] |
+| No failover when ISP1's internet fails | Only the gateway is checked | Method 2. [[1c]] |
+| Method 2 routes inactive | Host routes left at scope 30 | `scope=10`. [[1c]] |
+| Backup works, internet still fails | No NAT on ether2 | Step 1. [[1g]] |
 
 ## 🚧 Limitations
 
@@ -162,9 +162,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| Distance 1 / 2 + `check-gateway=ping` | Basic failover [1] |
-| Host routes `scope=10` + `target-scope=11` | Check the internet, not the gateway [1] |
-| One masquerade per WAN | NAT [1] |
+| Distance 1 / 2 + `check-gateway=ping` | Basic failover [[1a]] |
+| Host routes `scope=10` + `target-scope=11` | Check the internet, not the gateway [[1c]] |
+| One masquerade per WAN | NAT [[1g]] |
 
 ## 💡 Key Takeaways
 
@@ -173,7 +173,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/): [[1a]] Check the gateways · [[1b]] Change the gateway check timing · [[1c]] Check hosts on the internet · [[1g]] Prepare NAT · [[1h]] What happens to open connections
+
+[1a]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#check-the-gateways "Failover (WAN Backup) › Check the gateways"
+[1b]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#change-the-gateway-check-timing "Failover (WAN Backup) › Change the gateway check timing"
+[1c]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#check-hosts-on-the-internet "Failover (WAN Backup) › Check hosts on the internet"
+[1g]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#prepare-nat "Failover (WAN Backup) › Prepare NAT"
+[1h]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#what-happens-to-open-connections "Failover (WAN Backup) › What happens to open connections"
 
 ---
 
