@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -149,6 +149,34 @@ Note which classifiers use the most CPU during the download.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| CPU at 100% during transfers | Firewall, queues, or no FastTrack | Profile; review Chapters H and K. [2] |
+| `/graphs/` does not open | `www` disabled or `available-from` excludes the laptop | Step 4. [5] |
+| Graphs visible to everyone | `allow-address` left at `0.0.0.0/0` | Restrict it. [3] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The profiler and graphs show this one router only; they do not monitor other devices.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/system/resource/print`, `monitor`, `cpu/print` | Load and memory [1] |
+| `/tool/profile` | CPU by function [2] |
+| `/tool/graphing/…/add allow-address=` | Graphs over time [3] |
+| `/graphs/` | Where to view them [3] |
+
+## 💡 Key Takeaways
+
+- Check the CPU before blaming the network.
+- Restrict graph access; it shows your traffic.
 
 ## 📖 References
 
