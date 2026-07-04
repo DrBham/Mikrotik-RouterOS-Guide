@@ -118,7 +118,15 @@ Office 1 and Office 2 peer commands from the theory section, with the other side
 
 ### Step 3 — Addresses, routes, firewall
 
-The address, route, and firewall lines on both routers. [[1e]]
+Enter the address, route, and firewall lines of the theory section on both routers. [[1e]]
+
+- **Empty CHR:** there are no rules yet. Leave out `place-before`, or the command finds no rule to stand before. [[1f]]
+- **Strict firewall (H.03):** also accept the traffic between the two LANs, on both routers [[1f]]:
+
+```routeros
+/ip/firewall/filter/add chain=forward action=accept src-address=10.1.101.0/24 dst-address=10.1.202.0/24 comment="WireGuard sites" place-before=([find chain=forward]->0)
+/ip/firewall/filter/add chain=forward action=accept src-address=10.1.202.0/24 dst-address=10.1.101.0/24 comment="WireGuard sites" place-before=([find chain=forward]->0)
+```
 
 ### Step 4 — Test
 
@@ -143,6 +151,7 @@ On both routers:
 
 ```routeros
 /ip/firewall/filter/remove [find dst-port=13231]
+/ip/firewall/filter/remove [find comment="WireGuard sites"]
 /ip/route/remove [find gateway=wireguard1]
 /ip/address/remove [find interface=wireguard1]
 /interface/wireguard/peers/remove [find]
