@@ -45,7 +45,17 @@ Each client gets one `/32` in `allowed-address`. Adding `wireguard1` to the `LAN
 
 ### Client configuration
 
-`/interface/wireguard/peers/show-client-config` shows a configuration for a peer that a client app can import. [[1b]]
+`/interface/wireguard/peers/show-client-config` prints the configuration for the phone as text or as a QR code. [[1b]] It uses the `client-*` values of the peer, so set them first:
+
+| Value of the peer | In this lab | Without it |
+| --- | --- | --- |
+| `client-address` | `192.168.100.2/32` | `192.168.177.2/24`, which does not fit this lab [[1b]] |
+| `client-allowed-address` | `192.168.88.0/24,192.168.100.0/24` | `0.0.0.0/0, ::/0`: all traffic of the phone goes through the tunnel [[1b]] |
+| `client-endpoint` | Your DDNS name; the port is added by the router | The phone does not know where to connect [[2]] |
+| `client-dns` | `192.168.100.1` | No DNS server in the configuration [[2]] |
+| `private-key` | `auto`: the router makes the key pair [[2]] | The key must come from the app |
+
+The two ways differ in one point. When the app makes the keys, the private key never leaves the phone. When the router makes them, the QR code contains the private key. Treat it like a password. [[1c]]
 
 ### Reachability
 
@@ -146,7 +156,7 @@ On mobile data, connect and open WinBox Mobile or ping `192.168.88.1`. On the ro
 
 ### Step 2 — Client config
 
-Select the peer and use **Show Client Config** (if available in your WinBox version) to display a configuration the app can import. [[1b]]
+Create the peer with Private Key `auto`, Allowed Address `192.168.100.2/32`, and the client values from the table in the theory section. Then use **Show Client Config** and scan the QR code with the app. [[1b]] Do not share a picture of the QR code: it contains the private key.
 
 ### Step 3 — Firewall and list
 
@@ -187,11 +197,14 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[1a]] Firewall considerations · [[1b]] Exporting client configurations · [[1e]] RouterOS configuration
+1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[1a]] Firewall considerations · [[1b]] Exporting client configurations · [[1c]] Exporting a WireGuard interface · [[1e]] RouterOS configuration
+2. [RouterOS CLI Reference — interface/wireguard/peers](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/): [[2]] interface/wireguard/peers
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#firewall-considerations-1 "WireGuard › Firewall considerations"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#exporting-client-configurations "WireGuard › Exporting client configurations"
+[1c]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#exporting-a-wireguard-interface "WireGuard › Exporting a WireGuard interface"
 [1e]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#routeros-configuration "WireGuard › RouterOS configuration"
+[2]: https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/#interface-wireguard-peers "interface/wireguard/peers › interface/wireguard/peers"
 
 ---
 
