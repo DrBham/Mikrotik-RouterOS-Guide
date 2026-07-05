@@ -32,11 +32,11 @@ Two modest connections used together give more total bandwidth to a busy office.
 
 ### What PCC does
 
-PCC is a firewall matcher that divides connections into groups so that all packets of one connection stay in the same group. [1] Its syntax is `ValuesToHash:Denominator/Remainder`, for example `both-addresses:2/0` and `both-addresses:2/1`. [1] Options to hash include `both-addresses`, `src-address`, `both-addresses-and-ports`, and others. [1]
+PCC is a firewall matcher that divides connections into groups so that all packets of one connection stay in the same group. [[1a]] Its syntax is `ValuesToHash:Denominator/Remainder`, for example `both-addresses:2/0` and `both-addresses:2/1`. [[1a]] Options to hash include `both-addresses`, `src-address`, `both-addresses-and-ports`, and others. [[1a]]
 
 ### From match to route
 
-PCC only matches. The steps are: mark new connections with PCC, turn connection marks into routing marks, and have one routing table per provider. [1] Marking happens in `prerouting` so the routing mark is set before the routing decision. [1] Connected networks are excluded first so local traffic is not sent to an ISP. [1]
+PCC only matches. The steps are: mark new connections with PCC, turn connection marks into routing marks, and have one routing table per provider. [[1a]] Marking happens in `prerouting` so the routing mark is set before the routing decision. [[1c]] Connected networks are excluded first so local traffic is not sent to an ISP. [[1d]]
 
 ### The manual's rules (core)
 
@@ -53,13 +53,13 @@ PCC only matches. The steps are: mark new connections with PCC, turn connection 
 /ip/route add gateway=10.10.5.1 distance=2 check-gateway=ping
 ```
 
-Source: [1]
+Source: [[1c]]
 
-The full example also marks the router's own connections (input/output chains) and excludes connected networks with an address list; see the manual. [1]
+The full example also marks the router's own connections (input/output chains) and excludes connected networks with an address list; see the manual. [[1e]]
 
 ### Limits
 
-PCC does not work with HotSpot. [1] FastTrack works only with the `main` table (G.02), so marked connections must not be FastTracked.
+PCC does not work with HotSpot. [[1a]] FastTrack works only with the `main` table (G.02), so marked connections must not be FastTracked.
 
 ### How it connects
 
@@ -101,7 +101,7 @@ Rename interfaces with `/interface/set ether1 name=ether_ISP1` etc. to match the
 /routing/table add name=ISP2_table fib
 ```
 
-Source: [1]
+Source: [[1g]]
 
 ### Step 2 — Exclude connected networks
 
@@ -113,11 +113,11 @@ Source: [1]
 /ip/firewall/mangle add chain=output action=accept dst-address-list=ConnectedNetworks
 ```
 
-Source: [1]
+Source: [[1d]]
 
 ### Step 3 — Classify and route
 
-Enter the four mangle rules and four routes from the theory section, plus the input/output rules from the manual's full example. [1]
+Enter the four mangle rules and four routes from the theory section, plus the input/output rules from the manual's full example. [[1c]]
 
 ### Step 4 — NAT
 
@@ -126,7 +126,7 @@ Enter the four mangle rules and four routes from the theory section, plus the in
 /ip/firewall/nat add chain=srcnat action=masquerade out-interface=ether_ISP2
 ```
 
-Source: [1]
+Source: [[1f]]
 
 ### Step 5 — Watch the split
 
@@ -137,7 +137,7 @@ Generate many connections from LAN hosts (several browser tabs or downloads), th
 /ip/firewall/connection/print
 ```
 
-Source: [1]
+Source: [[1i]]
 
 ### Verify (CLI)
 
@@ -168,9 +168,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| LAN cannot reach the router or local subnets | Connected networks not excluded | Step 2. [1] |
-| All traffic on one ISP | FastTrack, or rules not in prerouting | Exclude marked traffic from FastTrack; check chains. [1] |
-| HotSpot users broken | PCC is incompatible with HotSpot [1] | Do not combine them. |
+| LAN cannot reach the router or local subnets | Connected networks not excluded | Step 2. [[1d]] |
+| All traffic on one ISP | FastTrack, or rules not in prerouting | Exclude marked traffic from FastTrack; check chains. [[1f]] |
+| HotSpot users broken | PCC is incompatible with HotSpot [[1a]] | Do not combine them. |
 
 ## 🚧 Limitations
 
@@ -182,10 +182,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `per-connection-classifier=both-addresses:2/0` | Group connections [1] |
-| mark-connection → mark-routing | Turn groups into tables [1] |
-| One table + default route per ISP | Where each group goes [1] |
-| ConnectedNetworks accept | Keep local traffic local [1] |
+| `per-connection-classifier=both-addresses:2/0` | Group connections [[1c]] |
+| mark-connection → mark-routing | Turn groups into tables [[1j]] |
+| One table + default route per ISP | Where each group goes [[1h]] |
+| ConnectedNetworks accept | Keep local traffic local [[1d]] |
 
 ## 💡 Key Takeaways
 
@@ -194,7 +194,19 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Per Connection Classifier](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Per Connection Classifier](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/): [[1a]] top of the page · [[1c]] Classify the connections of the LAN · [[1d]] Keep connected networks in the main table · [[1e]] Connections of the router · [[1f]] NAT · [[1g]] Balance two internet links · [[1h]] Routes · [[1i]] Check · [[1j]] Change the connection marks into routing marks
+
+[1a]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/ "Per Connection Classifier › top of the page"
+[1c]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/#classify-the-connections-of-the-lan "Per Connection Classifier › Classify the connections of the LAN"
+[1d]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/#keep-connected-networks-in-the-main-table "Per Connection Classifier › Keep connected networks in the main table"
+[1e]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/#connections-of-the-router "Per Connection Classifier › Connections of the router"
+[1f]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/#nat "Per Connection Classifier › NAT"
+[1g]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/#balance-two-internet-links "Per Connection Classifier › Balance two internet links"
+[1h]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/#routes "Per Connection Classifier › Routes"
+[1i]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/#check "Per Connection Classifier › Check"
+[1j]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/#change-the-connection-marks-into-routing-marks "Per Connection Classifier › Change the connection marks into routing marks"
 
 ---
 
