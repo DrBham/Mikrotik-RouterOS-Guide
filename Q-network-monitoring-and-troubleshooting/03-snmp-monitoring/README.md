@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -59,6 +59,63 @@ Builds on   Q.02 Resources, Profiler, and Graphing · H.02 Protecting the Router
 This topic  Q.03 SNMP Monitoring
 Leads to    Q.04 Traffic Flow
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite |
+| Collector | Laptop `192.168.88.50` with an SNMP browser or `snmpwalk` |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop 192.168.88.50<br/>SNMP collector"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Enable SNMP with a restricted community
+
+```routeros
+/snmp/set enabled=yes contact="Lab" location="Desk"
+/snmp/community/add name=monit addresses=192.168.88.50/32 security=none read-access=yes
+/snmp/community/set [find name=public] addresses=192.168.88.50/32
+```
+
+Source: [1]
+
+### Step 2 — Find an OID
+
+```routeros
+/interface print oid where name=ether1
+```
+
+Source: [1]
+
+### Step 3 — Read from the laptop
+
+Query the router with community `monit` (for example the system name and ether1 counters).
+
+### Step 4 — Send a test trap
+
+```routeros
+/snmp/set trap-target=192.168.88.50 trap-community=monit trap-version=2
+/snmp/send-trap oid=1.3.6.1.2.1.1.5.0 type=string value="test trap"
+```
+
+Source: [1]
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Query from laptop | Values returned |
+| Query from another address | No answer |
+| Test trap | Received on UDP 162 |
 
 ## 📖 References
 
