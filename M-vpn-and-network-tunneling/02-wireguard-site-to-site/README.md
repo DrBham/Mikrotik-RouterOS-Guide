@@ -182,7 +182,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | No handshake | Wrong public key, endpoint, or UDP port blocked | Check both peers and the input rule. [[1f]] |
 | Handshake but no LAN traffic | `allowed-address` or route missing | Both must cover the remote LAN. [[1e]] |
-| Some apps slow | Tunnel MTU | Lower MTU or clamp MSS (C.04). |
+| Ping works, but web pages or file copies hang | The packets are too large for the tunnel | Lower the segment size of TCP with an MSS rule on `wireguard1` (C.04). [[2]] |
 
 ## 🚧 Limitations
 
@@ -208,12 +208,14 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[1a]] RouterOS configuration · [[1b]] WireGuard interface configuration · [[1c]] Peer configuration · [[1e]] IP and routing configuration · [[1f]] Firewall considerations
+2. [RouterOS Manual — Mangle](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/): [[2]] Change MSS
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#routeros-configuration "WireGuard › RouterOS configuration"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#wireguard-interface-configuration "WireGuard › WireGuard interface configuration"
 [1c]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#peer-configuration "WireGuard › Peer configuration"
 [1e]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#ip-and-routing-configuration "WireGuard › IP and routing configuration"
 [1f]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#firewall-considerations "WireGuard › Firewall considerations"
+[2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#change-mss "Mangle › Change MSS"
 
 ---
 
