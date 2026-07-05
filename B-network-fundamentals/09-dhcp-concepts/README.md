@@ -6,19 +6,21 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [In RouterOS](#how-it-appears-in-routeros) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 Every device on a network needs an address, a mask, a gateway, and DNS servers. The Dynamic Host Configuration Protocol (DHCP) hands all of them out automatically. This topic explains the four-message exchange, leases, the options that carry the gateway and DNS, and both sides of DHCP on a MikroTik: the server on the LAN and the client on the WAN.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Your laptop got `192.168.88.x` from the hAP lite's DHCP server in A.02, and the hAP lite got its wlan1 address from the home router's DHCP server in A.03. Knowing how that exchange works explains the `searching...` and `bound` states, the `169.254.x.x` fallback from B.06, and why a second DHCP server on the same LAN causes chaos.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
@@ -26,7 +28,7 @@ Your laptop got `192.168.88.x` from the hAP lite's DHCP server in A.02, and the 
 | [B.07 — Gateway and Default Route](../07-gateway-and-default-route/README.md) | The gateway a client receives. |
 | [B.08 — DNS Concepts](../08-dns-concepts/README.md) | The DNS servers a client receives. |
 
-## Theory
+## 📚 Theory
 
 ### What DHCP gives a client
 
@@ -62,7 +64,7 @@ LAN side:  hAP lite DHCP server ──► laptop gets 192.168.88.x, gateway .1, 
 WAN side:  home router DHCP server ──► hAP lite wlan1 gets an address and a default route  (A.03, C.02)
 ```
 
-## How It Appears in RouterOS
+## 🔍 How It Appears in RouterOS
 
 ### DHCP server (LAN)
 
@@ -80,7 +82,7 @@ The pool must not include the router's own address. [3] Leases learned dynamical
 > [!CAUTION]
 > **Privacy:** the lease list shows MAC addresses and device host names. Cover them. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![DHCP server](images/cli/01-dhcp-server.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-dhcp-server.png`
 
 ### DHCP client (WAN)
 
@@ -90,7 +92,7 @@ The pool must not include the router's own address. [3] Leases learned dynamical
 
 The status goes through `searching...` and `requesting...` to `bound`. [5] `add-default-route=yes` (the default) installs a default route from the router option, with distance 1, and `use-peer-dns=yes` passes the DNS servers to the router's resolver. [4][5]
 
-`TODO` ![DHCP client](images/cli/02-dhcp-client.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-dhcp-client.png`
 
 On the laptop:
 
@@ -99,7 +101,7 @@ ipconfig /renew
 ipconfig
 ```
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -110,13 +112,13 @@ ipconfig
 | Pool + network + server | RouterOS DHCP server parts [3] |
 | `bound` | RouterOS DHCP client has a lease [5] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - One DHCP exchange gives a client its address, gateway, and DNS together.
 - A client stuck in `searching...` never got an offer: check the link and the server.
 - Only one DHCP server should answer on a LAN.
 
-## References
+## 📖 References
 
 1. [RFC 2131 — Dynamic Host Configuration Protocol, §2, §3.1, §4.1, §4.4.1, §4.4.5](https://www.rfc-editor.org/rfc/rfc2131)
 2. [RFC 2132 — DHCP Options and BOOTP Vendor Extensions, §3.3, §3.5, §3.8](https://www.rfc-editor.org/rfc/rfc2132)
@@ -128,4 +130,4 @@ ipconfig
 
 **Previous:** [B.08 — DNS Concepts](../08-dns-concepts/README.md) · **Next:** [B.10 — NAT Concepts](../10-nat-concepts/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
