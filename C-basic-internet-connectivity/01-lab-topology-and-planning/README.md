@@ -6,26 +6,28 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [The plan](#the-chapter-c-plan) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [The plan](#-the-chapter-c-plan) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 Chapter C builds an internet gateway by hand, starting from a router with no configuration at all. Each topic adds one piece and explains it with the theory from Chapter B. This first topic plans the lab: which interface is WAN, which is LAN, which addresses to use, and in what order to build things.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 In A.03 the default configuration did most of the work. That is convenient, but it hides how a gateway is built. Writing the plan first, as a table of interfaces and addresses, is also how real network changes are done: it shows conflicts before they reach the router.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [A.05 — Default Configuration and Reset](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md) | Starting from an empty configuration. |
 | [Chapter B](../../B-network-fundamentals/01-what-is-a-computer-network/README.md) | All of the theory used here. |
 
-## Theory
+## 📚 Theory
 
 ### What a SOHO gateway needs
 
@@ -56,7 +58,7 @@ RouterOS interface lists group interfaces so that firewall and NAT rules can ref
 
 After `/system/reset-configuration no-defaults=yes`, nothing is configured. [7] Every entry you see afterwards is one you added, so you know exactly what each command did. Access is through a MAC WinBox connection until the LAN has an IP address. [8]
 
-## The Chapter C plan
+## 🧭 The Chapter C plan
 
 ```text
 Internet
@@ -98,7 +100,7 @@ Each step can be tested before the next one, so a fault is always in the last th
 C.01 plan ──► C.02–C.04 WAN ──► C.05 LAN ──► C.06 NAT ──► C.07 verify ──► Chapter H adds the firewall
 ```
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -107,13 +109,13 @@ C.01 plan ──► C.02–C.04 WAN ──► C.05 LAN ──► C.06 NAT ──
 | Build order | WAN, DNS, LAN, NAT, verify [1] |
 | LAN plan | `192.168.88.1/24`, pool excluding the router [9] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Write the interface and address plan before touching the router.
 - Rules that use the `WAN` and `LAN` lists survive a change of WAN interface.
 - Build and test one layer at a time.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
 2. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/)
@@ -129,4 +131,4 @@ C.01 plan ──► C.02–C.04 WAN ──► C.05 LAN ──► C.06 NAT ──
 
 **Previous:** [B.11 — Static IP Configuration](../../B-network-fundamentals/11-static-ip-configuration/README.md) · **Next:** [C.02 — WAN via DHCP Client](../02-wan-dhcp-client/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
