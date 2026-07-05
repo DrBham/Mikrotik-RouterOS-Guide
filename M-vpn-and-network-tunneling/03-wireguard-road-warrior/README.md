@@ -59,7 +59,10 @@ The two ways differ in one point. When the app makes the keys, the private key n
 
 ### Reachability
 
-The router must be reachable from the internet on UDP 13231. Behind a home router, that needs a port forward there; behind CGN (B.06), inbound connections are not possible, and the site-to-site direction (the router connecting out) must be used instead.
+The phone starts the connection, so UDP port 13231 of the router must be reachable from the internet.
+
+- **Behind a home router:** forward the port there to the address of the hAP lite. [[1d]]
+- **Behind carrier-grade NAT (B.06):** incoming connections do not work, and you cannot forward a port yourself. [[3]] Let the hAP lite connect out to a router with a public address, as in M.02, and connect the phone to that router.
 
 ### How it connects
 
@@ -197,14 +200,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[1a]] Firewall considerations · [[1b]] Exporting client configurations · [[1c]] Exporting a WireGuard interface · [[1e]] RouterOS configuration
+1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[1a]] Firewall considerations · [[1b]] Exporting client configurations · [[1c]] Exporting a WireGuard interface · [[1d]] iOS configuration · [[1e]] RouterOS configuration
 2. [RouterOS CLI Reference — interface/wireguard/peers](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/): [[2]] interface/wireguard/peers
+3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3]] CGNAT (NAT444)
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#firewall-considerations-1 "WireGuard › Firewall considerations"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#exporting-client-configurations "WireGuard › Exporting client configurations"
 [1c]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#exporting-a-wireguard-interface "WireGuard › Exporting a WireGuard interface"
+[1d]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#ios-configuration "WireGuard › iOS configuration"
 [1e]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#routeros-configuration "WireGuard › RouterOS configuration"
 [2]: https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/#interface-wireguard-peers "interface/wireguard/peers › interface/wireguard/peers"
+[3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#cgnat-nat444 "NAT › CGNAT (NAT444)"
 
 ---
 
