@@ -38,6 +38,22 @@ Adding a WireGuard interface generates its key pair automatically; only public k
 
 A peer is identified by its public key and the local interface. [[1c]] `allowed-address` decides which traffic may go through the tunnel to that peer; `endpoint-address` and `endpoint-port` say where to reach it. [[1c]]
 
+`allowed-address` works in both directions [[3]]:
+
+| Direction | What the router does |
+| --- | --- |
+| Outgoing | Sends the packet to the peer whose `allowed-address` contains the destination |
+| Incoming | Accepts the packet from the peer only if the source is in its `allowed-address` |
+
+The ranges of two peers on the same interface must not overlap. [[3]]
+
+### One office behind NAT
+
+WireGuard has no fixed server or client. Both sides send handshakes when they know an endpoint. [[1d]] If Office 2 is behind NAT, only Office 2 can start the connection:
+
+- **Office 2** keeps `endpoint-address` and adds `persistent-keepalive=25s`. The empty packets keep the NAT entry open. [[3]]
+- **Office 1** leaves `endpoint-address` empty. It learns the address from the first correct packet and shows it as `current-endpoint-address`. [[3]]
+
 ### Routing and firewall
 
 The tunnel gets its own small subnet, and each router needs a route to the other LAN through the WireGuard interface. [[1e]] The router's input firewall must accept the WireGuard UDP port from the peer. [[1f]]
@@ -207,15 +223,18 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[1a]] RouterOS configuration · [[1b]] WireGuard interface configuration · [[1c]] Peer configuration · [[1e]] IP and routing configuration · [[1f]] Firewall considerations
+1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[1a]] RouterOS configuration · [[1b]] WireGuard interface configuration · [[1c]] Peer configuration · [[1d]] Multi-WAN setup · [[1e]] IP and routing configuration · [[1f]] Firewall considerations
 2. [RouterOS Manual — Mangle](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/): [[2]] Change MSS
+3. [RouterOS CLI Reference — interface/wireguard/peers](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/): [[3]] interface/wireguard/peers
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#routeros-configuration "WireGuard › RouterOS configuration"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#wireguard-interface-configuration "WireGuard › WireGuard interface configuration"
 [1c]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#peer-configuration "WireGuard › Peer configuration"
+[1d]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#multi-wan-setup "WireGuard › Multi-WAN setup"
 [1e]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#ip-and-routing-configuration "WireGuard › IP and routing configuration"
 [1f]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#firewall-considerations "WireGuard › Firewall considerations"
 [2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#change-mss "Mangle › Change MSS"
+[3]: https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/#interface-wireguard-peers "interface/wireguard/peers › interface/wireguard/peers"
 
 ---
 
