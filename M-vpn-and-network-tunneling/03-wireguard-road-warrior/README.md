@@ -57,6 +57,20 @@ Each client gets one `/32` in `allowed-address`. Adding `wireguard1` to the `LAN
 
 The two ways differ in one point. When the app makes the keys, the private key never leaves the phone. When the router makes them, the QR code contains the private key. Treat it like a password. [[1c]]
 
+### How much goes through the tunnel?
+
+| Allowed IPs in the app | Result |
+| --- | --- |
+| `192.168.88.0/24, 192.168.100.0/24` | Only traffic for home uses the tunnel. The rest leaves the phone directly |
+| `0.0.0.0/0` | All traffic goes through the tunnel [[1d]] |
+
+### How much may the phone do?
+
+| Setting on the router | Result |
+| --- | --- |
+| `wireguard1` in the `LAN` list | The phone gets the access of a LAN device, also to the router itself [[1a]] |
+| Not in the list, with your own rules for `192.168.100.0/24` | The phone gets only what you accept [[1a]] |
+
 ### Reachability
 
 The phone starts the connection, so UDP port 13231 of the router must be reachable from the internet.
