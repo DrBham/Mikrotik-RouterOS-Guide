@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 With two internet connections, the second should take over when the first fails. This topic builds failover with route distances and `check-gateway`, then improves it by checking hosts on the internet rather than only the ISP's gateway, as the manual describes.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 A second line is only useful if traffic moves to it automatically. Checking only the gateway misses the most common failure: the ISP's router answers, but the internet behind it does not.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [G.01 — Static Routes](../../G-routing-fundamentals/01-static-routes/README.md) | Distance and check-gateway. |
 | [C.06 — NAT Masquerade](../../C-basic-internet-connectivity/06-nat-masquerade/README.md) | NAT on each WAN. |
 
-## Theory
+## 📚 Theory
 
 ### Method 1: distance and check-gateway
 
@@ -70,7 +72,7 @@ This topic  N.01 WAN Failover
 Leads to    N.02 PCC Load Balancing · N.04 Netwatch
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -78,7 +80,7 @@ Leads to    N.02 PCC Load Balancing · N.04 Netwatch
 | ISP1 | ether1, gateway `10.111.0.1` (CHR) |
 | ISP2 | ether2, gateway `10.112.0.1` (CHR) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Second WAN and NAT
 
@@ -91,13 +93,13 @@ Leads to    N.02 PCC Load Balancing · N.04 Netwatch
 
 [1] Add addresses for both links.
 
-`TODO` ![Step 1](images/cli/01-wan2.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-wan2.png`
 
 ### Step 2 — Method 1 routes
 
 Enter the two default routes with distances 1 and 2. [1]
 
-`TODO` ![Step 2](images/cli/02-method1.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-method1.png`
 
 ### Step 3 — Test Method 1
 
@@ -107,13 +109,13 @@ Disconnect ISP1's gateway. Within about 20 seconds the distance-2 route becomes 
 /ip/route/print where dst-address=0.0.0.0/0
 ```
 
-`TODO` ![Step 3](images/cli/03-failover1.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-failover1.png`
 
 ### Step 4 — Method 2 routes
 
 Remove the Method 1 routes and add the four Method 2 routes. [1] Now break ISP1's upstream instead of its gateway; failover still happens.
 
-`TODO` ![Step 4](images/cli/04-method2.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-method2.png`
 
 ### Verify (CLI)
 
@@ -123,11 +125,11 @@ Remove the Method 1 routes and add the four Method 2 routes. [1] Now break ISP1'
 | ISP1 gateway down | Distance-2 active (~20 s) [1] | `TODO` |
 | ISP1 upstream down (Method 2) | Distance-2 active | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Remove the failover routes and the ether2 NAT rule; return ether2 to the bridge if needed.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -136,19 +138,19 @@ Remove the failover routes and the ether2 NAT rule; return ether2 to the bridge 
 
 **IP → Routes → +**: Gateway, Distance, Check Gateway `ping`; for Method 2, also Scope and Target Scope.
 
-`TODO` ![Step 1](images/gui/01-routes.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-routes.png`
 
 ### Step 2 — Test
 
 Disconnect ISP1 and watch the route flags change.
 
-`TODO` ![Step 2](images/gui/02-test.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-test.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -156,7 +158,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Method 2 routes inactive | Host routes left at scope 30 | `scope=10`. [1] |
 | Backup works, internet still fails | No NAT on ether2 | Step 1. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -164,12 +166,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Host routes `scope=10` + `target-scope=11` | Check the internet, not the gateway [1] |
 | One masquerade per WAN | NAT [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Check something beyond the ISP's router to detect real outages.
 - Expect existing connections to drop at the switch-over.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/)
 
@@ -177,4 +179,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [M.06 — IPsec Site-to-Site](../../M-vpn-and-network-tunneling/06-ipsec-site-to-site/README.md) · **Next:** [N.02 — PCC Load Balancing](../02-pcc-load-balancing/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
