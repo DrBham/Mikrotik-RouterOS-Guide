@@ -68,6 +68,14 @@ An IP binding with `type=bypassed` lets one device use the network without loggi
 
 [1]
 
+### How it connects
+
+```text
+Builds on   L.02 HotSpot Setup
+This topic  L.03 HotSpot Users and Profiles
+Leads to    M.01 VPN and Tunnel Concepts
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -201,6 +209,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [L.02 — HotSpot Setup](../02-hotspot-setup/README.md) · **Next:** Chapter M — VPN & Network Tunneling
+**Previous:** [L.02 — HotSpot Setup](../02-hotspot-setup/README.md) · **Next:** [M.01 — VPN and Tunnel Concepts](../../M-vpn-and-network-tunneling/01-vpn-and-tunnel-concepts/README.md)
 
 [Back to the main learning journal](../../README.md)
