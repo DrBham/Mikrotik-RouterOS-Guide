@@ -106,14 +106,20 @@ Source: [[1c]]
 ### Step 3 — Firewall
 
 ```routeros
-/ip/firewall/filter add chain=input action=accept protocol=udp dst-port=500,4500 in-interface-list=WAN comment="accept IKE" place-before=0
-/ip/firewall/filter add chain=input action=accept protocol=ipsec-esp in-interface-list=WAN comment="accept IPsec ESP" place-before=0
-/ip/firewall/filter add chain=input action=accept protocol=udp dst-port=1701 ipsec-policy=in,ipsec in-interface-list=WAN comment="accept L2TP over IPsec" place-before=0
+/ip/firewall/filter add chain=input action=accept protocol=udp dst-port=500,4500 in-interface-list=WAN comment="accept IKE" place-before=[find comment="defconf: drop all not coming from LAN"]
+/ip/firewall/filter add chain=input action=accept protocol=ipsec-esp in-interface-list=WAN comment="accept IPsec ESP" place-before=[find comment="defconf: drop all not coming from LAN"]
+/ip/firewall/filter add chain=input action=accept protocol=udp dst-port=1701 ipsec-policy=in,ipsec in-interface-list=WAN comment="accept L2TP over IPsec" place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
 
-Source: [[1d]]
+The rules must stand above the rule that drops everything else, and all three are needed. [[1d]]
 
-The manual places them before the default drop rule; `place-before=0` puts them at the top of the list.
+| Your firewall | Use this |
+| --- | --- |
+| Default configuration | The commands as shown [[1d]] |
+| The firewall of H.02 | `place-before=[find comment="Drop everything else"]` |
+| Empty CHR | No rules drop anything, so this step is not needed |
+
+UDP port 4500 carries the traffic when there is NAT between the client and the server. Without NAT, ESP does. [[3]]
 
 ### Step 4 — Client and test
 
@@ -204,6 +210,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/): [[1a]] Set up a server and a client · [[1b]] top of the page · [[1c]] Protect the tunnel with IPsec · [[1d]] Allow L2TP in the firewall · [[1e]] Send large packets and bridge Ethernet
 2. [RouterOS Manual — IPsec site-to-site](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/): [[2]] Check the tunnel
+3. [RouterOS Manual — Firewall and routing for IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing/): [[3]] Allow IKE and ESP
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#set-up-a-server-and-a-client "L2TP › Set up a server and a client"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/ "L2TP › top of the page"
@@ -211,6 +218,7 @@ Each citation number opens the exact section of the source.
 [1d]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#allow-l2tp-in-the-firewall "L2TP › Allow L2TP in the firewall"
 [1e]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#send-large-packets-and-bridge-ethernet "L2TP › Send large packets and bridge Ethernet"
 [2]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#check-the-tunnel "IPsec site-to-site › Check the tunnel"
+[3]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing/#allow-ike-and-esp "Firewall and routing for IPsec › Allow IKE and ESP"
 
 ---
 
