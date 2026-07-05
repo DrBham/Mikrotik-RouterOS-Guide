@@ -32,7 +32,7 @@ When the other office uses a non-MikroTik firewall, IPsec is usually the common 
 
 ### The building blocks
 
-| Menu | Holds [1] |
+| Menu | Holds [[1a]] |
 | --- | --- |
 | `profile` | Phase 1 algorithms and timers |
 | `proposal` | Phase 2 algorithms and lifetime |
@@ -40,7 +40,7 @@ When the other office uses a non-MikroTik firewall, IPsec is usually the common 
 | `identity` | Authentication (pre-shared key, certificate) |
 | `policy` | Which traffic is protected |
 
-Phase 1 and phase 2 settings must match on both sides. [1] The manual also says to keep clocks synchronised with NTP. [1]
+Phase 1 and phase 2 settings must match on both sides. [[1b]] The manual also says to keep clocks synchronised with NTP. [[1a]]
 
 ### The manual's Office 1 configuration
 
@@ -52,17 +52,17 @@ Phase 1 and phase 2 settings must match on both sides. [1] The manual also says 
 /ip/ipsec/policy/add peer=office2 tunnel=yes src-address=10.1.202.0/24 dst-address=10.1.101.0/24 proposal=office2
 ```
 
-Source: [2]
+Source: [[2a]]
 
-Office 2 is the mirror image. [2]
+Office 2 is the mirror image. [[2b]]
 
 ### NAT and FastTrack
 
-IPsec policies match the original addresses, so traffic between the offices must not be masqueraded. The manual adds a `srcnat` `accept` rule above all other srcnat rules. [2] The default masquerade rule already excludes IPsec with `ipsec-policy=out,none`. [2] FastTrack bypasses IPsec policies, so tunnel traffic must be kept out of FastTrack. [2]
+IPsec policies match the original addresses, so traffic between the offices must not be masqueraded. The manual adds a `srcnat` `accept` rule above all other srcnat rules. [[2c]] The default masquerade rule already excludes IPsec with `ipsec-policy=out,none`. [[2c]] FastTrack bypasses IPsec policies, so tunnel traffic must be kept out of FastTrack. [[2d]]
 
 ### Firewall
 
-Accept UDP 500 and 4500 (IKE) and ESP from the peer before the input drop rule. [2]
+Accept UDP 500 and 4500 (IKE) and ESP from the peer before the input drop rule. [[2e]]
 
 ### How it connects
 
@@ -87,11 +87,11 @@ Leads to    N.01 WAN Failover
 
 ### Step 1 — Phase 1 and 2, peer, identity
 
-The first four commands on Office 1, and the mirror on Office 2. [2]
+The first four commands on Office 1, and the mirror on Office 2. [[2a]]
 
 ### Step 2 — Policy
 
-The policy line on both sides. [2]
+The policy line on both sides. [[2a]]
 
 ### Step 3 — NAT bypass
 
@@ -101,7 +101,7 @@ Office 1:
 /ip/firewall/nat/add chain=srcnat action=accept place-before=0 src-address=10.1.202.0/24 dst-address=10.1.101.0/24
 ```
 
-Office 2 with the addresses swapped. [2]
+Office 2 with the addresses swapped. [[2c]]
 
 ### Step 4 — Firewall
 
@@ -110,7 +110,7 @@ Office 2 with the addresses swapped. [2]
 /ip/firewall/filter add chain=input action=accept protocol=ipsec-esp src-address=203.0.113.2 comment="accept IPsec ESP" place-before=0
 ```
 
-Source: [2]
+Source: [[2e]]
 
 Use the other office's address on each side.
 
@@ -122,7 +122,7 @@ Use the other office's address on each side.
 /ping 10.1.101.1 src-address=10.1.202.1
 ```
 
-Source: [2]
+Source: [[2f]]
 
 The peer shows `established`.
 
@@ -130,7 +130,7 @@ The peer shows `established`.
 
 | Check | Expected result |
 | --- | --- |
-| Active peer | `established` [2] |
+| Active peer | `established` [[2f]] |
 | Installed SAs | Two (one per direction) |
 | LAN-to-LAN ping | Works |
 
@@ -160,9 +160,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Peer never established | Phase 1 mismatch, wrong secret, IKE blocked | Compare profiles; firewall. [1][2] |
-| Established, no traffic | Traffic masqueraded or FastTracked | NAT bypass; FastTrack exclusion. [2] |
-| Drops after hours | Clock or lifetime problems | NTP (E.04). [1] |
+| Peer never established | Phase 1 mismatch, wrong secret, IKE blocked | Compare profiles; firewall. [[1b]][[2f]] |
+| Established, no traffic | Traffic masqueraded or FastTracked | NAT bypass; FastTrack exclusion. [[2c]] |
+| Drops after hours | Clock or lifetime problems | NTP (E.04). [[1a]] |
 
 ## 🚧 Limitations
 
@@ -174,10 +174,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| profile / proposal | Phase 1 / phase 2 [1] |
-| peer + identity | Who and how to authenticate [1] |
-| policy `tunnel=yes` | Which subnets [2] |
-| srcnat accept above masquerade | NAT bypass [2] |
+| profile / proposal | Phase 1 / phase 2 [[1a]] |
+| peer + identity | Who and how to authenticate [[1a]] |
+| policy `tunnel=yes` | Which subnets [[2a]] |
+| srcnat accept above masquerade | NAT bypass [[2c]] |
 
 ## 💡 Key Takeaways
 
@@ -186,8 +186,19 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/)
-2. [RouterOS Manual — IPsec site-to-site](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/): [[1a]] The configuration menus · [[1b]] How IKE works
+2. [RouterOS Manual — IPsec site-to-site](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/): [[2a]] Office 1 · [[2b]] Office 2 · [[2c]] Keep NAT away from the tunnel traffic · [[2d]] Keep FastTrack away from the tunnel traffic · [[2e]] Allow IPsec in the firewall · [[2f]] Check the tunnel
+
+[1a]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/#the-configuration-menus "IPsec › The configuration menus"
+[1b]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/#how-ike-works "IPsec › How IKE works"
+[2a]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#office-1 "IPsec site-to-site › Office 1"
+[2b]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#office-2 "IPsec site-to-site › Office 2"
+[2c]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#keep-nat-away-from-the-tunnel-traffic "IPsec site-to-site › Keep NAT away from the tunnel traffic"
+[2d]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#keep-fasttrack-away-from-the-tunnel-traffic "IPsec site-to-site › Keep FastTrack away from the tunnel traffic"
+[2e]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#allow-ipsec-in-the-firewall "IPsec site-to-site › Allow IPsec in the firewall"
+[2f]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#check-the-tunnel "IPsec site-to-site › Check the tunnel"
 
 ---
 
