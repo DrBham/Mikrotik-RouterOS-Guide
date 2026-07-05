@@ -97,6 +97,14 @@ The manual's general form of a masquerade rule is:
 /ip/firewall/nat add chain=srcnat action=masquerade out-interface-list=WAN
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `chain=srcnat` | Holds the rules that rewrite the source of a connection, applied as packets leave. |
+| `action=masquerade` | Rewrites the source to the current address of the outgoing interface. |
+| `out-interface-list=WAN` | Packets about to leave through an interface in the `WAN` list. |
+
+Full argument list: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · [`/ip/firewall/connection`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection/#ip-firewall-connection)
+
 [[3b]] (The manual's example also limits `src-address` to the LAN subnet.)
 
 ## ⚡ Quick Recap
