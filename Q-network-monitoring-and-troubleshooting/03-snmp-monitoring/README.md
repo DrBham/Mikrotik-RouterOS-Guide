@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -116,6 +116,33 @@ Source: [1]
 | Query from laptop | Values returned |
 | Query from another address | No answer |
 | Test trap | Received on UDP 162 |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/snmp/community/remove [find name=monit]
+/snmp/community/set [find name=public] addresses=::/0
+/snmp/set enabled=no !trap-target
+```
+
+The manual's sample `/snmp/print` output shows `trap-target:` with no value. [1] A `!` before a parameter name in `set` unsets that parameter. [2]
+
+> [!NOTE]
+> The scripting manual's `!` example is for a menu with item IDs. `/snmp` has no IDs, so confirm in the lab that `trap-target` is empty again after this command.
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — SNMP settings
+
+**IP → SNMP**: Enabled, Contact, Location, Trap settings.
+
+### Step 2 — Communities
+
+**IP → SNMP → Communities**: add `monit` with Addresses `192.168.88.50/32`, Read Access.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
