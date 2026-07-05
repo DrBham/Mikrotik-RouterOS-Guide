@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -143,6 +143,34 @@ The manual's sample `/snmp/print` output shows `trap-target:` with no value. [1]
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| No answer from the router | Community address list excludes the collector, or SNMP disabled | Check `addresses`. [1] |
+| Answers to anyone | `public` left open | Restrict or remove it. [1] |
+| Traps not received | Collector firewall blocks UDP 162 | Allow it. [1] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- SNMPv1 and v2c use only a community name as a password; restrict access to one collector, or use SNMPv3.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| UDP 161 / 162 | Queries / traps [1] |
+| Community `addresses=` | Who may query [1] |
+| `public` | Open by default; restrict it [1] |
+| `write-access` | Dangerous [1] |
+
+## 💡 Key Takeaways
+
+- Enable SNMP read-only, for the collector's address only.
+- Never leave the default community open.
 
 ## 📖 References
 
