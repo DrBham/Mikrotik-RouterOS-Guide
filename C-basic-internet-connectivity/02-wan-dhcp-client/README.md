@@ -63,10 +63,17 @@ Leads to    C.03 WAN via Static IP, Route, and DNS · C.04 WAN via PPPoE Client 
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | WAN | ether1 (cable) or wlan1 (station, see A.03) |
 | Laptop | ether2, WinBox by MAC |
 | Starting state | Empty configuration |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Use `ether1`. If it already has a DHCP client, remove it first: `/ip/dhcp-client/remove [find]`. |
+| hAP lite | ✅ Yes | By cable or by Wi-Fi. |
 
 **Topology**
 
