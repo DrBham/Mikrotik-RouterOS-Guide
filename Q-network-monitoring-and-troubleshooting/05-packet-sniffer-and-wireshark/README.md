@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -112,6 +112,28 @@ In Wireshark, capture on the laptop's Ethernet with filter `udp.port==37008`. St
 | Live view | DISCOVER, OFFER, REQUEST, ACK |
 | Saved file | Opens in Wireshark |
 | Stream | Packets arrive in Wireshark |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/tool/sniffer/stop
+/tool/sniffer/set streaming-enabled=no
+/file/remove capture.pcap
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Sniffer settings
+
+**Tools → Packet Sniffer**: General (file name), Streaming (server), Filter (interface, address, port).
+
+### Step 2 — Start, stop, view
+
+**Start**, renew the laptop, **Stop**, then **Packets** to view or download the file from **Files**.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
