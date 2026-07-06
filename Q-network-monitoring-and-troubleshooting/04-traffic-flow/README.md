@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -56,6 +56,52 @@ Builds on   C.07 Verify and Troubleshoot Connectivity · Q.03 SNMP Monitoring
 This topic  Q.04 Traffic Flow
 Leads to    Q.05 Packet Sniffer and Wireshark
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite, A.03 |
+| Collector | Laptop `192.168.88.50`, UDP 2055, NetFlow v9 collector |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop 192.168.88.50<br/>NetFlow v9 collector, UDP 2055"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Enable and add a target
+
+```routeros
+/ip/traffic-flow/set enabled=yes
+/ip/traffic-flow/target/add dst-address=192.168.88.50 port=2055 version=9
+```
+
+Source: [1]
+
+### Step 2 — Monitor the export
+
+```routeros
+/ip/traffic-flow/monitor duration=3
+```
+
+Source: [1]
+
+### Step 3 — Read flows on the collector
+
+Browse a few websites from a phone, then look at the collector's top talkers.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Monitor | Flows being exported |
+| Collector | Records from the phone's address |
 
 ## 📖 References
 
