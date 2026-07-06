@@ -127,7 +127,7 @@ Full argument list: [`/interface/list`](https://manual.mikrotik.com/docs/cli-ref
 /ip/dhcp-client/print detail
 ```
 
-Source: [[2c]]
+CLI reference: [`/ip/dhcp-client`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client) · Source: [[2c]]
 
 Use `interface=wlan1` if that is your WAN. Wait for `status=bound`. [[2c]]
 
@@ -137,7 +137,7 @@ Use `interface=wlan1` if that is your WAN. Wait for `status=bound`. [[2c]]
 /interface/list/member add list=WAN interface=ether1
 ```
 
-Source: [[6]]
+CLI reference: [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · Source: [[6]]
 
 ### Step 6 — Check address, route, and DNS
 
@@ -146,6 +146,8 @@ Source: [[6]]
 /ip/route/print
 /ip/dns/print
 ```
+
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · [`/ip/dns`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/#ip-dns)
 
 Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP flag and distance 1, and dynamic DNS servers. [[2c]][[3a]][[10]]
 
@@ -156,7 +158,7 @@ Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP f
 /ping google.com count=3
 ```
 
-[[11]][[1b]]
+CLI reference: [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping) · Source: [[11]][[1b]]
 
 ### Verify (CLI)
 
@@ -172,6 +174,8 @@ Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP f
 ```routeros
 /system/reset-configuration no-defaults=yes skip-backup=yes
 ```
+
+CLI reference: [`/system/reset-configuration`](https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration/#system-reset-configuration)
 
 Reconnect by MAC. For wlan1, repeat the station steps first.
 
