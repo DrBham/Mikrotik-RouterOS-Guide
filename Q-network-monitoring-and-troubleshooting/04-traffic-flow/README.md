@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -102,6 +102,23 @@ Browse a few websites from a phone, then look at the collector's top talkers.
 | --- | --- |
 | Monitor | Flows being exported |
 | Collector | Records from the phone's address |
+
+## 🔄 Reset Before Method B
+
+```routeros
+/ip/traffic-flow/target/remove [find]
+/ip/traffic-flow/set enabled=no
+```
+
+## 🪟 Method B — WinBox (GUI)
+
+### Step 1 — Traffic Flow
+
+**IP → Traffic Flow**: Enabled. **Targets → +**: Address `192.168.88.50`, Port `2055`, Version `9`.
+
+### Verify (WinBox)
+
+Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
