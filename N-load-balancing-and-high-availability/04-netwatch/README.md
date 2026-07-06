@@ -31,7 +31,7 @@ Routes with `check-gateway` react to gateway failures only. Netwatch can react t
 
 ### Probe types
 
-Netwatch probe types are `simple`, `icmp`, `tcp-conn`, `http-get`, `https-get`, and `dns`. [1] The default interval is 60 seconds for `simple` and 10 seconds for the others. [1] Examples from the manual: [1]
+Netwatch probe types are `simple`, `icmp`, `tcp-conn`, `http-get`, `https-get`, and `dns`. [[1a]] The default interval is 60 seconds for `simple` and 10 seconds for the others. [[1a]] Examples from the manual: [[1c]]
 
 ```routeros
 /tool/netwatch/add host=8.8.8.8 type=icmp thr-avg=10ms
@@ -41,7 +41,7 @@ Netwatch probe types are `simple`, `icmp`, `tcp-conn`, `http-get`, `https-get`, 
 
 ### Scripts
 
-`up-script` and `down-script` run when the state changes. They run as the system user with only the `read`, `write`, `test`, and `reboot` policies. [1] `/tool/netwatch/print stats` shows each probe's status. [1]
+`up-script` and `down-script` run when the state changes. They run as the system user with only the `read`, `write`, `test`, and `reboot` policies. [[1g]] `/tool/netwatch/print stats` shows each probe's status. [[1h]]
 
 ### How it connects
 
@@ -74,7 +74,7 @@ flowchart LR
 /tool/netwatch/add host=8.8.8.8 type=icmp up-script=":log info \"internet up\"" down-script=":log warning \"internet down\""
 ```
 
-[1][2]
+[[1c]][[2a]]
 
 ### Step 2 — Watch a LAN service
 
@@ -82,7 +82,7 @@ flowchart LR
 /tool/netwatch/add host=192.168.88.50 type=tcp-conn port=80 down-script=":log warning \"web server down\""
 ```
 
-Source: [1]
+Source: [[1d]]
 
 Run the web server from I.01 on the laptop.
 
@@ -95,7 +95,7 @@ Stop the laptop's web server, wait about 10 seconds, then:
 /log/print where message~"down|up"
 ```
 
-[1][2]
+[[1h]][[2b]]
 
 ### Verify (CLI)
 
@@ -128,8 +128,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Script does nothing | Needs a policy netwatch does not have [1] | Use commands within read/write/test/reboot. |
-| Flapping up/down | Thresholds too tight | Relax `thr-*` values or interval. [1] |
+| Script does nothing | Needs a policy netwatch does not have [[1g]] | Use commands within read/write/test/reboot. |
+| Flapping up/down | Thresholds too tight | Relax `thr-*` values or interval. [[1c]] |
 
 ## 🚧 Limitations
 
@@ -141,9 +141,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/tool/netwatch/add host= type=` | Probe a host or service [1] |
-| `up-script`, `down-script` | React to changes [1] |
-| `print stats` | Current status [1] |
+| `/tool/netwatch/add host= type=` | Probe a host or service [[1a]] |
+| `up-script`, `down-script` | React to changes [[1g]] |
+| `print stats` | Current status [[1h]] |
 
 ## 💡 Key Takeaways
 
@@ -152,8 +152,18 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Netwatch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/)
-2. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Netwatch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/): [[1a]] top of the page · [[1c]] ICMP probe · [[1d]] TCP-conn probe · [[1g]] Scripts · [[1h]] Check and troubleshoot
+2. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/): [[2a]] Feature topics · [[2b]] Read the log
+
+[1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/ "Netwatch › top of the page"
+[1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#icmp-probe "Netwatch › ICMP probe"
+[1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#tcp-conn-probe "Netwatch › TCP-conn probe"
+[1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#scripts "Netwatch › Scripts"
+[1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#check-and-troubleshoot "Netwatch › Check and troubleshoot"
+[2a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#feature-topics "Logs › Feature topics"
+[2b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#read-the-log "Logs › Read the log"
 
 ---
 
