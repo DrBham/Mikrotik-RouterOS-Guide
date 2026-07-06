@@ -97,13 +97,15 @@ flowchart LR
 /ip/firewall/nat/print
 ```
 
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
+
 ### Step 2 — Remove ether3 from the bridge
 
 ```routeros
 /interface/bridge/port/remove [find interface=ether3]
 ```
 
-[[5]][[6]]
+CLI reference: [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · Source: [[5]][[6]]
 
 ### Step 3 — Add the static address
 
@@ -114,7 +116,7 @@ flowchart LR
 /interface/list/member/print
 ```
 
-Source: [[1]]
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member)
 
 The `network` column shows `10.10.10.0`.
 
@@ -148,7 +150,7 @@ On the router:
 /ip/arp/print where interface=ether3
 ```
 
-[[2]][[7]]
+CLI reference: [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · [`/ip/arp`](https://manual.mikrotik.com/docs/cli-reference/ip/arp/#ip-arp) · Source: [[2]]
 
 ### Verify (CLI)
 
@@ -168,6 +170,8 @@ Undo Method A so Method B starts from the same point:
 /interface/list/member/remove [find comment="B.11 static subnet"]
 /interface/bridge/port/add bridge=bridge interface=ether3
 ```
+
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port)
 
 Set the laptop back to automatic (DHCP) and reconnect it to ether2.
 
