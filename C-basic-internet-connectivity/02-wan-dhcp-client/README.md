@@ -92,7 +92,12 @@ flowchart LR
 /system/reset-configuration no-defaults=yes skip-backup=yes
 ```
 
-Source: [[7]]
+| Parameter | What it does here |
+| --- | --- |
+| `no-defaults=yes` | The router starts empty: the default configuration is not loaded after the reset. |
+| `skip-backup=yes` | No `auto-before-reset.backup` file is saved first. |
+
+Full argument list: [`/system/reset-configuration`](https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration/#system-reset-configuration) · Source: [[7]]
 
 After the reboot, connect with WinBox by MAC address and open **New Terminal**. [[8]]
 
@@ -103,7 +108,11 @@ After the reboot, connect with WinBox by MAC address and open **New Terminal**. 
 /interface/list add name=LAN
 ```
 
-Source: [[6]]
+| Parameter | What it does here |
+| --- | --- |
+| `name` | Name of the interface list that firewall and NAT rules refer to. |
+
+Full argument list: [`/interface/list`](https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list) · Source: [[6]]
 
 ### Step 3 — Prepare the WAN interface
 
