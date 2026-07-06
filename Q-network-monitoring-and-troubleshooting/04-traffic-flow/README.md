@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -119,6 +119,33 @@ Browse a few websites from a phone, then look at the collector's top talkers.
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| No flows at the collector | Laptop firewall blocks UDP 2055, or wrong version | Match version and port. [1] |
+| Bridged LAN traffic missing | Hardware offload bypasses the CPU [1] | Expected. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Flow records contain who talked to whom, so treat the collector's data as private.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/ip/traffic-flow/set enabled=yes` | Start exporting [1] |
+| `target/add dst-address= port= version=` | Where to send [1] |
+| NetFlow v1/v5/v9, IPFIX | Formats [1] |
+| CPU traffic only | Offloaded traffic is invisible [1] |
+
+## 💡 Key Takeaways
+
+- Flows answer "who talked to whom"; counters only say "how much".
+- Flow data is personal data; protect the collector.
 
 ## 📖 References
 
