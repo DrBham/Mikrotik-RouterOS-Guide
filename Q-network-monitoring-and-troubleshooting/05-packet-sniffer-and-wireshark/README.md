@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -54,6 +54,64 @@ Builds on   B.09 DHCP Concepts · D.04 Port Mirroring with the Switch Chip
 This topic  Q.05 Packet Sniffer and Wireshark
 Leads to    Q.06 Bandwidth Test
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Device | MikroTik hAP lite, default configuration |
+| Laptop | `192.168.88.50` with Wireshark |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop 192.168.88.50<br/>Wireshark"]
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Live view of DHCP
+
+```routeros
+/tool/sniffer/quick interface=bridge port=bootps,bootpc duration=10s
+```
+
+Source: [1]
+
+While it runs, `ipconfig /renew` on the laptop.
+
+### Step 2 — Save to a file
+
+```routeros
+/tool/sniffer/start interface=bridge ip-address=192.168.88.50/32
+/tool/sniffer/stop
+/tool/sniffer/save file-name=capture.pcap
+```
+
+Source: [1]
+
+Download `capture.pcap` (A.07) and open it in Wireshark.
+
+### Step 3 — Stream to Wireshark
+
+```routeros
+/tool/sniffer/set streaming-enabled=yes streaming-server=192.168.88.50 filter-stream=yes
+/tool/sniffer/start interface=ether1
+```
+
+Source: [1]
+
+In Wireshark, capture on the laptop's Ethernet with filter `udp.port==37008`. Stop with `/tool/sniffer/stop`.
+
+### Verify (CLI)
+
+| Check | Expected result |
+| --- | --- |
+| Live view | DISCOVER, OFFER, REQUEST, ACK |
+| Saved file | Opens in Wireshark |
+| Stream | Packets arrive in Wireshark |
 
 ## 📖 References
 
