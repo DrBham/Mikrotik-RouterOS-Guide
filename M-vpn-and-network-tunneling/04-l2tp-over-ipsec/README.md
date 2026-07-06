@@ -18,7 +18,7 @@ L2TP is a PPP-based tunnel that Windows, macOS, Android, and iOS support without
 
 ## 🎯 Why This Matters
 
-When installing an app is not possible, L2TP/IPsec is often the VPN that works out of the box. It also reuses everything learned about PPP profiles and secrets.
+Windows and other systems have a client for L2TP/IPsec built in, so you do not have to install a program. [[4]] Check on your phone first if this VPN type is still in its settings. If not, use WireGuard (M.03). It also reuses everything learned about PPP profiles and secrets.
 
 ## 📋 Prerequisites
 
@@ -211,6 +211,7 @@ Each citation number opens the exact section of the source.
 1. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/): [[1a]] Set up a server and a client · [[1b]] top of the page · [[1c]] Protect the tunnel with IPsec · [[1d]] Allow L2TP in the firewall · [[1e]] Send large packets and bridge Ethernet
 2. [RouterOS Manual — IPsec site-to-site](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/): [[2]] Check the tunnel
 3. [RouterOS Manual — Firewall and routing for IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing/): [[3]] Allow IKE and ESP
+4. [RouterOS Manual — Virtual Private Networks](https://manual.mikrotik.com/docs/virtual-private-networks/)
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#set-up-a-server-and-a-client "L2TP › Set up a server and a client"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/ "L2TP › top of the page"
@@ -219,6 +220,7 @@ Each citation number opens the exact section of the source.
 [1e]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#send-large-packets-and-bridge-ethernet "L2TP › Send large packets and bridge Ethernet"
 [2]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#check-the-tunnel "IPsec site-to-site › Check the tunnel"
 [3]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing/#allow-ike-and-esp "Firewall and routing for IPsec › Allow IKE and ESP"
+[4]: https://manual.mikrotik.com/docs/virtual-private-networks/ "Virtual Private Networks › top of the page"
 
 ---
 
