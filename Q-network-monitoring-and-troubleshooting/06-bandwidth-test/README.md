@@ -6,9 +6,9 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [References](#-references)
 
-**Status:** theory; the lab comes next
+**Status:** the steps come from the cited manual pages; not yet run in my own lab
 
 </div>
 
@@ -56,6 +56,48 @@ Generating traffic is CPU-heavy, so a small device may measure its own CPU limit
 Builds on   A.06 Users and Basic Router Security · Q.02 Resources, Profiler, and Graphing
 This topic  Q.06 Bandwidth Test
 ```
+
+## 🧪 Lab Environment
+
+| Item | Value |
+| --- | --- |
+| Server | CHR on the laptop's network |
+| Client | hAP lite |
+| Path | hAP lite LAN ↔ CHR (wired), later through the M.02 tunnel |
+
+**Topology**
+
+```mermaid
+flowchart LR
+    R["hAP lite<br/>bandwidth-test client"] ---|"wired"| S["CHR<br/>bandwidth-test server"]
+    R -.-|"later: M.02 tunnel"| S
+```
+
+## 💻 Method A — CLI
+
+### Step 1 — Server side (CHR)
+
+```routeros
+/user/group/add name=btest policy=test,winbox
+/user/add name=btest group=btest password="YOUR_TEST_PASSWORD"
+/tool/bandwidth-server/set enabled=yes allowed-addresses4=192.168.88.0/24
+```
+
+Source: [1]
+
+### Step 2 — Run a test (hAP lite)
+
+```routeros
+/tool/bandwidth-test address=<CHR-address> user=btest password="YOUR_TEST_PASSWORD" protocol=tcp direction=both duration=10s
+```
+
+Source: [1]
+
+### Step 3 — Compare UDP and watch CPU
+
+Repeat with `protocol=udp local-tx-speed=50M remote-tx-speed=50M` while `/system/resource/monitor` runs in a second session. [1][2]
+
+### Verify (CLI)
 
 ## 📖 References
 
