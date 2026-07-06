@@ -61,6 +61,16 @@ Source: [[1c]]
 
 The server's input chain must accept IKE (UDP 500 and 4500), ESP, and UDP 1701 when it comes through IPsec. [[1d]]
 
+### What a connected user can reach
+
+With the default firewall, a connected user reaches the devices of the LAN, but not the services of the router. [[1d]] If you want to manage the router over the VPN, let the profile add each user to the `LAN` list [[5a]]:
+
+```routeros
+/ppp/profile/set vpn interface-list=LAN
+```
+
+To allow less than the whole LAN, use the profile setting `incoming-filter`. [[5b]]
+
 ### MTU
 
 The default L2TP MTU is 1450. [[1e]]
@@ -189,6 +199,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
 - The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 - L2TP without IPsec does not encrypt traffic; this lesson requires IPsec.
+- Several clients behind the same NAT address cannot be connected with L2TP/IPsec at the same time. [[1c]]
 
 ## ⚡ Quick Recap
 
@@ -212,6 +223,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — IPsec site-to-site](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/): [[2]] Check the tunnel
 3. [RouterOS Manual — Firewall and routing for IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing/): [[3]] Allow IKE and ESP
 4. [RouterOS Manual — Virtual Private Networks](https://manual.mikrotik.com/docs/virtual-private-networks/)
+5. [RouterOS Manual — PPP AAA](https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/): [[5a]] Put the addresses of users in an address list · [[5b]] Filter the traffic of users
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#set-up-a-server-and-a-client "L2TP › Set up a server and a client"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/ "L2TP › top of the page"
@@ -221,6 +233,8 @@ Each citation number opens the exact section of the source.
 [2]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#check-the-tunnel "IPsec site-to-site › Check the tunnel"
 [3]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing/#allow-ike-and-esp "Firewall and routing for IPsec › Allow IKE and ESP"
 [4]: https://manual.mikrotik.com/docs/virtual-private-networks/ "Virtual Private Networks › top of the page"
+[5a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#put-the-addresses-of-users-in-an-address-list "PPP AAA › Put the addresses of users in an address list"
+[5b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#filter-the-traffic-of-users "PPP AAA › Filter the traffic of users"
 
 ---
 
