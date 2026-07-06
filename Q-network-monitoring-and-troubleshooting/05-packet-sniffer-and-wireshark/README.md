@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -134,6 +134,33 @@ In Wireshark, capture on the laptop's Ethernet with filter `udp.port==37008`. St
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Router slows during capture | Fast path off while sniffing [1] | Filter tightly; capture briefly. |
+| Wireshark shows nothing | Laptop firewall blocks UDP 37008, or wrong filter | Allow it; `udp.port==37008`. [1] |
+| Old Wireshark cannot open the file | pcapng from 7.20+ [1] | Update Wireshark. |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Capturing on the router uses its CPU, and captures can contain private data.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/tool/sniffer/quick` | Live view [1] |
+| `start` / `stop` / `save` | Capture to file [1] |
+| `streaming-server=` | TZSP to Wireshark, UDP 37008 [1] |
+
+## 💡 Key Takeaways
+
+- Packets settle arguments that logs cannot.
+- Capture briefly with filters; a small router feels the load.
 
 ## 📖 References
 
