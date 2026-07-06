@@ -63,9 +63,16 @@ Leads to    F.04 Virtual AP Guest Network · G.01 Static Routes
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | Default configuration + A.03 (internet over wlan1) |
 | Laptop | Moves from ether2 to **ether3** during the lab |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. The PC on `ether3` can be a second virtual machine or a GNS3 VPCS. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
