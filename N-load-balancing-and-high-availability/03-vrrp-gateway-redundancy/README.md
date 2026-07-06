@@ -31,20 +31,20 @@ N.01 and N.02 made the internet link redundant. VRRP makes the router itself red
 
 ### How VRRP works
 
-RouterOS supports VRRPv2 (RFC 3768) and VRRPv3 (RFC 5798, IPv4 and IPv6). [1] Routers in one group send advertisements to `224.0.0.18` (IP protocol 112). [1] The group shares a virtual MAC, `00:00:5E:00:01:<VRID>` for IPv4. [1]
+RouterOS supports VRRPv2 (RFC 3768) and VRRPv3 (RFC 5798, IPv4 and IPv6). [[1a]] Routers in one group send advertisements to `224.0.0.18` (IP protocol 112). [[1b]] The group shares a virtual MAC, `00:00:5E:00:01:<VRID>` for IPv4. [[1c]]
 
-| Setting | Default [1] |
+| Setting | Default [[1d]] |
 | --- | --- |
 | `vrid` | 1 |
 | `priority` | 100 (1–254) |
 | `interval` | 1 s |
 | `preemption-mode` | yes: a higher-priority router takes over when it returns |
 
-The router with the highest priority becomes master; on a tie, the one with the higher primary IP wins. [1]
+The router with the highest priority becomes master; on a tie, the one with the higher primary IP wins. [[1e]]
 
 ### Addresses
 
-Each router needs a real address on the parent interface; without it, VRRP reports "No IPv4 address!". [1] The virtual address goes on the VRRP interface, as a `/32` if it is in the same subnet as another interface. [1] The manual's example: [1]
+Each router needs a real address on the parent interface; without it, VRRP reports "No IPv4 address!". [[1d]] The virtual address goes on the VRRP interface, as a `/32` if it is in the same subnet as another interface. [[1d]] The manual's example: [[1d]]
 
 ```routeros
 /interface/vrrp add name=vrrp1 interface=ether5
@@ -54,7 +54,7 @@ Each router needs a real address on the parent interface; without it, VRRP repor
 
 ### Connection tracking sync
 
-`sync-connection-tracking=yes` copies connection state to the backup so NAT sessions survive a failover; it uses UDP 8275. [1]
+`sync-connection-tracking=yes` copies connection state to the backup so NAT sessions survive a failover; it uses UDP 8275. [[1h]]
 
 ### How it connects
 
@@ -84,7 +84,7 @@ LAN ──────┤        virtual 192.168.1.1                 ├── u
 R1: `/ip/address add address=192.168.1.2/24 interface=ether5`
 R2: `/ip/address add address=192.168.1.3/24 interface=ether5`
 
-Source: [1]
+Source: [[1d]]
 
 ### Step 2 — VRRP interfaces
 
@@ -102,7 +102,7 @@ R2:
 /ip/address add address=192.168.1.1/32 interface=vrrp1
 ```
 
-Source: [1]
+Source: [[1d]]
 
 ### Step 3 — Check roles
 
@@ -110,7 +110,7 @@ Source: [1]
 /interface/vrrp print
 ```
 
-Source: [1]
+Source: [[1d]]
 
 R1 is master, R2 backup.
 
@@ -124,7 +124,7 @@ Run a continuous ping from the client to `192.168.1.1`, then shut down R1. R2 be
 | --- | --- |
 | Normal | R1 master |
 | R1 down | R2 master; gateway keeps answering |
-| R1 back | R1 master again [1] |
+| R1 back | R1 master again [[1e]] |
 
 ## 🔄 Reset Before Method B
 
@@ -148,9 +148,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| "No IPv4 address!" | No real address on the parent | Step 1. [1] |
-| Both routers master | Advertisements not seen (filtered or different VRID) | Allow protocol 112; match VRID. [1] |
-| Traffic to the virtual address dropped | `rp-filter=strict` | Use `loose`. [1] |
+| "No IPv4 address!" | No real address on the parent | Step 1. [[1j]] |
+| Both routers master | Advertisements not seen (filtered or different VRID) | Allow protocol 112; match VRID. [[1i]] |
+| Traffic to the virtual address dropped | `rp-filter=strict` | Use `loose`. [[1d]] |
 
 ## 🚧 Limitations
 
@@ -162,10 +162,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/interface/vrrp add interface=` | VRRP group member [1] |
-| Virtual address on vrrp interface | Shared gateway [1] |
-| Highest priority = master | Default 100 [1] |
-| `sync-connection-tracking` | Keep sessions on failover [1] |
+| `/interface/vrrp add interface=` | VRRP group member [[1d]] |
+| Virtual address on vrrp interface | Shared gateway [[1d]] |
+| Highest priority = master | Default 100 [[1e]] |
+| `sync-connection-tracking` | Keep sessions on failover [[1h]] |
 
 ## 💡 Key Takeaways
 
@@ -174,7 +174,18 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — VRRP](https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — VRRP](https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/): [[1a]] top of the page · [[1b]] How VRRP works · [[1c]] Virtual MAC address · [[1d]] IPv4 · [[1e]] Master election and preemption · [[1h]] Connection tracking synchronization · [[1i]] All routers are master · [[1j]] The VRRP interface is invalid
+
+[1a]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/ "VRRP › top of the page"
+[1b]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#how-vrrp-works "VRRP › How VRRP works"
+[1c]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#virtual-mac-address "VRRP › Virtual MAC address"
+[1d]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#ipv4 "VRRP › IPv4"
+[1e]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#master-election-and-preemption "VRRP › Master election and preemption"
+[1h]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#connection-tracking-synchronization "VRRP › Connection tracking synchronization"
+[1i]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#all-routers-are-master "VRRP › All routers are master"
+[1j]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#the-vrrp-interface-is-invalid "VRRP › The VRRP interface is invalid"
 
 ---
 
