@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -122,6 +122,34 @@ On the hAP lite: **Tools → Bandwidth Test**: Test To, Protocol, Direction, Use
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
+
+## 🔧 Troubleshooting
+
+| Symptom | Likely cause | Check / fix |
+| --- | --- | --- |
+| Connection refused | Server disabled (A.06) or address not allowed | Step 1. [1] |
+| Not available | Device mode `home` or `basic` [1] | Check device mode. |
+| Result far below the link speed | CPU at 100% | Test between faster devices. [2] |
+
+## 🚧 Limitations
+
+- The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Generating traffic is CPU-heavy, so the hAP lite may measure its own CPU limit instead of the link.
+
+## ⚡ Quick Recap
+
+| Item | Meaning |
+| --- | --- |
+| `/tool/bandwidth-test address= protocol= direction=` | Client [1] |
+| `/tool/bandwidth-server` + `allowed-addresses4` | Server, restricted [1] |
+| TCP 2000 + UDP 2000–65535 | Ports [1] |
+| `btest` user with `test` policy | Least privilege [1] |
+
+## 💡 Key Takeaways
+
+- Measure one link at a time with Bandwidth Test.
+- Turn the server off again after testing.
 
 ## 📖 References
 
