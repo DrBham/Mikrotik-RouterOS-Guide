@@ -58,6 +58,16 @@ E.04 correct time ──► Chapter Q logs and graphs ──► Chapter M IPsec 
 | Starting state | Default configuration + A.03 internet |
 | Time zone | `Asia/Jakarta` (change to yours) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["LAN clients<br/>NTP from the router"]
+    UP --- NTP(("NTP servers"))
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Set the identity
@@ -149,6 +159,10 @@ E.04 correct time ──► Chapter Q logs and graphs ──► Chapter M IPsec 
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -156,6 +170,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | NTP stays `waiting` | No DNS or no internet, or UDP 123 blocked upstream | Ping the server name. |
 | Time off by hours | Wrong time zone | Set the name manually. [2] |
 | Log times wrong after reboot | NTP disabled, clock not kept | Enable the NTP client. [4] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Without the NTP client the clock is not kept, so log times are wrong after a reboot.
 
 ## ⚡ Quick Recap
 
