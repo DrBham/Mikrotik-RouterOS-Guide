@@ -108,6 +108,6 @@ M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpo
 
 ---
 
-**Previous:** [L.03 — HotSpot Users and Profiles](../../L-ppp-and-hotspot/03-hotspot-users-and-profiles/README.md) · **Next:** M.02 — WireGuard Site-to-Site
+**Previous:** [L.03 — HotSpot Users and Profiles](../../L-ppp-and-hotspot/03-hotspot-users-and-profiles/README.md) · **Next:** [M.02 — WireGuard Site-to-Site](../02-wireguard-site-to-site/README.md)
 
 [Back to the main learning journal](../../README.md)
