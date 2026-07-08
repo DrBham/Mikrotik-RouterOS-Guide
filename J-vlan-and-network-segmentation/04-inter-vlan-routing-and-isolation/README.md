@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 J.02 and J.03 built VLANs, and the router routes between them freely. This topic adds the policy: both VLANs reach the internet, the staff VLAN may reach the guest VLAN's printer, and guests reach nothing internal.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Separation is only real when the firewall enforces it. Without rules, VLANs are just tidier subnets that can still talk to each other through the router.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [J.02 — VLAN Interfaces on a Router](../02-vlan-interfaces-on-a-router/README.md) | The VLANs to separate. |
 | [H.03 — Protecting the LAN](../../H-firewall-and-network-security/03-protecting-the-lan/README.md) | Forward chain and first-match order. |
 
-## Theory
+## 📚 Theory
 
 ### Interface lists as roles
 
@@ -53,7 +55,7 @@ Traffic between VLANs passes the `forward` chain, where rules are checked top to
 J.04 VLAN policy ──► Chapter K per-VLAN queues ──► Chapter L HotSpot on the guest VLAN
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -61,7 +63,7 @@ J.04 VLAN policy ──► Chapter K per-VLAN queues ──► Chapter L HotSpot
 | RouterOS version | `TODO` |
 | Hosts | PC-20 (staff), PC-30 (guest, also plays the printer at `10.10.30.50`) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Role lists
 
@@ -74,7 +76,7 @@ J.04 VLAN policy ──► Chapter K per-VLAN queues ──► Chapter L HotSpot
 
 [1][2]
 
-`TODO` ![Step 1](images/cli/01-lists.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-lists.png`
 
 ### Step 2 — Forward policy
 
@@ -91,7 +93,7 @@ J.04 VLAN policy ──► Chapter K per-VLAN queues ──► Chapter L HotSpot
 > [!WARNING]
 > The last rule also drops new connections from the WAN into the VLANs, which is the intended default. Add port-forward exceptions (Chapter I) above it if needed.
 
-`TODO` ![Step 2](images/cli/02-policy.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-policy.png`
 
 ### Step 3 — Test the policy
 
@@ -105,7 +107,7 @@ J.04 VLAN policy ──► Chapter K per-VLAN queues ──► Chapter L HotSpot
 /ip/firewall/filter/print stats where chain=forward
 ```
 
-`TODO` ![Step 3](images/cli/03-tests.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-tests.png`
 
 ### Verify (CLI)
 
@@ -115,7 +117,7 @@ J.04 VLAN policy ──► Chapter K per-VLAN queues ──► Chapter L HotSpot
 | Guest → staff | Dropped | `TODO` |
 | Both → internet | Allowed | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/firewall/filter/remove [find chain=forward]
@@ -125,7 +127,7 @@ J.04 VLAN policy ──► Chapter K per-VLAN queues ──► Chapter L HotSpot
 /interface/list/remove GUEST
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -134,19 +136,19 @@ J.04 VLAN policy ──► Chapter K per-VLAN queues ──► Chapter L HotSpot
 
 **Interfaces → Interface List → Lists → +** `STAFF`, `GUEST`; then add the members.
 
-`TODO` ![Step 1](images/gui/01-lists.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-lists.png`
 
 ### Step 2 — Rules
 
 **IP → Firewall → Filter Rules → +** for each rule, in the order above.
 
-`TODO` ![Step 2](images/gui/02-rules.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-rules.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -154,7 +156,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Printer unreachable from staff | Allow rule below the drop | Move it up. [1] |
 | Replies from printer dropped | No established/related rule | Rule 1. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -162,12 +164,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Established first, drop last | Default-deny between VLANs [1] |
 | Specific allows in between | The actual policy |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - VLANs separate traffic; the forward chain decides what may cross.
 - Write the policy as a table first, then turn each row into a rule.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
 2. [RouterOS CLI Reference — interface/list](https://manual.mikrotik.com/docs/cli-reference/interface/list/)
@@ -176,4 +178,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [J.03 — Bridge VLAN Filtering](../03-bridge-vlan-filtering/README.md) · **Next:** [K.01 — Queue Concepts and HTB](../../K-bandwidth-management-and-qos/01-queue-concepts-and-htb/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
