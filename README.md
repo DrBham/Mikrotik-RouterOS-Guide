@@ -5,7 +5,7 @@
 **Step-by-step MikroTik RouterOS lessons, from the first login to VPN and dynamic routing. Every lab is shown twice: in the CLI and in WinBox.**
 
 ![RouterOS](https://img.shields.io/badge/MikroTik-RouterOS%20v7-293239?style=flat-square&logo=mikrotik&logoColor=white)
-![Lessons](https://img.shields.io/badge/Lessons-84-2563EB?style=flat-square)
+![Lessons](https://img.shields.io/badge/Lessons-90-2563EB?style=flat-square)
 ![License](https://img.shields.io/badge/License-CC%20BY%204.0-64748B?style=flat-square)
 
 [Start here](#-start-here) · [Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md)
@@ -28,7 +28,7 @@ It is written for networking students, candidates for the MTCNA certificate, IT 
 | --- | --- |
 | A MikroTik router with RouterOS v7, **or** a virtual one | Every lab. See [Lab environment](#-lab-environment). |
 | A computer with [WinBox](https://mikrotik.com/download/winbox) | Management. The commands for the computer are written for PowerShell on Windows. |
-| [Wireshark](https://www.wireshark.org/) | The lessons that capture packets: [D.04](D-interface-and-bridge/04-port-mirroring-with-the-switch-chip/README.md) |
+| [Wireshark](https://www.wireshark.org/) | The lessons that capture packets: [D.04](D-interface-and-bridge/04-port-mirroring-with-the-switch-chip/README.md), [Q.01](Q-network-monitoring-and-troubleshooting/01-logs-and-remote-syslog/README.md), [Q.03](Q-network-monitoring-and-troubleshooting/03-snmp-monitoring/README.md), [Q.04](Q-network-monitoring-and-troubleshooting/04-traffic-flow/README.md), [Q.05](Q-network-monitoring-and-troubleshooting/05-packet-sniffer-and-wireshark/README.md) |
 
 **First steps**
 
@@ -69,7 +69,7 @@ The labs use two kinds of routers:
 
 ## 🧭 Lessons
 
-84 lessons in 16 chapters. 18 explain theory only, 66 have a lab.
+90 lessons in 17 chapters. 18 explain theory only, 72 have a lab.
 
 | Chapter | Lessons | You learn to |
 | :--- | :---: | :--- |
@@ -89,7 +89,7 @@ The labs use two kinds of routers:
 | [N — Load Balancing & High Availability](ROADMAP.md#n--load-balancing--high-availability) | 4 | Keep the internet running when a line or a router fails |
 | [O — Dynamic Routing](ROADMAP.md#o--dynamic-routing) | 4 | Let routers learn routes from each other with OSPF and BGP |
 | [P — IPv6 Networking](ROADMAP.md#p--ipv6-networking) | 4 | Address, configure, and protect an IPv6 network |
-| Q — Network Monitoring & Troubleshooting | planned | Read logs, graphs, flows, and packets, and measure speed |
+| [Q — Network Monitoring & Troubleshooting](ROADMAP.md#q--network-monitoring--troubleshooting) | 6 | Read logs, graphs, flows, and packets, and measure speed |
 
 Chapters A, B, and C are for beginners. Most lessons after that are intermediate, and chapter O is the most advanced. The [lesson index](ROADMAP.md) lists every lesson with its level and type.
 
@@ -126,7 +126,7 @@ Mikrotik-RouterOS-Guide/
 │   │   └── README.md
 │   └── ...
 ├── B-network-fundamentals/
-└── ...                     chapters C to P
+└── ...                     chapters C to Q
 ```
 
 ## 🚧 Limitations

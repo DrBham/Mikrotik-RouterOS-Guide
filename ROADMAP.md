@@ -1,6 +1,6 @@
 # Lesson Index
 
-All 84 lessons with their level and type. The [main page](README.md) explains how to start.
+All 90 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
@@ -206,7 +206,14 @@ Address, configure, and protect an IPv6 network.
 
 Read logs, graphs, flows, and packets, and measure speed.
 
-*Planned.*
+| # | Lesson | Level | Type |
+| :-- | :--- | :--- | :--- |
+| 01 | [Logs and Remote Syslog](Q-network-monitoring-and-troubleshooting/01-logs-and-remote-syslog/README.md) | Intermediate | Practice |
+| 02 | [Resources, Profiler, and Graphing](Q-network-monitoring-and-troubleshooting/02-resources-profiler-and-graphing/README.md) | Intermediate | Practice |
+| 03 | [SNMP Monitoring](Q-network-monitoring-and-troubleshooting/03-snmp-monitoring/README.md) | Intermediate | Practice |
+| 04 | [Traffic Flow](Q-network-monitoring-and-troubleshooting/04-traffic-flow/README.md) | Intermediate | Practice |
+| 05 | [Packet Sniffer and Wireshark](Q-network-monitoring-and-troubleshooting/05-packet-sniffer-and-wireshark/README.md) | Advanced | Practice |
+| 06 | [Bandwidth Test](Q-network-monitoring-and-troubleshooting/06-bandwidth-test/README.md) | Intermediate | Practice |
 
 ---
 
