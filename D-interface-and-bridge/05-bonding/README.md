@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Bonding joins two or more Ethernet links into one virtual interface, for redundancy and, in some modes, more capacity. This topic connects two routers with two cables, bonds them, and pulls one cable out while traffic keeps flowing.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 A single cable between a router and a core switch is a single point of failure. A bond keeps the link up when one cable, port, or transceiver fails.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [D.01 — Ethernet Interfaces and MTU](../01-ethernet-interfaces-and-mtu/README.md) | Link state of the member ports. |
 | [D.03 — Spanning Tree Protocol](../03-spanning-tree-protocol/README.md) | Why two plain cables would form a loop. |
 
-## Theory
+## 📚 Theory
 
 ### What a bond is
 
@@ -55,7 +57,7 @@ Bonding joins Ethernet-like interfaces into one virtual interface. [1] The membe
 D.05 bonding ──► N.03 VRRP (redundant router) ──► N.01 redundant uplink
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -63,7 +65,7 @@ D.05 bonding ──► N.03 VRRP (redundant router) ──► N.01 redundant upl
 | Links | ether1↔ether1 and ether2↔ether2, both removed from any bridge |
 | Addresses | `172.16.0.1/24` and `172.16.0.2/24` on the bond (from the manual) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Create the bond on both routers
 
@@ -79,7 +81,7 @@ D.05 bonding ──► N.03 VRRP (redundant router) ──► N.01 redundant upl
 
 Router 2: the same bond, address `172.16.0.2/24`. [1]
 
-`TODO` ![Step 1](images/cli/01-bond.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-bond.png`
 
 ### Step 2 — Check the bond
 
@@ -90,13 +92,13 @@ Router 2: the same bond, address `172.16.0.2/24`. [1]
 
 [1] `active-ports` shows ether1.
 
-`TODO` ![Step 2](images/cli/02-monitor.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-monitor.png`
 
 ### Step 3 — Pull a cable
 
 Run a continuous ping, then disconnect the ether1 cable. The monitor shows ether2 active and the ping continues after a short pause.
 
-`TODO` ![Step 3](images/cli/03-failover.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-failover.png`
 
 ### Step 4 — Try balance-rr
 
@@ -106,7 +108,7 @@ Run a continuous ping, then disconnect the ether1 cable. The monitor shows ether
 
 [1] Repeat on both routers and compare with a bandwidth test (Q.06).
 
-`TODO` ![Step 4](images/cli/04-balance-rr.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-balance-rr.png`
 
 ### Verify (CLI)
 
@@ -116,7 +118,7 @@ Run a continuous ping, then disconnect the ether1 cable. The monitor shows ether
 | ether1 unplugged | ether2 active, ping continues | `TODO` |
 | balance-rr throughput | `TODO` | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/address/remove [find interface=bond1]
@@ -125,7 +127,7 @@ Run a continuous ping, then disconnect the ether1 cable. The monitor shows ether
 
 on both routers.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -134,19 +136,19 @@ on both routers.
 
 **Interfaces → + → Bonding**: Slaves `ether1`, `ether2`; Mode `active backup`; Primary `ether1`.
 
-`TODO` ![Step 1](images/gui/01-bond.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-bond.png`
 
 ### Step 2 — Address and status
 
 **IP → Addresses** on `bond1`; open the bond's **Status** tab while unplugging a cable.
 
-`TODO` ![Step 2](images/gui/02-status.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-status.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -154,7 +156,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Failover not detected | ARP monitoring with direct links in active-backup | Use MII. [1] |
 | LACP never forms | Switch not configured for LACP | `802.3ad` needs LACP on both ends. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -164,12 +166,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `link-monitoring=mii` | Default detection [1] |
 | `/interface/bonding/monitor` | Active and inactive ports [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Bonding is mainly about redundancy; one connection rarely gets faster.
 - Put the address on the bond, never on its members.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Bonding](https://manual.mikrotik.com/docs/high-availability-solutions/bonding/)
 
@@ -177,4 +179,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [D.04 — Port Mirroring with the Switch Chip](../04-port-mirroring-with-the-switch-chip/README.md) · **Next:** [Chapter E — DHCP & Network Services](../../E-dhcp-and-network-services/01-dhcp-static-leases-and-options/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
