@@ -40,6 +40,8 @@ The official guide configures a static WAN with three commands [[1]]:
 /ip/dns/set servers=8.8.8.8
 ```
 
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · [`/ip/dns`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/#ip-dns)
+
 | Command | Replaces from DHCP | Theory |
 | --- | --- | --- |
 | `/ip/address/add` | The leased address | B.04 |
@@ -110,13 +112,15 @@ Reset to an empty configuration, create the lists, prepare wlan1 if used, and ad
 /ip/address/print
 ```
 
-[[1]][[3]]
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · Source: [[1]][[3]]
 
 ### Step 3 — Test the gateway before routing
 
 ```routeros
 /ping 192.168.1.1 count=3
 ```
+
+CLI reference: [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping)
 
 The gateway is on the connected network, so this works without any route. [[4]]
 
@@ -128,7 +132,7 @@ The gateway is on the connected network, so this works without any route. [[4]]
 /ping 8.8.8.8 count=3
 ```
 
-[[1]][[2a]]
+CLI reference: [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping) · Source: [[1]][[2a]]
 
 ### Step 5 — Set DNS
 
@@ -137,7 +141,7 @@ The gateway is on the connected network, so this works without any route. [[4]]
 /ping google.com count=3
 ```
 
-[[1]][[5a]]
+CLI reference: [`/ip/dns`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/#ip-dns) · [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping) · Source: [[1]][[5a]]
 
 ### Verify (CLI)
 
