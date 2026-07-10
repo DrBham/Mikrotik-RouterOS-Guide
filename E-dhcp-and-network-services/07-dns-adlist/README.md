@@ -68,6 +68,16 @@ Leads to    E.08 Back To Home
 | Client | Laptop using `192.168.88.1` for DNS |
 | List | A small file-based list first (Step 2), then a URL list if memory allows |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>DNS 192.168.88.1"]
+    UP --- LIST(("Public block list"))
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Raise the cache
@@ -168,6 +178,10 @@ The answer is `0.0.0.0`. [1]
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -175,6 +189,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 | "max cache size reached" in the log | Cache too small | Raise it, then remove and re-add the list. [1] |
 | Some devices still see ads | They use another DNS server | I.03 redirect; check DHCP DNS. [1] |
 | Subdomains not blocked | Only exact names are blocked [1] | Add those names. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Large public lists may not fit in the hAP lite's memory, so the lesson starts with a small file-based list.
+- Up to 64 adlists are supported, names must be lower case, and wildcards are not supported.
 
 ## ⚡ Quick Recap
 
