@@ -1,10 +1,26 @@
-# Lesson Index
+# Lesson Index and Roadmap
 
 All 90 lessons with their level and type. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
 | Type | *Theory* explains an idea and has no lab. *Practice* is mostly a lab. *Theory + Practice* has both. |
+
+## Choose by goal
+
+Do chapters A, B, and C first, or at least the lessons that a page lists as prerequisites.
+
+| Goal | Lessons |
+| --- | --- |
+| Set up a home router that is safe | [A.02](A-mikrotik-fundamentals/02-connecting-to-routeros-using-winbox/README.md) → [A.06](A-mikrotik-fundamentals/06-users-and-basic-router-security/README.md) → [A.07](A-mikrotik-fundamentals/07-backup-export-and-restore/README.md) → [C.02](C-basic-internet-connectivity/02-wan-dhcp-client/README.md) → [C.05](C-basic-internet-connectivity/05-lan-bridge-ip-and-dhcp-server/README.md) → [C.06](C-basic-internet-connectivity/06-nat-masquerade/README.md) → [H.02](H-firewall-and-network-security/02-protecting-the-router/README.md) → [H.03](H-firewall-and-network-security/03-protecting-the-lan/README.md) → [F.01](F-wireless-networking/01-wireless-ap-basics/README.md) → [F.02](F-wireless-networking/02-wireless-security-profiles/README.md) |
+| Understand why a device has no internet | [B.04](B-network-fundamentals/04-ipv4-addresses-and-subnet-masks/README.md) → [B.07](B-network-fundamentals/07-gateway-and-default-route/README.md) → [B.08](B-network-fundamentals/08-dns-concepts/README.md) → [C.07](C-basic-internet-connectivity/07-verify-and-troubleshoot-connectivity/README.md) → [E.03](E-dhcp-and-network-services/03-dns-static-entries-and-forwarding/README.md) |
+| Give guests their own Wi-Fi | [F.04](F-wireless-networking/04-virtual-ap-guest-network/README.md) → [K.02](K-bandwidth-management-and-qos/02-simple-queues/README.md) → [J.04](J-vlan-and-network-segmentation/04-inter-vlan-routing-and-isolation/README.md) → [L.02](L-ppp-and-hotspot/02-hotspot-setup/README.md) |
+| Reach a camera or a server from outside | [B.06](B-network-fundamentals/06-public-and-private-ip-addresses/README.md) → [I.01](I-network-address-translation/01-port-forwarding-with-dst-nat/README.md) → [I.02](I-network-address-translation/02-hairpin-nat/README.md) → [E.05](E-dhcp-and-network-services/05-ip-cloud-and-ddns/README.md) → [M.03](M-vpn-and-network-tunneling/03-wireguard-road-warrior/README.md) |
+| Connect two offices | [M.01](M-vpn-and-network-tunneling/01-vpn-and-tunnel-concepts/README.md) → [M.02](M-vpn-and-network-tunneling/02-wireguard-site-to-site/README.md) → [G.01](G-routing-fundamentals/01-static-routes/README.md) → [M.06](M-vpn-and-network-tunneling/06-ipsec-site-to-site/README.md) |
+| Use two internet connections | [G.02](G-routing-fundamentals/02-policy-routing/README.md) → [N.01](N-load-balancing-and-high-availability/01-wan-failover/README.md) → [N.02](N-load-balancing-and-high-availability/02-pcc-load-balancing/README.md) → [N.04](N-load-balancing-and-high-availability/04-netwatch/README.md) |
+| Share a slow line fairly | [K.01](K-bandwidth-management-and-qos/01-queue-concepts-and-htb/README.md) → [K.02](K-bandwidth-management-and-qos/02-simple-queues/README.md) → [K.03](K-bandwidth-management-and-qos/03-pcq-fair-sharing/README.md) → [K.04](K-bandwidth-management-and-qos/04-queue-tree-with-mangle/README.md) |
+| Find out what makes the network slow | [D.01](D-interface-and-bridge/01-ethernet-interfaces-and-mtu/README.md) → [Q.02](Q-network-monitoring-and-troubleshooting/02-resources-profiler-and-graphing/README.md) → [Q.05](Q-network-monitoring-and-troubleshooting/05-packet-sniffer-and-wireshark/README.md) → [Q.06](Q-network-monitoring-and-troubleshooting/06-bandwidth-test/README.md) |
+| Separate departments | [J.01](J-vlan-and-network-segmentation/01-vlan-concepts/README.md) → [J.02](J-vlan-and-network-segmentation/02-vlan-interfaces-on-a-router/README.md) → [J.03](J-vlan-and-network-segmentation/03-bridge-vlan-filtering/README.md) → [J.04](J-vlan-and-network-segmentation/04-inter-vlan-routing-and-isolation/README.md) |
 
 ## A — MikroTik Fundamentals
 

@@ -37,7 +37,7 @@ It is written for networking students, candidates for the MTCNA certificate, IT 
 3. Log in with [A.02 Connecting to RouterOS Using WinBox](A-mikrotik-fundamentals/02-connecting-to-routeros-using-winbox/README.md). You are done when you see a prompt such as `[admin@MikroTik] >` and the router appears in the Neighbors list of WinBox.
 4. Give the router internet access with [A.03 Lab Internet Access](A-mikrotik-fundamentals/03-lab-internet-access/README.md). You are done when `ping google.com` on your computer gets replies through the router.
 
-After that, finish chapters A, B, and C in order. From chapter D on, choose what you need: every lesson lists its prerequisites.
+After that, finish chapters A, B, and C in order. From chapter D on, choose what you need: every lesson lists its prerequisites, and the [lesson index](ROADMAP.md#choose-by-goal) suggests a path for common goals.
 
 **How to follow a lesson**
 
@@ -117,7 +117,7 @@ Theory lessons have a section **How It Appears in RouterOS** instead of a lab, w
 ```text
 Mikrotik-RouterOS-Guide/
 ├── README.md               this page
-├── ROADMAP.md              index of all lessons
+├── ROADMAP.md              index of all lessons, paths by goal
 ├── LICENSE
 ├── A-mikrotik-fundamentals/
 │   ├── 01-introduction-to-mikrotik/
