@@ -76,6 +76,26 @@ LAN-A ─ [R1] 192.168.80.1 ─── 192.168.90.1 [R2] ─ LAN-B
 
 ## 💻 Method A — CLI
 
+### Before you start — addresses
+
+Two empty CHRs have no addresses yet. `ether1` is the link between the routers, and `ether2` is the LAN.
+
+R1:
+
+```routeros
+/ip/address/add address=192.168.80.1/20 interface=ether1
+/ip/address/add address=10.1.101.1/24 interface=ether2
+```
+
+R2:
+
+```routeros
+/ip/address/add address=192.168.90.1/20 interface=ether1
+/ip/address/add address=10.1.202.1/24 interface=ether2
+```
+
+The manual only gives the addresses. The mask `/20` is our choice for this lab: `192.168.80.0/20` contains both WAN addresses, so the routers reach each other without a provider router (B.04). Connect a PC to `ether2` on each side, so that the LAN interfaces are running.
+
 ### Step 1 — GRE on both routers
 
 R1:
@@ -100,6 +120,7 @@ Source: [[1c]]
 
 ```routeros
 /ping 172.16.1.2
+/ping 10.1.202.1 src-address=10.1.101.1
 /interface/gre/print where name=myGre
 ```
 
