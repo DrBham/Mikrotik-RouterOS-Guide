@@ -33,13 +33,13 @@ Beyond three or four routers, static routes become a maintenance problem and a s
 
 | Protocol | Type | Notes |
 | --- | --- | --- |
-| RIP | Distance vector, counts hops | RouterOS implements RIPv2. [1] The maximum metric is 15; anything above is unreachable, so RIP cannot serve networks wider than 15 hops. [2] |
-| OSPF | Link state, inside one AS | No hop limit; updates are sent only when the topology changes. [3] |
+| RIP | Distance vector, counts hops | RouterOS implements RIPv2. [1] The maximum metric is 15; anything above is unreachable, so RIP cannot serve networks wider than 15 hops. [[2]] |
+| OSPF | Link state, inside one AS | No hop limit; updates are sent only when the topology changes. [[3a]] |
 | BGP | Path vector, between ASes | Uses TCP port 179; `AS_PATH` prevents loops. [4] |
 
 ### OSPF terms
 
-| Term | Meaning [3][5][6] |
+| Term | Meaning [[3b]][5][6] |
 | --- | --- |
 | Router ID | Identifies the router; defaults to one of its IP addresses unless set. |
 | Area | A logical group of routers; areas are identified by a 32-bit Area ID. |
@@ -66,8 +66,8 @@ O.01 concepts ──► O.02 single-area OSPF ──► O.03 areas and default r
 
 | Protocol | Menus |
 | --- | --- |
-| OSPF | `/routing/ospf/instance`, `/routing/ospf/area`, `/routing/ospf/interface-template` [5] |
-| RIP | `/routing/rip/instance`, `/routing/rip/interface-template` [2][7] |
+| OSPF | `/routing/ospf/instance`, `/routing/ospf/area`, `/routing/ospf/interface-template` [[8c]] |
+| RIP | `/routing/rip/instance`, `/routing/rip/interface-template` [[2]][7] |
 | BGP | `/routing/bgp/instance`, `/routing/bgp/connection`, `/routing/bgp/session` [4] |
 
 > [!WARNING]
@@ -82,8 +82,8 @@ O.01 concepts ──► O.02 single-area OSPF ──► O.03 areas and default r
 
 | Item | Meaning |
 | --- | --- |
-| RIP | Hops, max 15 [1][2] |
-| OSPF | Link state, areas, cost [3] |
+| RIP | Hops, max 15 [1][[2]] |
+| OSPF | Link state, areas, cost [[3b]] |
 | BGP | Path vector, TCP 179, between ASes [4] |
 | Area 0.0.0.0 | OSPF backbone [6] |
 | Hello 10 s / dead 40 s | OSPF neighbour timers [5] |
@@ -95,13 +95,21 @@ O.01 concepts ──► O.02 single-area OSPF ──► O.03 areas and default r
 
 ## 📖 References
 
+Each citation number opens the exact section of the source.
+
 1. [RouterOS Manual — RIP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rip/)
-2. [RouterOS CLI Reference — routing/rip/instance](https://manual.mikrotik.com/docs/cli-reference/routing/rip/instance/)
-3. [RouterOS Manual — Understanding OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/)
+2. [RouterOS CLI Reference — routing/rip/instance](https://manual.mikrotik.com/docs/cli-reference/routing/rip/instance/): [[2]] routing/rip/instance
+3. [RouterOS Manual — Understanding OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/): [[3a]] top of the page · [[3b]] Terminology
 4. [RouterOS Manual — Understanding BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/)
 5. [RouterOS Manual — OSPF Neighbor Relationship](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/)
 6. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/)
 7. [RouterOS CLI Reference — routing/rip/interface-template](https://manual.mikrotik.com/docs/cli-reference/routing/rip/interface-template/)
+8. [RouterOS Manual — OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/): [[8c]] top of the page
+
+[2]: https://manual.mikrotik.com/docs/cli-reference/routing/rip/instance/#routing-rip-instance "routing/rip/instance › routing/rip/instance"
+[3a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/ "Understanding OSPF › top of the page"
+[3b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/#terminology "Understanding OSPF › Terminology"
+[8c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/ "OSPF › top of the page"
 
 ---
 
