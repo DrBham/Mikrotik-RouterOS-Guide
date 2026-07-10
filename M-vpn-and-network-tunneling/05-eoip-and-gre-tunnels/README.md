@@ -52,7 +52,12 @@ Source: [[2c]]
 
 ### Encryption
 
-Both tunnels can be encrypted with `ipsec-secret` on both ends; for EoIP, `allow-fast-path=no` must be set first. [[2e]]
+Both tunnels can be encrypted with the same `ipsec-secret` on both ends. The router then creates the IPsec peer and the policy by itself. [[2e]] FastPath and IPsec do not work together, so turn FastPath off first, for EoIP [[2e]] and for GRE [[3]]:
+
+```routeros
+/interface/gre/set myGre allow-fast-path=no
+/interface/gre/set myGre ipsec-secret=Example-ipsec-secret-1
+```
 
 ### How it connects
 
@@ -229,6 +234,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — GRE](https://manual.mikrotik.com/docs/virtual-private-networks/gre/): [[1a]] top of the page · [[1b]] How the tunnel works · [[1c]] Example: connect two sites
 2. [RouterOS Manual — EoIP](https://manual.mikrotik.com/docs/virtual-private-networks/eoip/): [[2a]] How the tunnel works · [[2b]] MAC addresses · [[2c]] Example: bridge two sites over a wireless link · [[2e]] Encrypting the tunnel · [[2f]] Troubleshooting
+3. [RouterOS CLI Reference — interface/gre](https://manual.mikrotik.com/docs/cli-reference/interface/gre/): [[3]] interface/gre
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/ "GRE › top of the page"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/#how-the-tunnel-works "GRE › How the tunnel works"
@@ -238,6 +244,7 @@ Each citation number opens the exact section of the source.
 [2c]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/#example-bridge-two-sites-over-a-wireless-link "EoIP › Example: bridge two sites over a wireless link"
 [2e]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/#encrypting-the-tunnel "EoIP › Encrypting the tunnel"
 [2f]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/#troubleshooting "EoIP › Troubleshooting"
+[3]: https://manual.mikrotik.com/docs/cli-reference/interface/gre/#interface-gre "interface/gre › interface/gre"
 
 ---
 
