@@ -73,11 +73,18 @@ Leads to    C.04 WAN via PPPoE Client
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | WAN | ether1 or wlan1 |
 | Upstream subnet | For example 192.168.1.0/24, gateway 192.168.1.1 |
 | Chosen static address | Outside the upstream DHCP pool |
 | Starting state | Empty configuration + `WAN`/`LAN` lists (C.02 Steps 1–3, 5) |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | With Adapter 1 on **NAT**, use the values of VirtualBox: address `10.0.2.15/24`, gateway `10.0.2.2`, DNS `10.0.2.3`. [[6]] |
+| hAP lite | ✅ Yes | By cable or by Wi-Fi. |
 
 **Topology**
 
@@ -211,6 +218,7 @@ Each citation number opens the exact section of the source.
 3. [RouterOS CLI Reference — ip/address](https://manual.mikrotik.com/docs/cli-reference/ip/address/): [[3]] ip/address
 4. [RFC 1122 — Requirements for Internet Hosts, §3.3.1](https://www.rfc-editor.org/rfc/rfc1122.html): [[4]] §3.3.1.1 Local/Remote Decision
 5. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[5a]] Upstream servers · [[5b]] Check and troubleshoot
+6. [VirtualBox User Guide — Networking](https://www.virtualbox.org/manual/topics/networkingdetails.html): [[6]] Configuring the Address of a NAT Network Interface
 
 [1]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#static-ip "First Time Configuration › Static IP"
 [2a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#default-route "Routing decision › Default route"
@@ -219,6 +227,7 @@ Each citation number opens the exact section of the source.
 [4]: https://www.rfc-editor.org/rfc/rfc1122.html#page-47 "Requirements for Internet Hosts, §3.3.1 › §3.3.1.1 Local/Remote Decision"
 [5a]: https://manual.mikrotik.com/docs/network-management/dns/#upstream-servers "DNS › Upstream servers"
 [5b]: https://manual.mikrotik.com/docs/network-management/dns/#check-and-troubleshoot "DNS › Check and troubleshoot"
+[6]: https://www.virtualbox.org/manual/topics/networkingdetails.html#changenat "Networking › Configuring the Address of a NAT Network Interface"
 
 ---
 
