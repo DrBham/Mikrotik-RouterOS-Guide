@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 SNMP lets a monitoring system read counters such as interface traffic, CPU, and uptime from many devices at once, and receive alerts (traps). This topic enables SNMP on the router, restricts it to one collector, and reads it from the laptop.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Tools like Zabbix, LibreNMS, PRTG, and The Dude collect data by SNMP. A router that answers SNMP only to the monitoring server is visible in those dashboards without being exposed to everyone.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [Q.02 — Resources, Profiler, and Graphing](../02-resources-profiler-and-graphing/README.md) | What is worth monitoring. |
 | [H.02 — Protecting the Router](../../H-firewall-and-network-security/02-protecting-the-router/README.md) | Restricting management protocols. |
 
-## Theory
+## 📚 Theory
 
 ### Agent, collector, communities
 
@@ -59,14 +61,14 @@ This topic  Q.03 SNMP Monitoring
 Leads to    Q.04 Traffic Flow
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite, `TODO` version |
 | Collector | Laptop `192.168.88.50` with an SNMP browser or `snmpwalk` (`TODO` tool) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Enable SNMP with a restricted community
 
@@ -78,7 +80,7 @@ Leads to    Q.04 Traffic Flow
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-snmp.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-snmp.png`
 
 ### Step 2 — Find an OID
 
@@ -88,13 +90,13 @@ Leads to    Q.04 Traffic Flow
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-oid.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-oid.png`
 
 ### Step 3 — Read from the laptop
 
 Query the router with community `monit` (for example the system name and ether1 counters).
 
-`TODO` ![Step 3](images/cli/03-walk.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-walk.png`
 
 ### Step 4 — Send a test trap
 
@@ -105,7 +107,7 @@ Query the router with community `monit` (for example the system name and ether1 
 
 [1]
 
-`TODO` ![Step 4](images/cli/04-trap.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-trap.png`
 
 ### Verify (CLI)
 
@@ -115,7 +117,7 @@ Query the router with community `monit` (for example the system name and ether1 
 | Query from another address | No answer | `TODO` |
 | Test trap | Received on UDP 162 | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /snmp/community/remove [find name=monit]
@@ -128,7 +130,7 @@ The manual's sample `/snmp/print` output shows `trap-target:` with no value. [1]
 > [!NOTE]
 > The scripting manual's `!` example is for a menu with item IDs. `/snmp` has no IDs, so confirm in the lab that `trap-target` is empty again after this command.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -137,19 +139,19 @@ The manual's sample `/snmp/print` output shows `trap-target:` with no value. [1]
 
 **IP → SNMP**: Enabled, Contact, Location, Trap settings.
 
-`TODO` ![Step 1](images/gui/01-snmp.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-snmp.png`
 
 ### Step 2 — Communities
 
 **IP → SNMP → Communities**: add `monit` with Addresses `192.168.88.50/32`, Read Access.
 
-`TODO` ![Step 2](images/gui/02-community.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-community.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -157,7 +159,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Answers to anyone | `public` left open | Restrict or remove it. [1] |
 | Traps not received | Collector firewall blocks UDP 162 | Allow it. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -166,12 +168,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `public` | Open by default; restrict it [1] |
 | `write-access` | Dangerous [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Enable SNMP read-only, for the collector's address only.
 - Never leave the default community open.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — SNMP](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/)
 2. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/)
@@ -180,4 +182,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [Q.02 — Resources, Profiler, and Graphing](../02-resources-profiler-and-graphing/README.md) · **Next:** [Q.04 — Traffic Flow](../04-traffic-flow/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
