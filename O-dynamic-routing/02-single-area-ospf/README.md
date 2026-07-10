@@ -99,7 +99,7 @@ The `10.0.0.0/16` template covers all three transit links; the second template a
 /ip/route/print where ospf
 ```
 
-The `/routing/ospf/neighbor` menu lists the active OSPF neighbours. A neighbour in the `Full` state is fully adjacent. [[4]] In `/ip/route`, routes added by OSPF carry the `o` (`ospf`) flag. [5] The manual filters the route list by a flag the same way, with `/ip/route print where static`. [[7e]]
+The `/routing/ospf/neighbor` menu lists the active OSPF neighbours. A neighbour in the `Full` state is fully adjacent. [[4]] In `/ip/route`, routes added by OSPF carry the `o` (`ospf`) flag. [[5]] The manual filters the route list by a flag the same way, with `/ip/route print where static`. [[7e]]
 
 > [!NOTE]
 > The manual does not print `where ospf` verbatim. The filter applies the documented flag to the documented `where` pattern.
@@ -180,7 +180,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — OSPF Neighbor Relationship (timers)](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/)
 3. [RouterOS Manual — Understanding OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/)
 4. [RouterOS CLI Reference — routing/ospf/neighbor](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/neighbor/): [[4]] routing/ospf/neighbor
-5. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/)
+5. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/): [[5]] ip/route
 6. [RouterOS Help — IP Routing (Hardware Offloaded Route example)](https://help.mikrotik.com/docs/spaces/ROS/pages/328084/IP+Routing)
 7. [RouterOS Manual — OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/): [[7a]] top of the page · [[7e]] Check OSPF
 8. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[8]] Standard area
@@ -189,6 +189,7 @@ Each citation number opens the exact section of the source.
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#interfaces-in-ospf "OSPF Neighbor Relationship › Interfaces in OSPF"
 [1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#neighbor-discovery "OSPF Neighbor Relationship › Neighbor discovery"
 [4]: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/neighbor/#routing-ospf-neighbor "routing/ospf/neighbor › routing/ospf/neighbor"
+[5]: https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route "ip/route › ip/route"
 [7a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/ "OSPF › top of the page"
 [7e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#check-ospf "OSPF › Check OSPF"
 [8]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#standard-area "OSPF Areas and Virtual Links › Standard area"
