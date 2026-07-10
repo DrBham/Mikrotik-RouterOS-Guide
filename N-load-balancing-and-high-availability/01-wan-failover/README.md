@@ -61,7 +61,7 @@ Static routes have scope 30 by default, which is why the host routes need `scope
 
 ### NAT and open connections
 
-Each WAN needs its own masquerade rule. [[1g]] Connections open at the moment of failover can break. [[1h]]
+Every WAN port needs NAT: its own masquerade rule, or a place in the `WAN` list of the default configuration. [[1g]] Connections open at the moment of failover can break. [[1h]]
 
 ### How it connects
 
@@ -112,16 +112,19 @@ The two gateways are the ones of the manual. [[1i]] The other addresses are our 
 
 ### Step 1 — Second WAN and NAT
 
+**Default configuration.** The masquerade rule and the firewall already work with the list `WAN`. Take the port out of the bridge and add it to the list. Without this, the second link has no NAT and no protection. [[1g]]
+
 ```routeros
-/interface/bridge/port remove [find interface=ether2]
-/interface/list/member add list=WAN interface=ether2
-/ip/firewall/nat add chain=srcnat action=masquerade out-interface=ether1
-/ip/firewall/nat add chain=srcnat action=masquerade out-interface=ether2
+/interface/bridge/port/remove [find interface=ether2]
+/interface/list/member/add list=WAN interface=ether2
 ```
 
-Source: [[1g]]
+**Empty CHR.** There is no bridge, no list, and no NAT. Add one rule for each link [[1g]]:
 
-Add addresses for both links.
+```routeros
+/ip/firewall/nat/add chain=srcnat action=masquerade out-interface=ether1
+/ip/firewall/nat/add chain=srcnat action=masquerade out-interface=ether2
+```
 
 ### Step 2 — Method 1 routes
 
@@ -171,7 +174,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | No failover when ISP1's internet fails | Only the gateway is checked | Method 2. [[1c]] |
 | Method 2 routes inactive | Host routes left at scope 30 | `scope=10`. [[1c]] |
-| Backup works, internet still fails | No NAT on ether2 | Step 1. [[1g]] |
+| The route changes, but the internet still fails | No NAT on `ether2`, or `ether2` is not in the `WAN` list | Step 1. [[1g]] |
 
 ## 🚧 Limitations
 
