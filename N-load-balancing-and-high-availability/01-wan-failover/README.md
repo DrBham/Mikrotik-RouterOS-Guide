@@ -90,6 +90,26 @@ flowchart LR
 
 ## 💻 Method A — CLI
 
+### Before you start — the two providers
+
+Each provider is one CHR. Its `ether1` leads to the real internet (a NAT node in GNS3), and its `ether2` leads to your router. ISP1:
+
+```routeros
+/ip/dhcp-client/add interface=ether1
+/ip/address/add address=10.111.0.1/24 interface=ether2
+/ip/firewall/nat/add chain=srcnat action=masquerade out-interface=ether1
+```
+
+ISP2 gets the same commands with `10.112.0.1/24`. Your router, if it is a CHR:
+
+```routeros
+/ip/address/add address=10.111.0.2/24 interface=ether1
+/ip/address/add address=10.112.0.2/24 interface=ether2
+/ip/address/add address=192.168.88.1/24 interface=ether3
+```
+
+The two gateways are the ones of the manual. [[1i]] The other addresses are our choice for this lab. A new CHR can already have a DHCP client on `ether1`. Keep it on the provider routers, and remove it on your router.
+
 ### Step 1 — Second WAN and NAT
 
 ```routeros
@@ -175,13 +195,14 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/): [[1a]] Check the gateways · [[1b]] Change the gateway check timing · [[1c]] Check hosts on the internet · [[1g]] Prepare NAT · [[1h]] What happens to open connections
+1. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/): [[1a]] Check the gateways · [[1b]] Change the gateway check timing · [[1c]] Check hosts on the internet · [[1g]] Prepare NAT · [[1h]] What happens to open connections · [[1i]] top of the page
 
 [1a]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#check-the-gateways "Failover (WAN Backup) › Check the gateways"
 [1b]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#change-the-gateway-check-timing "Failover (WAN Backup) › Change the gateway check timing"
 [1c]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#check-hosts-on-the-internet "Failover (WAN Backup) › Check hosts on the internet"
 [1g]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#prepare-nat "Failover (WAN Backup) › Prepare NAT"
 [1h]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#what-happens-to-open-connections "Failover (WAN Backup) › What happens to open connections"
+[1i]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/ "Failover (WAN Backup) › top of the page"
 
 ---
 
