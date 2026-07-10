@@ -154,6 +154,13 @@ The gateway is on the connected network, so this works without any route. [[4]]
 /system/reset-configuration no-defaults=yes skip-backup=yes
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `no-defaults=yes` | The router starts empty: the default configuration is not loaded after the reset. |
+| `skip-backup=yes` | No `auto-before-reset.backup` file is saved first. |
+
+Full argument list: [`/system/reset-configuration`](https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration/#system-reset-configuration)
+
 Repeat Method A Step 1 preparation (lists and WAN membership) in WinBox or the terminal.
 
 ## 🪟 Method B — WinBox (GUI)
