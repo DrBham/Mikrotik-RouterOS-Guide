@@ -135,16 +135,29 @@ Source: [[2c]]
 
 ### Step 4 — Bridge EoIP into the LAN
 
-On each router, create `bridge1` with the LAN port and the EoIP interface, then address it:
+Both LANs become one network, so the old LAN address goes first. Then create `bridge1` with the LAN port and the EoIP interface [[2c]].
+
+R1:
 
 ```routeros
+/ip/address/remove [find interface=ether2]
+/interface/bridge/add name=bridge1
+/interface/bridge/port/add bridge=bridge1 interface=ether2
+/interface/bridge/port/add bridge=bridge1 interface=eoip-remote
+/ip/address/add address=10.1.1.10/24 interface=bridge1
+```
+
+R2:
+
+```routeros
+/ip/address/remove [find interface=ether2]
 /interface/bridge/add name=bridge1
 /interface/bridge/port/add bridge=bridge1 interface=ether2
 /interface/bridge/port/add bridge=bridge1 interface=eoip-main
 /ip/address/add address=10.1.1.11/24 interface=bridge1
 ```
 
-[[2c]] (Use `eoip-remote` and `10.1.1.10/24` on R1.)
+Test from R2 with `/ping 10.1.1.10`. If the router already has a LAN bridge, add the EoIP interface to that bridge and do not create a second one. Only one of the two routers may be the DHCP server and the gateway. [[2c]]
 
 ### Verify (CLI)
 
@@ -156,7 +169,18 @@ On each router, create `bridge1` with the LAN port and the EoIP interface, then 
 
 ## 🔄 Reset Before Method B
 
-Remove the bridges, EoIP and GRE interfaces, addresses, and routes on both routers.
+On both routers. The last line is for R1; on R2 use `10.1.202.1/24`.
+
+```routeros
+/ip/address/remove [find interface=bridge1]
+/interface/bridge/port/remove [find bridge=bridge1]
+/interface/bridge/remove bridge1
+/interface/eoip/remove [find]
+/ip/route/remove [find dst-address~"^10.1." static]
+/ip/address/remove [find interface=myGre]
+/interface/gre/remove myGre
+/ip/address/add address=10.1.101.1/24 interface=ether2
+```
 
 ## 🪟 Method B — WinBox (GUI)
 
