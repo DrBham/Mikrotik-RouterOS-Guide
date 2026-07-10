@@ -6,22 +6,24 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Some ISPs give a fixed address instead of DHCP. Then the three things a DHCP client did automatically in C.02 must be set by hand: the address, the default route, and DNS. This topic does exactly that.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Business lines, data-centre uplinks, and links between routers often use static addresses. Doing it by hand also proves you understand what DHCP delivered: if any of the three pieces is missing or wrong, the symptom tells you which one.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
@@ -29,7 +31,7 @@ Business lines, data-centre uplinks, and links between routers often use static 
 | [B.07 — Gateway and Default Route](../../B-network-fundamentals/07-gateway-and-default-route/README.md) | The default route. |
 | [B.08 — DNS Concepts](../../B-network-fundamentals/08-dns-concepts/README.md) | DNS servers. |
 
-## Theory
+## 📚 Theory
 
 ### The three pieces
 
@@ -68,7 +70,7 @@ This topic  C.03 WAN via Static IP, Route, and DNS
 Leads to    C.04 WAN via PPPoE Client
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -81,13 +83,13 @@ Leads to    C.04 WAN via PPPoE Client
 
 The examples below use `192.168.1.50/24` and gateway `192.168.1.1`. Replace them with your values.
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Prepare
 
 Reset to an empty configuration, create the lists, prepare wlan1 if used, and add the WAN interface to the `WAN` list, as in C.02 Steps 1, 2, 3, and 5. Do not add a DHCP client.
 
-`TODO` ![Step 1](images/cli/01-prepare.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-prepare.png`
 
 ### Step 2 — Add the WAN address
 
@@ -98,7 +100,7 @@ Reset to an empty configuration, create the lists, prepare wlan1 if used, and ad
 
 [1][3]
 
-`TODO` ![Step 2](images/cli/02-address.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-address.png`
 
 ### Step 3 — Test the gateway before routing
 
@@ -108,7 +110,7 @@ Reset to an empty configuration, create the lists, prepare wlan1 if used, and ad
 
 The gateway is on the connected network, so this works without any route. [4]
 
-`TODO` ![Step 3](images/cli/03-ping-gateway.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-ping-gateway.png`
 
 ### Step 4 — Add the default route
 
@@ -120,7 +122,7 @@ The gateway is on the connected network, so this works without any route. [4]
 
 [1][2]
 
-`TODO` ![Step 4](images/cli/04-default-route.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-default-route.png`
 
 ### Step 5 — Set DNS
 
@@ -131,7 +133,7 @@ The gateway is on the connected network, so this works without any route. [4]
 
 [1][5]
 
-`TODO` ![Step 5](images/cli/05-dns.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-dns.png`
 
 ### Verify (CLI)
 
@@ -142,7 +144,7 @@ The gateway is on the connected network, so this works without any route. [4]
 | Ping google.com | Replies only after Step 5 | `TODO` |
 | `/ip/route/print` | Static `0.0.0.0/0` via your gateway | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /system/reset-configuration no-defaults=yes skip-backup=yes
@@ -150,9 +152,9 @@ The gateway is on the connected network, so this works without any route. [4]
 
 Repeat Method A Step 1 preparation (lists and WAN membership) in WinBox or the terminal.
 
-`TODO` ![Reset](images/gui/00-reset.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/00-reset.png`
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -161,31 +163,31 @@ Repeat Method A Step 1 preparation (lists and WAN membership) in WinBox or the t
 
 **IP → Addresses → +**: Address `192.168.1.50/24`, Interface `ether1`.
 
-`TODO` ![Step 1](images/gui/01-address.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-address.png`
 
 ### Step 2 — Add the default route
 
 **IP → Routes → +**: Dst. Address `0.0.0.0/0`, Gateway `192.168.1.1`.
 
-`TODO` ![Step 2](images/gui/02-default-route.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-default-route.png`
 
 ### Step 3 — Set DNS
 
 **IP → DNS**: Servers `8.8.8.8`.
 
-`TODO` ![Step 3](images/gui/03-dns.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-dns.png`
 
 ### Step 4 — Test
 
 **Tools → Ping**: the gateway, `8.8.8.8`, then `google.com`.
 
-`TODO` ![Step 4](images/gui/04-ping.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/04-ping.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -194,7 +196,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | 8.8.8.8 answers, names fail | No DNS server | `/ip/dns/print`. [5] |
 | Works for a while, then another device loses access | Static address inside upstream DHCP pool | Choose an address outside the pool. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -203,13 +205,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `/ip/dns/set servers=d` | Router DNS [1][5] |
 | `check-gateway` | Stop using a dead gateway [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Static WAN = address + default route + DNS; test after each one.
 - The symptom points to the missing piece: no gateway reply, no internet IP, or no names.
 - Never pick a static address from another device's DHCP pool.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
 2. [RouterOS Manual — Routing decision](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/)
@@ -221,4 +223,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [C.02 — WAN via DHCP Client](../02-wan-dhcp-client/README.md) · **Next:** [C.04 — WAN via PPPoE Client](../04-wan-pppoe-client/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
