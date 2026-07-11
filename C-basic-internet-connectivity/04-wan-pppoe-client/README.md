@@ -81,17 +81,24 @@ Leads to    L.01 PPPoE Server, Profiles, and Secrets
 
 | Item | Value |
 | --- | --- |
-| Client | MikroTik hAP lite, empty configuration + `WAN`/`LAN` lists (C.02 Steps 1, 2) |
-| "ISP" | MikroTik CHR in GNS3 or VirtualBox |
-| Link | hAP lite ether1 ↔ CHR ether3 (bridged to the physical NIC) |
+| Client | A CHR or the hAP lite, empty configuration + `WAN`/`LAN` lists (C.02 Steps 1, 2) |
+| "ISP" | A second CHR |
+| Link | Client `ether1` ↔ ISP `ether3` |
 | Account | user `alice`, password `Example-pass-1` (from the manual's example) |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Two CHRs. One is the ISP, the other one takes the place of the hAP lite. Is `ether1` your management port? [Move all ports up by one](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#labs-with-two-or-more-routers). |
+| hAP lite | ⚠️ Partly | Only as the client. The ISP is always a CHR, and it needs a cable to the hAP lite. |
 
 **Topology**
 
 ```mermaid
 flowchart LR
     ISP["ISP: CHR<br/>PPPoE server, pool 10.0.0.10-100"]
-    ISP ---|"CHR ether3 to hAP lite ether1<br/>PPPoE session"| R["hAP lite<br/>PPPoE client"]
+    ISP ---|"ether3 to ether1<br/>PPPoE session"| R["Client router<br/>PPPoE client"]
     R ---|"ether2, WinBox by MAC"| PC["Laptop"]
 ```
 
@@ -118,7 +125,7 @@ Do not give the server interface an IP address or a DHCP server. [[1f]]
 
 Source: [[1d]]
 
-The `internet` service from the CHR should appear.
+The `internet` service of the ISP should appear.
 
 ### Step 2 — Add the client
 
