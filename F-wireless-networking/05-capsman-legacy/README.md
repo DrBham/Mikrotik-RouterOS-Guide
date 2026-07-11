@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 With several access points, configuring each one by hand quickly becomes error-prone. CAPsMAN (Controlled Access Point system Manager) lets one MikroTik manage the radios of many others, called CAPs. This topic explains legacy CAPsMAN, which is the version for the hAP lite's `wireless` package.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Offices, schools, and homes with more than one AP need the same SSID and password everywhere, and changes in one place. CAPsMAN provides that without buying a separate controller.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [F.01 — Wireless AP Basics](../01-wireless-ap-basics/README.md) | Radio settings. |
 | [F.02 — Wireless Security Profiles](../02-wireless-security-profiles/README.md) | WPA2. |
 
-## Theory
+## 📚 Theory
 
 ### Legacy and WiFi CAPsMAN
 
@@ -68,7 +70,7 @@ This topic  F.05 CAPsMAN (Legacy Wireless)
 Leads to    G.01 Static Routes
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -79,7 +81,7 @@ Leads to    G.01 Static Routes
 > [!NOTE]
 > A 2.4 GHz configuration is needed for the hAP lite. Valid `channel.band` values include `2ghz-b/g/n`. [2] If `channel.frequency` is left blank, CAPsMAN picks the least occupied frequency itself. [2]
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Manager
 
@@ -89,7 +91,7 @@ Leads to    G.01 Static Routes
 
 [1][2] `enabled` (`yes` or `no`, default `no`) is the manager property that turns CAPsMAN on or off. [1]
 
-`TODO` ![Step 1](images/cli/01-manager.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-manager.png`
 
 ### Step 2 — Security, configuration, provisioning
 
@@ -104,7 +106,7 @@ Enter the three commands from the theory section with a 2.4 GHz band and your ow
 > [!CAUTION]
 > **Privacy:** cover the passphrase and SSID if personal. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 2](images/cli/02-config.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-config.png`
 
 ### Step 3 — Make the hAP lite a CAP
 
@@ -117,7 +119,7 @@ Enter the three commands from the theory section with a 2.4 GHz band and your ow
 > [!NOTE]
 > The manual shows these properties and their print output, but no full `set` line for the manager or the CAP. The Step 1 and Step 3 commands are built from those documented properties and still need a lab check.
 
-`TODO` ![Step 3](images/cli/03-cap.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-cap.png`
 
 ### Step 4 — Check on the manager
 
@@ -127,7 +129,7 @@ Enter the three commands from the theory section with a 2.4 GHz band and your ow
 
 [1] The hAP lite's radio appears and is bound (`B` flag).
 
-`TODO` ![Step 4](images/cli/04-interfaces.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-interfaces.png`
 
 ### Verify (CLI)
 
@@ -136,11 +138,11 @@ Enter the three commands from the theory section with a 2.4 GHz band and your ow
 | CAP radio on manager | Listed, bound [1] | `TODO` |
 | Phone connects to the managed SSID | Yes | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Disable the CAP on the hAP lite and remove the provisioning, configuration, and security entries on the manager; then `/caps-man/manager set enabled=no`. Reset the hAP lite (A.05) to get its local wireless settings back.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -149,19 +151,19 @@ Disable the CAP on the hAP lite and remove the provisioning, configuration, and 
 
 **CAPsMAN → Manager**: Enabled. Add Security, Configuration, and Provisioning entries.
 
-`TODO` ![Step 1](images/gui/01-manager.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-manager.png`
 
 ### Step 2 — CAP
 
 On the hAP lite: **Wireless → CAP**: Enabled, Interfaces `wlan1`, Discovery Interfaces `bridge`, as in Method A Step 3.
 
-`TODO` ![Step 2](images/gui/02-cap.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-cap.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -169,7 +171,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | CAP joins but no SSID | No provisioning rule match | Add a rule. [1] |
 | A newer AP cannot join | It runs `wifi`, not `wireless` [1] | Use WiFi CAPsMAN for it. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -178,12 +180,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | configuration + provisioning | What each CAP radio gets [1] |
 | CAP | Level 4 license or higher [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Configure once on the manager, apply to every AP.
 - The hAP lite can only join legacy CAPsMAN.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — CAPsMAN](https://manual.mikrotik.com/docs/wireless/abgn/capsman/)
 2. [RouterOS Manual — AP Controller (CAPsMAN)](https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman/)
@@ -193,4 +195,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [F.04 — Virtual AP Guest Network](../04-virtual-ap-guest-network/README.md) · **Next:** [Chapter G — Routing Fundamentals](../../G-routing-fundamentals/01-static-routes/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
