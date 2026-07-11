@@ -64,6 +64,15 @@ E.08 Back To Home (behind CGN) ──► M.03 manual WireGuard (with a public ad
 | Router | `TODO` an ARM/ARM64 MikroTik device, RouterOS ≥ 7.12 [1] |
 | Client | Laptop with the WireGuard app, on a different network (phone hotspot) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    R["ARM/ARM64 MikroTik<br/>Back To Home"] --- NET(("Internet"))
+    NET --- RELAY["MikroTik relay"]
+    NET --- PC["Laptop, WireGuard app<br/>on a phone hotspot"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Check support
@@ -143,6 +152,10 @@ Connect the laptop to a phone hotspot, activate the tunnel, and open the router'
 
 Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can also set up and share access; the first setup must be done from the router's LAN. [1]
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -150,6 +163,11 @@ Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can a
 | Option missing or rejected | Unsupported CPU or RouterOS < 7.12 [1] | Check Step 1. |
 | Connected but LAN unreachable | `allow-lan=no` (default) [1] | Create the user with `allow-lan=yes`. |
 | Slow connection | Traffic goes through the relay [1] | Expected without a public address. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Back To Home needs an ARM, ARM64, or TILE CPU and RouterOS 7.12 or later; the hAP lite (SMIPS) and CHR on x86 cannot run it.
 
 ## ⚡ Quick Recap
 
