@@ -113,6 +113,16 @@ These are the manual's server commands. [[1f]]
 /interface/pppoe-server/server/add service-name=internet interface=ether3 default-profile=subscribers disabled=no
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `ranges=10.0.0.10-10.0.0.100` | First and last address the pool can hand out. |
+| `local-address=10.0.0.1` | The router's own address inside the tunnel. |
+| `remote-address=pppoe-pool` | The pool that gives the client its address inside the tunnel. |
+| `profile=subscribers` | The PPP profile applied to this user. |
+| `default-profile=subscribers` | The PPP profile used for sessions on this server. |
+
+Full argument list: [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool) · [`/ppp/profile`](https://manual.mikrotik.com/docs/cli-reference/ppp/profile/#ppp-profile) · [`/ppp/secret`](https://manual.mikrotik.com/docs/cli-reference/ppp/secret/#ppp-secret) · [`/interface/pppoe-server/server`](https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-server/server/#interface-pppoe-server-server)
+
 Do not give the server interface an IP address or a DHCP server. [[1f]]
 
 ## 💻 Method A — CLI
