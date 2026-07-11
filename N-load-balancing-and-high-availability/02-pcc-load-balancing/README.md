@@ -93,9 +93,19 @@ flowchart LR
     R ---|"ether_LAN 192.168.100.1/24"| LAN["LAN"]
 ```
 
-Rename interfaces with `/interface/set ether1 name=ether_ISP1` etc. to match the manual.
+The provider routers are the two CHRs of [N.01](../01-wan-failover/README.md), with `10.10.4.1/24` and `10.10.5.1/24` on their `ether2`.
 
 ## 💻 Method A — CLI
+
+### Before you start — port names
+
+The manual uses names that say what a port does. Give your ports the same names:
+
+```routeros
+/interface/set ether1 name=ether_ISP1
+/interface/set ether2 name=ether_ISP2
+/interface/set ether3 name=ether_LAN
+```
 
 ### Step 1 — Addresses and tables
 
