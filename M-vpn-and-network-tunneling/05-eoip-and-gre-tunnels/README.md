@@ -50,6 +50,23 @@ EoIP is a MikroTik protocol that carries full Ethernet frames, including broadca
 
 Source: [[2c]]
 
+### IPIP
+
+IPIP is the simplest of the three. It puts one IPv4 packet into another and nothing else. [[4a]] The configuration is the same as for GRE, with another menu:
+
+```routeros
+/interface/ipip/add name=ipip1 local-address=192.168.80.1 remote-address=192.168.90.1
+```
+
+| | GRE | IPIP | EoIP |
+| --- | --- | --- | --- |
+| Carries | IPv4 and IPv6 [[1a]] | IPv4 only [[4a]] | Ethernet frames [[2d]] |
+| Overhead over IPv4 | 24 bytes | 20 bytes [[4a]] | 42 bytes |
+| Name in the firewall | `gre` | `ipencap` [[4b]] | `gre` |
+| Other end | Any vendor [[1a]] | Any vendor; turn `keepalive` off if it does not answer [[4c]] | MikroTik only [[2d]] |
+
+All three have a keepalive. When the other end stops answering, the `R` flag disappears after about 100 seconds. [[1b]] For a faster change, use `keepalive=1s,2`: about two seconds. [[2a]]
+
 ### Encryption
 
 Both tunnels can be encrypted with the same `ipsec-secret` on both ends. The router then creates the IPsec peer and the policy by itself. [[2e]] FastPath and IPsec do not work together, so turn FastPath off first, for EoIP [[2e]] and for GRE [[3]]:
@@ -233,8 +250,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — GRE](https://manual.mikrotik.com/docs/virtual-private-networks/gre/): [[1a]] top of the page · [[1b]] How the tunnel works · [[1c]] Example: connect two sites
-2. [RouterOS Manual — EoIP](https://manual.mikrotik.com/docs/virtual-private-networks/eoip/): [[2a]] How the tunnel works · [[2b]] MAC addresses · [[2c]] Example: bridge two sites over a wireless link · [[2e]] Encrypting the tunnel · [[2f]] Troubleshooting
+2. [RouterOS Manual — EoIP](https://manual.mikrotik.com/docs/virtual-private-networks/eoip/): [[2a]] How the tunnel works · [[2b]] MAC addresses · [[2c]] Example: bridge two sites over a wireless link · [[2d]] top of the page · [[2e]] Encrypting the tunnel · [[2f]] Troubleshooting
 3. [RouterOS CLI Reference — interface/gre](https://manual.mikrotik.com/docs/cli-reference/interface/gre/): [[3]] interface/gre
+4. [RouterOS Manual — IPIP](https://manual.mikrotik.com/docs/virtual-private-networks/ipip/): [[4a]] top of the page · [[4b]] Filter tunnel traffic · [[4c]] Keepalive
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/ "GRE › top of the page"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/#how-the-tunnel-works "GRE › How the tunnel works"
@@ -242,9 +260,13 @@ Each citation number opens the exact section of the source.
 [2a]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/#how-the-tunnel-works "EoIP › How the tunnel works"
 [2b]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/#mac-addresses "EoIP › MAC addresses"
 [2c]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/#example-bridge-two-sites-over-a-wireless-link "EoIP › Example: bridge two sites over a wireless link"
+[2d]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/ "EoIP › top of the page"
 [2e]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/#encrypting-the-tunnel "EoIP › Encrypting the tunnel"
 [2f]: https://manual.mikrotik.com/docs/virtual-private-networks/eoip/#troubleshooting "EoIP › Troubleshooting"
 [3]: https://manual.mikrotik.com/docs/cli-reference/interface/gre/#interface-gre "interface/gre › interface/gre"
+[4a]: https://manual.mikrotik.com/docs/virtual-private-networks/ipip/ "IPIP › top of the page"
+[4b]: https://manual.mikrotik.com/docs/virtual-private-networks/ipip/#filter-tunnel-traffic "IPIP › Filter tunnel traffic"
+[4c]: https://manual.mikrotik.com/docs/virtual-private-networks/ipip/#keepalive "IPIP › Keepalive"
 
 ---
 
