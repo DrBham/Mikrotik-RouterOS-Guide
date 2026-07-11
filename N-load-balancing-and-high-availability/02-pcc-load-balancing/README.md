@@ -59,7 +59,13 @@ The full example also marks the router's own connections (input/output chains) a
 
 ### Limits
 
-PCC does not work with HotSpot. [[1a]] FastTrack works only with the `main` table (G.02), so marked connections must not be FastTracked.
+PCC does not work with HotSpot. [[1a]] FastTrack looks up the route before the routing mark takes effect, so a marked connection must skip it. With the default configuration, change the FastTrack rule [[1f]]:
+
+```routeros
+/ip/firewall/filter/set [find comment="defconf: fasttrack"] connection-mark=no-mark
+```
+
+The rule then takes only connections without a mark. An empty CHR has no FastTrack rule, so there is nothing to change.
 
 ### How it connects
 
