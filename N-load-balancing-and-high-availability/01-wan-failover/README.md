@@ -70,6 +70,21 @@ Source: [[1c]]
 
 Static routes have scope 30 by default, which is why the host routes need `scope=10` to be usable as gateways. [[1c]]
 
+### Links with DHCP or PPPoE
+
+Here the provider gives you the gateway, and the client adds the default route itself. [[1d]]
+
+| You want to | Setting |
+| --- | --- |
+| Make a link the backup | `default-route-distance=2` on its DHCP or PPPoE client [[1d]] |
+| Check the gateway of a DHCP link | `check-gateway=ping` on the DHCP client, but only if the gateway answers a ping [[1d]] |
+| Check a host on the internet | `add-default-route=no`, and a script on the DHCP client that writes the gateway into the host route [[1e]] |
+| Have NAT and firewall on a PPPoE link | Add the PPPoE interface to the `WAN` list, not the port below it [[1d]] |
+
+### Two hosts for each link
+
+With one host, a failure of that host alone moves the traffic, although the link is fine. Give each link two hosts and two default routes with the same distance. The traffic moves only when both hosts are silent. [[1f]]
+
 ### NAT and open connections
 
 Every WAN port needs NAT: its own masquerade rule, or a place in the `WAN` list of the default configuration. [[1g]] Connections open at the moment of failover can break. [[1h]]
@@ -221,12 +236,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/): [[1a]] Check the gateways · [[1b]] Change the gateway check timing · [[1c]] Check hosts on the internet · [[1g]] Prepare NAT · [[1h]] What happens to open connections · [[1i]] top of the page
+1. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/): [[1a]] Check the gateways · [[1b]] Change the gateway check timing · [[1c]] Check hosts on the internet · [[1d]] Use the default routes of the clients · [[1e]] Check hosts on the internet · [[1f]] Check two hosts for each link · [[1g]] Prepare NAT · [[1h]] What happens to open connections · [[1i]] top of the page
 2. [RouterOS CLI Reference — routing/settings](https://manual.mikrotik.com/docs/cli-reference/routing/settings/): [[2]] routing/settings
 
 [1a]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#check-the-gateways "Failover (WAN Backup) › Check the gateways"
 [1b]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#change-the-gateway-check-timing "Failover (WAN Backup) › Change the gateway check timing"
 [1c]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#check-hosts-on-the-internet "Failover (WAN Backup) › Check hosts on the internet"
+[1d]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#use-the-default-routes-of-the-clients "Failover (WAN Backup) › Use the default routes of the clients"
+[1e]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#check-hosts-on-the-internet-1 "Failover (WAN Backup) › Check hosts on the internet"
+[1f]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#check-two-hosts-for-each-link "Failover (WAN Backup) › Check two hosts for each link"
 [1g]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#prepare-nat "Failover (WAN Backup) › Prepare NAT"
 [1h]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#what-happens-to-open-connections "Failover (WAN Backup) › What happens to open connections"
 [1i]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/ "Failover (WAN Backup) › top of the page"
