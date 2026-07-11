@@ -140,7 +140,13 @@ Disconnect ISP1's gateway. Within about 20 seconds the distance-2 route becomes 
 
 ### Step 4 — Method 2 routes
 
-Remove the Method 1 routes and add the four Method 2 routes. [[1c]] Now break ISP1's upstream instead of its gateway; failover still happens.
+Remove the default routes of Method 1:
+
+```routeros
+/ip/route/remove [find dst-address=0.0.0.0/0]
+```
+
+Then add the four routes of Method 2 from the theory section. [[1c]] On ISP1, run `/interface/disable ether1`. The gateway `10.111.0.1` still answers, but `8.8.8.8` does not. Method 1 would keep the dead link. Method 2 moves the traffic to ISP2.
 
 ### Verify (CLI)
 
@@ -152,7 +158,13 @@ Remove the Method 1 routes and add the four Method 2 routes. [[1c]] Now break IS
 
 ## 🔄 Reset Before Method B
 
-Remove the failover routes and the ether2 NAT rule; return ether2 to the bridge if needed.
+Method B repeats only the routes, so the addresses and the NAT stay.
+
+```routeros
+/ip/route/remove [find dst-address=0.0.0.0/0]
+/ip/route/remove [find dst-address=8.8.8.8/32]
+/ip/route/remove [find dst-address=8.8.4.4/32]
+```
 
 ## 🪟 Method B — WinBox (GUI)
 
