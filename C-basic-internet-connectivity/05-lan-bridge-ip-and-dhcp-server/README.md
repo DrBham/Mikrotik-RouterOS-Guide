@@ -64,9 +64,16 @@ Leads to    C.06 NAT Masquerade · D.02 Bridge Ports and Host Table · E.01 DHCP
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | C.02 finished (WAN online, `WAN`/`LAN` lists) |
 | Laptop | ether2, WinBox by MAC, Ethernet set to automatic (DHCP) |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Leave out the ports that your virtual machine does not have. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
