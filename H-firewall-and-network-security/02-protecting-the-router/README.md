@@ -6,22 +6,24 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Starting from the Chapter C router (empty configuration plus WAN, LAN, and NAT), this topic writes the `input` chain that protects the router itself, following the rules in MikroTik's firewall guide.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 The Chapter C build has no input filter at all, so every service on the router is reachable from the WAN. This topic closes that gap and shows why the order of five short rules matters.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
@@ -29,7 +31,7 @@ The Chapter C build has no input filter at all, so every service on the router i
 | [C.06 — NAT Masquerade](../../C-basic-internet-connectivity/06-nat-masquerade/README.md) | The router being protected. |
 | [A.04 — RouterOS CLI Basics](../../A-mikrotik-fundamentals/04-routeros-cli-basics/README.md) | Safe mode. |
 
-## Theory
+## 📚 Theory
 
 ### The manual's input rules
 
@@ -68,7 +70,7 @@ This topic  H.02 Protecting the Router
 Leads to    H.03 Protecting the LAN · H.04 Address Lists and RAW Rules · M.02 WireGuard Site-to-Site · P.04 IPv6 Firewall · Q.03 SNMP Monitoring
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -77,7 +79,7 @@ Leads to    H.03 Protecting the LAN · H.04 Address Lists and RAW Rules · M.02 
 | Starting state | Chapter C build (C.02 + C.05 + C.06), lists `WAN` and `LAN` |
 | Laptop | ether2, `192.168.88.x` |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Turn on safe mode
 
@@ -87,7 +89,7 @@ Press Ctrl+X. [4]
 
 Enter the six commands from the theory section, in order. [1]
 
-`TODO` ![Step 2](images/cli/02-rules.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-rules.png`
 
 ### Step 3 — Check the order and counters
 
@@ -97,7 +99,7 @@ Enter the six commands from the theory section, in order. [1]
 
 [1] The established rule should count most packets.
 
-`TODO` ![Step 3](images/cli/03-stats.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-stats.png`
 
 ### Step 4 — Leave safe mode
 
@@ -111,7 +113,7 @@ From a device on the upstream network, try to reach the router's WAN address on 
 Test-NetConnection <router-WAN-address> -Port 8291
 ```
 
-`TODO` ![Step 5](images/cli/05-wan-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-wan-test.png`
 
 ### Verify (CLI)
 
@@ -122,14 +124,14 @@ Test-NetConnection <router-WAN-address> -Port 8291
 | Ping router from WAN | Works (ICMP accepted) | `TODO` |
 | LAN internet | Still works (forward chain untouched) | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/firewall/filter/remove [find chain=input]
 /ip/firewall/address-list/remove [find list=allowed_to_router]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -142,19 +144,19 @@ Click **Safe Mode** in WinBox.
 
 **IP → Firewall → Address Lists → +**: Name `allowed_to_router`, Address `192.168.88.2-192.168.88.254`.
 
-`TODO` ![Step 2](images/gui/02-address-list.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-address-list.png`
 
 ### Step 3 — Filter rules
 
 **IP → Firewall → Filter Rules → +** five times, matching the CLI rules. Check the order in the list.
 
-`TODO` ![Step 3](images/gui/03-rules.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-rules.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep the changes.
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -162,7 +164,7 @@ Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep th
 | Router cannot resolve names or update | Established rule missing or below the drop | Order matters. [1] |
 | No rule counts anything | Rules in `forward` instead of `input` | H.01. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -172,12 +174,12 @@ Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep th
 | Final drop | Default deny for `input` [1] |
 | Safe mode | Undo if you lock yourself out [4] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Always work in safe mode when changing input rules.
 - The router should answer management only from the LAN.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
 2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
@@ -188,4 +190,4 @@ Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep th
 
 **Previous:** [H.01 — Firewall Concepts and Packet Flow](../01-firewall-concepts-and-packet-flow/README.md) · **Next:** [H.03 — Protecting the LAN](../03-protecting-the-lan/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
