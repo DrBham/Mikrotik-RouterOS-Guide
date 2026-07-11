@@ -69,6 +69,15 @@ D.04 mirroring ──► Chapter Q packet sniffer and Wireshark
 | Source | A device on ether2 (or the uplink) |
 | Target | Laptop with Wireshark on ether3 |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    R["hAP lite<br/>switch chip"]
+    SRC["Source device"] ---|"ether2 (mirror source)"| R
+    R ---|"ether3 (mirror target)"| PC["Laptop<br/>Wireshark"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Read the switch chip
@@ -140,12 +149,22 @@ Same as Method A Step 3.
 
 Same checks as [Verify (CLI)](#verify-cli). Disable mirroring afterwards.
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | No mirrored frames | Ports on different switch chips, or chip without mirroring [1] | Check the chip table. |
 | Device unreachable after mirroring | Loop through mirrored ports [1] | Remove the mirror locally or reset. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Mirroring depends on the switch chip read in Step 1; the packet sniffer (Q.05) is the software alternative.
 
 ## ⚡ Quick Recap
 
