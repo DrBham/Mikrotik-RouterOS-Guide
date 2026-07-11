@@ -67,6 +67,8 @@ Once the session is up, two pings from the client show the limit. `size` is the 
 /ping 10.0.0.1 size=1500 do-not-fragment count=2
 ```
 
+CLI reference: [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping)
+
 The first gets replies. The second fails with `packet too large and cannot be fragmented`, because the packet is larger than the MTU of the outgoing interface. [[3]]
 
 ### How it connects
@@ -133,7 +135,7 @@ Do not give the server interface an IP address or a DHCP server. [[1f]]
 /interface/pppoe-client/scan ether1 duration=5
 ```
 
-Source: [[1d]]
+CLI reference: [`/interface/pppoe-client/scan`](https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/scan/#interface-pppoe-client-scan) · Source: [[1d]]
 
 The `internet` service of the ISP should appear.
 
@@ -143,13 +145,15 @@ The `internet` service of the ISP should appear.
 /interface/pppoe-client/add name=pppoe-out1 interface=ether1 user=alice password=Example-pass-1 add-default-route=yes use-peer-dns=yes disabled=no
 ```
 
-Source: [[1d]]
+CLI reference: [`/interface/pppoe-client`](https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/#interface-pppoe-client) · Source: [[1d]]
 
 ### Step 3 — Check the session
 
 ```routeros
 /interface/pppoe-client/monitor pppoe-out1 once
 ```
+
+CLI reference: [`/interface/pppoe-client/monitor`](https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/monitor/#interface-pppoe-client-monitor)
 
 Expect `status: connected` and `mtu: 1492`. [[1d]]
 
@@ -161,7 +165,7 @@ Expect `status: connected` and `mtu: 1492`. [[1d]]
 /ip/route/print
 ```
 
-Source: [[1d]]
+CLI reference: [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · Source: [[1d]]
 
 The address from the pool and a default route via `pppoe-out1` appear.
 
@@ -180,6 +184,8 @@ The address from the pool and a default route via `pppoe-out1` appear.
 /interface/pppoe-client/remove pppoe-out1
 /interface/list/member/remove [find interface=pppoe-out1]
 ```
+
+CLI reference: [`/interface/pppoe-client`](https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/#interface-pppoe-client) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member)
 
 ## 🪟 Method B — WinBox (GUI)
 
