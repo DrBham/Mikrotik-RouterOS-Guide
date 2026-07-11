@@ -85,6 +85,28 @@ Leads to    N.01 WAN Failover
 
 ## 💻 Method A — CLI
 
+### Before you start — addresses
+
+Two empty CHRs have no addresses yet. `ether1` is the link between the routers, and `ether2` is the LAN.
+
+Office 1:
+
+```routeros
+/ip/address/add address=203.0.113.1/24 interface=ether1
+/ip/address/add address=10.1.202.1/24 interface=ether2
+/ip/route/add dst-address=0.0.0.0/0 gateway=203.0.113.2
+```
+
+Office 2:
+
+```routeros
+/ip/address/add address=203.0.113.2/24 interface=ether1
+/ip/address/add address=10.1.101.1/24 interface=ether2
+/ip/route/add dst-address=0.0.0.0/0 gateway=203.0.113.1
+```
+
+In a real network, the default route points to the provider. It is needed here too: IPsec has no interface of its own, and the router compares a packet with the policies only at the end, after routing. [[3]] Connect a PC to `ether2` on each side, so that the LAN interfaces are running.
+
 ### Step 1 — Phase 1 and 2, peer, identity
 
 The first four commands on Office 1, and the mirror on Office 2. [[2a]]
@@ -190,6 +212,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/): [[1a]] The configuration menus · [[1b]] How IKE works
 2. [RouterOS Manual — IPsec site-to-site](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/): [[2a]] Office 1 · [[2b]] Office 2 · [[2c]] Keep NAT away from the tunnel traffic · [[2d]] Keep FastTrack away from the tunnel traffic · [[2e]] Allow IPsec in the firewall · [[2f]] Check the tunnel
+3. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[3]] IPsec policies
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/#the-configuration-menus "IPsec › The configuration menus"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/#how-ike-works "IPsec › How IKE works"
@@ -199,6 +222,7 @@ Each citation number opens the exact section of the source.
 [2d]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#keep-fasttrack-away-from-the-tunnel-traffic "IPsec site-to-site › Keep FastTrack away from the tunnel traffic"
 [2e]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#allow-ipsec-in-the-firewall "IPsec site-to-site › Allow IPsec in the firewall"
 [2f]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#check-the-tunnel "IPsec site-to-site › Check the tunnel"
+[3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#ipsec-policies "Packet Flow in RouterOS › IPsec policies"
 
 ---
 
