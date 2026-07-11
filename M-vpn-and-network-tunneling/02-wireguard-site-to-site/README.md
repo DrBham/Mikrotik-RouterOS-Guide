@@ -55,6 +55,14 @@ The tunnel gets its own small subnet, and each router needs a route to the other
 
 [1] Office 2 mirrors it with `allowed-address=10.1.202.0/24,10.255.255.1/32`, endpoint `192.168.90.1`, address `10.255.255.2/30`, and a route to `10.1.202.0/24`. [1]
 
+### How it connects
+
+```text
+Builds on   M.01 VPN and Tunnel Concepts · G.01 Static Routes · H.02 Protecting the Router
+This topic  M.02 WireGuard Site-to-Site
+Leads to    M.03 WireGuard Road Warrior
+```
+
 ## Lab Environment
 
 ```text
@@ -182,6 +190,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [M.01 — VPN and Tunnel Concepts](../01-vpn-and-tunnel-concepts/README.md) · **Next:** M.03 — WireGuard Road Warrior
+**Previous:** [M.01 — VPN and Tunnel Concepts](../01-vpn-and-tunnel-concepts/README.md) · **Next:** [M.03 — WireGuard Road Warrior](../03-wireguard-road-warrior/README.md)
 
 [Back to the main learning journal](../../README.md)
