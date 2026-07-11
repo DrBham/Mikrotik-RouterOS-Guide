@@ -30,41 +30,41 @@ In real networks only the edge router knows the way to the internet, and branche
 
 ### Default route into OSPF
 
-`originate-default=if-installed` makes the router advertise a default route into OSPF only while it has one itself. [1]
+`originate-default=if-installed` makes the router advertise a default route into OSPF only while it has one itself. [[1a]]
 
 ```routeros
 /routing/ospf/instance set v2inst originate-default=if-installed
 ```
 
-Source: [1]
+Source: [[1a]]
 
 ### Redistribution
 
-`redistribute=` injects routes from other sources, such as static or RIP routes, into OSPF. [1]
+`redistribute=` injects routes from other sources, such as static or RIP routes, into OSPF. [[1a]]
 
 ### Areas and ABRs
 
-Every area attaches to the backbone `0.0.0.0`; a router with interfaces in two areas is an ABR. [1][2] A non-backbone area is created with its own ID:
+Every area attaches to the backbone `0.0.0.0`; a router with interfaces in two areas is an ABR. [[1c]][[2]] A non-backbone area is created with its own ID:
 
 ```routeros
 /routing/ospf/area add name=area1 area-id=1.1.1.1 type=default instance=v2inst
 ```
 
-Source: [1]
+Source: [[1d]]
 
 ### Summarisation
 
-An area range on the ABR replaces many routes from an area with one summary when advertising it to the backbone. [1]
+An area range on the ABR replaces many routes from an area with one summary when advertising it to the backbone. [[1e]]
 
 ```routeros
 /routing/ospf/area/range add prefix=10.0.0.0/16 area=area1 advertise=yes cost=10
 ```
 
-Source: [1]
+Source: [[1e]]
 
 ### Stub areas
 
-A stub area receives no external routes; a totally stubby area (stub with `no-summaries`) also receives no inter-area routes, just a default. [1]
+A stub area receives no external routes; a totally stubby area (stub with `no-summaries`) also receives no inter-area routes, just a default. [[1i]]
 
 ### How it connects
 
@@ -103,7 +103,7 @@ R1:
 /routing/ospf/instance set v2inst originate-default=if-installed
 ```
 
-Source: [1]
+Source: [[1a]]
 
 R2 and R3 now learn `0.0.0.0/0` from OSPF.
 
@@ -117,7 +117,7 @@ R3:
 /routing/ospf/interface-template add networks=10.3.0.0/16 area=area1
 ```
 
-Source: [1]
+Source: [[1d]]
 
 Add a second LAN `10.3.4.1/24` on R3 so the summary has two routes to replace.
 
@@ -129,7 +129,7 @@ R3:
 /routing/ospf/area/range add prefix=10.3.0.0/16 area=area1 advertise=yes
 ```
 
-Source: [1]
+Source: [[1e]]
 
 R1 and R2 now see one `10.3.0.0/16` route instead of two `/24`s.
 
@@ -139,7 +139,7 @@ R1 and R2 now see one `10.3.0.0/16` route instead of two `/24`s.
 | --- | --- |
 | R2 default route | Learned from OSPF |
 | R1/R2 routes to area 1 | One `10.3.0.0/16` |
-| R1 uplink down | Default route withdrawn (`if-installed`) [1] |
+| R1 uplink down | Default route withdrawn (`if-installed`) [[1a]] |
 
 ## 🔄 Reset Before Method B
 
@@ -163,9 +163,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| No default in OSPF | R1 has no default route itself (`if-installed`) | Check R1's DHCP client. [1] |
-| Area 1 routes missing | R3 not connected to the backbone | An ABR needs a backbone interface. [2] |
-| Summary not shown | Range on the wrong router | Configure it on the ABR. [1] |
+| No default in OSPF | R1 has no default route itself (`if-installed`) | Check R1's DHCP client. [[1a]] |
+| Area 1 routes missing | R3 not connected to the backbone | An ABR needs a backbone interface. [[1j]] |
+| Summary not shown | Range on the wrong router | Configure it on the ABR. [[1e]] |
 
 ## 🚧 Limitations
 
@@ -176,10 +176,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `originate-default=if-installed` | Share the default route [1] |
-| `area-id=1.1.1.1` | Non-backbone area [1] |
-| `/routing/ospf/area/range` | Summarise on the ABR [1] |
-| `type=stub`, `no-summaries` | Fewer routes in an area [1] |
+| `originate-default=if-installed` | Share the default route [[1a]] |
+| `area-id=1.1.1.1` | Non-backbone area [[1d]] |
+| `/routing/ospf/area/range` | Summarise on the ABR [[1e]] |
+| `type=stub`, `no-summaries` | Fewer routes in an area [[1i]] |
 
 ## 💡 Key Takeaways
 
@@ -188,8 +188,18 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/)
-2. [RouterOS Manual — Understanding OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[1a]] External routing information and default route · [[1c]] top of the page · [[1d]] Standard area · [[1e]] Route summarization · [[1i]] Totally stubby area · [[1j]] Virtual link
+2. [RouterOS Manual — Understanding OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/): [[2]] Terminology
+
+[1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#external-routing-information-and-default-route "OSPF Areas and Virtual Links › External routing information and default route"
+[1c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/ "OSPF Areas and Virtual Links › top of the page"
+[1d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#standard-area "OSPF Areas and Virtual Links › Standard area"
+[1e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#route-summarization "OSPF Areas and Virtual Links › Route summarization"
+[1i]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#totally-stubby-area "OSPF Areas and Virtual Links › Totally stubby area"
+[1j]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#virtual-link "OSPF Areas and Virtual Links › Virtual link"
+[2]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/#terminology "Understanding OSPF › Terminology"
 
 ---
 
