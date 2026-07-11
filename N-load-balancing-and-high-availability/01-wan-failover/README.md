@@ -40,6 +40,17 @@ The route with the lower distance is used while it is active. With `check-gatewa
 
 Source: [[1a]]
 
+The time comes from three settings, which apply to all routes with `check-gateway=ping`:
+
+| `/routing/settings` | Default [[2]] | Faster example [[1b]] |
+| --- | --- | --- |
+| `check-gateway-ping-interval` | 10 s | 1 s |
+| `check-gateway-ping-timeout` | 1 s | 500 ms |
+| `check-gateway-ping-count` | 2, so the third missed ping counts | 1, so the second missed ping counts |
+| Time until the change | About 20 s [[1a]] | About 2 s |
+
+Short times also react to a short loss of replies. Choose values that fit the quality of the line. [[1b]]
+
 ### The limitation
 
 A gateway that answers does not prove the provider has internet access. [[1b]]
@@ -211,6 +222,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/): [[1a]] Check the gateways · [[1b]] Change the gateway check timing · [[1c]] Check hosts on the internet · [[1g]] Prepare NAT · [[1h]] What happens to open connections · [[1i]] top of the page
+2. [RouterOS CLI Reference — routing/settings](https://manual.mikrotik.com/docs/cli-reference/routing/settings/): [[2]] routing/settings
 
 [1a]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#check-the-gateways "Failover (WAN Backup) › Check the gateways"
 [1b]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#change-the-gateway-check-timing "Failover (WAN Backup) › Change the gateway check timing"
@@ -218,6 +230,7 @@ Each citation number opens the exact section of the source.
 [1g]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#prepare-nat "Failover (WAN Backup) › Prepare NAT"
 [1h]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/#what-happens-to-open-connections "Failover (WAN Backup) › What happens to open connections"
 [1i]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/ "Failover (WAN Backup) › top of the page"
+[2]: https://manual.mikrotik.com/docs/cli-reference/routing/settings/#routing-settings "routing/settings › routing/settings"
 
 ---
 
