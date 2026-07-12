@@ -99,7 +99,11 @@ flowchart LR
 /interface/bridge/port/print
 ```
 
-[[1c]][[5]]
+| Parameter | What it does here |
+| --- | --- |
+| `name=bridge-lan` | Name of the new bridge interface. |
+
+Full argument list: [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge) · [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · Source: [[1c]]
 
 ### Step 2 — Add the LAN address and list membership
 
@@ -119,6 +123,17 @@ The manual's manual-build commands, adapted to this lab's names and pool: [[2a]]
 /ip/dhcp-server/network/add address=192.168.88.0/24 gateway=192.168.88.1 dns-server=192.168.88.1
 /ip/dhcp-server/add address-pool=pool-lan interface=bridge-lan name=dhcp-lan
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `name=pool-lan` | Name of the address pool. |
+| `ranges=192.168.88.10-192.168.88.254` | First and last address the pool can hand out. |
+| `gateway=192.168.88.1` | Default gateway sent to clients (DHCP option 3). |
+| `dns-server=192.168.88.1` | DNS server sent to clients (DHCP option 6). |
+| `address-pool=pool-lan` | The pool that clients get their addresses from. |
+| `name=dhcp-lan` | Name of the DHCP server. |
+
+Full argument list: [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool) · [`/ip/dhcp-server/network`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/network/#ip-dhcp-server-network) · [`/ip/dhcp-server`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/#ip-dhcp-server)
 
 Alternatively, run `/ip/dhcp-server/setup` and answer its prompts. [[2b]]
 
