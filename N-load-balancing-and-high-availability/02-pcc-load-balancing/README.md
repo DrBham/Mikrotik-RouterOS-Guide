@@ -164,7 +164,15 @@ Source: [[1i]]
 
 ## 🔄 Reset Before Method B
 
-Remove the mangle rules, address list, routing tables and their routes, and the two NAT rules.
+The lab router is an empty CHR, so it is safe to remove all its mangle and masquerade rules.
+
+```routeros
+/ip/firewall/mangle/remove [find]
+/ip/firewall/address-list/remove [find list=ConnectedNetworks]
+/ip/route/remove [find dst-address=0.0.0.0/0]
+/routing/table/remove [find name~"^ISP"]
+/ip/firewall/nat/remove [find action=masquerade]
+```
 
 ## 🪟 Method B — WinBox (GUI)
 
