@@ -112,7 +112,7 @@ Full argument list: [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-r
 /interface/list/member/add list=LAN interface=bridge-lan
 ```
 
-[[2a]][[6]]
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · Source: [[2a]][[6]]
 
 ### Step 3 — Create the DHCP server
 
@@ -143,7 +143,7 @@ Alternatively, run `/ip/dhcp-server/setup` and answer its prompts. [[2b]]
 /ip/dns/set allow-remote-requests=yes
 ```
 
-Source: [[3a]]
+CLI reference: [`/ip/dns`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/#ip-dns) · Source: [[3a]]
 
 ### Step 5 — Test from the laptop
 
@@ -160,7 +160,7 @@ And on the router:
 /ip/dhcp-server/lease/print
 ```
 
-Source: [[2a]]
+CLI reference: [`/ip/dhcp-server/lease`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/lease/#ip-dhcp-server-lease) · Source: [[2a]]
 
 The laptop should have an address from `.10–.254`, gateway and DNS `192.168.88.1`. It cannot reach the internet yet: NAT comes in C.06.
 
@@ -187,6 +187,8 @@ Remove what Method A added, keeping the WAN from C.02:
 /interface/bridge/port/remove [find bridge=bridge-lan]
 /interface/bridge/remove bridge-lan
 ```
+
+CLI reference: [`/ip/dhcp-server`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/#ip-dhcp-server) · [`/ip/dhcp-server/network`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/network/#ip-dhcp-server-network) · [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool) · [`/ip/dns`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/#ip-dns) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge)
 
 The ports are removed before the bridge, so no entry points to a bridge that no longer exists. Reconnect by MAC if needed.
 
