@@ -117,24 +117,34 @@ The policy line on both sides. [[2a]]
 
 ### Step 3 — NAT bypass
 
-Office 1:
+Look at your masquerade rule first:
 
 ```routeros
-/ip/firewall/nat/add chain=srcnat action=accept place-before=0 src-address=10.1.202.0/24 dst-address=10.1.101.0/24
+/ip/firewall/nat/print where chain=srcnat
 ```
 
-Office 2 with the addresses swapped. [[2c]]
+| What you see | What to do |
+| --- | --- |
+| A rule with `ipsec-policy=out,none` (default configuration) | Nothing. It leaves the tunnel traffic alone [[2c]] |
+| A masquerade rule without it | Add the bypass rule before it [[2c]] |
+| No rule (empty CHR) | Nothing. There is no NAT |
+
+The bypass rule on Office 1. On Office 2, swap the two addresses:
+
+```routeros
+/ip/firewall/nat/add chain=srcnat action=accept src-address=10.1.202.0/24 dst-address=10.1.101.0/24 comment="IPsec: no NAT" place-before=[find action=masquerade]
+```
+
+Connections from before the rule keep their NAT. Remove them, or restart the router. [[2c]]
 
 ### Step 4 — Firewall
 
 ```routeros
-/ip/firewall/filter add chain=input action=accept protocol=udp dst-port=500,4500 src-address=203.0.113.2 comment="accept IKE" place-before=0
-/ip/firewall/filter add chain=input action=accept protocol=ipsec-esp src-address=203.0.113.2 comment="accept IPsec ESP" place-before=0
+/ip/firewall/filter add chain=input action=accept protocol=udp dst-port=500,4500 src-address=203.0.113.2 comment="accept IKE" place-before=[find comment="defconf: drop all not coming from LAN"]
+/ip/firewall/filter add chain=input action=accept protocol=ipsec-esp src-address=203.0.113.2 comment="accept IPsec ESP" place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
 
-Source: [[2e]]
-
-Use the other office's address on each side.
+Use the address of the other office on each side. [[2e]] With the firewall of H.02, search for `comment="Drop everything else"`. On an empty CHR nothing is dropped, so skip this step.
 
 ### Step 5 — Check
 
