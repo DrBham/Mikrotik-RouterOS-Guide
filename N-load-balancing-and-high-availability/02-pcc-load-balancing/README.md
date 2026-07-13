@@ -55,7 +55,20 @@ PCC only matches. The steps are: mark new connections with PCC, turn connection 
 
 Source: [[1c]]
 
-The full example also marks the router's own connections (input/output chains) and excludes connected networks with an address list; see the manual. [[1e]]
+Traffic to networks that are connected to the router must stay out of these rules. Step 2 takes care of that. [[1d]]
+
+### Connections of the router itself
+
+The rules above handle only the LAN. If the router offers a service on the internet, for example a VPN server, its answers must leave through the provider that the request came from [[1e]]:
+
+```routeros
+/ip/firewall/mangle/add chain=input action=mark-connection connection-state=new in-interface=ether_ISP1 new-connection-mark=ISP1
+/ip/firewall/mangle/add chain=input action=mark-connection connection-state=new in-interface=ether_ISP2 new-connection-mark=ISP2
+/ip/firewall/mangle/add chain=output action=mark-routing connection-mark=ISP1 new-routing-mark=ISP1_table
+/ip/firewall/mangle/add chain=output action=mark-routing connection-mark=ISP2 new-routing-mark=ISP2_table
+```
+
+The input rules do not use PCC. They only remember the port. [[1e]]
 
 ### Limits
 
@@ -133,7 +146,7 @@ Source: [[1d]]
 
 ### Step 3 — Classify and route
 
-Enter the four mangle rules and four routes from the theory section, plus the input/output rules from the manual's full example. [[1c]]
+Enter the four mangle rules and the four routes from the theory section. [[1c]] [[1h]] Add the rules for the router itself only if it offers a service on the internet.
 
 ### Step 4 — NAT
 
