@@ -42,6 +42,20 @@ When the other office uses a non-MikroTik firewall, IPsec is usually the common 
 
 Phase 1 and phase 2 settings must match on both sides. [[1b]] The manual also says to keep clocks synchronised with NTP. [[1a]]
 
+### What happens to a packet
+
+| Protocol | Encrypts | Authenticates |
+| --- | --- | --- |
+| ESP | Yes | Yes, when an authentication algorithm is set [[1c]] |
+| AH | No | Yes [[1d]] |
+
+| Mode | What is protected | Used in |
+| --- | --- | --- |
+| Tunnel | The whole packet, inside a new IP packet [[1c]] | This lesson: two LANs |
+| Transport | Only the content; the IP header stays readable [[1c]] | L2TP/IPsec [[4]] (M.04) |
+
+A pre-shared key can be attacked offline, also with IKEv2. Use certificates where you can, or a long random key. [[1b]]
+
 ### The manual's Office 1 configuration
 
 ```routeros
@@ -232,12 +246,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/): [[1a]] The configuration menus · [[1b]] How IKE works
+1. [RouterOS Manual — IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/): [[1a]] The configuration menus · [[1b]] How IKE works · [[1c]] Encapsulating Security Payload (ESP) · [[1d]] Authentication Header (AH)
 2. [RouterOS Manual — IPsec site-to-site](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/): [[2a]] Office 1 · [[2b]] Office 2 · [[2c]] Keep NAT away from the tunnel traffic · [[2d]] Keep FastTrack away from the tunnel traffic · [[2e]] Allow IPsec in the firewall · [[2f]] Check the tunnel
 3. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[3]] IPsec policies
+4. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/): [[4]] Protect the tunnel with IPsec
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/#the-configuration-menus "IPsec › The configuration menus"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/#how-ike-works "IPsec › How IKE works"
+[1c]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/#encapsulating-security-payload-esp "IPsec › Encapsulating Security Payload (ESP)"
+[1d]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/#authentication-header-ah "IPsec › Authentication Header (AH)"
 [2a]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#office-1 "IPsec site-to-site › Office 1"
 [2b]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#office-2 "IPsec site-to-site › Office 2"
 [2c]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#keep-nat-away-from-the-tunnel-traffic "IPsec site-to-site › Keep NAT away from the tunnel traffic"
@@ -245,6 +262,7 @@ Each citation number opens the exact section of the source.
 [2e]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#allow-ipsec-in-the-firewall "IPsec site-to-site › Allow IPsec in the firewall"
 [2f]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#check-the-tunnel "IPsec site-to-site › Check the tunnel"
 [3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#ipsec-policies "Packet Flow in RouterOS › IPsec policies"
+[4]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#protect-the-tunnel-with-ipsec "L2TP › Protect the tunnel with IPsec"
 
 ---
 
