@@ -171,7 +171,7 @@ Source: [[1f]]
 
 ### Step 5 — Watch the split
 
-Generate many connections from LAN hosts (several browser tabs or downloads), then:
+Open many different websites from two or more LAN devices. Do not test with a speed test to one server: with `both-addresses`, one device and one server always use the same link. Do not test with ping either. [[1i]] Then:
 
 ```routeros
 /ip/firewall/mangle/print stats
