@@ -168,7 +168,19 @@ The peer shows `established`.
 
 ## 🔄 Reset Before Method B
 
-On both routers, remove the policy, identity, peer, proposal, profile, NAT bypass, and the two input rules.
+On Office 1. On Office 2, the name is `office1`.
+
+```routeros
+/ip/ipsec/policy/remove [find peer=office2]
+/ip/ipsec/identity/remove [find peer=office2]
+/ip/ipsec/peer/remove office2
+/ip/ipsec/proposal/remove office2
+/ip/ipsec/profile/remove office2
+/ip/firewall/nat/remove [find comment="IPsec: no NAT"]
+/ip/firewall/filter/remove [find comment~"^accept I"]
+```
+
+Remove the policy and the identity first, because they use the peer.
 
 ## 🪟 Method B — WinBox (GUI)
 
