@@ -34,6 +34,18 @@ Two modest connections used together give more total bandwidth to a busy office.
 
 PCC is a firewall matcher that divides connections into groups so that all packets of one connection stay in the same group. [[1a]] Its syntax is `ValuesToHash:Denominator/Remainder`, for example `both-addresses:2/0` and `both-addresses:2/1`. [[1a]] Options to hash include `both-addresses`, `src-address`, `both-addresses-and-ports`, and others. [[1a]]
 
+The values that you hash decide what stays together:
+
+| Classifier | Always on the same link |
+| --- | --- |
+| `src-address` | Everything from one device [[1b]] |
+| `both-addresses` | One device and one server [[1b]] |
+| `both-addresses-and-ports` | One connection. This spreads the traffic best [[1b]] |
+
+With `both-addresses`, a server always sees the same public address of a device, so it does not end a session in the middle. That is why this lesson uses it.
+
+**Lines with different speeds.** With `both-addresses:3/0`, `3/1`, and `3/2` there are three equal groups. Give two of them to a 100 Mbps line and one to a 50 Mbps line. This is our own conclusion from how PCC counts, not an example of the manual.
+
 ### From match to route
 
 PCC only matches. The steps are: mark new connections with PCC, turn connection marks into routing marks, and have one routing table per provider. [[1a]] Marking happens in `prerouting` so the routing mark is set before the routing decision. [[1c]] Connected networks are excluded first so local traffic is not sent to an ISP. [[1d]]
@@ -233,9 +245,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Per Connection Classifier](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/): [[1a]] top of the page · [[1c]] Classify the connections of the LAN · [[1d]] Keep connected networks in the main table · [[1e]] Connections of the router · [[1f]] NAT · [[1g]] Balance two internet links · [[1h]] Routes · [[1i]] Check · [[1j]] Change the connection marks into routing marks
+1. [RouterOS Manual — Per Connection Classifier](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/): [[1a]] top of the page · [[1b]] How PCC works · [[1c]] Classify the connections of the LAN · [[1d]] Keep connected networks in the main table · [[1e]] Connections of the router · [[1f]] NAT · [[1g]] Balance two internet links · [[1h]] Routes · [[1i]] Check · [[1j]] Change the connection marks into routing marks
 
 [1a]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/ "Per Connection Classifier › top of the page"
+[1b]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/#how-pcc-works "Per Connection Classifier › How PCC works"
 [1c]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/#classify-the-connections-of-the-lan "Per Connection Classifier › Classify the connections of the LAN"
 [1d]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/#keep-connected-networks-in-the-main-table "Per Connection Classifier › Keep connected networks in the main table"
 [1e]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/#connections-of-the-router "Per Connection Classifier › Connections of the router"
