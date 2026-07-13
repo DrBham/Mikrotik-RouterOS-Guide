@@ -219,7 +219,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Peer never established | Phase 1 mismatch, wrong secret, IKE blocked | Compare profiles; firewall. [[1b]][[2f]] |
+| Log: `AUTHENTICATION_FAILED` or `peer failed to authorize` | The pre-shared keys are different | Set the same `secret` on both sides. [[5a]] |
+| Log: `no proposal chosen`; the peer is established, but `PH2-TOTAL` is empty | Phase 2 does not match | Compare the proposals: encryption, authentication, PFS group. [[5a]] |
+| Log: `phase1 negotiation failed due to time up` | The IKE packets do not arrive | Check the peer address and UDP 500 and 4500 in the firewall. [[5b]] |
 | Established, no traffic | Traffic masqueraded or FastTracked | NAT bypass; FastTrack exclusion. [[2c]] |
+| The tunnel is up, but a ping from the router fails | The ping leaves with the public address and does not match the policy | Add `src-address=` with the LAN address of the router. [[2f]] |
 | Drops after hours | Clock or lifetime problems | NTP (E.04). [[1a]] |
 
 ## 🚧 Limitations
@@ -250,6 +254,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — IPsec site-to-site](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/): [[2a]] Office 1 · [[2b]] Office 2 · [[2c]] Keep NAT away from the tunnel traffic · [[2d]] Keep FastTrack away from the tunnel traffic · [[2e]] Allow IPsec in the firewall · [[2f]] Check the tunnel
 3. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[3]] IPsec policies
 4. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/): [[4]] Protect the tunnel with IPsec
+5. [RouterOS Manual — Troubleshooting IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/troubleshooting/): [[5a]] Messages in the log · [[5b]] "phase1 negotiation failed due to time up"
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/#the-configuration-menus "IPsec › The configuration menus"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/#how-ike-works "IPsec › How IKE works"
@@ -263,6 +268,8 @@ Each citation number opens the exact section of the source.
 [2f]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site/#check-the-tunnel "IPsec site-to-site › Check the tunnel"
 [3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#ipsec-policies "Packet Flow in RouterOS › IPsec policies"
 [4]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#protect-the-tunnel-with-ipsec "L2TP › Protect the tunnel with IPsec"
+[5a]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/troubleshooting/#messages-in-the-log "Troubleshooting IPsec › Messages in the log"
+[5b]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/troubleshooting/#phase1-negotiation-failed-due-to-time-up "Troubleshooting IPsec › 'phase1 negotiation failed due to time up'"
 
 ---
 
