@@ -31,7 +31,17 @@ Routes with `check-gateway` react to gateway failures only. Netwatch can react t
 
 ### Probe types
 
-Netwatch probe types are `simple`, `icmp`, `tcp-conn`, `http-get`, `https-get`, and `dns`. [[1a]] The default interval is 60 seconds for `simple` and 10 seconds for the others. [[1a]] Examples from the manual: [[1c]]
+Netwatch tests a host again and again, by default every 10 seconds, and runs a script when the state changes. [[1a]] Choose the type by the question that you have:
+
+| Question | `type` | `down` means |
+| --- | --- | --- |
+| Does the host answer? | `simple` | One ping without an answer [[1b]] |
+| Is the link slow or losing packets? | `icmp` | A limit is crossed, for example an average above 100 ms (`thr-avg`) [[1c]] |
+| Does the service accept connections? | `tcp-conn` | No TCP connection to the port [[1d]] |
+| Does the web server work? | `http-get`, `https-get` | The answer has a code outside 100–299. A redirect also counts as `down` [[1e]] |
+| Does a name resolve? | `dns` | The record does not come back [[1f]] |
+
+Three of the manual's examples:
 
 ```routeros
 /tool/netwatch/add host=8.8.8.8 type=icmp thr-avg=10ms
@@ -154,12 +164,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Netwatch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/): [[1a]] top of the page · [[1c]] ICMP probe · [[1d]] TCP-conn probe · [[1g]] Scripts · [[1h]] Check and troubleshoot
+1. [RouterOS Manual — Netwatch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/): [[1a]] top of the page · [[1b]] Simple probe · [[1c]] ICMP probe · [[1d]] TCP-conn probe · [[1e]] HTTP-GET probe · [[1f]] DNS probe · [[1g]] Scripts · [[1h]] Check and troubleshoot
 2. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/): [[2a]] Feature topics · [[2b]] Read the log
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/ "Netwatch › top of the page"
+[1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#simple-probe "Netwatch › Simple probe"
 [1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#icmp-probe "Netwatch › ICMP probe"
 [1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#tcp-conn-probe "Netwatch › TCP-conn probe"
+[1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#http-get-probe "Netwatch › HTTP-GET probe"
+[1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#dns-probe "Netwatch › DNS probe"
 [1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#scripts "Netwatch › Scripts"
 [1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#check-and-troubleshoot "Netwatch › Check and troubleshoot"
 [2a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#feature-topics "Logs › Feature topics"
