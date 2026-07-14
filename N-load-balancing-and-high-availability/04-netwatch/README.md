@@ -53,6 +53,12 @@ Three of the manual's examples:
 
 `up-script` and `down-script` run when the state changes. They run as the system user with only the `read`, `write`, `test`, and `reboot` policies. [[1g]] `/tool/netwatch/print stats` shows each probe's status. [[1h]]
 
+A script can switch a route, restart a tunnel, send an e-mail, or write to the log. [[1g]] For a command that needs another policy, put it into `/system/script` with `dont-require-permissions=yes` and start it from the Netwatch script. [[1g]] On the hAP lite, e-mail must first be allowed in device-mode. [[3]]
+
+### After a restart
+
+Netwatch waits 5 minutes after a reboot before the first test (`startup-delay`), and about 3 seconds after you add a probe (`start-delay`). [[1i]] Until then, the state is `unknown`. [[1a]]
+
 ### How it connects
 
 ```text
@@ -164,8 +170,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Netwatch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/): [[1a]] top of the page · [[1b]] Simple probe · [[1c]] ICMP probe · [[1d]] TCP-conn probe · [[1e]] HTTP-GET probe · [[1f]] DNS probe · [[1g]] Scripts · [[1h]] Check and troubleshoot
+1. [RouterOS Manual — Netwatch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/): [[1a]] top of the page · [[1b]] Simple probe · [[1c]] ICMP probe · [[1d]] TCP-conn probe · [[1e]] HTTP-GET probe · [[1f]] DNS probe · [[1g]] Scripts · [[1h]] Check and troubleshoot · [[1i]] Technical details
 2. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/): [[2a]] Feature topics · [[2b]] Read the log
+3. [RouterOS Manual — Device-mode](https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/): [[3]] Available device-mode modes
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/ "Netwatch › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#simple-probe "Netwatch › Simple probe"
@@ -175,8 +182,10 @@ Each citation number opens the exact section of the source.
 [1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#dns-probe "Netwatch › DNS probe"
 [1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#scripts "Netwatch › Scripts"
 [1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#check-and-troubleshoot "Netwatch › Check and troubleshoot"
+[1i]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch/#technical-details "Netwatch › Technical details"
 [2a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#feature-topics "Logs › Feature topics"
 [2b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#read-the-log "Logs › Read the log"
+[3]: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/#available-device-mode-modes "Device-mode › Available device-mode modes"
 
 ---
 
