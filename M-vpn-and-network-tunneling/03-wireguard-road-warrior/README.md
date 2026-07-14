@@ -50,6 +50,14 @@ This is the safe way to manage the router and reach home devices from outside: t
 
 The router must be reachable from the internet on UDP 13231. Behind a home router, that needs a port forward there; behind CGN (B.06), inbound connections are not possible, and the site-to-site direction (the router connecting out) must be used instead.
 
+### How it connects
+
+```text
+Builds on   M.02 WireGuard Site-to-Site · E.05 IP Cloud and DDNS
+This topic  M.03 WireGuard Road Warrior
+Leads to    E.08 Back To Home
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -183,6 +191,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [M.02 — WireGuard Site-to-Site](../02-wireguard-site-to-site/README.md) · **Next:** M.04 — L2TP over IPsec
+**Previous:** [M.02 — WireGuard Site-to-Site](../02-wireguard-site-to-site/README.md) · **Next:** [M.04 — L2TP over IPsec](../04-l2tp-over-ipsec/README.md)
 
 [Back to the main learning journal](../../README.md)
