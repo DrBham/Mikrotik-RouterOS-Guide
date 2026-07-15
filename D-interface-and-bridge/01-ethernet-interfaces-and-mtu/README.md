@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Every RouterOS configuration starts at the physical port. This topic reads an Ethernet port's link state, speed, negotiation, error counters, and MTU, and tests the cable, so that layer 1 and 2 problems can be ruled in or out before anything else.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 A port at the wrong speed, a damaged cable, or a mismatched MTU produce symptoms that look like routing or firewall problems: slow transfers, some websites failing, random drops. C.07 started troubleshooting at layer 3; this topic covers the layers below it.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.03 — Ethernet, MAC Addresses, and ARP](../../B-network-fundamentals/03-ethernet-mac-and-arp/README.md) | Ethernet frames and the 1500-byte limit. |
 | [C.07 — Verify and Troubleshoot Connectivity](../../C-basic-internet-connectivity/07-verify-and-troubleshoot-connectivity/README.md) | The layer-by-layer test order. |
 
-## Theory
+## 📚 Theory
 
 ### Auto-negotiation and speed
 
@@ -58,7 +60,7 @@ D.01 physical port ──► D.02 ports joined in a bridge ──► D.03 loops 
 MTU ──► C.04 PPPoE 1492 ──► Chapter J VLAN tags ──► Chapter M tunnels
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -67,7 +69,7 @@ MTU ──► C.04 PPPoE 1492 ──► Chapter J VLAN tags ──► Chapter M 
 | Starting state | Default configuration + A.03 |
 | Laptop | ether2 |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — List interfaces and MTU
 
@@ -81,7 +83,7 @@ Note `mtu`, `l2mtu`, and `max-l2mtu` on ether2. [2]
 > [!CAUTION]
 > **Privacy:** cover MAC addresses. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 1](images/cli/01-interfaces.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-interfaces.png`
 
 ### Step 2 — Monitor the laptop port
 
@@ -91,7 +93,7 @@ Note `mtu`, `l2mtu`, and `max-l2mtu` on ether2. [2]
 
 [1] Record `status`, `auto-negotiation`, and `rate`. Press Ctrl+C to stop.
 
-`TODO` ![Step 2](images/cli/02-monitor.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-monitor.png`
 
 ### Step 3 — Read error counters
 
@@ -101,7 +103,7 @@ Note `mtu`, `l2mtu`, and `max-l2mtu` on ether2. [2]
 
 [1]
 
-`TODO` ![Step 3](images/cli/03-stats.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-stats.png`
 
 ### Step 4 — Test the cable
 
@@ -111,7 +113,7 @@ Note `mtu`, `l2mtu`, and `max-l2mtu` on ether2. [2]
 
 [1] Repeat on an empty port to see the difference.
 
-`TODO` ![Step 4](images/cli/04-cable-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-cable-test.png`
 
 ### Step 5 — Find the path MTU
 
@@ -122,7 +124,7 @@ Note `mtu`, `l2mtu`, and `max-l2mtu` on ether2. [2]
 
 [3] Increase or decrease `size` until you find the largest size that passes.
 
-`TODO` ![Step 5](images/cli/05-path-mtu.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-path-mtu.png`
 
 ### Verify (CLI)
 
@@ -135,11 +137,11 @@ Note `mtu`, `l2mtu`, and `max-l2mtu` on ether2. [2]
 
 The hAP lite has four 10/100 Ethernet ports, so 100 Mbps is the highest rate a port can show. [4]
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Method A only read information. No reset is needed.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -148,31 +150,31 @@ Method A only read information. No reset is needed.
 
 **Interfaces**: add the MTU, L2 MTU, and Max L2 MTU columns.
 
-`TODO` ![Step 1](images/gui/01-interfaces.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-interfaces.png`
 
 ### Step 2 — Port status
 
 Open **ether2 → Status**. Compare with Method A Step 2.
 
-`TODO` ![Step 2](images/gui/02-status.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-status.png`
 
 ### Step 3 — Counters
 
 Open **ether2 → Overall Stats / Rx Stats**.
 
-`TODO` ![Step 3](images/gui/03-stats.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-stats.png`
 
 ### Step 4 — Cable test
 
 Open **ether2 → Cable Test**.
 
-`TODO` ![Step 4](images/gui/04-cable-test.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/04-cable-test.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -181,7 +183,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | FCS errors increasing | Damaged cable or interference | Replace the cable. [1] |
 | Small pings work, large fail | MTU too small somewhere | Path MTU test. [3] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -191,13 +193,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `mtu` / `l2mtu` | L3 packet / L2 frame size [2] |
 | `do-not-fragment size=` | Find the path MTU [3] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Keep auto-negotiation on at both ends.
 - Rising FCS errors mean a physical problem, not a configuration one.
 - "Small works, large fails" is an MTU problem.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Ethernet](https://manual.mikrotik.com/docs/wired-connections/ethernet/)
 2. [RouterOS Manual — MTU in RouterOS](https://manual.mikrotik.com/docs/hardware/mtu-in-routeros/)
@@ -208,4 +210,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [C.07 — Verify and Troubleshoot Connectivity](../../C-basic-internet-connectivity/07-verify-and-troubleshoot-connectivity/README.md) · **Next:** [D.02 — Bridge Ports and Host Table](../02-bridge-ports-and-host-table/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
