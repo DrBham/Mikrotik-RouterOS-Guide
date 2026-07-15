@@ -146,6 +146,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | Script does nothing | Needs a policy netwatch does not have [[1g]] | Use commands within read/write/test/reboot. |
 | Flapping up/down | Thresholds too tight | Relax `thr-*` values or interval. [[1c]] |
+| `icmp` says `down`, but the host answers | The average is above 100 ms, the default of `thr-avg` | Compare `print stats` with the limits, then raise `thr-avg`. [[1h]] |
+| `http-get` says `down`, but the page opens | The server answers with a redirect such as 302 | Widen the range: `http-codes=100-399`. [[1e]] |
 
 ## 🚧 Limitations
 
