@@ -69,6 +69,14 @@ Leads to    I.01 Port Forwarding with dst-nat
 | Attacker | A device on the upstream (WAN) side |
 | SSH | Allowed from the WAN for this lab only |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    A["Test attacker<br/>on the upstream network"] ---|"WAN, SSH"| R["hAP lite<br/>staged lists"]
+    R ---|"LAN 192.168.88.0/24"| PC["Laptop<br/>exempt address"]
+```
+
 > [!WARNING]
 > Remove the rules and close SSH from the WAN again after the lab.
 
@@ -159,6 +167,10 @@ From the attacker device, open four SSH connections in quick succession (cancel 
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -166,6 +178,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | You were blacklisted | Successful logins count too [1] | Remove your entry; use `secured`. [1] |
 | Nobody is ever listed | Rules below the default drop rule | `place-before` the drop rule. [1] |
 | IPv6 attacks continue | Rules are IPv4 only [1] | Repeat under `/ipv6/firewall/filter`. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The staged lists slow down guessing; they do not replace strong passwords or keys (A.06).
 
 ## ⚡ Quick Recap
 
