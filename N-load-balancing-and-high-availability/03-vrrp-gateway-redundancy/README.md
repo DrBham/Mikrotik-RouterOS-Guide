@@ -38,9 +38,18 @@ RouterOS supports VRRPv2 (RFC 3768) and VRRPv3 (RFC 5798, IPv4 and IPv6). [[1a]]
 | `vrid` | 1 |
 | `priority` | 100 (1–254) |
 | `interval` | 1 s |
-| `preemption-mode` | yes: a higher-priority router takes over when it returns |
+| `preemption-mode` | `yes`: a router with a higher priority takes over when it returns [[1e]] |
 
 The router with the highest priority becomes master; on a tie, the one with the higher primary IP wins. [[1e]]
+
+### How long does the takeover take?
+
+| What happens to the master | The backup takes over |
+| --- | --- |
+| You disable its VRRP interface | At once. The master says goodbye with priority 0 [[2a]] |
+| Power or cable fails | After three advertisement intervals plus a small extra time that depends on the priority [[1f]]: a little more than 3 seconds with the default interval of 1 s |
+
+The LAN devices notice nothing. The virtual MAC address stays the same, so their ARP entry is still correct. [[2a]]
 
 ### Addresses
 
@@ -116,7 +125,10 @@ R1 is master, R2 backup.
 
 ### Step 4 — Fail over
 
-Run a continuous ping from the client to `192.168.1.1`, then shut down R1. R2 becomes master; the ping loses only a few replies. Start R1 again; it takes back the master role (preemption).
+Run a continuous ping from the client to `192.168.1.1`, then test both cases:
+
+1. On R1, run `/interface/vrrp/disable vrrp1`. R2 takes over at once. Enable it again: R1 takes the role back. [[2a]]
+2. Stop R1 in GNS3, as in a power failure. Count the lost pings and compare them with the time in the theory section. [[1f]]
 
 ### Verify (CLI)
 
@@ -181,16 +193,19 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — VRRP](https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/): [[1a]] top of the page · [[1b]] How VRRP works · [[1c]] Virtual MAC address · [[1d]] IPv4 · [[1e]] Master election and preemption · [[1h]] Connection tracking synchronization · [[1i]] All routers are master · [[1j]] The VRRP interface is invalid
+1. [RouterOS Manual — VRRP](https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/): [[1a]] top of the page · [[1b]] How VRRP works · [[1c]] Virtual MAC address · [[1d]] IPv4 · [[1e]] Master election and preemption · [[1f]] Router states · [[1h]] Connection tracking synchronization · [[1i]] All routers are master · [[1j]] The VRRP interface is invalid
+2. [RouterOS Manual — VRRP Configuration Examples](https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/vrrp-configuration-examples/): [[2a]] Check the result
 
 [1a]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/ "VRRP › top of the page"
 [1b]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#how-vrrp-works "VRRP › How VRRP works"
 [1c]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#virtual-mac-address "VRRP › Virtual MAC address"
 [1d]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#ipv4 "VRRP › IPv4"
 [1e]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#master-election-and-preemption "VRRP › Master election and preemption"
+[1f]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#router-states "VRRP › Router states"
 [1h]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#connection-tracking-synchronization "VRRP › Connection tracking synchronization"
 [1i]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#all-routers-are-master "VRRP › All routers are master"
 [1j]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#the-vrrp-interface-is-invalid "VRRP › The VRRP interface is invalid"
+[2a]: https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/vrrp-configuration-examples/#check-the-result "VRRP Configuration Examples › Check the result"
 
 ---
 
