@@ -42,9 +42,9 @@ Routers advertise prefixes; hosts generate an interface identifier and combine t
 | Setting | Where | Meaning |
 | --- | --- | --- |
 | `advertise=yes` | `/ipv6/address` | Advertise this prefix for SLAAC; on by default for a `/64`. [[4]] |
-| `ra-interval`, `ra-lifetime` | `/ipv6/nd` | How often to advertise; lifetime 0 means "not a default router". [5] |
-| `advertise-dns` | `/ipv6/nd` | Advertise the router's DNS servers to hosts. [5] |
-| `managed-address-configuration`, `other-configuration` | `/ipv6/nd` | Tell hosts to use DHCPv6 for addresses or other settings. [5] |
+| `ra-interval`, `ra-lifetime` | `/ipv6/nd` | How often to advertise; lifetime 0 means "not a default router". [[5]] |
+| `advertise-dns` | `/ipv6/nd` | Advertise the router's DNS servers to hosts. [[5]] |
+| `managed-address-configuration`, `other-configuration` | `/ipv6/nd` | Tell hosts to use DHCPv6 for addresses or other settings. [[5]] |
 
 ### How it connects
 
@@ -97,7 +97,7 @@ Source: [[4]]
 /ipv6/nd/set [find interface=all] advertise-dns=yes
 ```
 
-Source: [5]
+Source: [[5]]
 
 ### Step 4 — Laptop
 
@@ -114,7 +114,7 @@ The laptop shows a `fd00:88::` address it built itself, and the router's link-lo
 /ipv6/neighbor/print
 ```
 
-`/ipv6/neighbor` lists the nodes discovered by IPv6 Neighbor Discovery, with their address, MAC address, and interface. [6] The laptop appears with its link-local and ULA addresses.
+`/ipv6/neighbor` lists the nodes discovered by IPv6 Neighbor Discovery, with their address, MAC address, and interface. [[6]] The laptop appears with its link-local and ULA addresses.
 
 ### Verify (CLI)
 
@@ -150,7 +150,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Laptop gets no IPv6 | `advertise=no`, or prefix not `/64` | SLAAC needs an advertised `/64`. [[3f]] |
-| Address but no gateway | `ra-lifetime=0` | Router not advertised as default. [5] |
+| Address but no gateway | `ra-lifetime=0` | Router not advertised as default. [[5]] |
 | Address shows "duplicate" | DAD found a conflict [[3g]] | Change the address. |
 
 ## 🚧 Limitations
@@ -167,7 +167,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | SLAAC | Prefix from RA + own interface ID [[3a]] |
 | DAD | Check uniqueness first [[3d]] |
 | `advertise=yes` | Offer the prefix [[4]] |
-| `advertise-dns` | DNS via RA [5] |
+| `advertise-dns` | DNS via RA [[5]] |
 
 ## 💡 Key Takeaways
 
@@ -182,8 +182,8 @@ Each citation number opens the exact section of the source.
 2. [RFC 8415 — Dynamic Host Configuration Protocol for IPv6, §3](https://www.rfc-editor.org/rfc/rfc8415.html): [[2]] §3 Background
 3. [RFC 4862 — IPv6 Stateless Address Autoconfiguration](https://www.rfc-editor.org/rfc/rfc4862.html): [[3a]] §1 Introduction · [[3b]] §5.5.1 Soliciting Router Advertisements · [[3c]] §5.3 Creation of Link-Local Addresses · [[3d]] §5.4 Duplicate Address Detection · [[3f]] §5.5.3 Router Advertisement Processing · [[3g]] §5.4.5 When Duplicate Address Detection Fails
 4. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/): [[4]] ipv6/address
-5. [RouterOS CLI Reference — ipv6/nd](https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/)
-6. [RouterOS CLI Reference — ipv6/neighbor](https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor/)
+5. [RouterOS CLI Reference — ipv6/nd](https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/): [[5]] ipv6/nd
+6. [RouterOS CLI Reference — ipv6/neighbor](https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor/): [[6]] ipv6/neighbor
 
 [1a]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3 "Neighbor Discovery for IP version 6 › §3 Protocol Overview"
 [1b]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3.1 "Neighbor Discovery for IP version 6 › §3.1 Comparison with IPv4"
@@ -196,6 +196,8 @@ Each citation number opens the exact section of the source.
 [3f]: https://www.rfc-editor.org/rfc/rfc4862.html#section-5.5.3 "IPv6 Stateless Address Autoconfiguration › §5.5.3 Router Advertisement Processing"
 [3g]: https://www.rfc-editor.org/rfc/rfc4862.html#section-5.4.5 "IPv6 Stateless Address Autoconfiguration › §5.4.5 When Duplicate Address Detection Fails"
 [4]: https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address "ipv6/address › ipv6/address"
+[5]: https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/#ipv6-nd "ipv6/nd › ipv6/nd"
+[6]: https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor/#ipv6-neighbor "ipv6/neighbor › ipv6/neighbor"
 
 ---
 
