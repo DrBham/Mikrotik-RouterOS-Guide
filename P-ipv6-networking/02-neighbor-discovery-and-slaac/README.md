@@ -31,7 +31,7 @@ ND replaces ARP and the gateway part of DHCP. Understanding it explains why IPv6
 
 ### Neighbor Discovery
 
-ND defines Router Solicitation and Advertisement, Neighbor Solicitation and Advertisement, and Redirect messages. [1] It combines the functions of IPv4's ARP, ICMP Router Discovery, and ICMP Redirect. [1] Address resolution works by multicasting a Neighbor Solicitation instead of broadcasting. [1] RFC 8415 likewise describes ND as replacing and enhancing ARP. [2]
+ND defines Router Solicitation and Advertisement, Neighbor Solicitation and Advertisement, and Redirect messages. [[1a]] It combines the functions of IPv4's ARP, ICMP Router Discovery, and ICMP Redirect. [[1b]] Address resolution works by multicasting a Neighbor Solicitation instead of broadcasting. [[1c]] RFC 8415 likewise describes ND as replacing and enhancing ARP. [[2]]
 
 ### SLAAC
 
@@ -149,7 +149,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Laptop gets no IPv6 | `advertise=no`, or prefix not `/64` | SLAAC needs an advertised `/64`. [4] |
+| Laptop gets no IPv6 | `advertise=no`, or prefix not `/64` | SLAAC needs an advertised `/64`. [3] |
 | Address but no gateway | `ra-lifetime=0` | Router not advertised as default. [5] |
 | Address shows "duplicate" | DAD found a conflict [3] | Change the address. |
 
@@ -163,7 +163,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| RS / RA / NS / NA | ND messages [1] |
+| RS / RA / NS / NA | ND messages [[1a]] |
 | SLAAC | Prefix from RA + own interface ID [3] |
 | DAD | Check uniqueness first [3] |
 | `advertise=yes` | Offer the prefix [4] |
@@ -176,12 +176,19 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RFC 4861 — Neighbor Discovery for IP version 6](https://www.rfc-editor.org/rfc/rfc4861)
-2. [RFC 8415 — Dynamic Host Configuration Protocol for IPv6, §3](https://www.rfc-editor.org/rfc/rfc8415)
+Each citation number opens the exact section of the source.
+
+1. [RFC 4861 — Neighbor Discovery for IP version 6](https://www.rfc-editor.org/rfc/rfc4861.html): [[1a]] §3 Protocol Overview · [[1b]] §3.1 Comparison with IPv4 · [[1c]] §7.2.2 Sending Neighbor Solicitations
+2. [RFC 8415 — Dynamic Host Configuration Protocol for IPv6, §3](https://www.rfc-editor.org/rfc/rfc8415.html): [[2]] §3 Background
 3. [RFC 4862 — IPv6 Stateless Address Autoconfiguration](https://www.rfc-editor.org/rfc/rfc4862)
 4. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/)
 5. [RouterOS CLI Reference — ipv6/nd](https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/)
 6. [RouterOS CLI Reference — ipv6/neighbor](https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor/)
+
+[1a]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3 "Neighbor Discovery for IP version 6 › §3 Protocol Overview"
+[1b]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3.1 "Neighbor Discovery for IP version 6 › §3.1 Comparison with IPv4"
+[1c]: https://www.rfc-editor.org/rfc/rfc4861.html#section-7.2.2 "Neighbor Discovery for IP version 6 › §7.2.2 Sending Neighbor Solicitations"
+[2]: https://www.rfc-editor.org/rfc/rfc8415.html#section-3 "Dynamic Host Configuration Protocol for IPv6, §3 › §3 Background"
 
 ---
 
