@@ -61,6 +61,21 @@ Each router needs a real address on the parent interface; without it, VRRP repor
 /ip/address add address=192.168.1.1/32 interface=vrrp1
 ```
 
+### Use both routers
+
+With one group, the backup only waits. Two groups share the work [[2b]]:
+
+| Group | Virtual address | Master | Backup |
+| --- | --- | --- | --- |
+| VRID 49 | `192.168.1.253` | R1 | R2 |
+| VRID 77 | `192.168.1.254` | R2 | R1 |
+
+Half of the LAN devices use the first address as gateway, the other half the second. If one router fails, the other one takes both addresses.
+
+### Routers that also do NAT
+
+Then the LAN side and the internet side must change together. If one router is master for the LAN and the other for the internet, NAT fails. Put both VRRP interfaces into one group with `group-authority`, and use the LAN interface as the authority. [[1g]]
+
 ### Connection tracking sync
 
 `sync-connection-tracking=yes` copies connection state to the backup so NAT sessions survive a failover; it uses UDP 8275. [[1h]]
@@ -193,8 +208,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — VRRP](https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/): [[1a]] top of the page · [[1b]] How VRRP works · [[1c]] Virtual MAC address · [[1d]] IPv4 · [[1e]] Master election and preemption · [[1f]] Router states · [[1h]] Connection tracking synchronization · [[1i]] All routers are master · [[1j]] The VRRP interface is invalid
-2. [RouterOS Manual — VRRP Configuration Examples](https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/vrrp-configuration-examples/): [[2a]] Check the result
+1. [RouterOS Manual — VRRP](https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/): [[1a]] top of the page · [[1b]] How VRRP works · [[1c]] Virtual MAC address · [[1d]] IPv4 · [[1e]] Master election and preemption · [[1f]] Router states · [[1g]] Group authority · [[1h]] Connection tracking synchronization · [[1i]] All routers are master · [[1j]] The VRRP interface is invalid
+2. [RouterOS Manual — VRRP Configuration Examples](https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/vrrp-configuration-examples/): [[2a]] Check the result · [[2b]] Load sharing
 
 [1a]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/ "VRRP › top of the page"
 [1b]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#how-vrrp-works "VRRP › How VRRP works"
@@ -202,10 +217,12 @@ Each citation number opens the exact section of the source.
 [1d]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#ipv4 "VRRP › IPv4"
 [1e]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#master-election-and-preemption "VRRP › Master election and preemption"
 [1f]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#router-states "VRRP › Router states"
+[1g]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#group-authority "VRRP › Group authority"
 [1h]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#connection-tracking-synchronization "VRRP › Connection tracking synchronization"
 [1i]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#all-routers-are-master "VRRP › All routers are master"
 [1j]: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp/#the-vrrp-interface-is-invalid "VRRP › The VRRP interface is invalid"
 [2a]: https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/vrrp-configuration-examples/#check-the-result "VRRP Configuration Examples › Check the result"
+[2b]: https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/vrrp-configuration-examples/#load-sharing "VRRP Configuration Examples › Load sharing"
 
 ---
 
