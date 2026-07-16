@@ -31,7 +31,7 @@ This is how real home and office IPv6 works. Without prefix delegation, the rout
 
 ### Prefix delegation
 
-DHCPv6 provides a mechanism to delegate IPv6 prefixes automatically. [1] With `request=prefix`, the RouterOS DHCPv6 client puts the delegated prefix into a pool named by `pool-name`. [2][3] `pool-prefix-length` sets the size of the pieces taken from it; it must be equal to or longer than the received prefix. [3]
+DHCPv6 provides a mechanism to delegate IPv6 prefixes automatically. [[1]] With `request=prefix`, the RouterOS DHCPv6 client puts the delegated prefix into a pool named by `pool-name`. [[2a]][3] `pool-prefix-length` sets the size of the pieces taken from it; it must be equal to or longer than the received prefix. [3]
 
 ### Using the pool
 
@@ -43,14 +43,14 @@ DHCPv6 itself does not provide a gateway; `add-default-route=yes` on the DHCPv6 
 
 ### The manual's example
 
-ISP side (R1): [2]
+ISP side (R1): [[2c]]
 
 ```routeros
 /ipv6/pool add name=myPool prefix=2001:db8::/62 prefix-length=64
 /ipv6/dhcp-server add prefix-pool=myPool disabled=no interface=to-CE-routers lease-time=3m name=server1
 ```
 
-Customer side (CE): [2]
+Customer side (CE): [[2c]]
 
 ```routeros
 /ipv6/dhcp-client add interface=to-R1 request=prefix pool-name=my-ipv6
@@ -87,7 +87,7 @@ Rename interfaces to match the manual, or adapt the names.
 
 ### Step 1 — ISP side
 
-On R1, the two ISP commands. [2]
+On R1, the two ISP commands. [[2c]]
 
 ### Step 2 — DHCPv6 client
 
@@ -99,7 +99,7 @@ On the customer router:
 /ipv6/pool print
 ```
 
-Source: [2]
+Source: [[2c]]
 
 Status `bound` and a dynamic pool `my-ipv6`.
 
@@ -110,7 +110,7 @@ Status `bound` and a dynamic pool `my-ipv6`.
 /ipv6/address print
 ```
 
-[2][4]
+[[2c]][4]
 
 ### Step 4 — Check on R1 and the laptop
 
@@ -120,7 +120,7 @@ On R1:
 /ipv6/dhcp-server/binding print
 ```
 
-Source: [2]
+Source: [[2c]]
 
 On the laptop, `ipconfig` shows a `2001:db8:…` address.
 
@@ -184,11 +184,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RFC 8415 — Dynamic Host Configuration Protocol for IPv6, §1](https://www.rfc-editor.org/rfc/rfc8415)
-2. [RouterOS Manual — DHCPv6 Client](https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/)
+Each citation number opens the exact section of the source.
+
+1. [RFC 8415 — Dynamic Host Configuration Protocol for IPv6, §1](https://www.rfc-editor.org/rfc/rfc8415.html): [[1]] §6.3 DHCP for Prefix Delegation
+2. [RouterOS Manual — DHCPv6 Client](https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/): [[2a]] top of the page · [[2c]] Use received prefix for local RA
 3. [RouterOS CLI Reference — ipv6/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client/)
 4. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/)
 5. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
+
+[1]: https://www.rfc-editor.org/rfc/rfc8415.html#section-6.3 "Dynamic Host Configuration Protocol for IPv6, §1 › §6.3 DHCP for Prefix Delegation"
+[2a]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/ "DHCPv6 Client › top of the page"
+[2c]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/#use-received-prefix-for-local-ra "DHCPv6 Client › Use received prefix for local RA"
 
 ---
 
