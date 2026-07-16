@@ -145,6 +145,12 @@ Run a continuous ping from the client to `192.168.1.1`, then test both cases:
 1. On R1, run `/interface/vrrp/disable vrrp1`. R2 takes over at once. Enable it again: R1 takes the role back. [[2a]]
 2. Stop R1 in GNS3, as in a power failure. Count the lost pings and compare them with the time in the theory section. [[1f]]
 
+### In a real network
+
+- Set the virtual address as the gateway in the DHCP server, not the real address of a router. [[1d]]
+- Allow IP protocol 112 between the routers in the input chain of both. [[1i]]
+- Use the same RouterOS version on both. [[1a]]
+
 ### Verify (CLI)
 
 | Check | Expected result |
@@ -181,6 +187,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | "No IPv4 address!" | No real address on the parent | Step 1. [[1j]] |
+| R1 is back, but R2 stays master | `preemption-mode=no` on R2 | Set the same value on both routers. [[1e]] |
 | Both routers master | Advertisements not seen (filtered or different VRID) | Allow protocol 112; match VRID. [[1i]] |
 | Traffic to the virtual address dropped | `rp-filter=strict` | Use `loose`. [[1d]] |
 
