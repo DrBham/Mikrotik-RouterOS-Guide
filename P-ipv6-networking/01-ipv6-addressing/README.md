@@ -77,7 +77,7 @@ P.01 addresses ──► P.02 Neighbor Discovery and SLAAC ──► P.03 DHCPv6
 /ipv6/address/print
 ```
 
-Flags include `L` for link-local, `G` for global, and `D` for dynamic. [5] Every enabled interface shows an `fe80::` address.
+Flags include `L` for link-local, `G` for global, and `D` for dynamic. [[5]] Every enabled interface shows an `fe80::` address.
 
 ## ⚡ Quick Recap
 
@@ -102,7 +102,7 @@ Each citation number opens the exact section of the source.
 2. [RFC 4291 — IP Version 6 Addressing Architecture](https://www.rfc-editor.org/rfc/rfc4291.html): [[2a]] §2.2 Text Representation of Addresses · [[2b]] §2.3 Text Representation of Address Prefixes · [[2c]] §2 IPv6 Addressing · [[2d]] §2.5.2 The Unspecified Address · [[2e]] §2.5.3 The Loopback Address · [[2f]] §2.5.6 Link-Local IPv6 Unicast Addresses · [[2g]] §2.7 Multicast Addresses · [[2h]] §2.4 Address Type Identification · [[2i]] §2.1 Addressing Model · [[2j]] §2.5.1 Interface Identifiers · [[2k]] §2.5.4 Global Unicast Addresses
 3. [RFC 4193 — Unique Local IPv6 Unicast Addresses](https://www.rfc-editor.org/rfc/rfc4193.html): [[3]] §3.1 Format
 4. [RFC 3849 — IPv6 Address Prefix Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc3849.html): [[4]] §4 IANA Considerations
-5. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/)
+5. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/): [[5]] ipv6/address
 
 [1a]: https://www.rfc-editor.org/rfc/rfc8200.html#section-1 "Internet Protocol, Version 6 (IPv6) Specification › §1 Introduction"
 [1b]: https://www.rfc-editor.org/rfc/rfc8200.html#section-3 "Internet Protocol, Version 6 (IPv6) Specification › §3 IPv6 Header Format"
@@ -120,6 +120,7 @@ Each citation number opens the exact section of the source.
 [2k]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.4 "IP Version 6 Addressing Architecture › §2.5.4 Global Unicast Addresses"
 [3]: https://www.rfc-editor.org/rfc/rfc4193.html#section-3.1 "Unique Local IPv6 Unicast Addresses › §3.1 Format"
 [4]: https://www.rfc-editor.org/rfc/rfc3849.html#section-4 "IPv6 Address Prefix Reserved for Documentation › §4 IANA Considerations"
+[5]: https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address "ipv6/address › ipv6/address"
 
 ---
 
