@@ -75,7 +75,7 @@ LAN ──────┤        virtual 192.168.1.1                 ├── u
 | Item | Value |
 | --- | --- |
 | Routers | Two CHRs in GNS3 |
-| Client | VPCS with gateway `192.168.1.1` |
+| Client | VPCS: `ip 192.168.1.100/24 192.168.1.1` |
 
 ## 💻 Method A — CLI
 
@@ -128,7 +128,12 @@ Run a continuous ping from the client to `192.168.1.1`, then shut down R1. R2 be
 
 ## 🔄 Reset Before Method B
 
-Remove the VRRP interfaces and their addresses on both routers.
+On both routers. The real addresses on `ether5` stay.
+
+```routeros
+/ip/address/remove [find interface=vrrp1]
+/interface/vrrp/remove vrrp1
+```
 
 ## 🪟 Method B — WinBox (GUI)
 
