@@ -31,39 +31,39 @@ More ISPs deliver IPv6 every year, and devices prefer it when it is available. R
 
 ### 128 bits
 
-IPv6 increases the address size from 32 to 128 bits. [1] Some IPv4 header fields were dropped or made optional. [1] The Hop Limit field replaces TTL and is decreased by one at each forwarding node. [1] Routers do not fragment IPv6 packets; only the source does. [1]
+IPv6 increases the address size from 32 to 128 bits. [[1a]] Some IPv4 header fields were dropped or made optional. [[1a]] The Hop Limit field replaces TTL and is decreased by one at each forwarding node. [[1b]] Routers do not fragment IPv6 packets; only the source does. [[1c]]
 
 ### Writing addresses
 
-An IPv6 address is written as eight groups of up to four hexadecimal digits, `x:x:x:x:x:x:x:x`. [2] One run of zero groups can be replaced by `::`, once per address. [2]
+An IPv6 address is written as eight groups of up to four hexadecimal digits, `x:x:x:x:x:x:x:x`. [[2a]] One run of zero groups can be replaced by `::`, once per address. [[2a]]
 
 ```text
 2001:DB8:0:0:8:800:200C:417A  =  2001:DB8::8:800:200C:417A
 ```
 
-Source: [2]
+Source: [[2a]]
 
-Prefixes use the same `/length` notation as CIDR. [2]
+Prefixes use the same `/length` notation as CIDR. [[2b]]
 
 ### Address types
 
-There are unicast, anycast, and multicast addresses; IPv6 has no broadcast. [2]
+There are unicast, anycast, and multicast addresses; IPv6 has no broadcast. [[2c]]
 
 | Prefix | Type |
 | --- | --- |
-| `::/128` | Unspecified: never assigned; a source while a host has no address yet [2] |
-| `::1/128` | Loopback [2] |
-| `fe80::/10` | Link-local: never forwarded off the link [2] |
-| `ff00::/8` | Multicast [2] |
+| `::/128` | Unspecified: never assigned; a source while a host has no address yet [[2d]] |
+| `::1/128` | Loopback [[2e]] |
+| `fe80::/10` | Link-local: never forwarded off the link [[2f]] |
+| `ff00::/8` | Multicast [[2g]] |
 | `fc00::/7` | Unique local addresses (ULA), for use inside a site [3] |
 | `2001:db8::/32` | Documentation [4] |
-| Everything else | Global unicast [2] |
+| Everything else | Global unicast [[2h]] |
 
-Every interface must have a link-local address. [2] Most unicast addresses end in a 64-bit interface identifier, so subnets are normally `/64`. [2]
+Every interface must have a link-local address. [[2i]] Most unicast addresses end in a 64-bit interface identifier, so subnets are normally `/64`. [[2j]]
 
 ### Global unicast structure
 
-A global address is a global routing prefix, then a subnet ID, then the interface ID. [2] An ISP typically delegates a prefix such as a `/56`, from which the router makes `/64` subnets (P.03).
+A global address is a global routing prefix, then a subnet ID, then the interface ID. [[2k]] An ISP typically delegates a prefix such as a `/56`, from which the router makes `/64` subnets (P.03).
 
 ### How it connects
 
@@ -83,11 +83,11 @@ Flags include `L` for link-local, `G` for global, and `D` for dynamic. [5] Every
 
 | Item | Meaning |
 | --- | --- |
-| 128 bits, hex groups, `::` once | Format [1][2] |
-| No broadcast | Multicast instead [2] |
-| `fe80::/10` | Link-local, on every interface [2] |
+| 128 bits, hex groups, `::` once | Format [[1a]][[2a]] |
+| No broadcast | Multicast instead [[2c]] |
+| `fe80::/10` | Link-local, on every interface [[2i]] |
 | `fc00::/7` / `2001:db8::/32` | ULA / documentation [3][4] |
-| `/64` | Usual subnet size [2] |
+| `/64` | Usual subnet size [[2j]] |
 
 ## 💡 Key Takeaways
 
@@ -96,11 +96,28 @@ Flags include `L` for link-local, `G` for global, and `D` for dynamic. [5] Every
 
 ## 📖 References
 
-1. [RFC 8200 — Internet Protocol, Version 6 (IPv6) Specification](https://www.rfc-editor.org/rfc/rfc8200)
-2. [RFC 4291 — IP Version 6 Addressing Architecture](https://www.rfc-editor.org/rfc/rfc4291)
+Each citation number opens the exact section of the source.
+
+1. [RFC 8200 — Internet Protocol, Version 6 (IPv6) Specification](https://www.rfc-editor.org/rfc/rfc8200.html): [[1a]] §1 Introduction · [[1b]] §3 IPv6 Header Format · [[1c]] §4.5 Fragment Header
+2. [RFC 4291 — IP Version 6 Addressing Architecture](https://www.rfc-editor.org/rfc/rfc4291.html): [[2a]] §2.2 Text Representation of Addresses · [[2b]] §2.3 Text Representation of Address Prefixes · [[2c]] §2 IPv6 Addressing · [[2d]] §2.5.2 The Unspecified Address · [[2e]] §2.5.3 The Loopback Address · [[2f]] §2.5.6 Link-Local IPv6 Unicast Addresses · [[2g]] §2.7 Multicast Addresses · [[2h]] §2.4 Address Type Identification · [[2i]] §2.1 Addressing Model · [[2j]] §2.5.1 Interface Identifiers · [[2k]] §2.5.4 Global Unicast Addresses
 3. [RFC 4193 — Unique Local IPv6 Unicast Addresses](https://www.rfc-editor.org/rfc/rfc4193)
 4. [RFC 3849 — IPv6 Address Prefix Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc3849)
 5. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/)
+
+[1a]: https://www.rfc-editor.org/rfc/rfc8200.html#section-1 "Internet Protocol, Version 6 (IPv6) Specification › §1 Introduction"
+[1b]: https://www.rfc-editor.org/rfc/rfc8200.html#section-3 "Internet Protocol, Version 6 (IPv6) Specification › §3 IPv6 Header Format"
+[1c]: https://www.rfc-editor.org/rfc/rfc8200.html#section-4.5 "Internet Protocol, Version 6 (IPv6) Specification › §4.5 Fragment Header"
+[2a]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2.2 "IP Version 6 Addressing Architecture › §2.2 Text Representation of Addresses"
+[2b]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2.3 "IP Version 6 Addressing Architecture › §2.3 Text Representation of Address Prefixes"
+[2c]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2 "IP Version 6 Addressing Architecture › §2 IPv6 Addressing"
+[2d]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.2 "IP Version 6 Addressing Architecture › §2.5.2 The Unspecified Address"
+[2e]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.3 "IP Version 6 Addressing Architecture › §2.5.3 The Loopback Address"
+[2f]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.6 "IP Version 6 Addressing Architecture › §2.5.6 Link-Local IPv6 Unicast Addresses"
+[2g]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2.7 "IP Version 6 Addressing Architecture › §2.7 Multicast Addresses"
+[2h]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2.4 "IP Version 6 Addressing Architecture › §2.4 Address Type Identification"
+[2i]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1 "IP Version 6 Addressing Architecture › §2.1 Addressing Model"
+[2j]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.1 "IP Version 6 Addressing Architecture › §2.5.1 Interface Identifiers"
+[2k]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.4 "IP Version 6 Addressing Architecture › §2.5.4 Global Unicast Addresses"
 
 ---
 
