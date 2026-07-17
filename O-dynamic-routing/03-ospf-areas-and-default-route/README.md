@@ -6,28 +6,30 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 This topic extends O.02: one router becomes the internet edge and advertises a default route into OSPF, and a branch router moves into its own area with a summarised range.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 In real networks only the edge router knows the way to the internet, and branches should not carry every detail of every other site. A default route from OSPF and area summaries solve both.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [O.02 — Single-Area OSPF](../02-single-area-ospf/README.md) | The three-router lab. |
 
-## Theory
+## 📚 Theory
 
 ### Default route into OSPF
 
@@ -75,14 +77,14 @@ This topic  O.03 OSPF Areas and Default Route
 Leads to    O.04 BGP Basics
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
 | Routers | O.02 lab; R1 also gets an internet uplink (`ether4`, DHCP) |
 | Area 1 | R3's LAN moves to area 1 (`10.3.0.0/16`, with `10.3.3.0/24` and `10.3.4.0/24`) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Internet on R1 and default origination
 
@@ -95,7 +97,7 @@ R1:
 
 [1] R2 and R3 now learn `0.0.0.0/0` from OSPF.
 
-`TODO` ![Step 1](images/cli/01-default.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-default.png`
 
 ### Step 2 — Area 1 on R3
 
@@ -109,7 +111,7 @@ R3:
 
 [1] Add a second LAN `10.3.4.1/24` on R3 so the summary has two routes to replace.
 
-`TODO` ![Step 2](images/cli/02-area1.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-area1.png`
 
 ### Step 3 — Summarise on the ABR
 
@@ -121,7 +123,7 @@ R3:
 
 [1] R1 and R2 now see one `10.3.0.0/16` route instead of two `/24`s.
 
-`TODO` ![Step 3](images/cli/03-range.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-range.png`
 
 ### Verify (CLI)
 
@@ -131,11 +133,11 @@ R3:
 | R1/R2 routes to area 1 | One `10.3.0.0/16` | `TODO` |
 | R1 uplink down | Default route withdrawn (`if-installed`) [1] | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Undo Steps 1–3 (remove the range, area1 template and area, set `originate-default=never`).
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -144,19 +146,19 @@ Undo Steps 1–3 (remove the range, area1 template and area, set `originate-defa
 
 **Routing → OSPF → Instances → v2inst**: Originate Default `if-installed`.
 
-`TODO` ![Step 1](images/gui/01-default.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-default.png`
 
 ### Step 2 — Area and range
 
 **Routing → OSPF → Areas → +** `area1`; **Area Ranges → +** `10.3.0.0/16`.
 
-`TODO` ![Step 2](images/gui/02-area-range.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-area-range.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -164,7 +166,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Area 1 routes missing | R3 not connected to the backbone | An ABR needs a backbone interface. [2] |
 | Summary not shown | Range on the wrong router | Configure it on the ABR. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -173,12 +175,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `/routing/ospf/area/range` | Summarise on the ABR [1] |
 | `type=stub`, `no-summaries` | Fewer routes in an area [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Only the edge router needs a static default; OSPF spreads it.
 - Summarise at area borders to keep tables small.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/)
 2. [RouterOS Manual — Understanding OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/)
@@ -187,4 +189,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [O.02 — Single-Area OSPF](../02-single-area-ospf/README.md) · **Next:** [O.04 — BGP Basics](../04-bgp-basics/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
