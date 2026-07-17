@@ -71,6 +71,16 @@ I.03 redirect ──► E.03 local DNS for every device ──► Chapter K, L H
 | Device | MikroTik hAP lite, `TODO` version, default configuration + A.03 |
 | Laptop | DNS set manually to `8.8.8.8` to simulate a hard-coded device |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>DNS set to 8.8.8.8"]
+    R ---|"DNS redirected to the router"| R
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Show the bypass
@@ -140,6 +150,10 @@ Set the laptop's DNS to `8.8.8.8` manually. Run `nslookup nas.lan` (the E.03 ent
 
 Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic.
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -147,6 +161,12 @@ Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic
 | Redirect works but names fail | `allow-remote-requests=no` | Enable it. [1] |
 | Some apps still bypass | They use DNS over HTTPS, not port 53 | Redirect cannot catch encrypted DNS. |
 | VoIP one-way audio | SIP helper behaviour | Check `/ip/firewall/service-port` sip settings. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- `redirect` catches only plain DNS; encrypted DNS (DoH, DoT) from a device is not redirected.
 
 ## ⚡ Quick Recap
 
