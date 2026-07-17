@@ -76,6 +76,14 @@ Leads to    P.04 IPv6 Firewall
 | Customer | hAP lite or CHR, WAN `to-R1` (ether1), LAN `to-clients` (bridge) |
 | Prefix | `2001:db8::/62` (documentation) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    ISP["ISP: CHR R1<br/>to-CE-routers, 2001:db8::/62"] ---|"DHCPv6-PD"| CE["Customer router<br/>to-R1 (ether1)"]
+    CE ---|"to-clients bridge, /64 from pool"| PC["Laptop<br/>SLAAC"]
+```
+
 Rename interfaces to match the manual, or adapt the names.
 
 ## 💻 Method A — CLI
@@ -160,6 +168,10 @@ On R1:
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -167,6 +179,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Client stays `searching...` | No DHCPv6 server, or WAN firewall drops UDP 546 | Allow DHCPv6 from `fe80::/10` (P.04). [5] |
 | Pool empty | `request=address` instead of `prefix` | Use `prefix`. [3] |
 | LAN has addresses, no internet | No IPv6 default route on the router | `add-default-route=yes` or ISP RA. [3] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- The ISP is simulated with documentation prefixes, not a real provider delegation.
 
 ## ⚡ Quick Recap
 
