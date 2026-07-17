@@ -66,6 +66,14 @@ The server's input chain must accept IKE (UDP 500 and 4500), ESP, and UDP 1701 w
 
 The default L2TP MTU is 1450. [1]
 
+### How it connects
+
+```text
+Builds on   L.01 PPPoE Server, Profiles, and Secrets · M.01 VPN and Tunnel Concepts
+This topic  M.04 L2TP over IPsec
+Leads to    M.05 EoIP and GRE Tunnels
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -202,6 +210,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [M.03 — WireGuard Road Warrior](../03-wireguard-road-warrior/README.md) · **Next:** M.05 — EoIP and GRE Tunnels
+**Previous:** [M.03 — WireGuard Road Warrior](../03-wireguard-road-warrior/README.md) · **Next:** [M.05 — EoIP and GRE Tunnels](../05-eoip-and-gre-tunnels/README.md)
 
 [Back to the main learning journal](../../README.md)
