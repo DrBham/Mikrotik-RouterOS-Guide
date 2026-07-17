@@ -65,6 +65,14 @@ Leads to    Q.06 Bandwidth Test
 | Device | MikroTik hAP lite, `TODO` version, default configuration |
 | Laptop | `192.168.88.50` with Wireshark |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop 192.168.88.50<br/>Wireshark"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Live view of DHCP
@@ -140,6 +148,10 @@ Leads to    Q.06 Bandwidth Test
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -147,6 +159,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Router slows during capture | Fast path off while sniffing [1] | Filter tightly; capture briefly. |
 | Wireshark shows nothing | Laptop firewall blocks UDP 37008, or wrong filter | Allow it; `udp.port==37008`. [1] |
 | Old Wireshark cannot open the file | pcapng from 7.20+ [1] | Update Wireshark. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Capturing on the router uses its CPU, and captures can contain private data.
 
 ## ⚡ Quick Recap
 
