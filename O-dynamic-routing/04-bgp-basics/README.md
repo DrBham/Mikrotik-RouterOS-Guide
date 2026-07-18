@@ -30,26 +30,26 @@ A network with two ISPs and its own address space, or a small ISP connecting to 
 
 ### Autonomous systems
 
-An autonomous system (AS) is a set of routers under one technical administration; its number is the ASN. Public ASNs are assigned by regional registries. [1] BGP is a path-vector protocol between ASes and uses TCP port 179. [1]
+An autonomous system (AS) is a set of routers under one technical administration; its number is the ASN. Public ASNs are assigned by regional registries. [[1a]] BGP is a path-vector protocol between ASes and uses TCP port 179. [[1b]]
 
 ### eBGP and iBGP
 
-eBGP connects peers in different ASes; iBGP connects peers in the same AS. [1] eBGP is normally on a directly connected link and fails by default if the peer is several hops away; iBGP is multihop by default and runs over an IGP such as OSPF. [2]
+eBGP connects peers in different ASes; iBGP connects peers in the same AS. [[1a]] eBGP is normally on a directly connected link and fails by default if the peer is several hops away; iBGP is multihop by default and runs over an IGP such as OSPF. [[2b]]
 
 ### Loop prevention and route origin
 
-Each route carries an `AS_PATH`; a router discards a route that already contains its own ASN. [1] Routes advertised with `output.network` get origin IGP; routes from `output.redistribute` get origin incomplete. [1]
+Each route carries an `AS_PATH`; a router discards a route that already contains its own ASN. [[1c]] Routes advertised with `output.network` get origin IGP; routes from `output.redistribute` get origin incomplete. [[1d]]
 
 ### RouterOS 7 objects
 
-| Menu | Purpose [1][2] |
+| Menu | Purpose [[1e]][[2a]] |
 | --- | --- |
 | `/routing/bgp/instance` | The local AS |
 | `/routing/bgp/connection` | A neighbour; `local.role` (`ebgp`, `ibgp`, `ibgp-rr`) is mandatory |
 | `/routing/bgp/session` | Live sessions; `E` means established |
 | `/routing/bgp/template` | Shared settings |
 
-RouterOS learns the remote AS from the peer's OPEN message rather than from configuration. [2] The manual's example: [2]
+RouterOS learns the remote AS from the peer's OPEN message rather than from configuration. [[2d]] The manual's example: [[2d]]
 
 ```routeros
 /routing/bgp/instance add name=myInstance as=65531
@@ -57,7 +57,7 @@ RouterOS learns the remote AS from the peer's OPEN message rather than from conf
 ```
 
 > [!WARNING]
-> BGP is not supported on SMIPS devices such as the hAP lite. [1] This lab uses CHR.
+> BGP is not supported on SMIPS devices such as the hAP lite. [[1f]] This lab uses CHR.
 
 ### How it connects
 
@@ -97,7 +97,7 @@ R2:
 /routing/bgp/connection add name=toR1 remote.address=192.168.1.1 instance=myInstance local.role=ebgp
 ```
 
-Source: [2]
+Source: [[2d]]
 
 ### Step 2 — Session
 
@@ -105,13 +105,13 @@ Source: [2]
 /routing/bgp/session print
 ```
 
-Source: [2]
+Source: [[2c]]
 
 The session shows the `E` (established) flag.
 
 ### Step 3 — Advertise the LAN
 
-Advertise each LAN with the connection's `output.network` setting. [1] Its value is the name of an address list. BGP sends a network from the list only if a matching route exists in the routing table. [3] The connected LAN route is that matching route. Address list entries take a `list` name and an `address` prefix. [4]
+Advertise each LAN with the connection's `output.network` setting. [[2d]] Its value is the name of an address list. BGP sends a network from the list only if a matching route exists in the routing table. [3] The connected LAN route is that matching route. Address list entries take a `list` name and an `address` prefix. [4]
 
 R1:
 
@@ -133,7 +133,7 @@ R2:
 /ip/route/print where bgp
 ```
 
-Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [5] The manual filters the route list by a flag the same way, with `/ip/route print where static`. [6] R1 should have `10.2.2.0/24` from BGP.
+Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [5] The manual filters the route list by a flag the same way, with `/ip/route print where static`. [[2c]] R1 should have `10.2.2.0/24` from BGP.
 
 > [!NOTE]
 > The manual does not print `where bgp` verbatim. The filter applies the documented flag to the documented `where` pattern.
@@ -171,9 +171,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Session not established | TCP 179 blocked, wrong address, or peer not directly connected | Firewall; eBGP needs `multihop` for non-adjacent peers. [2] |
-| Established but no routes | Nothing advertised | `output.network` (Step 3). [1] |
-| Route rejected | Own ASN in the path | Loop prevention. [1] |
+| Session not established | TCP 179 blocked, wrong address, or peer not directly connected | Firewall; eBGP needs `multihop` for non-adjacent peers. [[2a]] |
+| Established but no routes | Nothing advertised | `output.network` (Step 3). [[2d]] |
+| Route rejected | Own ASN in the path | Loop prevention. [[1c]] |
 
 ## 🚧 Limitations
 
@@ -185,11 +185,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| AS / ASN | Administrative domain and its number [1] |
-| eBGP / iBGP | Different / same AS [1] |
-| TCP 179 | BGP transport [1] |
-| `local.role=ebgp` | Mandatory role [2] |
-| `/routing/bgp/session print` | Status [2] |
+| AS / ASN | Administrative domain and its number [[1a]] |
+| eBGP / iBGP | Different / same AS [[1a]] |
+| TCP 179 | BGP transport [[1b]] |
+| `local.role=ebgp` | Mandatory role [[2d]] |
+| `/routing/bgp/session print` | Status [[2c]] |
 
 ## 💡 Key Takeaways
 
@@ -198,12 +198,25 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Understanding BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/)
-2. [RouterOS Manual — BGP Peering Sessions](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Understanding BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/): [[1a]] Terminology · [[1b]] Protocol basics · [[1c]] Best-path selection · [[1d]] Route origin · [[1e]] BGP menus in RouterOS · [[1f]] top of the page
+2. [RouterOS Manual — BGP Peering Sessions](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/): [[2a]] top of the page · [[2b]] iBGP and route reflection · [[2c]] Check the session · [[2d]] Configure an eBGP session
 3. [RouterOS CLI Reference — routing/bgp/connection](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/)
 4. [RouterOS CLI Reference — ip/firewall/address-list](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/)
 5. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/)
 6. [RouterOS Help — IP Routing (Hardware Offloaded Route example)](https://help.mikrotik.com/docs/spaces/ROS/pages/328084/IP+Routing)
+
+[1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#terminology "Understanding BGP › Terminology"
+[1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#protocol-basics "Understanding BGP › Protocol basics"
+[1c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#best-path-selection "Understanding BGP › Best-path selection"
+[1d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#route-origin "Understanding BGP › Route origin"
+[1e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#bgp-menus-in-routeros "Understanding BGP › BGP menus in RouterOS"
+[1f]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/ "Understanding BGP › top of the page"
+[2a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/ "BGP Peering Sessions › top of the page"
+[2b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/#ibgp-and-route-reflection "BGP Peering Sessions › iBGP and route reflection"
+[2c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/#check-the-session "BGP Peering Sessions › Check the session"
+[2d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/#configure-an-ebgp-session "BGP Peering Sessions › Configure an eBGP session"
 
 ---
 
