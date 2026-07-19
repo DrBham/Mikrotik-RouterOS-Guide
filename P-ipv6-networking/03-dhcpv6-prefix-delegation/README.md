@@ -158,7 +158,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Client stays `searching...` | No DHCPv6 server, or WAN firewall drops UDP 546 | Allow DHCPv6 from `fe80::/10` (P.04). [5] |
+| Client stays `searching...` | No DHCPv6 server, or WAN firewall drops UDP 546 | Allow DHCPv6 from `fe80::/10` (P.04). [[5]] |
 | Pool empty | `request=address` instead of `prefix` | Use `prefix`. [[3]] |
 | LAN has addresses, no internet | No IPv6 default route on the router | `add-default-route=yes` or ISP RA. [[3]] |
 
@@ -190,13 +190,14 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — DHCPv6 Client](https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/): [[2a]] top of the page · [[2c]] Use received prefix for local RA
 3. [RouterOS CLI Reference — ipv6/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client/): [[3]] ipv6/dhcp-client
 4. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/): [[4]] ipv6/address
-5. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
+5. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[5]] Protect the router
 
 [1]: https://www.rfc-editor.org/rfc/rfc8415.html#section-6.3 "Dynamic Host Configuration Protocol for IPv6, §1 › §6.3 DHCP for Prefix Delegation"
 [2a]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/ "DHCPv6 Client › top of the page"
 [2c]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/#use-received-prefix-for-local-ra "DHCPv6 Client › Use received prefix for local RA"
 [3]: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client/#ipv6-dhcp-client "ipv6/dhcp-client › ipv6/dhcp-client"
 [4]: https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address "ipv6/address › ipv6/address"
+[5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router-1 "Filter › Protect the router"
 
 ---
 
