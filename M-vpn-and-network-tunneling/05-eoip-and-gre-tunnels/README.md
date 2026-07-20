@@ -55,6 +55,14 @@ EoIP is a MikroTik protocol that carries full Ethernet frames, including broadca
 
 Both tunnels can be encrypted with `ipsec-secret` on both ends; for EoIP, `allow-fast-path=no` must be set first. [2]
 
+### How it connects
+
+```text
+Builds on   M.01 VPN and Tunnel Concepts · D.02 Bridge Ports and Host Table
+This topic  M.05 EoIP and GRE Tunnels
+Leads to    M.06 IPsec Site-to-Site
+```
+
 ## Lab Environment
 
 ```text
@@ -187,6 +195,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [M.04 — L2TP over IPsec](../04-l2tp-over-ipsec/README.md) · **Next:** M.06 — IPsec Site-to-Site
+**Previous:** [M.04 — L2TP over IPsec](../04-l2tp-over-ipsec/README.md) · **Next:** [M.06 — IPsec Site-to-Site](../06-ipsec-site-to-site/README.md)
 
 [Back to the main learning journal](../../README.md)
