@@ -63,6 +63,16 @@ J.04 VLAN policy ──► Chapter K per-VLAN queues ──► Chapter L HotSpot
 | RouterOS version | `TODO` |
 | Hosts | PC-20 (staff), PC-30 (guest, also plays the printer at `10.10.30.50`) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    NET["WAN"] --- R1["R1<br/>VLAN20 STAFF, VLAN30 GUEST"]
+    R1 ---|"trunk"| R2["R2<br/>switch role"]
+    R2 ---|"VLAN 20"| P20["PC-20 staff"]
+    R2 ---|"VLAN 30"| P30["PC-30 guest<br/>printer 10.10.30.50"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Role lists
@@ -148,6 +158,10 @@ J.04 VLAN policy ──► Chapter K per-VLAN queues ──► Chapter L HotSpot
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -155,6 +169,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Nothing works after the drop rule | Established rule missing or below | Order matters. [1] |
 | Printer unreachable from staff | Allow rule below the drop | Move it up. [1] |
 | Replies from printer dropped | No established/related rule | Rule 1. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 
 ## ⚡ Quick Recap
 
