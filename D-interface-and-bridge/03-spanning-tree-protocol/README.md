@@ -6,28 +6,30 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 A loop between bridges or switches makes frames circulate forever and can take a network down within seconds. The Spanning Tree Protocol (STP) and its faster version RSTP prevent this by blocking redundant paths. This topic explains how a root bridge and port roles are chosen, then creates a loop on purpose and watches RSTP block it.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Someone will eventually plug both ends of a cable into the same switch. With RSTP on (the RouterOS default), that is a non-event; without it, the whole LAN stops. Knowing how to set bridge priorities also decides which device becomes the centre of a multi-switch network.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [D.02 — Bridge Ports and Host Table](../02-bridge-ports-and-host-table/README.md) | Bridge settings and ports. |
 
-## Theory
+## 📚 Theory
 
 ### Why loops are a problem
 
@@ -61,7 +63,7 @@ New RouterOS bridges use `protocol-mode=rstp`. [1] MSTP adds separate trees per 
 D.03 STP ──► Chapter J VLANs (MSTP per VLAN group) ──► Chapter N redundancy
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -73,7 +75,7 @@ D.03 STP ──► Chapter J VLANs (MSTP per VLAN group) ──► Chapter N red
 > [!WARNING]
 > Do this only with RSTP enabled (check Step 1). With STP disabled, the loop floods the LAN.
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Check the protocol and priority
 
@@ -84,7 +86,7 @@ D.03 STP ──► Chapter J VLANs (MSTP per VLAN group) ──► Chapter N red
 
 [1][2] `protocol-mode` should be `rstp`. The monitor shows whether this bridge is the root.
 
-`TODO` ![Step 1](images/cli/01-rstp.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-rstp.png`
 
 ### Step 2 — Create a loop
 
@@ -96,7 +98,7 @@ Connect a cable from ether3 to ether4. Both are ports of the same bridge, so fra
 
 [1] One of the two ports should become an alternate or backup port and stop forwarding.
 
-`TODO` ![Step 2](images/cli/02-loop-blocked.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-loop-blocked.png`
 
 ### Step 3 — Influence the choice with port priority
 
@@ -107,7 +109,7 @@ Connect a cable from ether3 to ether4. Both are ports of the same bridge, so fra
 
 A lower port priority wins the tie. [2] Watch which port now forwards.
 
-`TODO` ![Step 3](images/cli/03-port-priority.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-port-priority.png`
 
 ### Step 4 — Set the bridge priority
 
@@ -117,7 +119,7 @@ A lower port priority wins the tie. [2] Watch which port now forwards.
 
 [2] On a single router this keeps it the root; in a multi-switch network it makes this device the root on purpose.
 
-`TODO` ![Step 4](images/cli/04-bridge-priority.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-bridge-priority.png`
 
 ### Verify (CLI)
 
@@ -127,7 +129,7 @@ A lower port priority wins the tie. [2] Watch which port now forwards.
 | LAN during the loop | Still works (laptop pings 192.168.88.1) | `TODO` |
 | After priority change | The other port blocks | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /interface/bridge/port/set [find interface=ether4] priority=0x80
@@ -136,7 +138,7 @@ A lower port priority wins the tie. [2] Watch which port now forwards.
 
 Unplug the loop cable.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -145,25 +147,25 @@ Unplug the loop cable.
 
 **Bridge → bridge → STP** tab: Protocol Mode `RSTP`, Priority.
 
-`TODO` ![Step 1](images/gui/01-stp-settings.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-stp-settings.png`
 
 ### Step 2 — Create the loop and watch the ports
 
 Connect ether3 to ether4. **Bridge → Ports**: add the Role and Status columns.
 
-`TODO` ![Step 2](images/gui/02-port-roles.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-port-roles.png`
 
 ### Step 3 — Change the port priority
 
 Open ether4 in **Bridge → Ports → STP** and set Priority `70`.
 
-`TODO` ![Step 3](images/gui/03-port-priority.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-port-priority.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -171,7 +173,7 @@ Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 | Unexpected device becomes root | Priorities left at default; lowest MAC wins [2] | Set priorities manually. [2] |
 | STP does not work through a bridge filter | BPDUs blocked | Allow `01:80:C2:00:00:00`. [2] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -180,13 +182,13 @@ Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 | Port priority | `0x80` default, lower wins [2] |
 | `protocol-mode=rstp` | Default on new bridges [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - RSTP turns an accidental loop into a blocked port instead of an outage.
 - Choose the root on purpose with bridge priority.
 - Never disable STP on a bridge with more than one path.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/)
 2. [RouterOS Manual — Spanning Tree Protocol](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/)
@@ -195,4 +197,4 @@ Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 
 **Previous:** [D.02 — Bridge Ports and Host Table](../02-bridge-ports-and-host-table/README.md) · **Next:** [D.04 — Port Mirroring with the Switch Chip](../04-port-mirroring-with-the-switch-chip/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
