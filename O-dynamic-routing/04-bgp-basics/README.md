@@ -111,7 +111,7 @@ The session shows the `E` (established) flag.
 
 ### Step 3 — Advertise the LAN
 
-Advertise each LAN with the connection's `output.network` setting. [[2d]] Its value is the name of an address list. BGP sends a network from the list only if a matching route exists in the routing table. [3] The connected LAN route is that matching route. Address list entries take a `list` name and an `address` prefix. [4]
+Advertise each LAN with the connection's `output.network` setting. [[2d]] Its value is the name of an address list. BGP sends a network from the list only if a matching route exists in the routing table. [[3]] The connected LAN route is that matching route. Address list entries take a `list` name and an `address` prefix. [[4]]
 
 R1:
 
@@ -202,8 +202,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Understanding BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/): [[1a]] Terminology · [[1b]] Protocol basics · [[1c]] Best-path selection · [[1d]] Route origin · [[1e]] BGP menus in RouterOS · [[1f]] top of the page
 2. [RouterOS Manual — BGP Peering Sessions](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/): [[2a]] top of the page · [[2b]] iBGP and route reflection · [[2c]] Check the session · [[2d]] Configure an eBGP session
-3. [RouterOS CLI Reference — routing/bgp/connection](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/)
-4. [RouterOS CLI Reference — ip/firewall/address-list](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/)
+3. [RouterOS CLI Reference — routing/bgp/connection](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/): [[3]] routing/bgp/connection
+4. [RouterOS CLI Reference — ip/firewall/address-list](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/): [[4]] ip/firewall/address-list
 5. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/)
 6. [RouterOS Help — IP Routing (Hardware Offloaded Route example)](https://help.mikrotik.com/docs/spaces/ROS/pages/328084/IP+Routing)
 
@@ -217,6 +217,8 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/#ibgp-and-route-reflection "BGP Peering Sessions › iBGP and route reflection"
 [2c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/#check-the-session "BGP Peering Sessions › Check the session"
 [2d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/#configure-an-ebgp-session "BGP Peering Sessions › Configure an eBGP session"
+[3]: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/#routing-bgp-connection "routing/bgp/connection › routing/bgp/connection"
+[4]: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list "ip/firewall/address-list › ip/firewall/address-list"
 
 ---
 
