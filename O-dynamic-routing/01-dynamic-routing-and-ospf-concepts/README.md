@@ -63,7 +63,7 @@ On a broadcast network, the routers elect a DR and a BDR [[5d]]:
 
 ### Areas
 
-Large networks are split into areas so that each router only holds detailed information for its own area. [[6a]] The manual advises not to split areas with fewer than 50 routers. [[6a]] Area types include standard, stub, totally stubby, and NSSA. [[6b]]
+Large networks are split into areas so that each router only holds detailed information for its own area. [[6a]] The manual advises not to split areas with fewer than 50 routers. [[6a]] The area type decides which routes an area gets from outside. [O.03](../03-ospf-areas-and-default-route/README.md) compares the four types.
 
 ### How it connects
 
@@ -111,7 +111,7 @@ Each citation number opens the exact section of the source.
 3. [RouterOS Manual — Understanding OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/): [[3a]] top of the page · [[3b]] Terminology
 4. [RouterOS Manual — Understanding BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/): [[4a]] Protocol basics · [[4b]] BGP menus in RouterOS · [[4c]] top of the page
 5. [RouterOS Manual — OSPF Neighbor Relationship](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/): [[5a]] Synchronization on broadcast subnets · [[5b]] Neighbor discovery · [[5c]] Communication between OSPF routers · [[5d]] DR election
-6. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[6a]] top of the page · [[6b]] LSA types
+6. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[6a]] top of the page
 7. [RouterOS CLI Reference — routing/rip/interface-template](https://manual.mikrotik.com/docs/cli-reference/routing/rip/interface-template/): [[7]] routing/rip/interface-template
 8. [RouterOS Manual — OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/): [[8a]] Change the cost of a link · [[8c]] top of the page
 
@@ -127,7 +127,6 @@ Each citation number opens the exact section of the source.
 [5c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#communication-between-ospf-routers "OSPF Neighbor Relationship › Communication between OSPF routers"
 [5d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#dr-election "OSPF Neighbor Relationship › DR election"
 [6a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/ "OSPF Areas and Virtual Links › top of the page"
-[6b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#lsa-types "OSPF Areas and Virtual Links › LSA types"
 [7]: https://manual.mikrotik.com/docs/cli-reference/routing/rip/interface-template/#routing-rip-interface-template "routing/rip/interface-template › routing/rip/interface-template"
 [8a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#change-the-cost-of-a-link "OSPF › Change the cost of a link"
 [8c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/ "OSPF › top of the page"
