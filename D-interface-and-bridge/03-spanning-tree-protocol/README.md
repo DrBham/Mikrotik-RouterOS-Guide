@@ -122,7 +122,9 @@ flowchart LR
 /interface/bridge/monitor bridge
 ```
 
-[[1e]][[2f]] `protocol-mode` should be `rstp`. The monitor shows whether this bridge is the root.
+CLI reference: [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge) · [`/interface/bridge/monitor`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/monitor/#interface-bridge-monitor) · Source: [[1e]][[2f]]
+
+`protocol-mode` should be `rstp`. The monitor shows whether this bridge is the root.
 
 ### Step 2 — Create a loop
 
@@ -132,7 +134,7 @@ Connect a cable from ether3 to ether4. Both are ports of the same bridge, so fra
 /interface/bridge/port/monitor [find]
 ```
 
-Source: [[1f]]
+CLI reference: [`/interface/bridge/port/monitor`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/monitor/#interface-bridge-port-monitor) · Source: [[1f]]
 
 One of the two ports should become an alternate or backup port and stop forwarding.
 
@@ -143,6 +145,8 @@ One of the two ports should become an alternate or backup port and stop forwardi
 /interface/bridge/port/monitor [find]
 ```
 
+CLI reference: [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · [`/interface/bridge/port/monitor`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/monitor/#interface-bridge-port-monitor)
+
 A lower port priority wins the tie. [[2g]] Watch which port now forwards.
 
 ### Step 4 — Set the bridge priority
@@ -151,7 +155,7 @@ A lower port priority wins the tie. [[2g]] Watch which port now forwards.
 /interface/bridge/set bridge priority=0x1000
 ```
 
-Source: [[2b]]
+CLI reference: [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge) · Source: [[2b]]
 
 On a single router this keeps it the root; in a multi-switch network it makes this device the root on purpose.
 
@@ -169,6 +173,8 @@ On a single router this keeps it the root; in a multi-switch network it makes th
 /interface/bridge/port/set [find interface=ether4] priority=0x80
 /interface/bridge/set bridge priority=0x8000
 ```
+
+CLI reference: [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge)
 
 Unplug the loop cable.
 
