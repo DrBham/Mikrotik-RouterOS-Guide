@@ -133,7 +133,7 @@ R2:
 /ip/route/print where bgp
 ```
 
-Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [5] The manual filters the route list by a flag the same way, with `/ip/route print where static`. [[2c]] R1 should have `10.2.2.0/24` from BGP.
+Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [[5]] The manual filters the route list by a flag the same way, with `/ip/route print where static`. [[2c]] R1 should have `10.2.2.0/24` from BGP.
 
 > [!NOTE]
 > The manual does not print `where bgp` verbatim. The filter applies the documented flag to the documented `where` pattern.
@@ -204,7 +204,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — BGP Peering Sessions](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/): [[2a]] top of the page · [[2b]] iBGP and route reflection · [[2c]] Check the session · [[2d]] Configure an eBGP session
 3. [RouterOS CLI Reference — routing/bgp/connection](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/): [[3]] routing/bgp/connection
 4. [RouterOS CLI Reference — ip/firewall/address-list](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/): [[4]] ip/firewall/address-list
-5. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/)
+5. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/): [[5]] ip/route
 6. [RouterOS Help — IP Routing (Hardware Offloaded Route example)](https://help.mikrotik.com/docs/spaces/ROS/pages/328084/IP+Routing)
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#terminology "Understanding BGP › Terminology"
@@ -219,6 +219,7 @@ Each citation number opens the exact section of the source.
 [2d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/#configure-an-ebgp-session "BGP Peering Sessions › Configure an eBGP session"
 [3]: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/#routing-bgp-connection "routing/bgp/connection › routing/bgp/connection"
 [4]: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list "ip/firewall/address-list › ip/firewall/address-list"
+[5]: https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route "ip/route › ip/route"
 
 ---
 
