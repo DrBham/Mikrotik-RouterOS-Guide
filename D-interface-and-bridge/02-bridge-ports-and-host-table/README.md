@@ -115,7 +115,9 @@ flowchart LR
 /interface/bridge/monitor bridge-lan
 ```
 
-[[1j]][[2b]] Use your bridge's name (`bridge` in the default configuration).
+CLI reference: [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge) · [`/interface/bridge/monitor`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/monitor/#interface-bridge-monitor) · Source: [[1j]][[2b]]
+
+Use your bridge's name (`bridge` in the default configuration).
 
 ### Step 2 — Inspect the ports
 
@@ -124,7 +126,7 @@ flowchart LR
 /interface/bridge/port/monitor [find]
 ```
 
-Source: [[1k]]
+CLI reference: [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · [`/interface/bridge/port/monitor`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/monitor/#interface-bridge-port-monitor) · Source: [[1k]]
 
 ### Step 3 — Read the host table
 
@@ -132,7 +134,7 @@ Source: [[1k]]
 /interface/bridge/host/print
 ```
 
-Source: [[1l]]
+CLI reference: [`/interface/bridge/host`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/host/#interface-bridge-host) · Source: [[1l]]
 
 Find the laptop's MAC on ether2. Move the laptop cable to ether3, wait, and print again.
 
@@ -142,7 +144,7 @@ Find the laptop's MAC on ether2. Move the laptop cable to ether3, wait, and prin
 /interface/bridge/settings/print
 ```
 
-Source: [[1e]]
+CLI reference: [`/interface/bridge/settings`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/settings/#interface-bridge-settings) · Source: [[1e]]
 
 ### Verify (CLI)
 
