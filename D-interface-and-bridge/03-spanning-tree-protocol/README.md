@@ -90,9 +90,16 @@ D.03 STP ──► Chapter J VLANs (MSTP per VLAN group) ──► Chapter N red
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | Default configuration (ether2–ether4 in `bridge`) |
 | Extra | One short Ethernet cable to connect ether3 to ether4 |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Use two CHRs with two links between them: `ether3` to `ether3` and `ether4` to `ether4`. Together they form the loop. The port that stops is on the router that is not the root. |
+| hAP lite | ✅ Yes | One short cable from `ether3` to `ether4`. |
 
 **Topology**
 
