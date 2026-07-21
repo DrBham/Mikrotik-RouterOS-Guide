@@ -47,6 +47,26 @@ The smallest configuration, with the names that the manual uses in its area exam
 
 `networks=` enables OSPF on interfaces whose addresses fall in that range. [[1a]]
 
+### Prefer a path
+
+OSPF takes the path with the lowest total cost, and every interface has cost 1. [[7b]] To use a slow link only as a backup, raise its cost at both ends, because the cost counts only for packets that leave the interface [[7b]]:
+
+```routeros
+/routing/ospf/interface-template/add networks=10.0.12.0/30 area=backbone_v2 cost=10
+```
+
+In this lab, one template covers all three links. Use one template per link if you want different costs.
+
+### Keep strangers out
+
+Every router that sends correct Hello packets can become a neighbour. A shared key prevents this. Set the same three values on both ends of a link [[7c]]:
+
+| Property | Example |
+| --- | --- |
+| `auth` | `sha256` |
+| `auth-key` | A long secret; `print` does not show it |
+| `auth-id` | `1` |
+
 ### How it connects
 
 ```text
@@ -210,7 +230,7 @@ Each citation number opens the exact section of the source.
 4. [RouterOS CLI Reference — routing/ospf/neighbor](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/neighbor/): [[4]] routing/ospf/neighbor
 5. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/): [[5]] ip/route
 6. [RouterOS Help — IP Routing (Hardware Offloaded Route example)](https://help.mikrotik.com/docs/spaces/ROS/pages/328084/IP+Routing)
-7. [RouterOS Manual — OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/): [[7a]] top of the page · [[7d]] Configure OSPF on three routers · [[7e]] Check OSPF
+7. [RouterOS Manual — OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/): [[7a]] top of the page · [[7b]] Change the cost of a link · [[7c]] Authenticate OSPF packets · [[7d]] Configure OSPF on three routers · [[7e]] Check OSPF
 8. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[8]] Standard area
 9. [RouterOS Manual — OSPF Troubleshooting](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/): [[9a]] Check the neighbor state · [[9d]] Use a unique Router ID
 10. [RouterOS CLI Reference — routing/ospf/interface-template](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/): [[10]] routing/ospf/interface-template
@@ -220,6 +240,8 @@ Each citation number opens the exact section of the source.
 [4]: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/neighbor/#routing-ospf-neighbor "routing/ospf/neighbor › routing/ospf/neighbor"
 [5]: https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route "ip/route › ip/route"
 [7a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/ "OSPF › top of the page"
+[7b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#change-the-cost-of-a-link "OSPF › Change the cost of a link"
+[7c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#authenticate-ospf-packets "OSPF › Authenticate OSPF packets"
 [7d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#configure-ospf-on-three-routers "OSPF › Configure OSPF on three routers"
 [7e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#check-ospf "OSPF › Check OSPF"
 [8]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#standard-area "OSPF Areas and Virtual Links › Standard area"
