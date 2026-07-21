@@ -61,6 +61,17 @@ On a broadcast network, the routers elect a DR and a BDR [[5d]]:
 3. A router that starts alone becomes DR, and the next one BDR.
 4. The election does not run again for a better router. A working DR keeps its role until it fails.
 
+### Network types
+
+| Type | How neighbours are found | DR |
+| --- | --- | --- |
+| `broadcast` | By multicast. This is the default on Ethernet [[9]] | Yes |
+| `ptp` | By multicast. For a link with exactly two routers | No [[3b]] |
+| `nbma` | You enter them in `/routing/ospf/static-neighbor` [[5e]] | Yes |
+| `ptmp` | You enter them. All packets are unicast [[5f]] | No |
+
+Both ends of a link need the same type. Use `ptp` between two routers, because it skips the election. [[8b]] Use `nbma` where multicast gets lost, for example on some wireless links. [[10a]]
+
 ### Areas
 
 Large networks are split into areas so that each router only holds detailed information for its own area. [[6a]] The manual advises not to split areas with fewer than 50 routers. [[6a]] The area type decides which routes an area gets from outside. [O.03](../03-ospf-areas-and-default-route/README.md) compares the four types.
@@ -110,10 +121,12 @@ Each citation number opens the exact section of the source.
 2. [RouterOS CLI Reference — routing/rip/instance](https://manual.mikrotik.com/docs/cli-reference/routing/rip/instance/): [[2]] routing/rip/instance
 3. [RouterOS Manual — Understanding OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/): [[3a]] top of the page · [[3b]] Terminology
 4. [RouterOS Manual — Understanding BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/): [[4a]] Protocol basics · [[4b]] BGP menus in RouterOS · [[4c]] top of the page
-5. [RouterOS Manual — OSPF Neighbor Relationship](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/): [[5a]] Synchronization on broadcast subnets · [[5b]] Neighbor discovery · [[5c]] Communication between OSPF routers · [[5d]] DR election
+5. [RouterOS Manual — OSPF Neighbor Relationship](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/): [[5a]] Synchronization on broadcast subnets · [[5b]] Neighbor discovery · [[5c]] Communication between OSPF routers · [[5d]] DR election · [[5e]] Discovery on NBMA subnets · [[5f]] Discovery on PTMP subnets
 6. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[6a]] top of the page
 7. [RouterOS CLI Reference — routing/rip/interface-template](https://manual.mikrotik.com/docs/cli-reference/routing/rip/interface-template/): [[7]] routing/rip/interface-template
-8. [RouterOS Manual — OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/): [[8a]] Change the cost of a link · [[8c]] top of the page
+8. [RouterOS Manual — OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/): [[8a]] Change the cost of a link · [[8b]] Configure OSPF on three routers · [[8c]] top of the page
+9. [RouterOS CLI Reference — routing/ospf/interface](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface/): [[9]] routing/ospf/interface
+10. [RouterOS Manual — OSPF Troubleshooting](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/): [[10a]] Links that lose multicast
 
 [1]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rip/ "RIP › top of the page"
 [2]: https://manual.mikrotik.com/docs/cli-reference/routing/rip/instance/#routing-rip-instance "routing/rip/instance › routing/rip/instance"
@@ -126,10 +139,15 @@ Each citation number opens the exact section of the source.
 [5b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#neighbor-discovery "OSPF Neighbor Relationship › Neighbor discovery"
 [5c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#communication-between-ospf-routers "OSPF Neighbor Relationship › Communication between OSPF routers"
 [5d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#dr-election "OSPF Neighbor Relationship › DR election"
+[5e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#discovery-on-nbma-subnets "OSPF Neighbor Relationship › Discovery on NBMA subnets"
+[5f]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#discovery-on-ptmp-subnets "OSPF Neighbor Relationship › Discovery on PTMP subnets"
 [6a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/ "OSPF Areas and Virtual Links › top of the page"
 [7]: https://manual.mikrotik.com/docs/cli-reference/routing/rip/interface-template/#routing-rip-interface-template "routing/rip/interface-template › routing/rip/interface-template"
 [8a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#change-the-cost-of-a-link "OSPF › Change the cost of a link"
+[8b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#configure-ospf-on-three-routers "OSPF › Configure OSPF on three routers"
 [8c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/ "OSPF › top of the page"
+[9]: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface/#routing-ospf-interface "routing/ospf/interface › routing/ospf/interface"
+[10a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#links-that-lose-multicast "OSPF Troubleshooting › Links that lose multicast"
 
 ---
 
