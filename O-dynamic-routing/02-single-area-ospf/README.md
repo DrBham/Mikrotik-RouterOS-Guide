@@ -75,7 +75,37 @@ Leads to    O.03 OSPF Areas and Default Route
 
 ### Step 1 — Addresses
 
-Configure the links and LANs on each router as in the diagram, with no static routes.
+| Router | `ether1` | `ether2` | `ether3` |
+| --- | --- | --- | --- |
+| R1 | To R2 | To R3 | LAN |
+| R2 | To R1 | To R3 | LAN |
+| R3 | To R1 | To R2 | LAN |
+
+R1:
+
+```routeros
+/ip/address/add address=10.0.12.1/30 interface=ether1
+/ip/address/add address=10.0.13.1/30 interface=ether2
+/ip/address/add address=10.1.1.1/24 interface=ether3
+```
+
+R2:
+
+```routeros
+/ip/address/add address=10.0.12.2/30 interface=ether1
+/ip/address/add address=10.0.23.1/30 interface=ether2
+/ip/address/add address=10.2.2.1/24 interface=ether3
+```
+
+R3:
+
+```routeros
+/ip/address/add address=10.0.13.2/30 interface=ether1
+/ip/address/add address=10.0.23.2/30 interface=ether2
+/ip/address/add address=10.3.3.1/24 interface=ether3
+```
+
+Connect a PC to `ether3` of each router, so that the LAN ports are running. Add no static routes. If a CHR has a DHCP client on `ether1`, remove it: `/ip/dhcp-client/remove [find interface=ether1]`.
 
 ### Step 2 — OSPF on each router
 
