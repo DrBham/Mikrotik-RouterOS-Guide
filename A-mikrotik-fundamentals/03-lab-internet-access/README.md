@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Option 1 — Wired](#-option-1--wired-uplink-on-ether1) · [Option 2 — Wireless](#-option-2--wireless-uplink-on-wlan1) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Option 1 — Wired](#-option-1--wired-uplink-on-ether1) · [Option 2 — Wireless](#-option-2--wireless-uplink-on-wlan1) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -349,6 +349,38 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 - The default configuration is already an internet gateway when the internet arrives on ether1.
 - Moving the WAN to wireless means: take wlan1 out of the LAN, make it a station, give it a DHCP client, and cover it with NAT.
 - An export of this lab contains your Wi-Fi name. Remove it, the password, and every MAC address before you share the file.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Why must wlan1 leave the LAN bridge before it becomes a DHCP client?</b></summary>
+
+In the default configuration the wireless interface is a LAN bridge port. [[2a]] As the uplink it belongs to the WAN side and needs its own address from the upstream network, so it can no longer be a bridge port.
+
+</details>
+
+<details>
+<summary><b>2. Where do you type the password of the upstream Wi-Fi?</b></summary>
+
+In a security profile, as `wpa2-pre-shared-key`. The interface only refers to the profile by name. [[4a]]
+
+</details>
+
+<details>
+<summary><b>3. The router can ping `8.8.8.8`, but the laptop cannot. What is missing?</b></summary>
+
+NAT for the new WAN interface. The masquerade rule must match wlan1, either through the `WAN` interface list or with its own rule. [[1b]]
+
+</details>
+
+<details>
+<summary><b>4. Why does a phone hotspot on 5 GHz never appear in the scan?</b></summary>
+
+The hAP lite radio supports 802.11b/g/n on 2.4 GHz only. [[5]]
+
+</details>
 
 ## 📖 References
 
