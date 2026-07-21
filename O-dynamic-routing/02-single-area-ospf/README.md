@@ -198,6 +198,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | No neighbour | Different area, subnet, mask, or timers | They must match. [[9a]] |
+| No neighbour on a router with the default configuration | The firewall drops OSPF on ports outside the `LAN` list | Accept `protocol=ospf` on that port, above the drop rule. [[9b]] |
+| You do not know which value differs | The log names it, for example `hello interval mismatch` | `/log/print where topics~"ospf"`. A wrong area ID gives no message, so compare it by hand. [[9c]] |
 | Neighbour up, LAN missing | LAN not in an interface template | Add it. [[9a]] |
 | Duplicate router IDs | Same `router-id` on two routers | Set unique IDs. [[9d]] |
 
@@ -232,7 +234,7 @@ Each citation number opens the exact section of the source.
 6. [RouterOS Help — IP Routing (Hardware Offloaded Route example)](https://help.mikrotik.com/docs/spaces/ROS/pages/328084/IP+Routing)
 7. [RouterOS Manual — OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/): [[7a]] top of the page · [[7b]] Change the cost of a link · [[7c]] Authenticate OSPF packets · [[7d]] Configure OSPF on three routers · [[7e]] Check OSPF
 8. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[8]] Standard area
-9. [RouterOS Manual — OSPF Troubleshooting](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/): [[9a]] Check the neighbor state · [[9d]] Use a unique Router ID
+9. [RouterOS Manual — OSPF Troubleshooting](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/): [[9a]] Check the neighbor state · [[9b]] Allow OSPF in the firewall · [[9c]] Read the OSPF log · [[9d]] Use a unique Router ID
 10. [RouterOS CLI Reference — routing/ospf/interface-template](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/): [[10]] routing/ospf/interface-template
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#interfaces-in-ospf "OSPF Neighbor Relationship › Interfaces in OSPF"
@@ -246,6 +248,8 @@ Each citation number opens the exact section of the source.
 [7e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#check-ospf "OSPF › Check OSPF"
 [8]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#standard-area "OSPF Areas and Virtual Links › Standard area"
 [9a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#check-the-neighbor-state "OSPF Troubleshooting › Check the neighbor state"
+[9b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#allow-ospf-in-the-firewall "OSPF Troubleshooting › Allow OSPF in the firewall"
+[9c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#read-the-ospf-log "OSPF Troubleshooting › Read the OSPF log"
 [9d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#use-a-unique-router-id "OSPF Troubleshooting › Use a unique Router ID"
 [10]: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/#routing-ospf-interface-template "routing/ospf/interface-template › routing/ospf/interface-template"
 
