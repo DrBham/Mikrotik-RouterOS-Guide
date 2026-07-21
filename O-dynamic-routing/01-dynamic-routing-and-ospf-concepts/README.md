@@ -72,6 +72,15 @@ On a broadcast network, the routers elect a DR and a BDR [[5d]]:
 
 Both ends of a link need the same type. Use `ptp` between two routers, because it skips the election. [[8b]] Use `nbma` where multicast gets lost, for example on some wireless links. [[10a]]
 
+### Neighbour states
+
+| State | Meaning | If it stays there |
+| --- | --- | --- |
+| `Init` | This router hears the other one, but not the other way round | Check the firewall and the link in the other direction [[10b]] |
+| `TwoWay` | Both hear each other | Normal between two routers that are neither DR nor BDR [[10b]] |
+| `ExStart` | The exchange of the databases should start | The MTU differs, or both have the same Router ID [[10b]] |
+| `Full` | Both databases are the same | This is the goal [[10b]] |
+
 ### Areas
 
 Large networks are split into areas so that each router only holds detailed information for its own area. [[6a]] The manual advises not to split areas with fewer than 50 routers. [[6a]] The area type decides which routes an area gets from outside. [O.03](../03-ospf-areas-and-default-route/README.md) compares the four types.
@@ -126,7 +135,7 @@ Each citation number opens the exact section of the source.
 7. [RouterOS CLI Reference — routing/rip/interface-template](https://manual.mikrotik.com/docs/cli-reference/routing/rip/interface-template/): [[7]] routing/rip/interface-template
 8. [RouterOS Manual — OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/): [[8a]] Change the cost of a link · [[8b]] Configure OSPF on three routers · [[8c]] top of the page
 9. [RouterOS CLI Reference — routing/ospf/interface](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface/): [[9]] routing/ospf/interface
-10. [RouterOS Manual — OSPF Troubleshooting](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/): [[10a]] Links that lose multicast
+10. [RouterOS Manual — OSPF Troubleshooting](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/): [[10a]] Links that lose multicast · [[10b]] Check the neighbor state
 
 [1]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rip/ "RIP › top of the page"
 [2]: https://manual.mikrotik.com/docs/cli-reference/routing/rip/instance/#routing-rip-instance "routing/rip/instance › routing/rip/instance"
@@ -148,6 +157,7 @@ Each citation number opens the exact section of the source.
 [8c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/ "OSPF › top of the page"
 [9]: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface/#routing-ospf-interface "routing/ospf/interface › routing/ospf/interface"
 [10a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#links-that-lose-multicast "OSPF Troubleshooting › Links that lose multicast"
+[10b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#check-the-neighbor-state "OSPF Troubleshooting › Check the neighbor state"
 
 ---
 
