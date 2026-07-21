@@ -39,14 +39,14 @@ Beyond three or four routers, static routes become a maintenance problem and a s
 
 ### OSPF terms
 
-| Term | Meaning [[3b]][[5b]][[6a]] |
+| Term | Meaning |
 | --- | --- |
-| Router ID | Identifies the router; defaults to one of its IP addresses unless set. |
-| Area | A logical group of routers; areas are identified by a 32-bit Area ID. |
-| Backbone | Area `0.0.0.0`; every other area attaches to it. |
-| Cost | Per-link value based on media speed; OSPF prefers the lowest total cost. |
-| DR / BDR | Designated and backup designated router on broadcast networks; point-to-point links need none. |
-| ABR / ASBR | Router between areas / router connected to an external network. |
+| Router ID | A number, written like an IPv4 address, that identifies the router. It must be unique. If you do not set it, RouterOS uses one of the router's own addresses. [[3b]] |
+| Area | A group of routers with its own link-state database. A 32-bit Area ID identifies it. [[6a]] |
+| Backbone | Area `0.0.0.0`. Every other area connects to it. [[6a]] |
+| Cost | A number for each interface. The path with the lowest sum wins. In RouterOS it is 1 on every interface, whatever the speed, until you set it. [[8a]] |
+| DR / BDR | Designated router and its backup. On a broadcast network, all others exchange their databases only with these two. [[5a]] |
+| ABR / ASBR | A router in several areas / a router that brings routes from outside into OSPF. [[3b]] |
 
 ### Neighbours
 
@@ -101,10 +101,10 @@ Each citation number opens the exact section of the source.
 2. [RouterOS CLI Reference — routing/rip/instance](https://manual.mikrotik.com/docs/cli-reference/routing/rip/instance/): [[2]] routing/rip/instance
 3. [RouterOS Manual — Understanding OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/): [[3a]] top of the page · [[3b]] Terminology
 4. [RouterOS Manual — Understanding BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/): [[4a]] Protocol basics · [[4b]] BGP menus in RouterOS · [[4c]] top of the page
-5. [RouterOS Manual — OSPF Neighbor Relationship](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/): [[5b]] Neighbor discovery · [[5c]] Communication between OSPF routers · [[5d]] DR election
+5. [RouterOS Manual — OSPF Neighbor Relationship](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/): [[5a]] Synchronization on broadcast subnets · [[5b]] Neighbor discovery · [[5c]] Communication between OSPF routers · [[5d]] DR election
 6. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[6a]] top of the page · [[6b]] LSA types
 7. [RouterOS CLI Reference — routing/rip/interface-template](https://manual.mikrotik.com/docs/cli-reference/routing/rip/interface-template/): [[7]] routing/rip/interface-template
-8. [RouterOS Manual — OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/): [[8c]] top of the page
+8. [RouterOS Manual — OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/): [[8a]] Change the cost of a link · [[8c]] top of the page
 
 [1]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rip/ "RIP › top of the page"
 [2]: https://manual.mikrotik.com/docs/cli-reference/routing/rip/instance/#routing-rip-instance "routing/rip/instance › routing/rip/instance"
@@ -113,12 +113,14 @@ Each citation number opens the exact section of the source.
 [4a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#protocol-basics "Understanding BGP › Protocol basics"
 [4b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#bgp-menus-in-routeros "Understanding BGP › BGP menus in RouterOS"
 [4c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/ "Understanding BGP › top of the page"
+[5a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#synchronization-on-broadcast-subnets "OSPF Neighbor Relationship › Synchronization on broadcast subnets"
 [5b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#neighbor-discovery "OSPF Neighbor Relationship › Neighbor discovery"
 [5c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#communication-between-ospf-routers "OSPF Neighbor Relationship › Communication between OSPF routers"
 [5d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#dr-election "OSPF Neighbor Relationship › DR election"
 [6a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/ "OSPF Areas and Virtual Links › top of the page"
 [6b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#lsa-types "OSPF Areas and Virtual Links › LSA types"
 [7]: https://manual.mikrotik.com/docs/cli-reference/routing/rip/interface-template/#routing-rip-interface-template "routing/rip/interface-template › routing/rip/interface-template"
+[8a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#change-the-cost-of-a-link "OSPF › Change the cost of a link"
 [8c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/ "OSPF › top of the page"
 
 ---
