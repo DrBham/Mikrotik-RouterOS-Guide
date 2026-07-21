@@ -50,7 +50,16 @@ Beyond three or four routers, static routes become a maintenance problem and a s
 
 ### Neighbours
 
-OSPF routers send Hello packets every 10 seconds by default; a neighbour that is silent for the dead interval (40 seconds by default) is considered down. [[5b]] Two routers become neighbours only if they share the area, subnet, mask, and Hello and Dead intervals. [[5b]] OSPF uses IP protocol 89 and the multicast groups `224.0.0.5` and `224.0.0.6`. [[5c]] On a broadcast segment, the first router becomes DR and the second BDR; priority 0 means the router never takes part in the election. [[5d]]
+OSPF routers send Hello packets every 10 seconds by default; a neighbour that is silent for the dead interval (40 seconds by default) is considered down. [[5b]] Two routers become neighbours only if they share the area, subnet, mask, and Hello and Dead intervals. [[5b]] OSPF uses IP protocol 89 and the multicast groups `224.0.0.5` and `224.0.0.6`. [[5c]]
+
+### Who becomes DR?
+
+On a broadcast network, the routers elect a DR and a BDR [[5d]]:
+
+1. The highest priority wins. The default is 128. Priority 0 means never.
+2. With equal priorities, the highest Router ID wins.
+3. A router that starts alone becomes DR, and the next one BDR.
+4. The election does not run again for a better router. A working DR keeps its role until it fails.
 
 ### Areas
 
