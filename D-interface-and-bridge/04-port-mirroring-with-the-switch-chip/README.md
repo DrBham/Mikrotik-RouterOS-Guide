@@ -77,6 +77,13 @@ D.04 mirroring ──► Chapter Q packet sniffer and Wireshark
 | Source | A device on ether2 (or the uplink) |
 | Target | Laptop with Wireshark on ether3 |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ❌ No | There is no switch chip. Capture on the link in GNS3, or use the packet sniffer (Q.05). |
+| hAP lite | ✅ Yes | Follow the steps as written. |
+
 **Topology**
 
 ```mermaid
