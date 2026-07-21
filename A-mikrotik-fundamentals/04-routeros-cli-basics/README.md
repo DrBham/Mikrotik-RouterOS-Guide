@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -260,6 +260,38 @@ Click **Safe Mode**, change the comment again, and then disconnect without leavi
 - The same general commands work in every menu, and both space and `/` separate menu levels.
 - Item numbers belong to one `print` output; use names or `find` for anything that matters.
 - Turn on safe mode before a change that could cut your connection.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. You are in `/ip/address`. How do you print the interface list without leaving the menu?</b></summary>
+
+Start the command with `/`, for example `/interface/print`. A path that begins with `/` runs from the top level and the current menu does not change. [[1b]]
+
+</details>
+
+<details>
+<summary><b>2. Why is `disable 2` risky in a script?</b></summary>
+
+Item numbers belong to one `print` output and are not constant. Select the item by name or with `find`. [[1g]]
+
+</details>
+
+<details>
+<summary><b>3. A firewall change cuts your SSH session while safe mode is on. What happens?</b></summary>
+
+RouterOS undoes the changes made in safe mode, because the session ended abnormally. [[1h]]
+
+</details>
+
+<details>
+<summary><b>4. Why does `/undo` not help after a reboot?</b></summary>
+
+The change history is cleared when the router reboots. [[2]]
+
+</details>
 
 ## 📖 References
 
