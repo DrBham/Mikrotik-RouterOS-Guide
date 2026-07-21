@@ -37,7 +37,7 @@ The triangle is the smallest network where dynamic routing clearly wins: with st
 | Area | An area in that instance; the backbone is `0.0.0.0` |
 | Interface template | Which networks or interfaces run OSPF, and in which area |
 
-The manual's basic example: [[8]]
+The smallest configuration, with the names that the manual uses in its area examples [[8]]:
 
 ```routeros
 /routing/ospf/instance add name=v2inst version=2 router-id=1.2.3.4
@@ -129,10 +129,7 @@ The `10.0.0.0/16` template covers all three transit links; the second template a
 /ip/route/print where ospf
 ```
 
-The `/routing/ospf/neighbor` menu lists the active OSPF neighbours. A neighbour in the `Full` state is fully adjacent. [[4]] In `/ip/route`, routes added by OSPF carry the `o` (`ospf`) flag. [[5]] The manual filters the route list by a flag the same way, with `/ip/route print where static`. [[7e]]
-
-> [!NOTE]
-> The manual does not print `where ospf` verbatim. The filter applies the documented flag to the documented `where` pattern.
+The `/routing/ospf/neighbor` menu lists the active OSPF neighbours. A neighbour in the `Full` state is fully adjacent. [[4]] In `/ip/route`, routes added by OSPF carry the `o` (`ospf`) flag. [[5]] The manual checks its own example with the same command. [[7e]]
 
 Each router should have two neighbours and routes to the two remote LANs.
 
