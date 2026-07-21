@@ -85,9 +85,16 @@ D.02 bridge ──► D.03 STP between bridges ──► Chapter J VLAN filterin
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | C.05 or default configuration |
 | Devices | Laptop on ether2, a second device (phone over Wi-Fi or a PC on ether3) |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Use two virtual machines or two VPCS as clients. There is no switch chip, so no port shows the flag `H`. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
