@@ -31,13 +31,13 @@ The default log lives in memory and disappears on reboot, which is exactly when 
 
 ### Default logging
 
-By default, `info`, `error`, and `warning` messages go to `memory`, and `critical` messages go to `echo` (the console). [1] The memory buffer keeps the newest 1000 entries and is lost on reboot. [1] Debug messages are not logged by default. [1]
+By default, `info`, `error`, and `warning` messages go to `memory`, and `critical` messages go to `echo` (the console). [[1a]] The memory buffer keeps the newest 1000 entries and is lost on reboot. [[1a]] Debug messages are not logged by default. [[1b]]
 
 ### Rules and actions
 
-Logging is built from **rules** (`/system/logging`: which topics) and **actions** (`/system/logging/action`: where to send them). [1] A rule matches an entry only if the entry has all the listed topics; `!` excludes a topic. [1]
+Logging is built from **rules** (`/system/logging`: which topics) and **actions** (`/system/logging/action`: where to send them). [[1a]] A rule matches an entry only if the entry has all the listed topics; `!` excludes a topic. [[1d]]
 
-| Action target | Where entries go [1] |
+| Action target | Where entries go [[1a]] |
 | --- | --- |
 | `memory` | RAM buffer (default 1000 lines) |
 | `disk` | Files `log.0.txt`, `log.1.txt` in `/file` (1000 lines, 2 files by default) |
@@ -46,7 +46,7 @@ Logging is built from **rules** (`/system/logging`: which topics) and **actions*
 
 ### Debug and secrets
 
-Debug messages can contain secrets; the manual warns, for example, that `ssh,debug` logs session keys. Keep debug output out of remote and email actions. [1]
+Debug messages can contain secrets; the manual warns, for example, that `ssh,debug` logs session keys. Keep debug output out of remote and email actions. [[1h]]
 
 ### How it connects
 
@@ -79,7 +79,7 @@ flowchart LR
 /log/print follow-only where topics~"critical"
 ```
 
-Source: [1]
+Source: [[1c]]
 
 Unplug and replug a LAN cable while the second command runs (Ctrl+C to stop).
 
@@ -91,7 +91,7 @@ Unplug and replug a LAN cable while the second command runs (Ctrl+C to stop).
 /log/print where buffer=dhcpdebug
 ```
 
-Source: [1]
+Source: [[1h]]
 
 Renew the laptop's address (`ipconfig /renew`) and read the DHCP conversation.
 
@@ -102,7 +102,7 @@ Renew the laptop's address (`ipconfig /renew`) and read the DHCP conversation.
 /file/print
 ```
 
-Source: [1]
+Source: [[1k]]
 
 Reboot, then check that `log.0.txt` still holds entries from before the reboot.
 
@@ -114,7 +114,7 @@ Reboot, then check that `log.0.txt` still holds entries from before the reboot.
 /log/warning "syslog test"
 ```
 
-Source: [1]
+Source: [[1f]]
 
 The message appears in the laptop's syslog receiver.
 
@@ -137,7 +137,7 @@ The message appears in the laptop's syslog receiver.
 /system/logging/action/set remote remote=0.0.0.0
 ```
 
-Source: [1]
+Source: [[1h]]
 
 ## 🪟 Method B — WinBox (GUI)
 
@@ -161,8 +161,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Log empty after reboot | Only the memory action is used [1] | Add a disk or remote action. |
-| Rule never matches | Entry lacks one of the listed topics [1] | A rule needs all its topics. |
+| Log empty after reboot | Only the memory action is used [[1l]] | Add a disk or remote action. |
+| Rule never matches | Entry lacks one of the listed topics [[1d]] | A rule needs all its topics. |
 | Syslog receiver gets nothing | Laptop firewall blocks UDP 514 | Allow it on the laptop. |
 
 ## 🚧 Limitations
@@ -175,10 +175,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/log/print where topics~"…"` | Filter the log [1] |
-| `/system/logging` / `/action` | Rules / destinations [1] |
-| `memory`, `disk`, `remote` | RAM, files, syslog [1] |
-| `debug` topics | Off by default; may contain secrets [1] |
+| `/log/print where topics~"…"` | Filter the log [[1c]] |
+| `/system/logging` / `/action` | Rules / destinations [[1a]] |
+| `memory`, `disk`, `remote` | RAM, files, syslog [[1a]] |
+| `debug` topics | Off by default; may contain secrets [[1h]] |
 
 ## 💡 Key Takeaways
 
@@ -187,7 +187,18 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/): [[1a]] top of the page · [[1b]] Importance topics · [[1c]] Read the log · [[1d]] How rules match entries · [[1f]] Send the log to a syslog server · [[1h]] Log debug messages for one feature · [[1k]] Keep the log across reboots · [[1l]] Troubleshoot
+
+[1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/ "Logs › top of the page"
+[1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#importance-topics "Logs › Importance topics"
+[1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#read-the-log "Logs › Read the log"
+[1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#how-rules-match-entries "Logs › How rules match entries"
+[1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#send-the-log-to-a-syslog-server "Logs › Send the log to a syslog server"
+[1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#log-debug-messages-for-one-feature "Logs › Log debug messages for one feature"
+[1k]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#keep-the-log-across-reboots "Logs › Keep the log across reboots"
+[1l]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#troubleshoot "Logs › Troubleshoot"
 
 ---
 
