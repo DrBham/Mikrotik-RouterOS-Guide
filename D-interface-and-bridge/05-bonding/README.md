@@ -104,6 +104,13 @@ Router 1 address:
 /ip/address/add address=172.16.0.1/24 interface=bond1
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name=bond1` | Name of the bonding interface; the address goes on this interface, not on its ports. |
+| `address=172.16.0.1/24` | The router's address and prefix length on that interface. |
+
+Full argument list: [`/interface/bonding`](https://manual.mikrotik.com/docs/cli-reference/interface/bonding/#interface-bonding) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 Router 2: the same bond, address `172.16.0.2/24`. [[1b]]
 
 ### Step 2 — Check the bond
