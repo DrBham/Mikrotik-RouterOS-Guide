@@ -72,6 +72,13 @@ D.05 bonding ──► N.03 VRRP (redundant router) ──► N.01 redundant upl
 | Links | ether1↔ether1 and ether2↔ether2, both removed from any bridge |
 | Addresses | `172.16.0.1/24` and `172.16.0.2/24` on the bond (from the manual) |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Two CHRs with two links. Is `ether1` your management port? [Move all ports up by one](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#labs-with-two-or-more-routers). |
+| hAP lite | ⚠️ Partly | Only as one of the two routers. The other one is always a CHR, and it needs a cable to the hAP lite. |
+
 **Topology**
 
 ```mermaid
