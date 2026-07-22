@@ -40,7 +40,7 @@ Mirroring copies frames from a `mirror-source` port to a `mirror-target` port. [
 /interface/ethernet/switch set switch1 mirror-source=ether2 mirror-target=ether3
 ```
 
-Source: [[1c]]
+CLI reference: [`/interface/ethernet/switch`](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/#interface-ethernet-switch-musicswitch) · Source: [[1c]]
 
 The manual warns that a mirror setup involving two switch chips can create a loop and make the device unreachable. [[1c]]
 
@@ -101,7 +101,7 @@ flowchart LR
 /interface/ethernet/switch/print
 ```
 
-Source: [[1a]]
+CLI reference: [`/interface/ethernet/switch`](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/#interface-ethernet-switch-musicswitch) · Source: [[1a]]
 
 ### Step 2 — Mirror a port
 
@@ -109,7 +109,7 @@ Source: [[1a]]
 /interface/ethernet/switch set switch1 mirror-source=ether2 mirror-target=ether3
 ```
 
-Source: [[1c]]
+CLI reference: [`/interface/ethernet/switch`](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/#interface-ethernet-switch-musicswitch) · Source: [[1c]]
 
 Use the switch name from Step 1.
 
@@ -129,6 +129,8 @@ Start Wireshark on the laptop's Ethernet adapter. Generate traffic from the ethe
 ```routeros
 /interface/ethernet/switch set switch1 mirror-source=none mirror-target=none
 ```
+
+CLI reference: [`/interface/ethernet/switch`](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/#interface-ethernet-switch-musicswitch)
 
 `none` is a valid value and the default for both `mirror-source` and `mirror-target`, so this returns the switch to its starting state. [[4]]
 
