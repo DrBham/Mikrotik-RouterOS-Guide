@@ -120,7 +120,7 @@ Router 2: the same bond, address `172.16.0.2/24`. [[1b]]
 /ping 172.16.0.2
 ```
 
-Source: [[1b]]
+CLI reference: [`/interface/bonding/monitor`](https://manual.mikrotik.com/docs/cli-reference/interface/bonding/monitor/#interface-bonding-monitor) · [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping) · Source: [[1b]]
 
 `active-ports` shows ether1.
 
@@ -135,6 +135,8 @@ On CHRs in GNS3, first check that the bond notices the failure. MII monitoring l
 /interface/ethernet/enable ether1
 ```
 
+CLI reference: [`/interface/ethernet`](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/#interface-ethernet)
+
 The second command ends the test.
 
 ### Step 4 — Try balance-rr
@@ -143,7 +145,7 @@ The second command ends the test.
 /interface/bonding/set bond1 mode=balance-rr
 ```
 
-Source: [[1f]]
+CLI reference: [`/interface/bonding`](https://manual.mikrotik.com/docs/cli-reference/interface/bonding/#interface-bonding) · Source: [[1f]]
 
 Repeat on both routers and compare with a bandwidth test (Q.06).
 
@@ -160,6 +162,8 @@ Repeat on both routers and compare with a bandwidth test (Q.06).
 /ip/address/remove [find interface=bond1]
 /interface/bonding/remove bond1
 ```
+
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/bonding`](https://manual.mikrotik.com/docs/cli-reference/interface/bonding/#interface-bonding)
 
 on both routers.
 
