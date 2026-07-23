@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -248,6 +248,38 @@ Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Ser
 - Log in with the new account before disabling `admin`.
 - Disable what you do not use and limit the rest to the LAN.
 - Management from the internet belongs behind a VPN, not on an open port.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Why create a new administrator before disabling `admin`?</b></summary>
+
+If the new account does not work, `admin` is still the way in. The guide recommends another user name because `admin` is the known default. [[2f]]
+
+</details>
+
+<details>
+<summary><b>2. Can a user in the `read` group cause harm?</b></summary>
+
+Yes. The group still includes the `reboot` and `sensitive` policies, so the manual warns against giving it to untrusted users. [[1b]]
+
+</details>
+
+<details>
+<summary><b>3. The IP firewall blocks everything from the WAN. Does it also stop MAC-WinBox on the LAN?</b></summary>
+
+No. The MAC server takes the packets directly from the interface, so IP firewall rules do not stop them. [[3a]] Limit it with an interface list. [[3c]]
+
+</details>
+
+<details>
+<summary><b>4. What does `available-from=192.168.88.0/24` change on a service?</b></summary>
+
+The service answers only clients from that network. [[4c]]
+
+</details>
 
 ## 📖 References
 
