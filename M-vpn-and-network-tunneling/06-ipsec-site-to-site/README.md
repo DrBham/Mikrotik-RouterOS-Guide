@@ -63,6 +63,14 @@ IPsec policies match the original addresses, so traffic between the offices must
 
 Accept UDP 500 and 4500 (IKE) and ESP from the peer before the input drop rule. [2]
 
+### How it connects
+
+```text
+Builds on   M.01 VPN and Tunnel Concepts · H.01 Firewall Concepts and Packet Flow · E.04 NTP, Clock, and Identity
+This topic  M.06 IPsec Site-to-Site
+Leads to    N.01 WAN Failover
+```
+
 ## Lab Environment
 
 ```text
@@ -191,6 +199,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [M.05 — EoIP and GRE Tunnels](../05-eoip-and-gre-tunnels/README.md) · **Next:** Chapter N — Load Balancing & High Availability
+**Previous:** [M.05 — EoIP and GRE Tunnels](../05-eoip-and-gre-tunnels/README.md) · **Next:** [N.01 — WAN Failover](../../N-load-balancing-and-high-availability/01-wan-failover/README.md)
 
 [Back to the main learning journal](../../README.md)
