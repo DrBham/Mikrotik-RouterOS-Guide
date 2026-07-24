@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 The router's DNS resolver (B.08) can do more than cache answers. This topic adds local names for LAN devices, forwards one domain to a different DNS server, blocks a name, and inspects and flushes the cache.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Typing `nas.lan` is easier than remembering `192.168.88.20`, and a small office often needs its internal domain answered by its own server while everything else goes to the internet. These are all features of the same `/ip/dns` menu the LAN already uses.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.08 — DNS Concepts](../../B-network-fundamentals/08-dns-concepts/README.md) | Records, caching, TTL. |
 | [E.01 — DHCP Static Leases and Options](../01-dhcp-static-leases-and-options/README.md) | A device with a fixed address to name. |
 
-## Theory
+## 📚 Theory
 
 ### Static entries
 
@@ -53,7 +55,7 @@ E.03 local names ──► Chapter I hairpin NAT is often avoided with a static 
                  ──► Chapter M VPN: forward the office domain to the office DNS server
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -62,7 +64,7 @@ E.03 local names ──► Chapter I hairpin NAT is often avoided with a static 
 | Starting state | Default configuration + A.03 internet |
 | Laptop | ether2, DNS `192.168.88.1` from DHCP |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Add local names
 
@@ -74,7 +76,7 @@ E.03 local names ──► Chapter I hairpin NAT is often avoided with a static 
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-static.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-static.png`
 
 ### Step 2 — Test from the laptop
 
@@ -86,7 +88,7 @@ nslookup 192.168.88.20 192.168.88.1
 
 The last line tests the reverse lookup. [1]
 
-`TODO` ![Step 2](images/cli/02-nslookup.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-nslookup.png`
 
 ### Step 3 — Block a name
 
@@ -96,7 +98,7 @@ The last line tests the reverse lookup. [1]
 
 [1] `nslookup tracker.example.com 192.168.88.1` now returns "non-existent domain".
 
-`TODO` ![Step 3](images/cli/03-nxdomain.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-nxdomain.png`
 
 ### Step 4 — Forward one domain
 
@@ -106,7 +108,7 @@ The last line tests the reverse lookup. [1]
 
 [1] Queries for `example.org` and its subdomains now go to `9.9.9.9`.
 
-`TODO` ![Step 4](images/cli/04-fwd.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-fwd.png`
 
 ### Step 5 — Inspect and flush the cache
 
@@ -117,7 +119,7 @@ The last line tests the reverse lookup. [1]
 
 [1]
 
-`TODO` ![Step 5](images/cli/05-cache.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-cache.png`
 
 ### Verify (CLI)
 
@@ -128,7 +130,7 @@ The last line tests the reverse lookup. [1]
 | Reverse `192.168.88.20` | `nas.lan` | `TODO` |
 | `tracker.example.com` | Non-existent domain | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Remove only the entries this topic added:
 
@@ -140,7 +142,7 @@ Remove only the entries this topic added:
 /ip/dns/cache/flush
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -149,19 +151,19 @@ Remove only the entries this topic added:
 
 **IP → DNS → Static → +**: Name `nas.lan`, Address `192.168.88.20`. Add the CNAME, NXDOMAIN, and FWD entries with the **Type** field.
 
-`TODO` ![Step 1](images/gui/01-static.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-static.png`
 
 ### Step 2 — Cache
 
 **IP → DNS → Cache**, then **Flush Cache**.
 
-`TODO` ![Step 2](images/gui/02-cache.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-cache.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -169,7 +171,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Old answer still returned | Cache on the router or laptop | `/ip/dns/cache/flush`; `ipconfig /flushdns`. [1] |
 | LAN cannot use the router's DNS | `allow-remote-requests=no` | Enable it. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -178,12 +180,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `match-subdomain=yes` | Also answer names below [1] |
 | `/ip/dns/cache/flush` | Clear cached answers [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Static entries give LAN devices names without a separate DNS server.
 - FWD entries split DNS by domain.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/)
 
@@ -191,4 +193,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [E.02 — DHCP Relay](../02-dhcp-relay/README.md) · **Next:** [E.04 — NTP, Clock, and Identity](../04-ntp-clock-and-identity/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
