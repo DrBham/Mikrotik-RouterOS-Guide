@@ -31,11 +31,11 @@ The hAP lite has one 650 MHz core and 32 MB of RAM. [4] Firewall rules, queues, 
 
 ### Resources
 
-`/system/resource/print` shows the version, uptime, CPU load, memory, and storage; `/system/resource/monitor` shows CPU and memory live; `/system/resource/cpu/print` gives a per-core load summary. [1]
+`/system/resource/print` shows the version, uptime, CPU load, memory, and storage; `/system/resource/monitor` shows CPU and memory live; `/system/resource/cpu/print` gives a per-core load summary. [[1a]]
 
 ### Profiler
 
-`/tool/profile` shows which parts of RouterOS use the CPU, grouped by classifiers such as `console`, `wireless`, `bridging`, and `firewall`. [2] `cpu=total` is the default; `cpu=all` or a core number shows individual cores. [2]
+`/tool/profile` shows which parts of RouterOS use the CPU, grouped by classifiers such as `console`, `wireless`, `bridging`, and `firewall`. [[2a]] `cpu=total` is the default; `cpu=all` or a core number shows individual cores. [[2a]]
 
 ### Graphing
 
@@ -84,7 +84,7 @@ flowchart LR
 /system/resource/cpu/print
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Step 2 — Load the CPU and watch
 
@@ -94,7 +94,7 @@ Start a large download on the laptop, then:
 /system/resource/monitor duration=10
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### Step 3 — Find the cause
 
@@ -102,7 +102,7 @@ Source: [1]
 /tool/profile cpu=total duration=5
 ```
 
-Source: [2]
+Source: [[2c]]
 
 Note which classifiers use the most CPU during the download.
 
@@ -154,8 +154,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| CPU at 100% during transfers | Firewall, queues, or no FastTrack | Profile; review Chapters H and K. [2] |
-| `/graphs/` does not open | `www` disabled or `available-from` excludes the laptop | Step 4. [5] |
+| CPU at 100% during transfers | Firewall, queues, or no FastTrack | Profile; review Chapters H and K. [[2c]] |
+| `/graphs/` does not open | `www` disabled or `available-from` excludes the laptop | Step 4. [3] |
 | Graphs visible to everyone | `allow-address` left at `0.0.0.0/0` | Restrict it. [3] |
 
 ## 🚧 Limitations
@@ -168,8 +168,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/system/resource/print`, `monitor`, `cpu/print` | Load and memory [1] |
-| `/tool/profile` | CPU by function [2] |
+| `/system/resource/print`, `monitor`, `cpu/print` | Load and memory [[1a]] |
+| `/tool/profile` | CPU by function [[2a]] |
 | `/tool/graphing/…/add allow-address=` | Graphs over time [3] |
 | `/graphs/` | Where to view them [3] |
 
@@ -180,11 +180,19 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/)
-2. [RouterOS Manual — Profiler](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/): [[1a]] top of the page · [[1b]] Watch usage live · [[1c]] Read per-core breakdown
+2. [RouterOS Manual — Profiler](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/): [[2a]] top of the page · [[2c]] Find a busy process
 3. [RouterOS Manual — Graphing](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/)
 4. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
 5. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/)
+
+[1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/ "Resource › top of the page"
+[1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#watch-usage-live "Resource › Watch usage live"
+[1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#read-per-core-breakdown "Resource › Read per-core breakdown"
+[2a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/ "Profiler › top of the page"
+[2c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/#find-a-busy-process "Profiler › Find a busy process"
 
 ---
 
