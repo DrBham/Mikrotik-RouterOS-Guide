@@ -100,12 +100,13 @@ R1:
 
 ```routeros
 /ip/dhcp-client/add interface=ether4
+/ip/firewall/nat/add chain=srcnat action=masquerade out-interface=ether4
 /routing/ospf/instance set v2inst originate-default=if-installed
 ```
 
 Source: [[1a]]
 
-R2 and R3 now learn `0.0.0.0/0` from OSPF.
+R2 and R3 now learn `0.0.0.0/0` from OSPF. The masquerade rule is needed because their LANs have private addresses (C.06). Test it on R2 with `/ping 8.8.8.8 src-address=10.2.2.1`.
 
 ### Step 2 — Area 1 on R3
 
