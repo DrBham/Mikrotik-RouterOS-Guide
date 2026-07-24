@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 C.05 gave every client a random address from the pool. This topic gives one device a fixed address through a static lease, limits a client's speed from the lease, and sends extra DHCP options.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Printers, servers, cameras, and port-forwarding targets (Chapter I) need addresses that do not change. A static lease keeps the device on DHCP, so it still receives the right gateway and DNS, while its address stays the same. It is safer than typing a static address on the device, which the DHCP server would not know about.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [B.09 — DHCP Concepts](../../B-network-fundamentals/09-dhcp-concepts/README.md) | Leases and options. |
 | [C.05 — LAN Bridge, IP, and DHCP Server](../../C-basic-internet-connectivity/05-lan-bridge-ip-and-dhcp-server/README.md) | A running DHCP server. |
 
-## Theory
+## 📚 Theory
 
 ### Dynamic and static leases
 
@@ -52,7 +54,7 @@ A static lease can carry a `rate-limit`, which limits that client's speed. [1] (
 E.01 fixed address ──► Chapter I port forwarding target ──► Chapter K per-device limits
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -62,7 +64,7 @@ E.01 fixed address ──► Chapter I port forwarding target ──► Chapter 
 | Client | Laptop on ether2, DHCP |
 | Fixed address | `192.168.88.50` |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Find the laptop's lease
 
@@ -75,7 +77,7 @@ E.01 fixed address ──► Chapter I port forwarding target ──► Chapter 
 > [!CAUTION]
 > **Privacy:** cover MAC addresses and host names. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 1](images/cli/01-leases.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-leases.png`
 
 ### Step 2 — Make it static and change the address
 
@@ -86,7 +88,7 @@ The manual's commands, with the documentation MAC replaced by your laptop's MAC:
 /ip/dhcp-server/lease/set [find mac-address=00:00:5E:00:53:10] address=192.168.88.50
 ```
 
-`TODO` ![Step 2](images/cli/02-make-static.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-make-static.png`
 
 ### Step 3 — Renew on the laptop
 
@@ -98,7 +100,7 @@ ipconfig
 
 The laptop now has `192.168.88.50`.
 
-`TODO` ![Step 3](images/cli/03-renew.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-renew.png`
 
 ### Step 4 — Limit the client's speed
 
@@ -111,7 +113,7 @@ The laptop now has `192.168.88.50`.
 > [!NOTE]
 > The default FastTrack rule can bypass queues. If the limit does not apply, see Chapter K. [4]
 
-`TODO` ![Step 4](images/cli/04-rate-limit.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-rate-limit.png`
 
 ### Verify (CLI)
 
@@ -121,7 +123,7 @@ The laptop now has `192.168.88.50`.
 | Laptop address | `192.168.88.50` after renew | `TODO` |
 | Speed | About 10 Mbps | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/dhcp-server/lease/remove [find address=192.168.88.50]
@@ -129,7 +131,7 @@ The laptop now has `192.168.88.50`.
 
 Renew the laptop's address so it gets a dynamic lease again.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -138,13 +140,13 @@ Renew the laptop's address so it gets a dynamic lease again.
 
 **IP → DHCP Server → Leases**, select the laptop, **Make Static**.
 
-`TODO` ![Step 1](images/gui/01-make-static.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-make-static.png`
 
 ### Step 2 — Change the address and rate limit
 
 Open the lease: Address `192.168.88.50`, Rate Limit `10M/10M`.
 
-`TODO` ![Step 2](images/gui/02-edit-lease.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-edit-lease.png`
 
 ### Step 3 — Renew and test
 
@@ -154,7 +156,7 @@ Same as Method A Step 3.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -162,7 +164,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Two devices with one address | Static address inside the pool given to another device | Use addresses outside the pool; static addresses are not conflict-checked. [1] |
 | Rate limit has no effect | FastTrack bypass | See Chapter K. [4] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -171,12 +173,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `rate-limit=` on a lease | Per-client speed limit [1] |
 | Option precedence | RADIUS, lease, server, network [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Use static leases, not manual addresses, for devices that need a fixed IP.
 - Keep static addresses outside the dynamic pool.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/)
 2. [RouterOS Manual — DHCP](https://manual.mikrotik.com/docs/network-management/dhcp/)
@@ -187,4 +189,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [D.05 — Bonding](../../D-interface-and-bridge/05-bonding/README.md) · **Next:** [E.02 — DHCP Relay](../02-dhcp-relay/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
