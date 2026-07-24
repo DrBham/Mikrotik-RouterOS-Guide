@@ -65,6 +65,15 @@ D.05 bonding ──► N.03 VRRP (redundant router) ──► N.01 redundant upl
 | Links | ether1↔ether1 and ether2↔ether2, both removed from any bridge |
 | Addresses | `172.16.0.1/24` and `172.16.0.2/24` on the bond (from the manual) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    R1["Router 1<br/>bond 172.16.0.1/24"]
+    R1 ---|"ether1 to ether1"| R2["Router 2<br/>bond 172.16.0.2/24"]
+    R1 ---|"ether2 to ether2"| R2
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Create the bond on both routers
@@ -148,6 +157,10 @@ on both routers.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -155,6 +168,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Bond up, no traffic | Address left on a member port | Addresses belong on the bond. [1] |
 | Failover not detected | ARP monitoring with direct links in active-backup | Use MII. [1] |
 | LACP never forms | Switch not configured for LACP | `802.3ad` needs LACP on both ends. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- ARP monitoring does not work correctly in `active-backup` between two directly connected routers.
 
 ## ⚡ Quick Recap
 
