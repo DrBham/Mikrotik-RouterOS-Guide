@@ -31,11 +31,11 @@ Tools like Zabbix, LibreNMS, PRTG, and The Dude collect data by SNMP. A router t
 
 ### Agent, collector, communities
 
-The router's SNMP agent answers on UDP 161; traps are sent to UDP 162. [1] SNMPv1/v2c use a community name as a simple password; SNMPv3 adds authentication and encryption. [1]
+The router's SNMP agent answers on UDP 161; traps are sent to UDP 162. [[1a]] SNMPv1/v2c use a community name as a simple password; SNMPv3 adds authentication and encryption. [[1b]]
 
 ### The default community
 
-The default `public` community is readable from any address (`::/0`), so restrict it or replace it. [1] Write access (`write-access=yes`) allows changing the identity, running scripts, and rebooting; the manual calls it dangerous. [1]
+The default `public` community is readable from any address (`::/0`), so restrict it or replace it. [[1c]] Write access (`write-access=yes`) allows changing the identity, running scripts, and rebooting; the manual calls it dangerous. [[1d]]
 
 ### The manual's configuration
 
@@ -44,13 +44,13 @@ The default `public` community is readable from any address (`::/0`), so restric
 /snmp/community/add name=monit addresses=192.0.2.0/24 security=none read-access=yes
 ```
 
-Source: [1]
+Source: [[1c]]
 
-Interface OIDs can be found with `/interface print oid where name=ether1`. [1]
+Interface OIDs can be found with `/interface print oid where name=ether1`. [[1e]]
 
 ### Traps
 
-`trap-target`, `trap-community`, `trap-version`, and `trap-generators` configure traps; `/snmp/send-trap` sends a test trap. [1]
+`trap-target`, `trap-community`, `trap-version`, and `trap-generators` configure traps; `/snmp/send-trap` sends a test trap. [[1g]]
 
 ### How it connects
 
@@ -86,7 +86,7 @@ flowchart LR
 /snmp/community/set [find name=public] addresses=192.168.88.50/32
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Step 2 — Find an OID
 
@@ -94,7 +94,7 @@ Source: [1]
 /interface print oid where name=ether1
 ```
 
-Source: [1]
+Source: [[1e]]
 
 ### Step 3 — Read from the laptop
 
@@ -107,7 +107,7 @@ Query the router with community `monit` (for example the system name and ether1 
 /snmp/send-trap oid=1.3.6.1.2.1.1.5.0 type=string value="test trap"
 ```
 
-Source: [1]
+Source: [[1g]]
 
 ### Verify (CLI)
 
@@ -125,7 +125,7 @@ Source: [1]
 /snmp/set enabled=no !trap-target
 ```
 
-The manual's sample `/snmp/print` output shows `trap-target:` with no value. [1] A `!` before a parameter name in `set` unsets that parameter. [2]
+The manual's sample `/snmp/print` output shows `trap-target:` with no value. [[1c]] A `!` before a parameter name in `set` unsets that parameter. [[2]]
 
 > [!NOTE]
 > The scripting manual's `!` example is for a menu with item IDs. `/snmp` has no IDs, so confirm in the lab that `trap-target` is empty again after this command.
@@ -148,9 +148,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| No answer from the router | Community address list excludes the collector, or SNMP disabled | Check `addresses`. [1] |
-| Answers to anyone | `public` left open | Restrict or remove it. [1] |
-| Traps not received | Collector firewall blocks UDP 162 | Allow it. [1] |
+| No answer from the router | Community address list excludes the collector, or SNMP disabled | Check `addresses`. [[1a]] |
+| Answers to anyone | `public` left open | Restrict or remove it. [[1h]] |
+| Traps not received | Collector firewall blocks UDP 162 | Allow it. [[1a]] |
 
 ## 🚧 Limitations
 
@@ -162,10 +162,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| UDP 161 / 162 | Queries / traps [1] |
-| Community `addresses=` | Who may query [1] |
-| `public` | Open by default; restrict it [1] |
-| `write-access` | Dangerous [1] |
+| UDP 161 / 162 | Queries / traps [[1a]] |
+| Community `addresses=` | Who may query [[1i]] |
+| `public` | Open by default; restrict it [[1h]] |
+| `write-access` | Dangerous [[1d]] |
 
 ## 💡 Key Takeaways
 
@@ -174,8 +174,20 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — SNMP](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/)
-2. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — SNMP](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/): [[1a]] Check and troubleshoot · [[1b]] SNMPv3 security · [[1c]] Enable SNMP for a collector · [[1d]] SNMP write · [[1e]] Find an OID · [[1g]] Receive traps · [[1h]] top of the page · [[1i]] Restrict a community
+2. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[2]] Common commands
+
+[1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#check-and-troubleshoot "SNMP › Check and troubleshoot"
+[1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#snmpv3-security "SNMP › SNMPv3 security"
+[1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#enable-snmp-for-a-collector "SNMP › Enable SNMP for a collector"
+[1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#snmp-write "SNMP › SNMP write"
+[1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#find-an-oid "SNMP › Find an OID"
+[1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#receive-traps "SNMP › Receive traps"
+[1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/ "SNMP › top of the page"
+[1i]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#restrict-a-community "SNMP › Restrict a community"
+[2]: https://manual.mikrotik.com/docs/developer-guides/scripting/#common-commands "Scripting (Common commands) › Common commands"
 
 ---
 
