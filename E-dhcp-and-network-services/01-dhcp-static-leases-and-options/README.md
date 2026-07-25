@@ -53,6 +53,12 @@ When someone plugs a home router into the LAN, its DHCP server answers too, and 
 /ip/dhcp-server/alert/add interface=bridge valid-server=00:00:5E:00:53:01 disabled=no
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `interface=bridge` | The interface to watch for other DHCP servers. |
+
+Full argument list: [`/ip/dhcp-server/alert`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/alert/#ip-dhcp-server-alert)
+
 `valid-server` holds the MAC address of your own server. The alert only reports, it does not block. [[1d]] Do not use it on an interface where the router is a DHCP client, because the alert sends DHCPDISCOVER messages itself. [[1e]]
 
 ### How it connects
@@ -106,6 +112,12 @@ First shrink the pool to `.100` to `.254`. Then make the lease static, with the 
 /ip/dhcp-server/lease/set [find mac-address=00:00:5E:00:53:10] address=192.168.88.50
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `ranges=192.168.88.100-192.168.88.254` | First and last address the pool can hand out. |
+
+Full argument list: [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool) · [`/ip/dhcp-server/lease/make-static`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/lease/make-static/#ip-dhcp-server-lease-make-static) · [`/ip/dhcp-server/lease`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/lease/#ip-dhcp-server-lease)
+
 ### Step 3 — Renew on the laptop
 
 ```powershell
@@ -143,6 +155,12 @@ Run a speed test before and after.
 /ip/dhcp-server/lease/remove [find address=192.168.88.50]
 /ip/pool/set default-dhcp ranges=192.168.88.10-192.168.88.254
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `ranges=192.168.88.10-192.168.88.254` | First and last address the pool can hand out. |
+
+Full argument list: [`/ip/dhcp-server/lease`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/lease/#ip-dhcp-server-lease) · [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool)
 
 Renew the laptop's address so it gets a dynamic lease again.
 
