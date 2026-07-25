@@ -18,7 +18,7 @@ When a router feels slow, the question is whether it is the router or the networ
 
 ## 🎯 Why This Matters
 
-The hAP lite has one 650 MHz core and 32 MB of RAM. [4] Firewall rules, queues, or a packet capture can saturate it, and only the resource tools show it.
+The hAP lite has one 650 MHz core and 32 MB of RAM. [[4]] Firewall rules, queues, or a packet capture can saturate it, and only the resource tools show it.
 
 ## 📋 Prerequisites
 
@@ -39,14 +39,14 @@ The hAP lite has one 650 MHz core and 32 MB of RAM. [4] Firewall rules, queues, 
 
 ### Graphing
 
-Nothing is graphed by default; rules for interfaces, resources, and queues are added under `/tool/graphing`. [3] Graphs are served by the router's web service at `/graphs/`, with averages kept for a day, week, month, and year. [3] The default `allow-address` is `0.0.0.0/0`, so always restrict it. [3]
+Nothing is graphed by default; rules for interfaces, resources, and queues are added under `/tool/graphing`. [[3a]] Graphs are served by the router's web service at `/graphs/`, with averages kept for a day, week, month, and year. [[3b]] The default `allow-address` is `0.0.0.0/0`, so always restrict it. [[3c]]
 
 ```routeros
 /tool/graphing/interface/add interface=ether1 allow-address=192.168.88.10/32
 /tool/graphing/resource/add allow-address=192.168.88.10/32
 ```
 
-Source: [3]
+Source: [[3b]]
 
 > [!NOTE]
 > A.06 disabled the `www` service. Graphs need it, so this lab re-enables it for the LAN only (Step 4).
@@ -115,7 +115,7 @@ Note which classifiers use the most CPU during the download.
 /tool/graphing/resource/add allow-address=192.168.88.50/32
 ```
 
-[3][5] After a few minutes, open `http://192.168.88.1/graphs/` on the laptop.
+[[3b]][[5]] After a few minutes, open `http://192.168.88.1/graphs/` on the laptop.
 
 ### Verify (CLI)
 
@@ -155,8 +155,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | CPU at 100% during transfers | Firewall, queues, or no FastTrack | Profile; review Chapters H and K. [[2c]] |
-| `/graphs/` does not open | `www` disabled or `available-from` excludes the laptop | Step 4. [3] |
-| Graphs visible to everyone | `allow-address` left at `0.0.0.0/0` | Restrict it. [3] |
+| `/graphs/` does not open | `www` disabled or `available-from` excludes the laptop | Step 4. [[3c]] |
+| Graphs visible to everyone | `allow-address` left at `0.0.0.0/0` | Restrict it. [[3c]] |
 
 ## 🚧 Limitations
 
@@ -170,8 +170,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- |
 | `/system/resource/print`, `monitor`, `cpu/print` | Load and memory [[1a]] |
 | `/tool/profile` | CPU by function [[2a]] |
-| `/tool/graphing/…/add allow-address=` | Graphs over time [3] |
-| `/graphs/` | Where to view them [3] |
+| `/tool/graphing/…/add allow-address=` | Graphs over time [[3b]] |
+| `/graphs/` | Where to view them [[3e]] |
 
 ## 💡 Key Takeaways
 
@@ -184,15 +184,21 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/): [[1a]] top of the page · [[1b]] Watch usage live · [[1c]] Read per-core breakdown
 2. [RouterOS Manual — Profiler](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/): [[2a]] top of the page · [[2c]] Find a busy process
-3. [RouterOS Manual — Graphing](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/)
+3. [RouterOS Manual — Graphing](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/): [[3a]] top of the page · [[3b]] Graph an interface and the router's resources · [[3c]] Control who can see the graphs · [[3e]] Web pages
 4. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
-5. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/)
+5. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/): [[5]] Management service ports
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/ "Resource › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#watch-usage-live "Resource › Watch usage live"
 [1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#read-per-core-breakdown "Resource › Read per-core breakdown"
 [2a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/ "Profiler › top of the page"
 [2c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/#find-a-busy-process "Profiler › Find a busy process"
+[3a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/ "Graphing › top of the page"
+[3b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/#graph-an-interface-and-the-routers-resources "Graphing › Graph an interface and the router's resources"
+[3c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/#control-who-can-see-the-graphs "Graphing › Control who can see the graphs"
+[3e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/#web-pages "Graphing › Web pages"
+[4]: https://mikrotik.com/product/RB941-2nD "hAP lite (RB941-2nD) › top of the page"
+[5]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#management-service-ports "Securing your router › Management service ports"
 
 ---
 
