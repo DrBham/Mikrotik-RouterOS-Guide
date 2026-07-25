@@ -120,7 +120,12 @@ R3:
 
 Source: [[1d]]
 
-Add a second LAN `10.3.4.1/24` on R3 so the summary has two routes to replace.
+The summary needs two networks to replace. A bridge without ports can stand in for a second LAN:
+
+```routeros
+/interface/bridge/add name=lan4
+/ip/address/add address=10.3.4.1/24 interface=lan4
+```
 
 ### Step 3 — Summarise on the ABR
 
