@@ -65,10 +65,17 @@ E.01 fixed address ──► Chapter I port forwarding target ──► Chapter 
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | Default configuration (or C.05) + A.03 internet |
 | Client | Laptop on ether2, DHCP |
 | Fixed address | `192.168.88.50` |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. A VPCS asks for its address with the command `dhcp`. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
