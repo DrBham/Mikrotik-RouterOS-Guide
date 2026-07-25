@@ -149,7 +149,20 @@ R1 and R2 now see one `10.3.0.0/16` route instead of two `/24`s.
 
 ## 🔄 Reset Before Method B
 
-Undo Steps 1–3 (remove the range, area1 template and area, set `originate-default=never`).
+R3:
+
+```routeros
+/routing/ospf/area/range/remove [find area=area1]
+/routing/ospf/interface-template/remove [find area=area1]
+/routing/ospf/area/remove area1
+/routing/ospf/interface-template/add networks=10.3.3.0/24 area=backbone_v2 passive
+```
+
+R1:
+
+```routeros
+/routing/ospf/instance/set v2inst originate-default=never
+```
 
 ## 🪟 Method B — WinBox (GUI)
 
