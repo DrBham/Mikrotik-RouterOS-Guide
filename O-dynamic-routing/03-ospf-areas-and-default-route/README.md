@@ -42,6 +42,28 @@ Source: [[1a]]
 
 `redistribute=` injects routes from other sources, such as static or RIP routes, into OSPF. [[1a]]
 
+RouterOS advertises them as external type 1 with metric 1, unless a filter changes that. [[1a]]
+
+| External type | Cost at a distant router |
+| --- | --- |
+| Type 1 | External cost plus the way to the router that brought the route in [[1a]] |
+| Type 2 | Only the external cost, the same everywhere [[1a]] |
+
+Type 1 always wins over type 2. [[1a]]
+
+### What is in the database?
+
+| LSA | Made by | Tells |
+| --- | --- | --- |
+| Type 1 | Every router | Its own links; stays in the area |
+| Type 2 | The DR | Which routers share the network |
+| Type 3 | The ABR | Networks of another area |
+| Type 4 | The ABR | Where the ASBR is |
+| Type 5 | The ASBR | Routes from outside OSPF |
+| Type 7 | An ASBR in an NSSA | The same, inside the NSSA |
+
+Source: [[1b]]
+
 ### Areas and ABRs
 
 Every area attaches to the backbone `0.0.0.0`; a router with interfaces in two areas is an ABR. [[1c]][[2]] A non-backbone area is created with its own ID:
@@ -216,11 +238,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[1a]] External routing information and default route · [[1c]] top of the page · [[1d]] Standard area · [[1e]] Route summarization · [[1g]] Stub area · [[1h]] NSSA · [[1i]] Totally stubby area · [[1j]] Virtual link
+1. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[1a]] External routing information and default route · [[1b]] LSA types · [[1c]] top of the page · [[1d]] Standard area · [[1e]] Route summarization · [[1g]] Stub area · [[1h]] NSSA · [[1i]] Totally stubby area · [[1j]] Virtual link
 2. [RouterOS Manual — Understanding OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/): [[2]] Terminology
 3. [RouterOS Manual — OSPF Troubleshooting](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/): [[3]] Read the OSPF log
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#external-routing-information-and-default-route "OSPF Areas and Virtual Links › External routing information and default route"
+[1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#lsa-types "OSPF Areas and Virtual Links › LSA types"
 [1c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/ "OSPF Areas and Virtual Links › top of the page"
 [1d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#standard-area "OSPF Areas and Virtual Links › Standard area"
 [1e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#route-summarization "OSPF Areas and Virtual Links › Route summarization"
