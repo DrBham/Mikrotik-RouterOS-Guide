@@ -49,6 +49,18 @@ Server side, one pool per relayed network [[1c]]:
 /ip/dhcp-server/add interface=To-DHCP-Relay relay=192.168.1.1 address-pool=Local1-Pool name=DHCP-1
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name` | Name of the relay. |
+| `interface` | The interface where the relay listens for client requests. |
+| `name=Local1-Pool` | Name of the address pool. |
+| `ranges=192.168.1.11-192.168.1.100` | First and last address the pool can hand out. |
+| `interface=To-DHCP-Relay` | The interface the server listens on; it must have an IP address. |
+| `address-pool=Local1-Pool` | The pool that clients get their addresses from. |
+| `name=DHCP-1` | Name of the DHCP server. |
+
+Full argument list: [`/ip/dhcp-relay`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-relay/#ip-dhcp-relay) · [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool) · [`/ip/dhcp-server`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/#ip-dhcp-server)
+
 The relay can also add option 82 (relay information) with `add-relay-info=yes`. [[1d]]
 
 ### How it connects
@@ -102,6 +114,16 @@ On the server:
 /ip/route/add dst-address=192.168.1.0/24 gateway=192.168.0.2
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `interface` | The interface that gets the address. |
+| `list=LAN` | The list that the interface joins. |
+| `interface` | The interface that joins the list. |
+| `dst-address=192.168.1.0/24` | The network this route leads to; `0.0.0.0/0` is the default route. |
+| `gateway=192.168.0.2` | The next hop, or the tunnel interface, that the packets go to. |
+
+Full argument list: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route)
+
 The route is only for your own tests, such as a ping from the server to the laptop. The DHCP server does not need it. [[1c]]
 
 ### Step 2 — The DHCP server
@@ -112,7 +134,13 @@ The route is only for your own tests, such as a ping from the server to the lapt
 /ip/dhcp-server/add interface=ether1 relay=192.168.1.1 address-pool=Local1-Pool name=DHCP-1
 ```
 
-[[1c]][[2]]
+| Parameter | What it does here |
+| --- | --- |
+| `gateway=192.168.1.1` | Default gateway sent to clients (DHCP option 3). |
+| `dns-server=192.168.1.1` | DNS server sent to clients (DHCP option 6). |
+| `interface=ether1` | The interface the server listens on; it must have an IP address. |
+
+Full argument list: [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool) · [`/ip/dhcp-server/network`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/network/#ip-dhcp-server-network) · [`/ip/dhcp-server`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/#ip-dhcp-server) · Source: [[1c]][[2]]
 
 ### Step 3 — The relay
 
@@ -120,7 +148,11 @@ The route is only for your own tests, such as a ping from the server to the lapt
 /ip/dhcp-relay/add name=Local1-Relay interface=ether3 dhcp-server=192.168.0.1 local-address=192.168.1.1 disabled=no
 ```
 
-Source: [[1b]]
+| Parameter | What it does here |
+| --- | --- |
+| `interface=ether3` | The interface where the relay listens for client requests. |
+
+Full argument list: [`/ip/dhcp-relay`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-relay/#ip-dhcp-relay) · Source: [[1b]]
 
 ### Step 4 — Test
 
