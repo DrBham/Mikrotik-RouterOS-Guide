@@ -62,6 +62,14 @@ The manual's second method pins one public host to each link with a host route o
 
 Each WAN needs its own masquerade rule. [1] Connections open at the moment of failover can break. [1]
 
+### How it connects
+
+```text
+Builds on   G.01 Static Routes · C.06 NAT Masquerade
+This topic  N.01 WAN Failover
+Leads to    N.02 PCC Load Balancing · N.04 Netwatch
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -167,6 +175,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [M.06 — IPsec Site-to-Site](../../M-vpn-and-network-tunneling/06-ipsec-site-to-site/README.md) · **Next:** N.02 — PCC Load Balancing
+**Previous:** [M.06 — IPsec Site-to-Site](../../M-vpn-and-network-tunneling/06-ipsec-site-to-site/README.md) · **Next:** [N.02 — PCC Load Balancing](../02-pcc-load-balancing/README.md)
 
 [Back to the main learning journal](../../README.md)
