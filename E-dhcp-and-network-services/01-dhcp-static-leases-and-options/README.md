@@ -100,7 +100,7 @@ flowchart LR
 /ip/dhcp-server/lease/print
 ```
 
-Source: [[1a]]
+CLI reference: [`/ip/dhcp-server/lease`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/lease/#ip-dhcp-server-lease) · Source: [[1a]]
 
 ### Step 2 — Make it static and change the address
 
@@ -134,7 +134,7 @@ The laptop now has `192.168.88.50`.
 /ip/dhcp-server/lease/set [find address=192.168.88.50] rate-limit=10M/10M
 ```
 
-Source: [[1c]]
+CLI reference: [`/ip/dhcp-server/lease`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/lease/#ip-dhcp-server-lease) · Source: [[1c]]
 
 Run a speed test before and after.
 
