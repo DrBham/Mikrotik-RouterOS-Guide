@@ -62,9 +62,16 @@ An area range on the ABR replaces many routes from an area with one summary when
 
 Source: [[1e]]
 
-### Stub areas
+### Area types
 
-A stub area receives no external routes; a totally stubby area (stub with `no-summaries`) also receives no inter-area routes, just a default. [[1i]]
+| Type | Routes from other areas | External routes (type 5) | Setting |
+| --- | --- | --- | --- |
+| Standard | Yes | Yes [[1d]] | `type=default` |
+| Stub | Yes | No [[1g]] | `type=stub` |
+| Totally stubby | No, only a default route | No [[1i]] | `type=stub` with `no-summaries` |
+| NSSA | Yes | None from outside, but routers in the area can bring in their own [[1h]] | `type=nssa` |
+
+All routers of an area need the same type. [[3]] Set `default-cost` on the ABR of a stub area. Without it, the area gets no default route, and external destinations are unreachable. [[1g]]
 
 ### How it connects
 
@@ -209,16 +216,20 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[1a]] External routing information and default route · [[1c]] top of the page · [[1d]] Standard area · [[1e]] Route summarization · [[1i]] Totally stubby area · [[1j]] Virtual link
+1. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[1a]] External routing information and default route · [[1c]] top of the page · [[1d]] Standard area · [[1e]] Route summarization · [[1g]] Stub area · [[1h]] NSSA · [[1i]] Totally stubby area · [[1j]] Virtual link
 2. [RouterOS Manual — Understanding OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/): [[2]] Terminology
+3. [RouterOS Manual — OSPF Troubleshooting](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/): [[3]] Read the OSPF log
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#external-routing-information-and-default-route "OSPF Areas and Virtual Links › External routing information and default route"
 [1c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/ "OSPF Areas and Virtual Links › top of the page"
 [1d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#standard-area "OSPF Areas and Virtual Links › Standard area"
 [1e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#route-summarization "OSPF Areas and Virtual Links › Route summarization"
+[1g]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#stub-area "OSPF Areas and Virtual Links › Stub area"
+[1h]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#nssa "OSPF Areas and Virtual Links › NSSA"
 [1i]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#totally-stubby-area "OSPF Areas and Virtual Links › Totally stubby area"
 [1j]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#virtual-link "OSPF Areas and Virtual Links › Virtual link"
 [2]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/#terminology "Understanding OSPF › Terminology"
+[3]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#read-the-ospf-log "OSPF Troubleshooting › Read the OSPF log"
 
 ---
 
