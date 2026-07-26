@@ -54,23 +54,30 @@ The relay can also add option 82 (relay information) with `add-relay-info=yes`. 
 ### How it connects
 
 ```text
-Client ── broadcast ──► Relay (hAP lite) ── unicast ──► Central DHCP server (CHR)
+Client ── broadcast ──► Relay ── unicast ──► Central DHCP server
 ```
 
 ## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
-| Relay | hAP lite, LAN `192.168.1.1/24` on ether3 (laptop) |
-| Server | CHR in GNS3/VirtualBox, `192.168.0.1/24`, reachable from the hAP lite |
-| Link | hAP lite ether4 `192.168.0.2/24` ↔ CHR |
+| Relay | A CHR or the hAP lite, LAN `192.168.1.1/24` on ether3 (laptop) |
+| Server | A second CHR, `192.168.0.1/24` on `ether1` |
+| Link | Relay `ether4` `192.168.0.2/24` ↔ server `ether1` |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Two CHRs. One is the relay and takes the place of the hAP lite, the other one is the server. Is `ether1` your management port? [Move all ports up by one](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#labs-with-two-or-more-routers). |
+| hAP lite | ⚠️ Partly | Only as the relay. The server is always a CHR, and it needs a cable to the hAP lite. |
 
 **Topology**
 
 ```mermaid
 flowchart LR
-    PC["Laptop<br/>DHCP client"] ---|"ether3<br/>192.168.1.1/24"| R["hAP lite<br/>DHCP relay"]
-    R ---|"ether4 192.168.0.2/24"| S["CHR<br/>DHCP server 192.168.0.1/24"]
+    PC["Laptop<br/>DHCP client"] ---|"ether3<br/>192.168.1.1/24"| R["Relay"]
+    R ---|"ether4 192.168.0.2/24"| S["DHCP server<br/>192.168.0.1/24"]
 ```
 
 ## 💻 Method A — CLI
@@ -176,7 +183,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
-- The DHCP server runs on a CHR; how it connects to the hAP lite is still to be documented.
 
 ## ⚡ Quick Recap
 
