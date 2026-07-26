@@ -170,6 +170,8 @@ On the server, look at the lease:
 /ip/dhcp-server/lease/print
 ```
 
+CLI reference: [`/ip/dhcp-relay/monitor`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-relay/monitor/#ip-dhcp-relay-monitor) · [`/ip/dhcp-server/lease`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/lease/#ip-dhcp-server-lease)
+
 ### Verify (CLI)
 
 | Check | Expected result |
@@ -188,6 +190,8 @@ Remove the relay and the server:
 ```routeros
 /ip/dhcp-server/remove DHCP-1
 ```
+
+CLI reference: [`/ip/dhcp-relay`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-relay/#ip-dhcp-relay) · [`/ip/dhcp-server`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/#ip-dhcp-server)
 
 ## 🪟 Method B — WinBox (GUI)
 
