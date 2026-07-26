@@ -84,6 +84,12 @@ An area range on the ABR replaces many routes from an area with one summary when
 
 Source: [[1e]]
 
+While a range is active, the ABR also adds a `blackhole` route for it. [[1e]] It drops packets for addresses in the range that do not exist, so they do not run in a circle over the default route.
+
+### An area without contact to the backbone
+
+Every area must connect to area `0.0.0.0`. If that is not possible, a **virtual link** connects it through another area. You add it on two ABRs in `/routing/ospf/interface` with `type=virtual-link`, the area in between, and the Router ID of the other end. [[1f]] The area in between must not be a stub area or an NSSA. [[1g]] [[1h]]
+
 ### Area types
 
 | Type | Routes from other areas | External routes (type 5) | Setting |
@@ -238,7 +244,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[1a]] External routing information and default route · [[1b]] LSA types · [[1c]] top of the page · [[1d]] Standard area · [[1e]] Route summarization · [[1g]] Stub area · [[1h]] NSSA · [[1i]] Totally stubby area · [[1j]] Virtual link
+1. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[1a]] External routing information and default route · [[1b]] LSA types · [[1c]] top of the page · [[1d]] Standard area · [[1e]] Route summarization · [[1f]] No physical connection to a backbone · [[1g]] Stub area · [[1h]] NSSA · [[1i]] Totally stubby area · [[1j]] Virtual link
 2. [RouterOS Manual — Understanding OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/): [[2]] Terminology
 3. [RouterOS Manual — OSPF Troubleshooting](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/): [[3]] Read the OSPF log
 
@@ -247,6 +253,7 @@ Each citation number opens the exact section of the source.
 [1c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/ "OSPF Areas and Virtual Links › top of the page"
 [1d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#standard-area "OSPF Areas and Virtual Links › Standard area"
 [1e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#route-summarization "OSPF Areas and Virtual Links › Route summarization"
+[1f]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#no-physical-connection-to-a-backbone "OSPF Areas and Virtual Links › No physical connection to a backbone"
 [1g]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#stub-area "OSPF Areas and Virtual Links › Stub area"
 [1h]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#nssa "OSPF Areas and Virtual Links › NSSA"
 [1i]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#totally-stubby-area "OSPF Areas and Virtual Links › Totally stubby area"
