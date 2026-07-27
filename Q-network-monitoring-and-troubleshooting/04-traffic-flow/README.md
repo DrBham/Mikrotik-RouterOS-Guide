@@ -31,7 +31,7 @@ SNMP counts how much traffic passes an interface; Traffic Flow says who talked t
 
 ### What is exported
 
-RouterOS exports flows as NetFlow v1, v5, v9, or IPFIX. [1] Only traffic that passes through the CPU is counted; hardware-offloaded bridged traffic and mirrored ports are not seen. [1]
+RouterOS exports flows as NetFlow v1, v5, v9, or IPFIX. [[1a]] Only traffic that passes through the CPU is counted; hardware-offloaded bridged traffic and mirrored ports are not seen. [[1a]]
 
 ### The manual's configuration
 
@@ -41,9 +41,9 @@ RouterOS exports flows as NetFlow v1, v5, v9, or IPFIX. [1] Only traffic that pa
 /ip/traffic-flow/monitor duration=3
 ```
 
-Source: [1]
+Source: [[1c]]
 
-Packet sampling reduces load on busy routers. [1]
+Packet sampling reduces load on busy routers. [[1d]]
 
 ### Privacy
 
@@ -82,7 +82,7 @@ flowchart LR
 /ip/traffic-flow/target/add dst-address=192.168.88.50 port=2055 version=9
 ```
 
-Source: [1]
+Source: [[1c]]
 
 ### Step 2 — Monitor the export
 
@@ -90,7 +90,7 @@ Source: [1]
 /ip/traffic-flow/monitor duration=3
 ```
 
-Source: [1]
+Source: [[1e]]
 
 ### Step 3 — Read flows on the collector
 
@@ -124,8 +124,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| No flows at the collector | Laptop firewall blocks UDP 2055, or wrong version | Match version and port. [1] |
-| Bridged LAN traffic missing | Hardware offload bypasses the CPU [1] | Expected. |
+| No flows at the collector | Laptop firewall blocks UDP 2055, or wrong version | Match version and port. [[1c]] |
+| Bridged LAN traffic missing | Hardware offload bypasses the CPU [[1a]] | Expected. |
 
 ## 🚧 Limitations
 
@@ -137,10 +137,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/ip/traffic-flow/set enabled=yes` | Start exporting [1] |
-| `target/add dst-address= port= version=` | Where to send [1] |
-| NetFlow v1/v5/v9, IPFIX | Formats [1] |
-| CPU traffic only | Offloaded traffic is invisible [1] |
+| `/ip/traffic-flow/set enabled=yes` | Start exporting [[1f]] |
+| `target/add dst-address= port= version=` | Where to send [[1g]] |
+| NetFlow v1/v5/v9, IPFIX | Formats [[1a]] |
+| CPU traffic only | Offloaded traffic is invisible [[1a]] |
 
 ## 💡 Key Takeaways
 
@@ -149,7 +149,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Traffic Flow](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Traffic Flow](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/): [[1a]] top of the page · [[1c]] Minimal end-to-end example · [[1d]] Packet sampling · [[1e]] Watch the flow counters · [[1f]] Enable Traffic Flow and choose interfaces · [[1g]] Add export targets
+
+[1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/ "Traffic Flow › top of the page"
+[1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#minimal-end-to-end-example "Traffic Flow › Minimal end-to-end example"
+[1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#packet-sampling "Traffic Flow › Packet sampling"
+[1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#watch-the-flow-counters "Traffic Flow › Watch the flow counters"
+[1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#enable-traffic-flow-and-choose-interfaces "Traffic Flow › Enable Traffic Flow and choose interfaces"
+[1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#add-export-targets "Traffic Flow › Add export targets"
 
 ---
 
