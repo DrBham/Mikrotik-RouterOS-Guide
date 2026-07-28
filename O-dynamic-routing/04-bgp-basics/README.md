@@ -34,7 +34,13 @@ An autonomous system (AS) is a set of routers under one technical administration
 
 ### eBGP and iBGP
 
-eBGP connects peers in different ASes; iBGP connects peers in the same AS. [[1a]] eBGP is normally on a directly connected link and fails by default if the peer is several hops away; iBGP is multihop by default and runs over an IGP such as OSPF. [[2b]]
+eBGP connects peers in different ASes; iBGP connects peers in the same AS. [[1a]]
+
+| | eBGP | iBGP |
+| --- | --- | --- |
+| Peers | Usually on the same link. For others, set `multihop=yes` [[2a]] | Any distance, usually between loopback addresses that OSPF makes reachable [[2b]] |
+| Distance of the routes | 20 [[2c]] | 200 [[2b]] |
+| Loop protection | The AS path [[2a]] | A route from one iBGP peer is not passed to another. That is why all need a session with each other, or a route reflector [[2b]] |
 
 ### Loop prevention and route origin
 
