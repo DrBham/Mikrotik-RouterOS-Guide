@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -123,6 +123,38 @@ RouterOS menus follow the same layers. These commands only read information:
 - The internet runs on the four-layer suite; OSI gives names used in documentation.
 - IP delivers between hosts, TCP and UDP between applications.
 - A router keeps the IP packet and swaps the link-layer frame at every hop.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The link light is on, but the laptop has no IP address. Which layer do you check first?</b></summary>
+
+The Internet layer: addressing belongs there. [[1]] The Link layer already works, because the interface is up.
+
+</details>
+
+<details>
+<summary><b>2. Where does the Internet model put the OSI Presentation layer?</b></summary>
+
+Inside the Application layer. The Internet suite does not split that layer further. [[1]]
+
+</details>
+
+<details>
+<summary><b>3. What does the type field `0x0800` in an Ethernet frame tell the receiver?</b></summary>
+
+That the frame carries an IP datagram. [[3]]
+
+</details>
+
+<details>
+<summary><b>4. Which packet follows a SYN-ACK, and what is true once it arrives?</b></summary>
+
+An ACK from the client. When the server receives it, the connection is established. [[11b]]
+
+</details>
 
 ## 📖 References
 
