@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -93,6 +93,38 @@ Expect one connected route for the LAN bridge and one for wlan1.
 - A router is what lets a host on one network reach hosts on another.
 - Routers forward each packet on its own; reliability is the hosts' job.
 - Every IP network a MikroTik is attached to appears as a connected route.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. A laptop is connected to Wi-Fi and to a cable at the same time. What does RFC 1122 call such a host?</b></summary>
+
+Multihomed: a host with more than one network interface. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. Which part of a packet does a router replace on every hop, and which part travels to the destination?</b></summary>
+
+It replaces the link-layer header. The IP header is modified but stays with the packet until the destination. [[2]]
+
+</details>
+
+<details>
+<summary><b>3. Does IP guarantee that a datagram arrives?</b></summary>
+
+No. IP has no mechanism for reliability, flow control, or ordering. [[3]] Hosts add that on top when they need it.
+
+</details>
+
+<details>
+<summary><b>4. The hAP lite has two interfaces with an IP address. How many connected routes do you expect?</b></summary>
+
+Two: RouterOS creates one for each IP network on an enabled interface. [[4]]
+
+</details>
 
 ## 📖 References
 
