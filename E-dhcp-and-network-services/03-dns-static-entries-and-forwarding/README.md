@@ -61,6 +61,13 @@ Normal DNS queries leave the router in clear text. With DNS over HTTPS (DoH) the
 /ip/dns/set use-doh-server=https://cloudflare-dns.com/dns-query verify-doh-cert=yes
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `use-doh-server=https://cloudflare-dns.com/dns-query` | URL of the DNS over HTTPS server that receives every query. |
+| `verify-doh-cert=yes` | Checks the certificate of that server before it is trusted. |
+
+Full argument list: [`/ip/dns`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/#ip-dns)
+
 Keep a normal upstream server configured, because the router needs it to look up the name of the DoH server. There is no fallback: when the DoH server cannot be reached, devices get an error. FWD entries keep using their own servers. [[1g]]
 
 ### Prerequisite: serving the LAN
@@ -108,7 +115,11 @@ flowchart LR
 /ip/dns/static/print
 ```
 
-Source: [[1b]]
+| Parameter | What it does here |
+| --- | --- |
+| `cname=nas.lan` | The name that this alias points to. |
+
+Full argument list: [`/ip/dns/static`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/static/#ip-dns-static) · Source: [[1b]]
 
 ### Step 2 — Test from the laptop
 
