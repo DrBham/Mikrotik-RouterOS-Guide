@@ -137,7 +137,7 @@ The last line tests the reverse lookup. [[1b]]
 /ip/dns/static/add name=tracker.example.com type=NXDOMAIN
 ```
 
-Source: [[1c]]
+CLI reference: [`/ip/dns/static`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/static/#ip-dns-static) · Source: [[1c]]
 
 `nslookup tracker.example.com 192.168.88.1` now returns "non-existent domain".
 
@@ -147,7 +147,7 @@ Source: [[1c]]
 /ip/dns/static/add name=example.org type=FWD forward-to=9.9.9.9 match-subdomain=yes
 ```
 
-Source: [[1d]]
+CLI reference: [`/ip/dns/static`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/static/#ip-dns-static) · Source: [[1d]]
 
 Queries for `example.org` and its subdomains now go to `9.9.9.9`.
 
@@ -158,7 +158,7 @@ Queries for `example.org` and its subdomains now go to `9.9.9.9`.
 /ip/dns/cache/flush
 ```
 
-Source: [[1e]]
+CLI reference: [`/ip/dns/cache`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/cache/#ip-dns-cache) · [`/ip/dns/cache/flush`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/cache/flush/#ip-dns-cache-flush) · Source: [[1e]]
 
 ### Verify (CLI)
 
@@ -180,6 +180,8 @@ Remove only the entries this topic added:
 /ip/dns/static/remove [find name=example.org]
 /ip/dns/cache/flush
 ```
+
+CLI reference: [`/ip/dns/static`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/static/#ip-dns-static) · [`/ip/dns/cache/flush`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/cache/flush/#ip-dns-cache-flush)
 
 ## 🪟 Method B — WinBox (GUI)
 
