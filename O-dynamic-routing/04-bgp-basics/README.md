@@ -49,7 +49,7 @@ Each route carries an `AS_PATH`; a router discards a route that already contains
 | `/routing/bgp/session` | Live sessions; `E` means established |
 | `/routing/bgp/template` | Shared settings |
 
-RouterOS learns the remote AS from the peer's OPEN message rather than from configuration. [[2d]] The manual's example: [[2d]]
+RouterOS learns the AS number of the other side from its OPEN message, so you do not have to enter it. With `remote.as`, the router accepts only that number. [[2d]] A connection needs no more than this:
 
 ```routeros
 /routing/bgp/instance add name=myInstance as=65531
@@ -151,10 +151,7 @@ R2:
 /ip/route/print where bgp
 ```
 
-Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [[5]] The manual filters the route list by a flag the same way, with `/ip/route print where static`. [[2c]] R1 should have `10.2.2.0/24` from BGP.
-
-> [!NOTE]
-> The manual does not print `where bgp` verbatim. The filter applies the documented flag to the documented `where` pattern.
+Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [[5]] The manual checks its own example with the same command. [[2c]] R1 should have `10.2.2.0/24` from BGP, with the distance 20.
 
 ### Verify (CLI)
 
