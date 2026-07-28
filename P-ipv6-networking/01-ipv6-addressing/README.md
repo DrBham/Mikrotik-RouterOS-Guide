@@ -77,7 +77,7 @@ P.01 addresses ──► P.02 Neighbor Discovery and SLAAC ──► P.03 DHCPv6
 /ipv6/address/print
 ```
 
-Flags include `L` for link-local, `G` for global, and `D` for dynamic. [[5]] Every enabled interface shows an `fe80::` address.
+Flags include `L` for link-local, `G` for global, and `D` for dynamic. [[5]] Every active interface has an `fe80::` address that the router made by itself. A bridge port is the exception: its own address is removed, and only the bridge keeps one. [[6d]] Unique local addresses get the `G` flag too. The flag does not tell you whether an address works on the internet. [[6e]]
 
 ## ⚡ Quick Recap
 
@@ -103,6 +103,7 @@ Each citation number opens the exact section of the source.
 3. [RFC 4193 — Unique Local IPv6 Unicast Addresses](https://www.rfc-editor.org/rfc/rfc4193.html): [[3]] §3.1 Format
 4. [RFC 3849 — IPv6 Address Prefix Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc3849.html): [[4]] §4 IANA Considerations
 5. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/): [[5]] ipv6/address
+6. [RouterOS Manual — IPv6 Addresses](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/): [[6d]] Link-local Address · [[6e]] top of the page
 
 [1a]: https://www.rfc-editor.org/rfc/rfc8200.html#section-1 "Internet Protocol, Version 6 (IPv6) Specification › §1 Introduction"
 [1b]: https://www.rfc-editor.org/rfc/rfc8200.html#section-3 "Internet Protocol, Version 6 (IPv6) Specification › §3 IPv6 Header Format"
@@ -121,6 +122,8 @@ Each citation number opens the exact section of the source.
 [3]: https://www.rfc-editor.org/rfc/rfc4193.html#section-3.1 "Unique Local IPv6 Unicast Addresses › §3.1 Format"
 [4]: https://www.rfc-editor.org/rfc/rfc3849.html#section-4 "IPv6 Address Prefix Reserved for Documentation › §4 IANA Considerations"
 [5]: https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address "ipv6/address › ipv6/address"
+[6d]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#link-local-address "IPv6 Addresses › Link-local Address"
+[6e]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/ "IPv6 Addresses › top of the page"
 
 ---
 
