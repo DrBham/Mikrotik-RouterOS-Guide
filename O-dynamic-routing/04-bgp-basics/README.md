@@ -46,6 +46,25 @@ eBGP connects peers in different ASes; iBGP connects peers in the same AS. [[1a]
 
 Each route carries an `AS_PATH`; a router discards a route that already contains its own ASN. [[1c]] Routes advertised with `output.network` get origin IGP; routes from `output.redistribute` get origin incomplete. [[1d]]
 
+### Which path wins?
+
+BGP compares the paths step by step. The first difference decides. The steps that you meet most often [[1c]]:
+
+| Order | Value | Better |
+| --- | --- | --- |
+| 1 | WEIGHT, only on this router | Higher |
+| 2 | LOCAL_PREF, inside your own AS | Higher |
+| 3 | Length of the AS path | Shorter |
+| 4 | Origin | IGP before incomplete |
+| 5 | MED, a wish of the neighbouring AS | Lower |
+| 6 | Kind of session | eBGP before iBGP |
+
+The path with the most bandwidth has no advantage. BGP does not know the speed of a link.
+
+### Timers
+
+Without any message for the hold time, 3 minutes by default, the session closes. A KEEPALIVE goes out every third of that time, so every minute. [[1b]]
+
 ### RouterOS 7 objects
 
 | Menu | Purpose [[1e]][[2a]] |
