@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -132,6 +132,38 @@ Compare the laptop's IPv4 address and subnet mask with the router's address: bot
 - The mask decides where the network ends and the host begins.
 - Two devices talk directly only if their network bits match.
 - In a `/24`, `.0` and `.255` are not for devices.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. How many addresses does a `/26` contain, and what is its mask?</b></summary>
+
+64 addresses, mask `255.255.255.192`. A `/24` has 256 addresses [[4]], and every extra bit halves the block.
+
+</details>
+
+<details>
+<summary><b>2. Is `192.168.88.200/25` in the same network as `192.168.88.1/25`?</b></summary>
+
+No. A `/25` splits the range at `.128`, so the network bits differ and the packet must go to a gateway. [[2a]]
+
+</details>
+
+<details>
+<summary><b>3. Which address of `192.168.88.0/24` reaches every host in it?</b></summary>
+
+`192.168.88.255`, the directed broadcast: all host bits are one. [[2b]]
+
+</details>
+
+<details>
+<summary><b>4. You add `192.168.88.1/24` in RouterOS. Where does `network=192.168.88.0` come from?</b></summary>
+
+RouterOS calculates it from the address and the netmask. [[5]]
+
+</details>
 
 ## 📖 References
 
