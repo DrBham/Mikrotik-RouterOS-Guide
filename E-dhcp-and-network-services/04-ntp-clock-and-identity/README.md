@@ -101,7 +101,11 @@ The prompt changes to the new name.
 /system/clock/set time-zone-autodetect=no time-zone-name=Asia/Jakarta
 ```
 
-Source: [[2c]]
+| Parameter | What it does here |
+| --- | --- |
+| `time-zone-autodetect=no` | Turns off the time zone lookup by public IP address, so the zone set by hand stays. |
+
+Full argument list: [`/system/clock`](https://manual.mikrotik.com/docs/cli-reference/system/clock/#system-clock) · Source: [[2c]]
 
 Use Tab after `time-zone-name=` to find yours.
 
@@ -144,6 +148,12 @@ On Windows, `w32tm /stripchart /computer:192.168.88.1 /samples:3` queries it.
 /system/identity/set name=MikroTik
 /system/clock/set time-zone-autodetect=yes
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `time-zone-autodetect=yes` | Turns the time zone lookup by public IP address back on. |
+
+Full argument list: [`/system/ntp/server`](https://manual.mikrotik.com/docs/cli-reference/system/ntp/server/#system-ntp-server) · [`/system/ntp/client`](https://manual.mikrotik.com/docs/cli-reference/system/ntp/client/#system-ntp-client) · [`/system/identity`](https://manual.mikrotik.com/docs/cli-reference/system/identity/#system-identity) · [`/system/clock`](https://manual.mikrotik.com/docs/cli-reference/system/clock/#system-clock)
 
 ## 🪟 Method B — WinBox (GUI)
 
