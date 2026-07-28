@@ -90,7 +90,7 @@ flowchart LR
 /system/identity/print
 ```
 
-Source: [[1b]]
+CLI reference: [`/system/identity`](https://manual.mikrotik.com/docs/cli-reference/system/identity/#system-identity) · Source: [[1b]]
 
 The prompt changes to the new name.
 
@@ -116,7 +116,7 @@ Use Tab after `time-zone-name=` to find yours.
 /system/ntp/client/print
 ```
 
-Source: [[4b]]
+CLI reference: [`/system/ntp/client`](https://manual.mikrotik.com/docs/cli-reference/system/ntp/client/#system-ntp-client) · Source: [[4b]]
 
 Wait until `status: synchronized`.
 
@@ -128,7 +128,7 @@ Wait until `status: synchronized`.
 /system/ntp/server/set enabled=yes
 ```
 
-Source: [[4c]]
+CLI reference: [`/system/ntp/server`](https://manual.mikrotik.com/docs/cli-reference/system/ntp/server/#system-ntp-server) · Source: [[4c]]
 
 On Windows, `w32tm /stripchart /computer:192.168.88.1 /samples:3` queries it.
 
