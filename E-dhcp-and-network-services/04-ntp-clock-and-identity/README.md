@@ -60,9 +60,16 @@ E.04 correct time ──► Chapter Q logs and graphs ──► Chapter M IPsec 
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | Default configuration + A.03 internet |
 | Time zone | `Asia/Jakarta` (change to yours) |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
