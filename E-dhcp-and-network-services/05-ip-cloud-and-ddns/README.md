@@ -62,6 +62,13 @@ E.05 DDNS name ──► Chapter M WireGuard endpoint ──► Chapter I port f
 | Device | MikroTik hAP lite (RB941-2nD) |
 | Starting state | Default configuration + A.03 internet |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ❌ No | Cloud services need a paid license. [[4]] |
+| hAP lite | ✅ Yes | Follow the steps as written. |
+
 **Topology**
 
 ```mermaid
@@ -161,6 +168,7 @@ Each citation number opens the exact section of the source.
 1. [RouterOS Manual — Cloud](https://manual.mikrotik.com/docs/network-management/cloud/): [[1a]] DDNS updates · [[1b]] How the router reaches the cloud · [[1c]] DDNS · [[1d]] Services
 2. [RouterOS Manual — Clock](https://manual.mikrotik.com/docs/system-information-and-utilities/clock/): [[2]] Automatic time zone detection
 3. [RouterOS CLI Reference — ip/cloud](https://manual.mikrotik.com/docs/cli-reference/ip/cloud/): [[3]] ip/cloud
+4. [RouterOS Manual — CHR: Licensing](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/): [[4]] CHR License Levels
 
 [1a]: https://manual.mikrotik.com/docs/network-management/cloud/#ddns-updates "Cloud › DDNS updates"
 [1b]: https://manual.mikrotik.com/docs/network-management/cloud/#how-the-router-reaches-the-cloud "Cloud › How the router reaches the cloud"
@@ -168,6 +176,7 @@ Each citation number opens the exact section of the source.
 [1d]: https://manual.mikrotik.com/docs/network-management/cloud/#services "Cloud › Services"
 [2]: https://manual.mikrotik.com/docs/system-information-and-utilities/clock/#automatic-time-zone-detection "Clock › Automatic time zone detection"
 [3]: https://manual.mikrotik.com/docs/cli-reference/ip/cloud/#ip-cloud "ip/cloud › ip/cloud"
+[4]: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/#chr-license-levels "CHR: Licensing › CHR License Levels"
 
 ---
 
