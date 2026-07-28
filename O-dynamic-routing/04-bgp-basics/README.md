@@ -84,6 +84,13 @@ RouterOS learns the AS number of the other side from its OPEN message, so you do
 > [!WARNING]
 > BGP is not supported on SMIPS devices such as the hAP lite. [[1f]] This lab uses CHR.
 
+### Before you use it on the internet
+
+> [!CAUTION]
+> Do not add a second provider with this configuration. Without filters, the router passes the routes of one provider to the other and can carry traffic between them. [[2d]] The manual has a complete example with filters. [[7]]
+
+The default firewall drops BGP on ports outside the `LAN` list. Accept `protocol=tcp dst-port=179` from the address of the neighbour. [[8]] Without `input.filter`, the router accepts every route that the neighbour sends. [[3]]
+
 ### How it connects
 
 ```text
@@ -214,6 +221,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Session not established | TCP 179 blocked, wrong address, or peer not directly connected | Firewall; eBGP needs `multihop` for non-adjacent peers. [[2a]] |
 | Established but no routes | Nothing advertised | `output.network` (Step 3). [[2d]] |
 | Route rejected | Own ASN in the path | Loop prevention. [[1c]] |
+| The neighbour does not appear in the session list | The peer never answered. The list shows only peers that did | `/log/print where topics~"bgp"`. [[2e]] |
 
 ## 🚧 Limitations
 
@@ -241,11 +249,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Understanding BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/): [[1a]] Terminology · [[1b]] Protocol basics · [[1c]] Best-path selection · [[1d]] Route origin · [[1e]] BGP menus in RouterOS · [[1f]] top of the page
-2. [RouterOS Manual — BGP Peering Sessions](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/): [[2a]] top of the page · [[2b]] iBGP and route reflection · [[2c]] Check the session · [[2d]] Configure an eBGP session
+2. [RouterOS Manual — BGP Peering Sessions](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/): [[2a]] top of the page · [[2b]] iBGP and route reflection · [[2c]] Check the session · [[2d]] Configure an eBGP session · [[2e]] Check and troubleshoot sessions
 3. [RouterOS CLI Reference — routing/bgp/connection](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/): [[3]] routing/bgp/connection
 4. [RouterOS CLI Reference — ip/firewall/address-list](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/): [[4]] ip/firewall/address-list
 5. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/): [[5]] ip/route
 6. [RouterOS Help — IP Routing (Hardware Offloaded Route example)](https://help.mikrotik.com/docs/spaces/ROS/pages/328084/IP+Routing)
+7. [RouterOS Manual — Connect to two providers with BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/)
+8. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[8]] Allow routing protocols
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#terminology "Understanding BGP › Terminology"
 [1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#protocol-basics "Understanding BGP › Protocol basics"
@@ -257,9 +267,12 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/#ibgp-and-route-reflection "BGP Peering Sessions › iBGP and route reflection"
 [2c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/#check-the-session "BGP Peering Sessions › Check the session"
 [2d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/#configure-an-ebgp-session "BGP Peering Sessions › Configure an eBGP session"
+[2e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/#check-and-troubleshoot-sessions "BGP Peering Sessions › Check and troubleshoot sessions"
 [3]: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/#routing-bgp-connection "routing/bgp/connection › routing/bgp/connection"
 [4]: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list "ip/firewall/address-list › ip/firewall/address-list"
 [5]: https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route "ip/route › ip/route"
+[7]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/ "Connect to two providers with BGP › top of the page"
+[8]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols "Filter › Allow routing protocols"
 
 ---
 
