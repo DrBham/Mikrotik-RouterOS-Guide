@@ -31,17 +31,17 @@ Seeing the actual DORA exchange (B.09), a failing TCP handshake, or a missing DN
 
 ### Three ways to capture
 
-| Mode | Command [1] |
+| Mode | Command [[1a]] |
 | --- | --- |
 | Live view | `/tool/sniffer/quick interface=ether1 port=bootps,bootpc duration=10s` |
 | Save to file | `/tool/sniffer/start …`, `/tool/sniffer/stop`, `/tool/sniffer/save file-name=capture.pcap` |
 | Stream to Wireshark | `/tool/sniffer/set streaming-enabled=yes streaming-server=…` then `start` |
 
-Streaming uses TZSP on UDP 37008; in Wireshark, filter with `udp.port==37008`. [1] From RouterOS 7.20, saved files are pcapng. [1]
+Streaming uses TZSP on UDP 37008; in Wireshark, filter with `udp.port==37008`. [[1b]] From RouterOS 7.20, saved files are pcapng. [[2]]
 
 ### Cost
 
-While running, the sniffer disables the IPv4 fast path. [1] On a small router, capture briefly and with filters.
+While running, the sniffer disables the IPv4 fast path. [[1c]] On a small router, capture briefly and with filters.
 
 ### Privacy
 
@@ -78,7 +78,7 @@ flowchart LR
 /tool/sniffer/quick interface=bridge port=bootps,bootpc duration=10s
 ```
 
-Source: [1]
+Source: [[1e]]
 
 While it runs, `ipconfig /renew` on the laptop.
 
@@ -90,7 +90,7 @@ While it runs, `ipconfig /renew` on the laptop.
 /tool/sniffer/save file-name=capture.pcap
 ```
 
-Source: [1]
+Source: [[1d]]
 
 Download `capture.pcap` (A.07) and open it in Wireshark.
 
@@ -101,7 +101,7 @@ Download `capture.pcap` (A.07) and open it in Wireshark.
 /tool/sniffer/start interface=ether1
 ```
 
-Source: [1]
+Source: [[1b]]
 
 In Wireshark, capture on the laptop's Ethernet with filter `udp.port==37008`. Stop with `/tool/sniffer/stop`.
 
@@ -139,9 +139,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Router slows during capture | Fast path off while sniffing [1] | Filter tightly; capture briefly. |
-| Wireshark shows nothing | Laptop firewall blocks UDP 37008, or wrong filter | Allow it; `udp.port==37008`. [1] |
-| Old Wireshark cannot open the file | pcapng from 7.20+ [1] | Update Wireshark. |
+| Router slows during capture | Fast path off while sniffing [[1c]] | Filter tightly; capture briefly. |
+| Wireshark shows nothing | Laptop firewall blocks UDP 37008, or wrong filter | Allow it; `udp.port==37008`. [[1b]] |
+| Old Wireshark cannot open the file | pcapng from 7.20+ [[2]] | Update Wireshark. |
 
 ## 🚧 Limitations
 
@@ -153,9 +153,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/tool/sniffer/quick` | Live view [1] |
-| `start` / `stop` / `save` | Capture to file [1] |
-| `streaming-server=` | TZSP to Wireshark, UDP 37008 [1] |
+| `/tool/sniffer/quick` | Live view [[1e]] |
+| `start` / `stop` / `save` | Capture to file [[1d]] |
+| `streaming-server=` | TZSP to Wireshark, UDP 37008 [[1b]] |
 
 ## 💡 Key Takeaways
 
@@ -164,7 +164,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/): [[1a]] top of the page · [[1b]] Stream packets to Wireshark · [[1c]] What the sniffer sees · [[1d]] Capture packets and open them in Wireshark · [[1e]] Watch packets live
+2. [RouterOS CLI Reference — tool/sniffer/save](https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/save/): [[2]] tool/sniffer/save
+
+[1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/ "Packet Sniffer › top of the page"
+[1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#stream-packets-to-wireshark "Packet Sniffer › Stream packets to Wireshark"
+[1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#what-the-sniffer-sees "Packet Sniffer › What the sniffer sees"
+[1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#capture-packets-and-open-them-in-wireshark "Packet Sniffer › Capture packets and open them in Wireshark"
+[1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#watch-packets-live "Packet Sniffer › Watch packets live"
+[2]: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/save/#tool-sniffer-save "tool/sniffer/save › tool/sniffer/save"
 
 ---
 
