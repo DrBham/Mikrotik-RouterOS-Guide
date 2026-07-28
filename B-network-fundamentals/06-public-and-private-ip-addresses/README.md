@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -114,6 +114,38 @@ On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with t
 - Private addresses need NAT to reach the internet.
 - `169.254.x.x` on a client points to a DHCP problem.
 - `100.64.x.x` on the WAN means the ISP does NAT for you; port forwarding at home will not work through it.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Is `172.32.0.1` a private address?</b></summary>
+
+No. The private block `172.16/12` ends at `172.31.255.255`. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. A laptop shows `169.254.10.7`. What failed?</b></summary>
+
+It got no address from a DHCP server and configured a link-local one itself. That address only works on the same link. [[6]]
+
+</details>
+
+<details>
+<summary><b>3. Why does this guide write `203.0.113.5` for a public server?</b></summary>
+
+`203.0.113.0/24` is reserved for documentation, so the example never points at a real host. [[5]]
+
+</details>
+
+<details>
+<summary><b>4. Your WAN address is `100.72.3.9`. Why does port forwarding fail?</b></summary>
+
+It is shared address space behind carrier-grade NAT [[2a]], so incoming connections do not reach your router. [[8]]
+
+</details>
 
 ## 📖 References
 
