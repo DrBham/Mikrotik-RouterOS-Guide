@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -129,6 +129,38 @@ The `network` column shows `10.10.10.0`, the start of the `/30`. The connected r
 - Every extra prefix bit halves the block; count usable addresses as size minus two.
 - Plan subnets on power-of-two boundaries so they can be aggregated.
 - The most specific route always wins, which is what makes summarised routes safe.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. You need 6 subnets from `192.168.88.0/24`. Which prefix do you use?</b></summary>
+
+`/27`. Three borrowed bits give 8 subnets with 32 addresses each. [[1b]] Two bits would only give 4.
+
+</details>
+
+<details>
+<summary><b>2. What is the broadcast address of `10.10.10.4/30`?</b></summary>
+
+`10.10.10.7`. The block is `.4` to `.7`, and the address with all host bits set to one is the broadcast. [[3]]
+
+</details>
+
+<details>
+<summary><b>3. Routes to `192.168.88.0/22` and `192.168.90.0/24` exist. Which one carries traffic to `192.168.90.7`?</b></summary>
+
+The `/24`, because the most specific route wins. [[5a]]
+
+</details>
+
+<details>
+<summary><b>4. Can two routers use `10.0.0.0/31`?</b></summary>
+
+Yes. On a point-to-point link both addresses of a `/31` are host addresses. [[7]]
+
+</details>
 
 ## 📖 References
 
