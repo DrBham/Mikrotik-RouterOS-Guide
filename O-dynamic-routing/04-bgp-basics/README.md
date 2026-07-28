@@ -81,6 +81,24 @@ AS 65531  R1 192.168.1.1 ──── 192.168.1.2 R2  AS 65532
 
 ## 💻 Method A — CLI
 
+### Before you start — addresses
+
+R1:
+
+```routeros
+/ip/address/add address=192.168.1.1/24 interface=ether1
+/ip/address/add address=10.1.1.1/24 interface=ether2
+```
+
+R2:
+
+```routeros
+/ip/address/add address=192.168.1.2/24 interface=ether1
+/ip/address/add address=10.2.2.1/24 interface=ether2
+```
+
+Connect a PC to `ether2` on each side. BGP advertises a network only while its route is active [[2d]], and the route of a port without a link is not.
+
 ### Step 1 — Instances and connections
 
 R1:
@@ -144,7 +162,7 @@ Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [[5]] The manual 
 | --- | --- |
 | Session | Established |
 | Routes | Remote LAN via BGP |
-| LAN-to-LAN ping | Works |
+| `/ping 10.2.2.1 src-address=10.1.1.1` on R1 | Replies |
 
 ## 🔄 Reset Before Method B
 
