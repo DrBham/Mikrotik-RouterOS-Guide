@@ -87,7 +87,7 @@ flowchart LR
 /ip/cloud/print
 ```
 
-Source: [[1c]]
+CLI reference: [`/ip/cloud`](https://manual.mikrotik.com/docs/cli-reference/ip/cloud/#ip-cloud) · Source: [[1c]]
 
 ### Step 2 — Enable DDNS
 
@@ -96,7 +96,7 @@ Source: [[1c]]
 /ip/cloud/print
 ```
 
-Source: [[1c]]
+CLI reference: [`/ip/cloud`](https://manual.mikrotik.com/docs/cli-reference/ip/cloud/#ip-cloud) · Source: [[1c]]
 
 Wait for `status: updated`.
 
@@ -121,6 +121,8 @@ Compare with `public-address` in `/ip/cloud/print`. In the A.03 lab, both show y
 ```routeros
 /ip/cloud/set ddns-enabled=auto
 ```
+
+CLI reference: [`/ip/cloud`](https://manual.mikrotik.com/docs/cli-reference/ip/cloud/#ip-cloud)
 
 `auto` is the off position: the property accepts only `auto` and `yes`. [[3]] The router asks the cloud to delete the name [[1c]], and it stops resolving within a few minutes. [[1a]] With `auto`, DDNS stays on while Back To Home is enabled. [[1c]]
 
