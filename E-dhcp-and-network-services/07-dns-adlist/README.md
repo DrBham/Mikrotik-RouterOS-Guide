@@ -75,6 +75,13 @@ Leads to    E.08 Back To Home
 | Client | Laptop using `192.168.88.1` for DNS |
 | List | A small file-based list first (Step 2), then a URL list if memory allows |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | The better choice for long lists, because you can give a virtual machine more memory. |
+| hAP lite | ⚠️ Partly | Only short lists. The router has 32 MB of RAM. |
+
 **Topology**
 
 ```mermaid
