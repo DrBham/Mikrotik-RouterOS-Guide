@@ -31,11 +31,11 @@ Speed tests on the internet measure the whole path. Bandwidth Test measures one 
 
 ### Client and server
 
-One side runs the client (`/tool/bandwidth-test`); the other runs the server (`/tool/bandwidth-server`). [1] The server uses TCP 2000 for control and UDP 2000–65535 for data. [1] It requires authentication by default, and can be restricted with `allowed-addresses4` and `allowed-addresses6`. [1]
+One side runs the client (`/tool/bandwidth-test`); the other runs the server (`/tool/bandwidth-server`). [[1a]] The server uses TCP 2000 for control and UDP 2000–65535 for data. [[1b]] It requires authentication by default, and can be restricted with `allowed-addresses4` and `allowed-addresses6`. [[1c]]
 
 ### A dedicated user
 
-The manual creates a user that can only run tests: [1]
+The manual creates a user that can only run tests: [[1b]]
 
 ```routeros
 /user/group/add name=btest policy=test,winbox
@@ -44,7 +44,7 @@ The manual creates a user that can only run tests: [1]
 
 ### Device mode
 
-Device mode must allow `bandwidth-test`; the `home` and `basic` modes turn it off. [1]
+Device mode must allow `bandwidth-test`; the `home` and `basic` modes turn it off. [[1b]]
 
 ### CPU limits
 
@@ -83,7 +83,7 @@ flowchart LR
 /tool/bandwidth-server/set enabled=yes allowed-addresses4=192.168.88.0/24
 ```
 
-Source: [1]
+Source: [[1b]]
 
 ### Step 2 — Run a test (hAP lite)
 
@@ -91,11 +91,11 @@ Source: [1]
 /tool/bandwidth-test address=<CHR-address> user=btest password="YOUR_TEST_PASSWORD" protocol=tcp direction=both duration=10s
 ```
 
-Source: [1]
+Source: [[1g]]
 
 ### Step 3 — Compare UDP and watch CPU
 
-Repeat with `protocol=udp local-tx-speed=50M remote-tx-speed=50M` while `/system/resource/monitor` runs in a second session. [1][2]
+Repeat with `protocol=udp local-tx-speed=50M remote-tx-speed=50M` while `/system/resource/monitor` runs in a second session. [[1g]][[2]]
 
 ### Verify (CLI)
 
@@ -127,9 +127,9 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Connection refused | Server disabled (A.06) or address not allowed | Step 1. [1] |
-| Not available | Device mode `home` or `basic` [1] | Check device mode. |
-| Result far below the link speed | CPU at 100% | Test between faster devices. [2] |
+| Connection refused | Server disabled (A.06) or address not allowed | Step 1. [[1h]] |
+| Not available | Device mode `home` or `basic` [[1b]] | Check device mode. |
+| Result far below the link speed | CPU at 100% | Test between faster devices. [[1d]] |
 
 ## 🚧 Limitations
 
@@ -141,10 +141,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| `/tool/bandwidth-test address= protocol= direction=` | Client [1] |
-| `/tool/bandwidth-server` + `allowed-addresses4` | Server, restricted [1] |
-| TCP 2000 + UDP 2000–65535 | Ports [1] |
-| `btest` user with `test` policy | Least privilege [1] |
+| `/tool/bandwidth-test address= protocol= direction=` | Client [[1g]] |
+| `/tool/bandwidth-server` + `allowed-addresses4` | Server, restricted [[1c]] |
+| TCP 2000 + UDP 2000–65535 | Ports [[1b]] |
+| `btest` user with `test` policy | Least privilege [[1b]] |
 
 ## 💡 Key Takeaways
 
@@ -153,8 +153,18 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ## 📖 References
 
-1. [RouterOS Manual — Bandwidth Test](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/)
-2. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — Bandwidth Test](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/): [[1a]] top of the page · [[1b]] Prerequisites · [[1c]] Secure the server · [[1d]] Read the results · [[1g]] Test a link · [[1h]] Troubleshoot
+2. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/): [[2]] Watch usage live
+
+[1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/ "Bandwidth Test › top of the page"
+[1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#prerequisites "Bandwidth Test › Prerequisites"
+[1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#secure-the-server "Bandwidth Test › Secure the server"
+[1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#read-the-results "Bandwidth Test › Read the results"
+[1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#test-a-link "Bandwidth Test › Test a link"
+[1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#troubleshoot "Bandwidth Test › Troubleshoot"
+[2]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#watch-usage-live "Resource › Watch usage live"
 
 ---
 
