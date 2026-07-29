@@ -45,6 +45,17 @@ Source: [[2a]]
 
 Prefixes use the same `/length` notation as CIDR. [[2b]]
 
+Example, one step at a time:
+
+| Step | Address |
+| --- | --- |
+| All digits | `2001:0db8:0010:0002:0000:0000:0000:0001` |
+| Leave out leading zeros of each group | `2001:db8:10:2:0:0:0:1` |
+| Replace one run of zero groups with `::` | `2001:db8:10:2::1` |
+| Its `/64` network | `2001:db8:10:2::/64` |
+
+Only leading zeros can go. `0010` becomes `10`, never `1`. [[2b]]
+
 ### Address types
 
 There are unicast, anycast, and multicast addresses; IPv6 has no broadcast. [[2c]]
