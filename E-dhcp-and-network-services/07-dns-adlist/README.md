@@ -113,7 +113,12 @@ Check free memory first and record it.
 /ip/dns/adlist/print
 ```
 
-Source: [[1d]]
+| Parameter | What it does here |
+| --- | --- |
+| `name=adlist.txt` | Name of the file to create. |
+| `contents="0.0.0.0 ads.example.net\ntracker.example.n…` | The text written to the file; `\n` starts a new line. |
+
+Full argument list: [`/file`](https://manual.mikrotik.com/docs/cli-reference/file/#file) · [`/ip/dns/adlist`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/adlist/#ip-dns-adlist) · Source: [[1d]]
 
 ### Step 3 — Test
 
@@ -129,7 +134,12 @@ The answer is `0.0.0.0`. [[1a]]
 /ip/dns/static/add name=ads.example.net type=FWD
 ```
 
-Source: [[1d]]
+| Parameter | What it does here |
+| --- | --- |
+| `name=ads.example.net` | The name to answer; upper and lower case are treated the same. |
+| `type=FWD` | Record type. `FWD` without `forward-to` sends the query to the normal upstream servers. |
+
+Full argument list: [`/ip/dns/static`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/static/#ip-dns-static) · Source: [[1d]]
 
 The name now resolves normally.
 
