@@ -60,6 +60,14 @@ PCC only matches. The steps are: mark new connections with PCC, turn connection 
 
 PCC does not work with HotSpot. [1] FastTrack works only with the `main` table (G.02), so marked connections must not be FastTracked.
 
+### How it connects
+
+```text
+Builds on   G.02 Policy Routing · K.04 Queue Tree with Mangle · N.01 WAN Failover
+This topic  N.02 PCC Load Balancing
+Leads to    N.03 VRRP Gateway Redundancy
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -189,6 +197,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [N.01 — WAN Failover](../01-wan-failover/README.md) · **Next:** N.03 — VRRP Gateway Redundancy
+**Previous:** [N.01 — WAN Failover](../01-wan-failover/README.md) · **Next:** [N.03 — VRRP Gateway Redundancy](../03-vrrp-gateway-redundancy/README.md)
 
 [Back to the main learning journal](../../README.md)
