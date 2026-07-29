@@ -74,7 +74,19 @@ Every interface must have a link-local address. [[2i]] Most unicast addresses en
 
 ### Global unicast structure
 
-A global address is a global routing prefix, then a subnet ID, then the interface ID. [[2k]] An ISP typically delegates a prefix such as a `/56`, from which the router makes `/64` subnets (P.03).
+A global address is a global routing prefix, then a subnet ID, then the interface ID. [[2k]] An ISP gives a customer a whole prefix, for example a `/56` [[7]], and the router makes `/64` subnets from it (P.03).
+
+The number of `/64` networks is 2 to the power of (64 − prefix length):
+
+| Prefix | `/64` networks | From … to |
+| --- | --- | --- |
+| `/64` | 1 | `2001:db8::/64` only |
+| `/62` | 4 | `2001:db8:0:0::/64` to `2001:db8:0:3::/64` |
+| `/60` | 16 | `2001:db8:0:0::/64` to `2001:db8:0:f::/64` |
+| `/56` | 256 | `2001:db8:0:0::/64` to `2001:db8:0:ff::/64` |
+| `/48` | 65,536 | `2001:db8:0:0::/64` to `2001:db8:0:ffff::/64` |
+
+RFC 6177 asks providers to give every site enough space for several networks, without one fixed size for all. [[7]]
 
 ### How it connects
 
@@ -115,6 +127,7 @@ Each citation number opens the exact section of the source.
 4. [RFC 3849 — IPv6 Address Prefix Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc3849.html): [[4]] §4 IANA Considerations
 5. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/): [[5]] ipv6/address
 6. [RouterOS Manual — IPv6 Addresses](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/): [[6d]] Link-local Address · [[6e]] top of the page
+7. [RFC 6177 — IPv6 Address Assignment to End Sites](https://www.rfc-editor.org/rfc/rfc6177.html): [[7]] §1 Introduction
 
 [1a]: https://www.rfc-editor.org/rfc/rfc8200.html#section-1 "Internet Protocol, Version 6 (IPv6) Specification › §1 Introduction"
 [1b]: https://www.rfc-editor.org/rfc/rfc8200.html#section-3 "Internet Protocol, Version 6 (IPv6) Specification › §3 IPv6 Header Format"
@@ -135,6 +148,7 @@ Each citation number opens the exact section of the source.
 [5]: https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address "ipv6/address › ipv6/address"
 [6d]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#link-local-address "IPv6 Addresses › Link-local Address"
 [6e]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/ "IPv6 Addresses › top of the page"
+[7]: https://www.rfc-editor.org/rfc/rfc6177.html#section-1 "IPv6 Address Assignment to End Sites › §1 Introduction"
 
 ---
 
