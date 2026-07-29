@@ -88,6 +88,19 @@ The number of `/64` networks is 2 to the power of (64 − prefix length):
 
 RFC 6177 asks providers to give every site enough space for several networks, without one fixed size for all. [[7]]
 
+### Where the last 64 bits come from
+
+An interface identifier is calculated with EUI-64, generated at random, or set by hand. [[6b]] EUI-64 makes it from the MAC address [[6c]]:
+
+| Step | Value |
+| --- | --- |
+| MAC address | `00:00:5E:00:53:01` |
+| Insert `FFFE` in the middle | `00:00:5E:FF:FE:00:53:01` |
+| Invert the seventh bit of the first byte: `00` becomes `02` | `02:00:5E:FF:FE:00:53:01` |
+| Link-local address | `fe80::200:5eff:fe00:5301` |
+
+Anyone who sees such an address can read the MAC address in it, and the device can be followed from network to network. Hosts can therefore use temporary addresses with random identifiers that change regularly. [[8]]
+
 ### How it connects
 
 ```text
@@ -126,8 +139,9 @@ Each citation number opens the exact section of the source.
 3. [RFC 4193 — Unique Local IPv6 Unicast Addresses](https://www.rfc-editor.org/rfc/rfc4193.html): [[3]] §3.1 Format
 4. [RFC 3849 — IPv6 Address Prefix Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc3849.html): [[4]] §4 IANA Considerations
 5. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/): [[5]] ipv6/address
-6. [RouterOS Manual — IPv6 Addresses](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/): [[6d]] Link-local Address · [[6e]] top of the page
+6. [RouterOS Manual — IPv6 Addresses](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/): [[6b]] Interface Identifier · [[6c]] EUI-64 · [[6d]] Link-local Address · [[6e]] top of the page
 7. [RFC 6177 — IPv6 Address Assignment to End Sites](https://www.rfc-editor.org/rfc/rfc6177.html): [[7]] §1 Introduction
+8. [RFC 8981 — Temporary Address Extensions for SLAAC](https://www.rfc-editor.org/rfc/rfc8981.html): [[8]] §1.2 Problem Statement
 
 [1a]: https://www.rfc-editor.org/rfc/rfc8200.html#section-1 "Internet Protocol, Version 6 (IPv6) Specification › §1 Introduction"
 [1b]: https://www.rfc-editor.org/rfc/rfc8200.html#section-3 "Internet Protocol, Version 6 (IPv6) Specification › §3 IPv6 Header Format"
@@ -146,9 +160,12 @@ Each citation number opens the exact section of the source.
 [3]: https://www.rfc-editor.org/rfc/rfc4193.html#section-3.1 "Unique Local IPv6 Unicast Addresses › §3.1 Format"
 [4]: https://www.rfc-editor.org/rfc/rfc3849.html#section-4 "IPv6 Address Prefix Reserved for Documentation › §4 IANA Considerations"
 [5]: https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address "ipv6/address › ipv6/address"
+[6b]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#interface-identifier "IPv6 Addresses › Interface Identifier"
+[6c]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#eui-64 "IPv6 Addresses › EUI-64"
 [6d]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#link-local-address "IPv6 Addresses › Link-local Address"
 [6e]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/ "IPv6 Addresses › top of the page"
 [7]: https://www.rfc-editor.org/rfc/rfc6177.html#section-1 "IPv6 Address Assignment to End Sites › §1 Introduction"
+[8]: https://www.rfc-editor.org/rfc/rfc8981.html#section-1.2 "Temporary Address Extensions for SLAAC › §1.2 Problem Statement"
 
 ---
 
