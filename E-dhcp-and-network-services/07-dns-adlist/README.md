@@ -101,7 +101,7 @@ flowchart LR
 /ip/dns/set cache-size=16384
 ```
 
-Source: [[1d]]
+CLI reference: [`/system/resource`](https://manual.mikrotik.com/docs/cli-reference/system/resource/#system-resource) · [`/ip/dns`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/#ip-dns) · Source: [[1d]]
 
 Check free memory first and record it.
 
@@ -150,7 +150,7 @@ The name now resolves normally.
 /ip/dns/adlist/print
 ```
 
-Source: [[1d]]
+CLI reference: [`/ip/dns/adlist`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/adlist/#ip-dns-adlist) · Source: [[1d]]
 
 Watch memory with `/system/resource/print`. If the import stops, remove the list; it is too large for this device.
 
@@ -169,6 +169,8 @@ Watch memory with `/system/resource/print`. If the import stops, remove the list
 /ip/dns/static/remove [find name=ads.example.net]
 /file/remove adlist.txt
 ```
+
+CLI reference: [`/ip/dns/adlist`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/adlist/#ip-dns-adlist) · [`/ip/dns/static`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/static/#ip-dns-static) · [`/file`](https://manual.mikrotik.com/docs/cli-reference/file/#file)
 
 ## 🪟 Method B — WinBox (GUI)
 
