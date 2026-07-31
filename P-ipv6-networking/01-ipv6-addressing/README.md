@@ -72,6 +72,19 @@ There are unicast, anycast, and multicast addresses; IPv6 has no broadcast. [[2c
 
 Every interface must have a link-local address. [[2i]] Most unicast addresses end in a 64-bit interface identifier, so subnets are normally `/64`. [[2j]]
 
+### Multicast instead of broadcast
+
+A packet to a multicast address goes to all members of a group. The groups you meet first [[6a]]:
+
+| Address | Members |
+| --- | --- |
+| `ff02::1` | All nodes on the link |
+| `ff02::2` | All routers on the link |
+| `ff02::5` | All OSPF routers on the link |
+| `ff02::1:ffxx:xxxx` | The nodes whose address ends with these 24 bits. Neighbor Discovery asks this group for a MAC address (P.02) |
+
+Routers use Multicast Listener Discovery (MLD) to learn which groups have members on a link. [[6a]]
+
 ### Global unicast structure
 
 A global address is a global routing prefix, then a subnet ID, then the interface ID. [[2k]] An ISP gives a customer a whole prefix, for example a `/56` [[7]], and the router makes `/64` subnets from it (P.03).
@@ -139,7 +152,7 @@ Each citation number opens the exact section of the source.
 3. [RFC 4193 — Unique Local IPv6 Unicast Addresses](https://www.rfc-editor.org/rfc/rfc4193.html): [[3]] §3.1 Format
 4. [RFC 3849 — IPv6 Address Prefix Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc3849.html): [[4]] §4 IANA Considerations
 5. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/): [[5]] ipv6/address
-6. [RouterOS Manual — IPv6 Addresses](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/): [[6b]] Interface Identifier · [[6c]] EUI-64 · [[6d]] Link-local Address · [[6e]] top of the page
+6. [RouterOS Manual — IPv6 Addresses](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/): [[6a]] Multicast Address · [[6b]] Interface Identifier · [[6c]] EUI-64 · [[6d]] Link-local Address · [[6e]] top of the page
 7. [RFC 6177 — IPv6 Address Assignment to End Sites](https://www.rfc-editor.org/rfc/rfc6177.html): [[7]] §1 Introduction
 8. [RFC 8981 — Temporary Address Extensions for SLAAC](https://www.rfc-editor.org/rfc/rfc8981.html): [[8]] §1.2 Problem Statement
 
@@ -160,6 +173,7 @@ Each citation number opens the exact section of the source.
 [3]: https://www.rfc-editor.org/rfc/rfc4193.html#section-3.1 "Unique Local IPv6 Unicast Addresses › §3.1 Format"
 [4]: https://www.rfc-editor.org/rfc/rfc3849.html#section-4 "IPv6 Address Prefix Reserved for Documentation › §4 IANA Considerations"
 [5]: https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address "ipv6/address › ipv6/address"
+[6a]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#multicast-address "IPv6 Addresses › Multicast Address"
 [6b]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#interface-identifier "IPv6 Addresses › Interface Identifier"
 [6c]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#eui-64 "IPv6 Addresses › EUI-64"
 [6d]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#link-local-address "IPv6 Addresses › Link-local Address"
