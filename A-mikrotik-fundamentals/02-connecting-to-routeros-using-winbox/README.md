@@ -271,6 +271,19 @@ Click **New Terminal**. This is the same RouterOS console used in Method A, reac
 | IP login | WinBox main window opens | Main window opened |
 | System → Resources | Same board name and version as Method A | `hAP lite`, `smips`, 7.20.7 (long-term) |
 
+## 📊 Results
+
+Recorded on 2026-11-23 on a hAP lite (RB941-2nD) with RouterOS 7.20.7 (long-term) and WinBox 4.5.
+
+| Test | Result |
+| --- | --- |
+| Laptop address on the LAN | `192.168.88.254/24`, gateway `192.168.88.1` |
+| SSH login | Prompt `[admin@MikroTik] >` |
+| `/system/resource/print` | `board-name: hAP lite`, `architecture-name: smips`, `version: 7.20.7 (long-term)` |
+| `/ip/address/print` | `192.168.88.1/24` on `bridge` (`defconf`) |
+| WinBox Neighbors | Router listed at `192.168.88.1`, identity `MikroTik`, version 7.20.7 |
+| WinBox login by MAC and by IP | Main window opened both ways |
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -280,6 +293,12 @@ Click **New Terminal**. This is the same RouterOS console used in Method A, reac
 | MAC login drops or is unstable | MAC sessions use broadcasts and are not fully reliable [2] | Use the MAC session only to set an IP address, then reconnect by IP. |
 | Login rejected with empty password | Device has a password on its label | Use the password printed on the label. [1] |
 | SSH closes with `auth timeout` | **Lab note:** the password was not entered in time | Run `ssh admin@192.168.88.1` again and enter the password promptly. |
+
+## 🚧 Limitations
+
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Recorded with RouterOS 7.20.7 and WinBox 4.5. Other versions can show different window layouts.
+- MAC login works only on the same layer 2 segment, so this method cannot reach a router behind another router.
 
 ## ⚡ Quick Recap
 
