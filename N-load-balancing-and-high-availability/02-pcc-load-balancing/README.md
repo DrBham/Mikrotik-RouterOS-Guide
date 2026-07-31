@@ -6,22 +6,24 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 N.01 used the second line only when the first failed. Per Connection Classifier (PCC) uses both at once by spreading connections between them, while keeping each connection on one line. This topic builds the manual's two-link PCC setup.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Two modest connections used together give more total bandwidth to a busy office. Keeping each connection on one line matters, because websites and banks break when packets of one session arrive from two addresses.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
@@ -29,7 +31,7 @@ Two modest connections used together give more total bandwidth to a busy office.
 | [K.04 — Queue Tree with Mangle](../../K-bandwidth-management-and-qos/04-queue-tree-with-mangle/README.md) | Mangle connection marks. |
 | [N.01 — WAN Failover](../01-wan-failover/README.md) | Two WAN links. |
 
-## Theory
+## 📚 Theory
 
 ### What PCC does
 
@@ -68,7 +70,7 @@ This topic  N.02 PCC Load Balancing
 Leads to    N.03 VRRP Gateway Redundancy
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -79,7 +81,7 @@ Leads to    N.03 VRRP Gateway Redundancy
 
 Rename interfaces with `/interface/set ether1 name=ether_ISP1` etc. to match the manual.
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Addresses and tables
 
@@ -93,7 +95,7 @@ Rename interfaces with `/interface/set ether1 name=ether_ISP1` etc. to match the
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-tables.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-tables.png`
 
 ### Step 2 — Exclude connected networks
 
@@ -107,13 +109,13 @@ Rename interfaces with `/interface/set ether1 name=ether_ISP1` etc. to match the
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-connected.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-connected.png`
 
 ### Step 3 — Classify and route
 
 Enter the four mangle rules and four routes from the theory section, plus the input/output rules from the manual's full example. [1]
 
-`TODO` ![Step 3](images/cli/03-pcc.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-pcc.png`
 
 ### Step 4 — NAT
 
@@ -135,7 +137,7 @@ Generate many connections from LAN hosts (several browser tabs or downloads), th
 
 [1]
 
-`TODO` ![Step 5](images/cli/05-stats.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-stats.png`
 
 ### Verify (CLI)
 
@@ -144,11 +146,11 @@ Generate many connections from LAN hosts (several browser tabs or downloads), th
 | Mark counters | Roughly even between ISP1 and ISP2 | `TODO` |
 | One ISP down | All new connections use the other (check-gateway) | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Remove the mangle rules, address list, routing tables and their routes, and the two NAT rules.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -157,19 +159,19 @@ Remove the mangle rules, address list, routing tables and their routes, and the 
 
 **Routing → Tables**, **IP → Routes** as in Method A.
 
-`TODO` ![Step 1](images/gui/01-tables-routes.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-tables-routes.png`
 
 ### Step 2 — Mangle
 
 **IP → Firewall → Mangle → +**: Advanced tab → Per Connection Classifier `both addresses`, `2/0` and `2/1`.
 
-`TODO` ![Step 2](images/gui/02-mangle.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-mangle.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -177,7 +179,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | All traffic on one ISP | FastTrack, or rules not in prerouting | Exclude marked traffic from FastTrack; check chains. [1] |
 | HotSpot users broken | PCC is incompatible with HotSpot [1] | Do not combine them. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -186,12 +188,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | One table + default route per ISP | Where each group goes [1] |
 | ConnectedNetworks accept | Keep local traffic local [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - PCC balances connections, not packets, so sessions stay on one line.
 - Always exclude local networks before marking.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Per Connection Classifier](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier/)
 
@@ -199,4 +201,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [N.01 — WAN Failover](../01-wan-failover/README.md) · **Next:** [N.03 — VRRP Gateway Redundancy](../03-vrrp-gateway-redundancy/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
