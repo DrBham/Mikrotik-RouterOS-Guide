@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 The router is online and the LAN works, but the laptop still cannot reach the internet. One NAT rule fixes that. This topic adds it, watches it work, and closes the DNS hole that C.05 opened.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 This is the last piece of a working home gateway. It also shows clearly that "the router has internet" and "the LAN has internet" are two different things.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [C.05 — LAN Bridge, IP, and DHCP Server](../05-lan-bridge-ip-and-dhcp-server/README.md) | A working LAN. |
 | [B.10 — NAT Concepts](../../B-network-fundamentals/10-nat-concepts/README.md) | srcnat, masquerade, conntrack. |
 
-## Theory
+## 📚 Theory
 
 ### Why the laptop has no internet yet
 
@@ -60,7 +62,7 @@ This topic  C.06 NAT Masquerade
 Leads to    C.07 Verify and Troubleshoot Connectivity · G.02 Policy Routing · H.01 Firewall Concepts and Packet Flow · H.02 Protecting the Router · N.01 WAN Failover
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -68,7 +70,7 @@ Leads to    C.07 Verify and Troubleshoot Connectivity · G.02 Policy Routing · 
 | RouterOS version | `TODO` |
 | Starting state | C.02 + C.05 complete |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Confirm the problem
 
@@ -81,7 +83,7 @@ ping 8.8.8.8
 
 The first works, the second fails.
 
-`TODO` ![Step 1](images/cli/01-no-internet.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-no-internet.png`
 
 ### Step 2 — Add the masquerade rule
 
@@ -92,7 +94,7 @@ The first works, the second fails.
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-masquerade.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-masquerade.png`
 
 ### Step 3 — Test and watch the translations
 
@@ -108,7 +110,7 @@ ping google.com
 
 [1][4] The rule's packet counter grows only with new connections.
 
-`TODO` ![Step 3](images/cli/03-nat-working.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-nat-working.png`
 
 ### Step 4 — Drop DNS requests from the WAN
 
@@ -119,7 +121,7 @@ ping google.com
 
 [5]
 
-`TODO` ![Step 4](images/cli/04-dns-drop.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-dns-drop.png`
 
 ### Verify (CLI)
 
@@ -130,16 +132,16 @@ ping google.com
 | NAT stats | Counters increase [1] | `TODO` |
 | DNS drop rules | Present, input chain | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/firewall/nat/remove [find comment="Masquerade the local network"]
 /ip/firewall/filter/remove [find comment="drop DNS from WAN"]
 ```
 
-`TODO` ![Reset](images/gui/00-reset.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/00-reset.png`
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -148,25 +150,25 @@ ping google.com
 
 **IP → Firewall → NAT → +**. General: Chain `srcnat`, Src. Address `192.168.88.0/24`, Out. Interface List `WAN`. Action: `masquerade`. Comment: `Masquerade the local network`.
 
-`TODO` ![Step 1](images/gui/01-masquerade.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-masquerade.png`
 
 ### Step 2 — Test
 
 Ping and browse from the laptop. Watch the rule's **Packets** and **Bytes** columns.
 
-`TODO` ![Step 2](images/gui/02-test.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-test.png`
 
 ### Step 3 — Drop DNS from the WAN
 
 **IP → Firewall → Filter Rules → +** twice: Chain `input`, Protocol `udp` (then `tcp`), Dst. Port `53`, In. Interface List `WAN`, Action `drop`.
 
-`TODO` ![Step 3](images/gui/03-dns-drop.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-dns-drop.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -175,7 +177,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Ping by IP works, browser does not | DNS (C.05 Step 4) or MTU with PPPoE (C.04) | Check each. |
 | Old connections still use a removed rule | Conntrack keeps existing translations [4] | `/ip/firewall/connection/remove [find]`. [4] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -184,13 +186,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `print stats` | Rule counters [1] |
 | Drop UDP/TCP 53 from WAN | No open resolver [5] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - The router being online does not mean the LAN is; NAT connects the two.
 - Use the `WAN` list so the rule survives a change of uplink.
 - Every service you enable for the LAN must be blocked from the WAN.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/)
 2. [RFC 3022 — Traditional IP Network Address Translator, §2.2](https://www.rfc-editor.org/rfc/rfc3022)
@@ -202,4 +204,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [C.05 — LAN Bridge, IP, and DHCP Server](../05-lan-bridge-ip-and-dhcp-server/README.md) · **Next:** [C.07 — Verify and Troubleshoot Connectivity](../07-verify-and-troubleshoot-connectivity/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
