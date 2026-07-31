@@ -172,6 +172,10 @@ On both routers, remove the policy, identity, peer, proposal, profile, NAT bypas
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -179,6 +183,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Peer never established | Phase 1 mismatch, wrong secret, IKE blocked | Compare profiles; firewall. [1][2] |
 | Established, no traffic | Traffic masqueraded or FastTracked | NAT bypass; FastTrack exclusion. [2] |
 | Drops after hours | Clock or lifetime problems | NTP (E.04). [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- Documentation addresses stand in for public addresses; replace them with your own.
 
 ## ⚡ Quick Recap
 
