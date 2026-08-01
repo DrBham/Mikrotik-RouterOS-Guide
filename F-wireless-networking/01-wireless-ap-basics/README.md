@@ -92,6 +92,13 @@ F.01 radio ──► F.02 security ──► F.03 who may connect ──► F.04
 | Client | Phone |
 | Uplink | ether1 to the home router (wlan1 cannot be AP and A.03 station at once) |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ❌ No | A CHR has no radio. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
+
 **Topology**
 
 ```mermaid
