@@ -33,6 +33,22 @@ More ISPs deliver IPv6 every year, and devices prefer it when it is available. R
 
 IPv6 increases the address size from 32 to 128 bits. [[1a]] Some IPv4 header fields were dropped or made optional. [[1a]] The Hop Limit field replaces TTL and is decreased by one at each forwarding node. [[1b]] Routers do not fragment IPv6 packets; only the source does. [[1c]]
 
+### The header
+
+| IPv6 field | IPv4 counterpart |
+| --- | --- |
+| Traffic Class, Flow Label | Type of Service; the Flow Label is new |
+| Payload Length | Total Length, but without the header itself |
+| Next Header | Protocol |
+| Hop Limit | TTL |
+| Source, Destination | The same, with 128 bits |
+
+Source for the fields: [[1b]]
+
+Everything optional moved into **extension headers** between the IPv6 header and the data. Each header names the next one in its Next Header field, like a chain: IPv6, then Fragment, then TCP. [[1d]]
+
+Every link must carry packets of at least 1280 bytes. [[1e]] If a packet is too large for a link on the way, the router there drops it and sends the ICMPv6 message Packet Too Big, and the source sends smaller packets. [[9]] A firewall that drops all ICMPv6 breaks this.
+
 ### Writing addresses
 
 An IPv6 address is written as eight groups of up to four hexadecimal digits, `x:x:x:x:x:x:x:x`. [[2a]] One run of zero groups can be replaced by `::`, once per address. [[2a]]
@@ -147,7 +163,7 @@ Flags include `L` for link-local, `G` for global, and `D` for dynamic. [[5]] Eve
 
 Each citation number opens the exact section of the source.
 
-1. [RFC 8200 — Internet Protocol, Version 6 (IPv6) Specification](https://www.rfc-editor.org/rfc/rfc8200.html): [[1a]] §1 Introduction · [[1b]] §3 IPv6 Header Format · [[1c]] §4.5 Fragment Header
+1. [RFC 8200 — Internet Protocol, Version 6 (IPv6) Specification](https://www.rfc-editor.org/rfc/rfc8200.html): [[1a]] §1 Introduction · [[1b]] §3 IPv6 Header Format · [[1c]] §4.5 Fragment Header · [[1d]] §4 IPv6 Extension Headers · [[1e]] §5 Packet Size Issues
 2. [RFC 4291 — IP Version 6 Addressing Architecture](https://www.rfc-editor.org/rfc/rfc4291.html): [[2a]] §2.2 Text Representation of Addresses · [[2b]] §2.3 Text Representation of Address Prefixes · [[2c]] §2 IPv6 Addressing · [[2d]] §2.5.2 The Unspecified Address · [[2e]] §2.5.3 The Loopback Address · [[2f]] §2.5.6 Link-Local IPv6 Unicast Addresses · [[2g]] §2.7 Multicast Addresses · [[2h]] §2.4 Address Type Identification · [[2i]] §2.1 Addressing Model · [[2j]] §2.5.1 Interface Identifiers · [[2k]] §2.5.4 Global Unicast Addresses
 3. [RFC 4193 — Unique Local IPv6 Unicast Addresses](https://www.rfc-editor.org/rfc/rfc4193.html): [[3]] §3.1 Format
 4. [RFC 3849 — IPv6 Address Prefix Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc3849.html): [[4]] §4 IANA Considerations
@@ -155,10 +171,13 @@ Each citation number opens the exact section of the source.
 6. [RouterOS Manual — IPv6 Addresses](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/): [[6a]] Multicast Address · [[6b]] Interface Identifier · [[6c]] EUI-64 · [[6d]] Link-local Address · [[6e]] top of the page
 7. [RFC 6177 — IPv6 Address Assignment to End Sites](https://www.rfc-editor.org/rfc/rfc6177.html): [[7]] §1 Introduction
 8. [RFC 8981 — Temporary Address Extensions for SLAAC](https://www.rfc-editor.org/rfc/rfc8981.html): [[8]] §1.2 Problem Statement
+9. [RFC 8201 — Path MTU Discovery for IP version 6](https://www.rfc-editor.org/rfc/rfc8201.html): [[9]] §3 Protocol Overview
 
 [1a]: https://www.rfc-editor.org/rfc/rfc8200.html#section-1 "Internet Protocol, Version 6 (IPv6) Specification › §1 Introduction"
 [1b]: https://www.rfc-editor.org/rfc/rfc8200.html#section-3 "Internet Protocol, Version 6 (IPv6) Specification › §3 IPv6 Header Format"
 [1c]: https://www.rfc-editor.org/rfc/rfc8200.html#section-4.5 "Internet Protocol, Version 6 (IPv6) Specification › §4.5 Fragment Header"
+[1d]: https://www.rfc-editor.org/rfc/rfc8200.html#section-4 "Internet Protocol, Version 6 (IPv6) Specification › §4 IPv6 Extension Headers"
+[1e]: https://www.rfc-editor.org/rfc/rfc8200.html#section-5 "Internet Protocol, Version 6 (IPv6) Specification › §5 Packet Size Issues"
 [2a]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2.2 "IP Version 6 Addressing Architecture › §2.2 Text Representation of Addresses"
 [2b]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2.3 "IP Version 6 Addressing Architecture › §2.3 Text Representation of Address Prefixes"
 [2c]: https://www.rfc-editor.org/rfc/rfc4291.html#section-2 "IP Version 6 Addressing Architecture › §2 IPv6 Addressing"
@@ -180,6 +199,7 @@ Each citation number opens the exact section of the source.
 [6e]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/ "IPv6 Addresses › top of the page"
 [7]: https://www.rfc-editor.org/rfc/rfc6177.html#section-1 "IPv6 Address Assignment to End Sites › §1 Introduction"
 [8]: https://www.rfc-editor.org/rfc/rfc8981.html#section-1.2 "Temporary Address Extensions for SLAAC › §1.2 Problem Statement"
+[9]: https://www.rfc-editor.org/rfc/rfc8201.html#section-3 "Path MTU Discovery for IP version 6 › §3 Protocol Overview"
 
 ---
 
