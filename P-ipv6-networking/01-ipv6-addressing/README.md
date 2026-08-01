@@ -130,6 +130,19 @@ An interface identifier is calculated with EUI-64, generated at random, or set b
 
 Anyone who sees such an address can read the MAC address in it, and the device can be followed from network to network. Hosts can therefore use temporary addresses with random identifiers that change regularly. [[8]]
 
+### Living with IPv4
+
+| Method | Idea |
+| --- | --- |
+| Dual stack | Every device has an IPv4 and an IPv6 address and uses either one [[10a]] |
+| Configured tunnel | IPv6 packets travel inside IPv4 packets between two routers [[10b]] |
+| 6to4 | Makes the IPv6 prefix `2002::/16` from the IPv4 address. Its public relays are deprecated [[11]] |
+| 6rd | Like 6to4, but with the provider's own prefix and only in the provider's network [[12]] |
+| Teredo | IPv6 inside UDP, for a host behind NAT [[13]] |
+| DS-Lite | The other way round: IPv4 travels through an IPv6-only provider network to a shared NAT [[14]] |
+
+In RouterOS, `/interface/6to4` with a `remote-address` makes a configured tunnel, for example to a tunnel broker. The automatic mode without `remote-address` passes no traffic at present. [[15]]
+
 ### How it connects
 
 ```text
@@ -172,6 +185,12 @@ Each citation number opens the exact section of the source.
 7. [RFC 6177 — IPv6 Address Assignment to End Sites](https://www.rfc-editor.org/rfc/rfc6177.html): [[7]] §1 Introduction
 8. [RFC 8981 — Temporary Address Extensions for SLAAC](https://www.rfc-editor.org/rfc/rfc8981.html): [[8]] §1.2 Problem Statement
 9. [RFC 8201 — Path MTU Discovery for IP version 6](https://www.rfc-editor.org/rfc/rfc8201.html): [[9]] §3 Protocol Overview
+10. [RFC 4213 — Basic Transition Mechanisms for IPv6 Hosts and Routers](https://www.rfc-editor.org/rfc/rfc4213.html): [[10a]] §2 Dual IP Layer Operation · [[10b]] §3 Configured Tunneling Mechanisms
+11. [RFC 7526 — Deprecating the Anycast Prefix for 6to4 Relay Routers](https://www.rfc-editor.org/rfc/rfc7526.html): [[11]] §4 Deprecation
+12. [RFC 5969 — IPv6 Rapid Deployment on IPv4 Infrastructures (6rd)](https://www.rfc-editor.org/rfc/rfc5969.html): [[12]] §1 Introduction
+13. [RFC 4380 — Teredo: Tunneling IPv6 over UDP through NATs](https://www.rfc-editor.org/rfc/rfc4380.html): [[13]] §1 Introduction
+14. [RFC 6333 — Dual-Stack Lite Broadband Deployments](https://www.rfc-editor.org/rfc/rfc6333.html): [[14]] §1 Introduction
+15. [RouterOS Manual — 6to4](https://manual.mikrotik.com/docs/virtual-private-networks/6to4/): [[15]] Automatic 6to4 addresses
 
 [1a]: https://www.rfc-editor.org/rfc/rfc8200.html#section-1 "Internet Protocol, Version 6 (IPv6) Specification › §1 Introduction"
 [1b]: https://www.rfc-editor.org/rfc/rfc8200.html#section-3 "Internet Protocol, Version 6 (IPv6) Specification › §3 IPv6 Header Format"
@@ -200,6 +219,13 @@ Each citation number opens the exact section of the source.
 [7]: https://www.rfc-editor.org/rfc/rfc6177.html#section-1 "IPv6 Address Assignment to End Sites › §1 Introduction"
 [8]: https://www.rfc-editor.org/rfc/rfc8981.html#section-1.2 "Temporary Address Extensions for SLAAC › §1.2 Problem Statement"
 [9]: https://www.rfc-editor.org/rfc/rfc8201.html#section-3 "Path MTU Discovery for IP version 6 › §3 Protocol Overview"
+[10a]: https://www.rfc-editor.org/rfc/rfc4213.html#section-2 "Basic Transition Mechanisms for IPv6 Hosts and Routers › §2 Dual IP Layer Operation"
+[10b]: https://www.rfc-editor.org/rfc/rfc4213.html#section-3 "Basic Transition Mechanisms for IPv6 Hosts and Routers › §3 Configured Tunneling Mechanisms"
+[11]: https://www.rfc-editor.org/rfc/rfc7526.html#section-4 "Deprecating the Anycast Prefix for 6to4 Relay Routers › §4 Deprecation"
+[12]: https://www.rfc-editor.org/rfc/rfc5969.html#section-1 "IPv6 Rapid Deployment on IPv4 Infrastructures (6rd) › §1 Introduction"
+[13]: https://www.rfc-editor.org/rfc/rfc4380.html#section-1 "Teredo: Tunneling IPv6 over UDP through NATs › §1 Introduction"
+[14]: https://www.rfc-editor.org/rfc/rfc6333.html#section-1 "Dual-Stack Lite Broadband Deployments › §1 Introduction"
+[15]: https://manual.mikrotik.com/docs/virtual-private-networks/6to4/#automatic-6to4-addresses "6to4 › Automatic 6to4 addresses"
 
 ---
 
