@@ -57,6 +57,14 @@ Each router needs a real address on the parent interface; without it, VRRP repor
 
 `sync-connection-tracking=yes` copies connection state to the backup so NAT sessions survive a failover; it uses UDP 8275. [1]
 
+### How it connects
+
+```text
+Builds on   B.07 Gateway and Default Route · B.03 Ethernet, MAC Addresses, and ARP
+This topic  N.03 VRRP Gateway Redundancy
+Leads to    N.04 Netwatch
+```
+
 ## Lab Environment
 
 ```text
@@ -176,6 +184,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [N.02 — PCC Load Balancing](../02-pcc-load-balancing/README.md) · **Next:** N.04 — Netwatch
+**Previous:** [N.02 — PCC Load Balancing](../02-pcc-load-balancing/README.md) · **Next:** [N.04 — Netwatch](../04-netwatch/README.md)
 
 [Back to the main learning journal](../../README.md)
