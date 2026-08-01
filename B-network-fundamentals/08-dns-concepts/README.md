@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -124,6 +124,38 @@ Three tests, from the router outwards, show which part fails:
 - Ping by address works but by name fails: check DNS.
 - The MikroTik caches answers for its LAN and learns upstream servers from DHCP or PPP.
 - Never let the WAN side query the router's DNS.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. A website moved to a new address, but your laptop still opens the old one. Why?</b></summary>
+
+The old record is still cached. Its TTL says how long it may be kept. [[1c]]
+
+</details>
+
+<details>
+<summary><b>2. Which record turns `www.example.com` into an IPv4 address, and which one finds the mail server?</b></summary>
+
+`A` holds the host address and `MX` names the mail exchange. [[1c]]
+
+</details>
+
+<details>
+<summary><b>3. What does `allow-remote-requests=yes` change?</b></summary>
+
+The router answers DNS queries on port 53, UDP and TCP, on all its addresses. [[3d]]
+
+</details>
+
+<details>
+<summary><b>4. Why must DNS from the WAN be dropped?</b></summary>
+
+Otherwise the router is an open resolver that anyone on the internet can use. [[3d]]
+
+</details>
 
 ## 📖 References
 
