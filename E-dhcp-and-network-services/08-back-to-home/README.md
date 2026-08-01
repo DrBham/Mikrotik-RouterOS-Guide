@@ -78,6 +78,13 @@ E.08 Back To Home (behind CGN) ──► M.03 manual WireGuard (with a public ad
 | Router | An ARM/ARM64 MikroTik device, RouterOS ≥ 7.12 [[1a]] |
 | Client | Laptop with the WireGuard app, on a different network (phone hotspot) |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ❌ No | Not on x86, see the note at the top. |
+| hAP lite | ❌ No | Not on SMIPS. Read this lesson as theory and practise M.03 instead. |
+
 **Topology**
 
 ```mermaid
