@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -119,6 +119,38 @@ The laptop's default route points to `192.168.88.1`.
 - A host only needs to know its own network and one gateway.
 - The default route is the "everything else" route, chosen last.
 - Network unreachable means a router had no route, not even a default one.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The routing table has `0.0.0.0/0` and `192.168.88.0/24`. Which one is used for `192.168.88.10`?</b></summary>
+
+The `/24`. The default route is used only when nothing more specific matches. [[2c]]
+
+</details>
+
+<details>
+<summary><b>2. Two routes to the same prefix exist, with distance 1 and 110. Which one is active?</b></summary>
+
+The one with distance 1: the lowest distance wins among candidates for the same destination. [[2e]]
+
+</details>
+
+<details>
+<summary><b>3. A router has no route to a destination and no default route. What does the sender see?</b></summary>
+
+`network unreachable`: the router drops the packet and sends an ICMP Destination Unreachable message with code 0. [[5]]
+
+</details>
+
+<details>
+<summary><b>4. Why does traceroute start with TTL 1?</b></summary>
+
+The first router lowers it to zero, drops the probe, and reports itself with an ICMP message. [[7a]]
+
+</details>
 
 ## 📖 References
 
