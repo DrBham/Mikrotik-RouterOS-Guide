@@ -102,6 +102,8 @@ flowchart LR
 /system/resource/print
 ```
 
+CLI reference: [`/system/resource`](https://manual.mikrotik.com/docs/cli-reference/system/resource/#system-resource)
+
 `architecture-name` must be ARM, ARM64, or TILE. [[1a]]
 
 ### Step 2 — Enable
@@ -111,7 +113,7 @@ flowchart LR
 /ip/cloud/print
 ```
 
-Source: [[1e]]
+CLI reference: [`/ip/cloud`](https://manual.mikrotik.com/docs/cli-reference/ip/cloud/#ip-cloud) · Source: [[1e]]
 
 Wait for `vpn-status: running`.
 
@@ -122,7 +124,7 @@ Wait for `vpn-status: running`.
 /ip/cloud/back-to-home-user/show-client-config [find name=laptop]
 ```
 
-Source: [[1e]]
+CLI reference: [`/ip/cloud/back-to-home-user`](https://manual.mikrotik.com/docs/cli-reference/ip/cloud/back-to-home-user/#ip-cloud-back-to-home-user-cloud-vpn) · [`/ip/cloud/back-to-home-user/show-client-config`](https://manual.mikrotik.com/docs/cli-reference/ip/cloud/back-to-home-user/show-client-config/#ip-cloud-back-to-home-user-cloud-vpn-show-client-config) · Source: [[1e]]
 
 Import the configuration into the laptop's WireGuard app.
 
@@ -143,7 +145,7 @@ Connect the laptop to a phone hotspot, activate the tunnel, and open the router'
 /ip/cloud/set back-to-home-vpn=revoked-and-disabled
 ```
 
-Source: [[1d]]
+CLI reference: [`/ip/cloud`](https://manual.mikrotik.com/docs/cli-reference/ip/cloud/#ip-cloud) · Source: [[1d]]
 
 This removes the interface, addresses, rules, and all users.
 
