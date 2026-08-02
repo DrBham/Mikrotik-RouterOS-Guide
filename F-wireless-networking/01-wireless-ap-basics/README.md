@@ -124,7 +124,11 @@ Source: [[3b]]
 /interface/wireless/scan wlan1 rounds=1
 ```
 
-Source: [[3c]]
+| Parameter | What it does here |
+| --- | --- |
+| `rounds=1` | Stops after one pass through the scan list. |
+
+Full argument list: [`/interface/wireless/scan`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/scan/#interface-wireless-scan) · Source: [[3c]]
 
 Note which frequencies nearby networks use. The scan briefly disconnects clients.
 
