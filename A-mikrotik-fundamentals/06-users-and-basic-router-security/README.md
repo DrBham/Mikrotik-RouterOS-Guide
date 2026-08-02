@@ -90,6 +90,15 @@ A.06 own user + fewer services ──► Chapter H firewall builds the next laye
 | RouterOS version | `TODO` |
 | Starting state | Default configuration with A.03 internet access |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+```
+
 > [!WARNING]
 > Do the steps in order. Never disable `admin` before you have logged in successfully with the new account. If you lock yourself out, use the reset button (A.05).
 
@@ -216,6 +225,10 @@ In **System → Users**, disable `admin`. Open `netadmin` and set **Allowed Addr
 
 Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Services**.
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -224,6 +237,12 @@ Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Ser
 | Login refused from the laptop | Laptop not in the user's `address` network [1] | Check the laptop IP with `ipconfig`. |
 | WinBox cannot connect by IP | `available-from` excludes the laptop [2] | Use MAC WinBox from the LAN [3] and fix the setting. |
 | Password with `$` rejected or changed | Special characters not escaped [2] | Escape `"`, `\`, `$` with `\`. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- This is a starting point, not a complete hardening: the firewall comes in Chapter H.
 
 ## ⚡ Quick Recap
 
