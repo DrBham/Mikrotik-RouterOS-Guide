@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -125,6 +125,38 @@ ipconfig
 - One DHCP exchange gives a client its address, gateway, and DNS together.
 - A client stuck in `searching...` never got an offer: check the link and the server.
 - Only one DHCP server should answer on a LAN.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. In which order do the four DHCP messages appear, and who sends the first?</b></summary>
+
+Discover, Offer, Request, Ack. The client starts with a broadcast DHCPDISCOVER. [[1b]]
+
+</details>
+
+<details>
+<summary><b>2. The lease time is 10 minutes. When does the client first try to renew?</b></summary>
+
+After 5 minutes: T1 is half of the lease time by default. [[1e]]
+
+</details>
+
+<details>
+<summary><b>3. Why must the router's own address stay out of the pool?</b></summary>
+
+The server could lease it to a client. The manual tells you not to include it. [[3c]]
+
+</details>
+
+<details>
+<summary><b>4. Clients suddenly get a gateway that is not your router. What do you look for?</b></summary>
+
+A second DHCP server on the LAN. A DHCP alert logs it with its MAC address. [[3b]]
+
+</details>
 
 ## 📖 References
 
