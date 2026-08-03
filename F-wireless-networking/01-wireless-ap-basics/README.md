@@ -116,7 +116,7 @@ flowchart LR
 /interface/wireless/print detail
 ```
 
-Source: [[3b]]
+CLI reference: [`/interface/wireless`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless) · Source: [[3b]]
 
 ### Step 2 — Survey the air
 
@@ -138,7 +138,7 @@ Note which frequencies nearby networks use. The scan briefly disconnects clients
 /interface/wireless/set wlan1 mode=ap-bridge band=2ghz-b/g/n channel-width=20mhz frequency=2437 country=indonesia ssid=LAB-AP disabled=no
 ```
 
-Source: [[3d]]
+CLI reference: [`/interface/wireless`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless) · Source: [[3d]]
 
 Choose the least busy frequency from Step 2 and your own country (press Tab after `country=` for the list).
 
@@ -148,7 +148,7 @@ Choose the least busy frequency from Step 2 and your own country (press Tab afte
 /interface/wireless/registration-table/print
 ```
 
-Source: [[3a]]
+CLI reference: [`/interface/wireless/registration-table`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/registration-table/#interface-wireless-registration-table) · Source: [[3a]]
 
 ### Verify (CLI)
 
