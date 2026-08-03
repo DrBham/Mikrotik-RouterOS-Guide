@@ -70,6 +70,13 @@ F.02 who has the key ──► F.03 which devices are allowed ──► F.04 sep
 | Device | MikroTik hAP lite (RB941-2nD) |
 | Starting state | F.01 Method A complete |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ❌ No | A CHR has no radio. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
+
 **Topology**
 
 ```mermaid
