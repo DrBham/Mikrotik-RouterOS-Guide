@@ -43,7 +43,7 @@ Routers advertise prefixes; hosts generate an interface identifier and combine t
 | --- | --- | --- |
 | `advertise=yes` | `/ipv6/address` | Advertise this prefix for SLAAC; on by default for a `/64`. [[4]] |
 | `ra-interval`, `ra-lifetime` | `/ipv6/nd` | How often to advertise; lifetime 0 means "not a default router". [[5]] |
-| `advertise-dns` | `/ipv6/nd` | Advertise the router's DNS servers to hosts. [[5]] |
+| `advertise-dns` | `/ipv6/nd` | `yes` sends the IPv6 addresses of DNS servers, for example those in `dns`. `self` sends the link-local address of the router, so the hosts ask the router. [[7d]] |
 | `managed-address-configuration`, `other-configuration` | `/ipv6/nd` | Tell hosts to use DHCPv6 for addresses or other settings. [[5]] |
 
 ### How it connects
@@ -94,19 +94,22 @@ Source: [[4]]
 
 ```routeros
 /ipv6/nd/print
-/ipv6/nd/set [find interface=all] advertise-dns=yes
+/ipv6/nd/set [find interface=all] dns="" advertise-dns=self
 ```
 
 Source: [[5]]
+
+An advertisement can carry only IPv6 addresses of DNS servers. [[8]] The router in this lab knows only the IPv4 servers of your upstream network, so `yes` alone would send nothing useful. With `self`, the router answers the queries. That needs `allow-remote-requests=yes` in `/ip/dns`, which the default configuration sets. [[7d]] [[9]]
 
 ### Step 4 — Laptop
 
 ```powershell
 ipconfig
 ping fd00:88::1
+nslookup mikrotik.com fd00:88::1
 ```
 
-The laptop shows a `fd00:88::` address it built itself, and the router's link-local address as the IPv6 default gateway.
+The laptop shows a `fd00:88::` address it built itself, and the router's link-local address as the IPv6 default gateway. It can show a second, temporary address, which it uses for privacy. [[10]] `nslookup` asks the router for a name over IPv6.
 
 ### Step 5 — The neighbour table
 
@@ -128,7 +131,7 @@ The laptop shows a `fd00:88::` address it built itself, and the router's link-lo
 
 ```routeros
 /ipv6/address/remove [find address="fd00:88::1/64"]
-/ipv6/nd/set [find interface=all] advertise-dns=no
+/ipv6/nd/set [find interface=all] dns="" advertise-dns=no
 ```
 
 ## 🪟 Method B — WinBox (GUI)
@@ -139,7 +142,7 @@ The laptop shows a `fd00:88::` address it built itself, and the router's link-lo
 
 ### Step 2 — ND
 
-**IPv6 → ND → all**: Advertise DNS.
+**IPv6 → ND → all**: leave DNS empty and set Advertise DNS to `self`.
 
 ### Verify (WinBox)
 
@@ -167,7 +170,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | SLAAC | Prefix from RA + own interface ID [[3a]] |
 | DAD | Check uniqueness first [[3d]] |
 | `advertise=yes` | Offer the prefix [[4]] |
-| `advertise-dns` | DNS via RA [[5]] |
+| `advertise-dns=self` | The router announces itself as DNS server [[7d]] |
 
 ## 💡 Key Takeaways
 
@@ -184,6 +187,10 @@ Each citation number opens the exact section of the source.
 4. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/): [[4]] ipv6/address
 5. [RouterOS CLI Reference — ipv6/nd](https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/): [[5]] ipv6/nd
 6. [RouterOS CLI Reference — ipv6/neighbor](https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor/): [[6]] ipv6/neighbor
+7. [RouterOS Manual — IPv6 Neighbor Discovery](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/): [[7d]] Advertising DNS servers
+8. [RFC 8106 — IPv6 Router Advertisement Options for DNS Configuration](https://www.rfc-editor.org/rfc/rfc8106.html): [[8]] §5.1 Recursive DNS Server Option
+9. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[9]] allow-remote-requests=yes
+10. [RFC 8981 — Temporary Address Extensions for SLAAC](https://www.rfc-editor.org/rfc/rfc8981.html): [[10]] §1.2 Problem Statement
 
 [1a]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3 "Neighbor Discovery for IP version 6 › §3 Protocol Overview"
 [1b]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3.1 "Neighbor Discovery for IP version 6 › §3.1 Comparison with IPv4"
@@ -198,6 +205,10 @@ Each citation number opens the exact section of the source.
 [4]: https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address "ipv6/address › ipv6/address"
 [5]: https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/#ipv6-nd "ipv6/nd › ipv6/nd"
 [6]: https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor/#ipv6-neighbor "ipv6/neighbor › ipv6/neighbor"
+[7d]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/#advertising-dns-servers "IPv6 Neighbor Discovery › Advertising DNS servers"
+[8]: https://www.rfc-editor.org/rfc/rfc8106.html#section-5.1 "IPv6 Router Advertisement Options for DNS Configuration › §5.1 Recursive DNS Server Option"
+[9]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=allow-remote-requests%3Dyes "default configuration script, router mode › allow-remote-requests=yes"
+[10]: https://www.rfc-editor.org/rfc/rfc8981.html#section-1.2 "Temporary Address Extensions for SLAAC › §1.2 Problem Statement"
 
 ---
 
