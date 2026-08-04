@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -123,6 +123,38 @@ Full argument list: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-re
 - A home router does NAPT: many private hosts, one WAN address, told apart by port.
 - Use `masquerade` on DHCP or PPPoE WAN links and `src-nat` on fixed ones.
 - NAT depends on connection tracking.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Two laptops open the same website from the same source port. How does the router keep the replies apart?</b></summary>
+
+NAPT gives each connection its own port on the shared address, so every reply maps back to one laptop. [[2b]]
+
+</details>
+
+<details>
+<summary><b>2. Which chain do you use for port forwarding, and which one for internet access?</b></summary>
+
+`dstnat` for port forwarding, `srcnat` for internet access. [[3a]]
+
+</details>
+
+<details>
+<summary><b>3. When is `src-nat` the better choice than `masquerade`?</b></summary>
+
+When the public address is fixed. Masquerade is made for an address that can change. [[3b]]
+
+</details>
+
+<details>
+<summary><b>4. You turn connection tracking off. What happens to NAT?</b></summary>
+
+It stops working: NAT is on the list of features that need connection tracking. [[4a]]
+
+</details>
 
 ## 📖 References
 
