@@ -43,7 +43,11 @@ For WPA2 with a password, the profile uses `mode=dynamic-keys`, `authentication-
 /interface/wireless/security-profiles add name="myProfile" authentication-types=wpa2-psk mode=dynamic-keys wpa2-pre-shared-key="YOUR_STRONG_PASSWORD"
 ```
 
-Source: [[2]]
+| Parameter | What it does here |
+| --- | --- |
+| `name="myProfile"` | Name that the wireless interface refers to. |
+
+Full argument list: [`/interface/wireless/security-profiles`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles/#interface-wireless-security-profiles) · Source: [[2]]
 
 ### What the legacy package does not have
 
@@ -102,7 +106,11 @@ Source: [[1a]]
 /interface/wireless/security-profiles add name=lab-wpa2 authentication-types=wpa2-psk mode=dynamic-keys wpa2-pre-shared-key="YOUR_STRONG_PASSWORD"
 ```
 
-Source: [[2]]
+| Parameter | What it does here |
+| --- | --- |
+| `name=lab-wpa2` | Name that the wireless interface refers to. |
+
+Full argument list: [`/interface/wireless/security-profiles`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles/#interface-wireless-security-profiles) · Source: [[2]]
 
 Use at least 12 random characters, as for router passwords (A.06).
 
