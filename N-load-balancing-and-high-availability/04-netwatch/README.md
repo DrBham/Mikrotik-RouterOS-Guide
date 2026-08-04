@@ -153,6 +153,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [N.03 — VRRP Gateway Redundancy](../03-vrrp-gateway-redundancy/README.md) · **Next:** Chapter O — Dynamic Routing
+**Previous:** [N.03 — VRRP Gateway Redundancy](../03-vrrp-gateway-redundancy/README.md) · **Next:** [O.01 — Dynamic Routing and OSPF Concepts](../../O-dynamic-routing/01-dynamic-routing-and-ospf-concepts/README.md)
 
 [Back to the main learning journal](../../README.md)
