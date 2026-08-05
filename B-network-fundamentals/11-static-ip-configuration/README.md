@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -229,6 +229,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Remove a port from the bridge before giving it its own subnet.
 - Test by layer: local, routed, then DNS.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. What does RouterOS add by itself when you add `10.10.10.1/24` to a running interface?</b></summary>
+
+A connected route to `10.10.10.0/24`. [[2]]
+
+</details>
+
+<details>
+<summary><b>2. Why does a ping to `10.10.10.1` work even when ether3 is not in the `LAN` list?</b></summary>
+
+The default firewall accepts ICMP before the rule that drops everything not coming from `LAN`. [[8c]]
+
+</details>
+
+<details>
+<summary><b>3. You add an address to a port that is still in the bridge. What do you see?</b></summary>
+
+The address gets the `S` flag, and there is no route for its network. [[9]]
+
+</details>
+
+<details>
+<summary><b>4. The laptop pings `8.8.8.8` but opens no website. Which two settings do you check?</b></summary>
+
+The DNS server on the laptop, and whether the router accepts DNS from that interface. [[8a]]
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
@@ -240,7 +272,7 @@ Each citation number opens the exact section of the source.
 5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/): [[5]] interface/bridge/port
 6. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[6]] Item Numbers
 7. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/): [[7]] ip/arp
-8. [RouterOS Manual — Default configurations, AP Router configuration preview (RouterMode.txt)](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[8a]] defconf: drop all not coming from LAN · [[8b]] top of the page
+8. [RouterOS Manual — Default configurations, AP Router configuration preview (RouterMode.txt)](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[8a]] defconf: drop all not coming from LAN · [[8b]] top of the page · [[8c]] defconf: accept ICMP
 9. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[9]] IP Networking
 
 [1]: https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address "ip/address › ip/address"
@@ -253,6 +285,7 @@ Each citation number opens the exact section of the source.
 [7]: https://manual.mikrotik.com/docs/cli-reference/ip/arp/#ip-arp "ip/arp › ip/arp"
 [8a]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20drop%20all%20not%20coming%20from%20LAN "Default configurations, AP Router configuration preview (RouterMode.txt) › defconf: drop all not coming from LAN"
 [8b]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt "Default configurations, AP Router configuration preview (RouterMode.txt) › top of the page"
+[8c]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20accept%20ICMP "Default configurations, AP Router configuration preview (RouterMode.txt) › defconf: accept ICMP"
 [9]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#ip-networking "Networking Fundamentals › IP Networking"
 
 ---
