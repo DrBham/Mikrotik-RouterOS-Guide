@@ -121,7 +121,15 @@ Source: [[4]]
 /ipv6/address/add address=fd00:88::1/64 interface=bridge advertise=yes
 ```
 
-Source: [[4]]
+For a `/64`, `advertise=yes` is the default. It is written out here because the whole lesson depends on it. [[4]]
+
+Check what the router now advertises:
+
+```routeros
+/ipv6/nd/prefix/print
+```
+
+Because of `advertise=yes`, the list has a dynamic entry for `fd00:88::/64` with `autonomous=yes`, a valid lifetime of 30 days (`4w2d`), and a preferred lifetime of 7 days (`1w`). [[7e]]
 
 ### Step 3 — Advertise DNS
 
@@ -186,6 +194,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Laptop gets no IPv6 | `advertise=no`, or prefix not `/64` | SLAAC needs an advertised `/64`. [[3f]] |
+| Prefix missing in `/ipv6/nd/prefix/print` | The address has `advertise=no` | `/ipv6/address/set [find address="fd00:88::1/64"] advertise=yes`. [[7e]] |
 | Address but no gateway | `ra-lifetime=0` | Router not advertised as default. [[5]] |
 | Address shows "duplicate" | DAD found a conflict [[3g]] | Change the address. |
 
@@ -220,7 +229,7 @@ Each citation number opens the exact section of the source.
 4. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/): [[4]] ipv6/address
 5. [RouterOS CLI Reference — ipv6/nd](https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/): [[5]] ipv6/nd
 6. [RouterOS CLI Reference — ipv6/neighbor](https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor/): [[6]] ipv6/neighbor
-7. [RouterOS Manual — IPv6 Neighbor Discovery](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/): [[7a]] Neighbor discovery · [[7b]] Stateless address autoconfiguration · [[7c]] Address states · [[7d]] Advertising DNS servers
+7. [RouterOS Manual — IPv6 Neighbor Discovery](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/): [[7a]] Neighbor discovery · [[7b]] Stateless address autoconfiguration · [[7c]] Address states · [[7d]] Advertising DNS servers · [[7e]] Stateless autoconfiguration example
 8. [RFC 8106 — IPv6 Router Advertisement Options for DNS Configuration](https://www.rfc-editor.org/rfc/rfc8106.html): [[8]] §5.1 Recursive DNS Server Option
 9. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[9]] allow-remote-requests=yes
 10. [RFC 8981 — Temporary Address Extensions for SLAAC](https://www.rfc-editor.org/rfc/rfc8981.html): [[10]] §1.2 Problem Statement
@@ -247,6 +256,7 @@ Each citation number opens the exact section of the source.
 [7b]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/#stateless-address-autoconfiguration "IPv6 Neighbor Discovery › Stateless address autoconfiguration"
 [7c]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/#address-states "IPv6 Neighbor Discovery › Address states"
 [7d]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/#advertising-dns-servers "IPv6 Neighbor Discovery › Advertising DNS servers"
+[7e]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/#stateless-autoconfiguration-example "IPv6 Neighbor Discovery › Stateless autoconfiguration example"
 [8]: https://www.rfc-editor.org/rfc/rfc8106.html#section-5.1 "IPv6 Router Advertisement Options for DNS Configuration › §5.1 Recursive DNS Server Option"
 [9]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=allow-remote-requests%3Dyes "default configuration script, router mode › allow-remote-requests=yes"
 [10]: https://www.rfc-editor.org/rfc/rfc8981.html#section-1.2 "Temporary Address Extensions for SLAAC › §1.2 Problem Statement"
