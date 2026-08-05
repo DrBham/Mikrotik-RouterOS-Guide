@@ -98,7 +98,7 @@ flowchart LR
 /interface/wireless/security-profiles/print
 ```
 
-Source: [[1a]]
+CLI reference: [`/interface/wireless/security-profiles`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles/#interface-wireless-security-profiles) · Source: [[1a]]
 
 ### Step 2 — Create a WPA2 profile
 
@@ -120,7 +120,7 @@ Use at least 12 random characters, as for router passwords (A.06).
 /interface/wireless/set wlan1 security-profile=lab-wpa2 wps-mode=disabled
 ```
 
-Source: [[1b]]
+CLI reference: [`/interface/wireless`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless) · Source: [[1b]]
 
 The phone disconnects and must enter the new key.
 
@@ -138,6 +138,8 @@ The phone disconnects and must enter the new key.
 /interface/wireless/set wlan1 security-profile=default
 /interface/wireless/security-profiles/remove lab-wpa2
 ```
+
+CLI reference: [`/interface/wireless`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless) · [`/interface/wireless/security-profiles`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles/#interface-wireless-security-profiles)
 
 ## 🪟 Method B — WinBox (GUI)
 
