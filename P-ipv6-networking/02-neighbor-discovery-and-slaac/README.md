@@ -47,6 +47,27 @@ Sources: [[1a]] [[7a]]. ND does more than ARP: with Neighbor Unreachability Dete
 
 Routers advertise prefixes; hosts generate an interface identifier and combine the two to form an address. [[3a]] Hosts send Router Solicitations to ask for advertisements. [[3b]] A link-local address is the `fe80::` prefix plus the interface identifier. [[3c]] Duplicate Address Detection must be performed on every unicast address before it is used. [[3d]]
 
+### Three flags decide where the address comes from
+
+| You want | A (in the prefix) | M | O |
+| --- | --- | --- | --- |
+| SLAAC only | On | Off | Off |
+| Address from SLAAC, DNS servers from DHCPv6 | On | Off | On |
+| Address from DHCPv6 | Off, or on for both | On | Not needed |
+
+Source: [[7b]]. In RouterOS, A is `autonomous` in `/ipv6/nd/prefix`, M is `managed-address-configuration`, and O is `other-configuration`. The default gateway always comes from the RA [[3e]], because DHCPv6 does not provide one. [[13]]
+
+### The life of an address
+
+| State | Meaning |
+| --- | --- |
+| Tentative | The host checks that nobody else uses the address |
+| Preferred | Normal use |
+| Deprecated | Still valid, but not used for new connections |
+| Invalid | No longer usable |
+
+The RA carries the two lifetimes that end the preferred and the valid state. [[7c]]
+
 ### RouterOS settings
 
 | Setting | Where | Meaning |
@@ -195,16 +216,17 @@ Each citation number opens the exact section of the source.
 
 1. [RFC 4861 — Neighbor Discovery for IP version 6](https://www.rfc-editor.org/rfc/rfc4861.html): [[1a]] §3 Protocol Overview · [[1b]] §3.1 Comparison with IPv4 · [[1c]] §7.2.2 Sending Neighbor Solicitations · [[1d]] §7.3 Neighbor Unreachability Detection
 2. [RFC 8415 — Dynamic Host Configuration Protocol for IPv6, §3](https://www.rfc-editor.org/rfc/rfc8415.html): [[2]] §3 Background
-3. [RFC 4862 — IPv6 Stateless Address Autoconfiguration](https://www.rfc-editor.org/rfc/rfc4862.html): [[3a]] §1 Introduction · [[3b]] §5.5.1 Soliciting Router Advertisements · [[3c]] §5.3 Creation of Link-Local Addresses · [[3d]] §5.4 Duplicate Address Detection · [[3f]] §5.5.3 Router Advertisement Processing · [[3g]] §5.4.5 When Duplicate Address Detection Fails
+3. [RFC 4862 — IPv6 Stateless Address Autoconfiguration](https://www.rfc-editor.org/rfc/rfc4862.html): [[3a]] §1 Introduction · [[3b]] §5.5.1 Soliciting Router Advertisements · [[3c]] §5.3 Creation of Link-Local Addresses · [[3d]] §5.4 Duplicate Address Detection · [[3e]] §5.5.2 Absence of Router Advertisements · [[3f]] §5.5.3 Router Advertisement Processing · [[3g]] §5.4.5 When Duplicate Address Detection Fails
 4. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/): [[4]] ipv6/address
 5. [RouterOS CLI Reference — ipv6/nd](https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/): [[5]] ipv6/nd
 6. [RouterOS CLI Reference — ipv6/neighbor](https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor/): [[6]] ipv6/neighbor
-7. [RouterOS Manual — IPv6 Neighbor Discovery](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/): [[7a]] Neighbor discovery · [[7d]] Advertising DNS servers
+7. [RouterOS Manual — IPv6 Neighbor Discovery](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/): [[7a]] Neighbor discovery · [[7b]] Stateless address autoconfiguration · [[7c]] Address states · [[7d]] Advertising DNS servers
 8. [RFC 8106 — IPv6 Router Advertisement Options for DNS Configuration](https://www.rfc-editor.org/rfc/rfc8106.html): [[8]] §5.1 Recursive DNS Server Option
 9. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[9]] allow-remote-requests=yes
 10. [RFC 8981 — Temporary Address Extensions for SLAAC](https://www.rfc-editor.org/rfc/rfc8981.html): [[10]] §1.2 Problem Statement
 11. [RFC 4193 — Unique Local IPv6 Unicast Addresses](https://www.rfc-editor.org/rfc/rfc4193.html): [[11]] §3.2.1 Locally Assigned Global IDs
 12. [RouterOS Manual — Scripting](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[12]] Global commands
+13. [RouterOS Manual — DHCPv6 Client](https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/)
 
 [1a]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3 "Neighbor Discovery for IP version 6 › §3 Protocol Overview"
 [1b]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3.1 "Neighbor Discovery for IP version 6 › §3.1 Comparison with IPv4"
@@ -215,18 +237,22 @@ Each citation number opens the exact section of the source.
 [3b]: https://www.rfc-editor.org/rfc/rfc4862.html#section-5.5.1 "IPv6 Stateless Address Autoconfiguration › §5.5.1 Soliciting Router Advertisements"
 [3c]: https://www.rfc-editor.org/rfc/rfc4862.html#section-5.3 "IPv6 Stateless Address Autoconfiguration › §5.3 Creation of Link-Local Addresses"
 [3d]: https://www.rfc-editor.org/rfc/rfc4862.html#section-5.4 "IPv6 Stateless Address Autoconfiguration › §5.4 Duplicate Address Detection"
+[3e]: https://www.rfc-editor.org/rfc/rfc4862.html#section-5.5.2 "IPv6 Stateless Address Autoconfiguration › §5.5.2 Absence of Router Advertisements"
 [3f]: https://www.rfc-editor.org/rfc/rfc4862.html#section-5.5.3 "IPv6 Stateless Address Autoconfiguration › §5.5.3 Router Advertisement Processing"
 [3g]: https://www.rfc-editor.org/rfc/rfc4862.html#section-5.4.5 "IPv6 Stateless Address Autoconfiguration › §5.4.5 When Duplicate Address Detection Fails"
 [4]: https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address "ipv6/address › ipv6/address"
 [5]: https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/#ipv6-nd "ipv6/nd › ipv6/nd"
 [6]: https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor/#ipv6-neighbor "ipv6/neighbor › ipv6/neighbor"
 [7a]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/#neighbor-discovery "IPv6 Neighbor Discovery › Neighbor discovery"
+[7b]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/#stateless-address-autoconfiguration "IPv6 Neighbor Discovery › Stateless address autoconfiguration"
+[7c]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/#address-states "IPv6 Neighbor Discovery › Address states"
 [7d]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/#advertising-dns-servers "IPv6 Neighbor Discovery › Advertising DNS servers"
 [8]: https://www.rfc-editor.org/rfc/rfc8106.html#section-5.1 "IPv6 Router Advertisement Options for DNS Configuration › §5.1 Recursive DNS Server Option"
 [9]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=allow-remote-requests%3Dyes "default configuration script, router mode › allow-remote-requests=yes"
 [10]: https://www.rfc-editor.org/rfc/rfc8981.html#section-1.2 "Temporary Address Extensions for SLAAC › §1.2 Problem Statement"
 [11]: https://www.rfc-editor.org/rfc/rfc4193.html#section-3.2.1 "Unique Local IPv6 Unicast Addresses › §3.2.1 Locally Assigned Global IDs"
 [12]: https://manual.mikrotik.com/docs/developer-guides/scripting/#global-commands "Scripting › Global commands"
+[13]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/ "DHCPv6 Client › top of the page"
 
 ---
 
