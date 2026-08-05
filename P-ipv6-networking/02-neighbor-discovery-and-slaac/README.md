@@ -70,7 +70,9 @@ flowchart LR
 ```
 
 > [!NOTE]
-> A ULA prefix gives working IPv6 inside the LAN without internet IPv6. P.03 adds a global prefix from the ISP. Choose a random ULA Global ID as RFC 4193 recommends; `fd00:88::` is a simple lab example.
+> A ULA prefix gives working IPv6 inside the LAN without internet IPv6. P.03 adds a global prefix from the ISP.
+>
+> `fd00:88::/64` is easy to read, but use it only in the lab. In a real network, the 40 bits after `fd` must be random, so that two networks can be joined later without a conflict. [[11]] This command makes ten random hexadecimal digits [[12]]: `:put [:rndstr from="0123456789abcdef" length=10]`. The result `3f9c01a2b7`, for example, gives the prefix `fd3f:9c01:a2b7::/48`.
 
 ## 💻 Method A — CLI
 
@@ -191,6 +193,8 @@ Each citation number opens the exact section of the source.
 8. [RFC 8106 — IPv6 Router Advertisement Options for DNS Configuration](https://www.rfc-editor.org/rfc/rfc8106.html): [[8]] §5.1 Recursive DNS Server Option
 9. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[9]] allow-remote-requests=yes
 10. [RFC 8981 — Temporary Address Extensions for SLAAC](https://www.rfc-editor.org/rfc/rfc8981.html): [[10]] §1.2 Problem Statement
+11. [RFC 4193 — Unique Local IPv6 Unicast Addresses](https://www.rfc-editor.org/rfc/rfc4193.html): [[11]] §3.2.1 Locally Assigned Global IDs
+12. [RouterOS Manual — Scripting](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[12]] Global commands
 
 [1a]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3 "Neighbor Discovery for IP version 6 › §3 Protocol Overview"
 [1b]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3.1 "Neighbor Discovery for IP version 6 › §3.1 Comparison with IPv4"
@@ -209,6 +213,8 @@ Each citation number opens the exact section of the source.
 [8]: https://www.rfc-editor.org/rfc/rfc8106.html#section-5.1 "IPv6 Router Advertisement Options for DNS Configuration › §5.1 Recursive DNS Server Option"
 [9]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=allow-remote-requests%3Dyes "default configuration script, router mode › allow-remote-requests=yes"
 [10]: https://www.rfc-editor.org/rfc/rfc8981.html#section-1.2 "Temporary Address Extensions for SLAAC › §1.2 Problem Statement"
+[11]: https://www.rfc-editor.org/rfc/rfc4193.html#section-3.2.1 "Unique Local IPv6 Unicast Addresses › §3.2.1 Locally Assigned Global IDs"
+[12]: https://manual.mikrotik.com/docs/developer-guides/scripting/#global-commands "Scripting › Global commands"
 
 ---
 
