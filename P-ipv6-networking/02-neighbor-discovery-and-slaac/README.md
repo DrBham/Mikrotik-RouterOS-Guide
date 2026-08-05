@@ -33,6 +33,16 @@ ND replaces ARP and the gateway part of DHCP. Understanding it explains why IPv6
 
 ND defines Router Solicitation and Advertisement, Neighbor Solicitation and Advertisement, and Redirect messages. [[1a]] It combines the functions of IPv4's ARP, ICMP Router Discovery, and ICMP Redirect. [[1b]] Address resolution works by multicasting a Neighbor Solicitation instead of broadcasting. [[1c]] RFC 8415 likewise describes ND as replacing and enhancing ARP. [[2]]
 
+| Message | Sent by | Purpose | In IPv4 |
+| --- | --- | --- | --- |
+| Router Solicitation (RS) | Host | "Is there a router?" | — |
+| Router Advertisement (RA) | Router, regularly or as an answer | Prefix, flags, lifetimes, MTU | Partly DHCP |
+| Neighbor Solicitation (NS) | Any node | "Who has this address?" Also used for the check whether an address is free and whether a neighbour still answers | ARP request |
+| Neighbor Advertisement (NA) | Any node | Answer to an NS | ARP reply |
+| Redirect | Router | "For this destination, use another router" | ICMP Redirect |
+
+Sources: [[1a]] [[7a]]. ND does more than ARP: with Neighbor Unreachability Detection, a node keeps checking that the neighbours it sends to still answer. [[1d]]
+
 ### SLAAC
 
 Routers advertise prefixes; hosts generate an interface identifier and combine the two to form an address. [[3a]] Hosts send Router Solicitations to ask for advertisements. [[3b]] A link-local address is the `fe80::` prefix plus the interface identifier. [[3c]] Duplicate Address Detection must be performed on every unicast address before it is used. [[3d]]
@@ -183,13 +193,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RFC 4861 — Neighbor Discovery for IP version 6](https://www.rfc-editor.org/rfc/rfc4861.html): [[1a]] §3 Protocol Overview · [[1b]] §3.1 Comparison with IPv4 · [[1c]] §7.2.2 Sending Neighbor Solicitations
+1. [RFC 4861 — Neighbor Discovery for IP version 6](https://www.rfc-editor.org/rfc/rfc4861.html): [[1a]] §3 Protocol Overview · [[1b]] §3.1 Comparison with IPv4 · [[1c]] §7.2.2 Sending Neighbor Solicitations · [[1d]] §7.3 Neighbor Unreachability Detection
 2. [RFC 8415 — Dynamic Host Configuration Protocol for IPv6, §3](https://www.rfc-editor.org/rfc/rfc8415.html): [[2]] §3 Background
 3. [RFC 4862 — IPv6 Stateless Address Autoconfiguration](https://www.rfc-editor.org/rfc/rfc4862.html): [[3a]] §1 Introduction · [[3b]] §5.5.1 Soliciting Router Advertisements · [[3c]] §5.3 Creation of Link-Local Addresses · [[3d]] §5.4 Duplicate Address Detection · [[3f]] §5.5.3 Router Advertisement Processing · [[3g]] §5.4.5 When Duplicate Address Detection Fails
 4. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/): [[4]] ipv6/address
 5. [RouterOS CLI Reference — ipv6/nd](https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/): [[5]] ipv6/nd
 6. [RouterOS CLI Reference — ipv6/neighbor](https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor/): [[6]] ipv6/neighbor
-7. [RouterOS Manual — IPv6 Neighbor Discovery](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/): [[7d]] Advertising DNS servers
+7. [RouterOS Manual — IPv6 Neighbor Discovery](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/): [[7a]] Neighbor discovery · [[7d]] Advertising DNS servers
 8. [RFC 8106 — IPv6 Router Advertisement Options for DNS Configuration](https://www.rfc-editor.org/rfc/rfc8106.html): [[8]] §5.1 Recursive DNS Server Option
 9. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[9]] allow-remote-requests=yes
 10. [RFC 8981 — Temporary Address Extensions for SLAAC](https://www.rfc-editor.org/rfc/rfc8981.html): [[10]] §1.2 Problem Statement
@@ -199,6 +209,7 @@ Each citation number opens the exact section of the source.
 [1a]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3 "Neighbor Discovery for IP version 6 › §3 Protocol Overview"
 [1b]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3.1 "Neighbor Discovery for IP version 6 › §3.1 Comparison with IPv4"
 [1c]: https://www.rfc-editor.org/rfc/rfc4861.html#section-7.2.2 "Neighbor Discovery for IP version 6 › §7.2.2 Sending Neighbor Solicitations"
+[1d]: https://www.rfc-editor.org/rfc/rfc4861.html#section-7.3 "Neighbor Discovery for IP version 6 › §7.3 Neighbor Unreachability Detection"
 [2]: https://www.rfc-editor.org/rfc/rfc8415.html#section-3 "Dynamic Host Configuration Protocol for IPv6, §3 › §3 Background"
 [3a]: https://www.rfc-editor.org/rfc/rfc4862.html#section-1 "IPv6 Stateless Address Autoconfiguration › §1 Introduction"
 [3b]: https://www.rfc-editor.org/rfc/rfc4862.html#section-5.5.1 "IPv6 Stateless Address Autoconfiguration › §5.5.1 Soliciting Router Advertisements"
@@ -209,6 +220,7 @@ Each citation number opens the exact section of the source.
 [4]: https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address "ipv6/address › ipv6/address"
 [5]: https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/#ipv6-nd "ipv6/nd › ipv6/nd"
 [6]: https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor/#ipv6-neighbor "ipv6/neighbor › ipv6/neighbor"
+[7a]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/#neighbor-discovery "IPv6 Neighbor Discovery › Neighbor discovery"
 [7d]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/#advertising-dns-servers "IPv6 Neighbor Discovery › Advertising DNS servers"
 [8]: https://www.rfc-editor.org/rfc/rfc8106.html#section-5.1 "IPv6 Router Advertisement Options for DNS Configuration › §5.1 Recursive DNS Server Option"
 [9]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=allow-remote-requests%3Dyes "default configuration script, router mode › allow-remote-requests=yes"
