@@ -80,6 +80,13 @@ F.03 access list ──► Chapter L HotSpot IP bindings use the same "allow by 
 | Starting state | F.02 Method A complete |
 | Clients | Two phones (or a phone and a laptop) |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ❌ No | A CHR has no radio. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
+
 **Topology**
 
 ```mermaid
