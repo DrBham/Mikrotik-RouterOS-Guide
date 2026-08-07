@@ -41,6 +41,12 @@ Entries are checked in order and the first match applies. [[1a]] An entry can ma
 /interface/wireless/access-list add authentication=yes forwarding=yes interface=wlan2 signal-range=-55..0
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `interface=wlan2` | The wireless interface the rule applies to. |
+
+Full argument list: [`/interface/wireless/access-list`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/access-list/#interface-wireless-access-list)
+
 | A rule can match | A rule can set |
 | --- | --- |
 | MAC address of the client | Reject or accept (`authentication`) |
@@ -60,7 +66,12 @@ The connect list chooses which APs a station may join. [[1b]] The manual's comma
 /interface/wireless/connect-list/add interface=station-wlan connect=yes mac-address=00:00:5E:00:53:01
 ```
 
-Source: [[1c]]
+| Parameter | What it does here |
+| --- | --- |
+| `interface=station-wlan` | The station interface the rule applies to. |
+| `mac-address=00:00:5E:00:53:01` | The rule matches only the access point with this MAC address. |
+
+Full argument list: [`/interface/wireless`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless) · [`/interface/wireless/connect-list`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/connect-list/#interface-wireless-connect-list) · Source: [[1c]]
 
 ### MAC filtering is not security
 
@@ -106,7 +117,11 @@ flowchart LR
 /interface/wireless/set wlan1 default-authentication=no
 ```
 
-Source: [[1a]]
+| Parameter | What it does here |
+| --- | --- |
+| `interface=wlan1` | The wireless interface the rule applies to. |
+
+Full argument list: [`/interface/wireless/access-list`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/access-list/#interface-wireless-access-list) · [`/interface/wireless`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless) · Source: [[1a]]
 
 Walk away with a phone until its signal drops below −75 dBm and watch it disconnect.
 
@@ -115,6 +130,12 @@ Walk away with a phone until its signal drops below −75 dBm and watch it disco
 ```routeros
 /interface/wireless/access-list add interface=wlan1 mac-address=00:00:5E:00:53:20 authentication=no place-before=[find comment="good signal"] comment="blocked device"
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `mac-address=00:00:5E:00:53:20` | The rule matches only the client with this MAC address. |
+
+Full argument list: [`/interface/wireless/access-list`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/access-list/#interface-wireless-access-list)
 
 `place-before` puts the new rule above the "good signal" rule, so it is checked first. [[3]] Do not use a plain number here: it works only after a `print` in the same session. [[5]] Use the second phone's MAC (the example is a documentation address). It can no longer join.
 
@@ -127,7 +148,11 @@ On a router running the A.03 station uplink:
 /interface/wireless/set wlan1 default-authentication=no
 ```
 
-Source: [[1c]]
+| Parameter | What it does here |
+| --- | --- |
+| `interface=wlan1` | The station interface the rule applies to. |
+
+Full argument list: [`/interface/wireless/connect-list`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/connect-list/#interface-wireless-connect-list) · [`/interface/wireless`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless) · Source: [[1c]]
 
 Use your upstream AP's MAC from the scan.
 
