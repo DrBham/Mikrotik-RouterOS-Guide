@@ -105,6 +105,6 @@ O.01 concepts ──► O.02 single-area OSPF ──► O.03 areas and default r
 
 ---
 
-**Previous:** [N.04 — Netwatch](../../N-load-balancing-and-high-availability/04-netwatch/README.md) · **Next:** O.02 — Single-Area OSPF
+**Previous:** [N.04 — Netwatch](../../N-load-balancing-and-high-availability/04-netwatch/README.md) · **Next:** [O.02 — Single-Area OSPF](../02-single-area-ospf/README.md)
 
 [Back to the main learning journal](../../README.md)
