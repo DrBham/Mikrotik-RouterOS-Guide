@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -235,6 +235,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 - One DHCP client gives the router an address, a default route, and DNS servers.
 - Test the router itself before building the LAN.
 - Put the WAN interface in the `WAN` list now so later rules work unchanged.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The client is `bound`, but `ping 8.8.8.8` fails with no route. Which property do you check?</b></summary>
+
+`add-default-route`. With `yes`, the client adds a default route or the classless routes the server sends. [[2b]]
+
+</details>
+
+<details>
+<summary><b>2. Your router has `servers=1.1.1.1` and also gets DNS servers by DHCP. Which one is asked first?</b></summary>
+
+The static server. The dynamic servers come after it. [[3a]]
+
+</details>
+
+<details>
+<summary><b>3. Why does this lab put ether1 into the `WAN` list if nothing uses the list yet?</b></summary>
+
+The NAT rule in C.06 and the firewall in Chapter H refer to the list, so they work without naming the port. [[6]]
+
+</details>
+
+<details>
+<summary><b>4. The address in `/ip/address/print` has the `D` flag. Who added it?</b></summary>
+
+The DHCP client. It removes the address when the lease is lost or the client is disabled. [[2a]]
+
+</details>
 
 ## 📖 References
 
