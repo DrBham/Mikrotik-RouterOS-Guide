@@ -69,19 +69,19 @@ Leads to    P.04 IPv6 Firewall
 
 | Item | Value |
 | --- | --- |
-| ISP | CHR R1, interface `to-CE-routers` |
-| Customer | hAP lite or CHR, WAN `to-R1` (ether1), LAN `to-clients` (bridge) |
-| Prefix | `2001:db8::/62` (documentation) |
+| ISP | CHR R1, `ether2` to the customer |
+| Customer | hAP lite or a second CHR; WAN `ether1`, LAN `bridge` |
+| Prefix | `2001:db8::/60` (documentation), one `/62` for each customer |
 
 **Topology**
 
 ```mermaid
 flowchart LR
-    ISP["ISP: CHR R1<br/>to-CE-routers, 2001:db8::/62"] ---|"DHCPv6-PD"| CE["Customer router<br/>to-R1 (ether1)"]
-    CE ---|"to-clients bridge, /64 from pool"| PC["Laptop<br/>SLAAC"]
+    ISP["ISP: CHR R1<br/>ether2, pool 2001:db8::/60"] ---|"DHCPv6-PD"| CE["Customer router<br/>ether1 (WAN)"]
+    CE ---|"bridge, /64 from pool"| PC["Laptop<br/>SLAAC"]
 ```
 
-Rename interfaces to match the manual, or adapt the names.
+A CHR has no `bridge` yet. Create it and add the port of the PC: `/interface/bridge/add name=bridge` and `/interface/bridge/port/add bridge=bridge interface=ether2`.
 
 ## 💻 Method A — CLI
 
@@ -144,11 +144,11 @@ On the laptop, `ipconfig` shows a `2001:db8:…` address.
 
 ### Step 1 — DHCPv6 client
 
-**IPv6 → DHCP Client → +**: Interface `to-R1`, Request `prefix`, Pool Name `my-ipv6`.
+**IPv6 → DHCP Client → +**: Interface `ether1`, Request `prefix`, Pool Name `my-ipv6`, Pool Prefix Length `64`, Add Default Route.
 
 ### Step 2 — Address from pool
 
-**IPv6 → Addresses → +**: Address `::1/64`, From Pool `my-ipv6`, Interface `to-clients`, Advertise.
+**IPv6 → Addresses → +**: Address `::1/64`, From Pool `my-ipv6`, Interface `bridge`, Advertise.
 
 ### Verify (WinBox)
 
