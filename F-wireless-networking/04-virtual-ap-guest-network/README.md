@@ -70,6 +70,13 @@ F.04 separate SSID + subnet ──► Chapter H forward-chain rules ──► Ch
 | Starting state | F.02 complete, ether1 uplink, default firewall and NAT |
 | Guest subnet | `192.168.99.1/24` |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ❌ No | A CHR has no radio. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
+
 **Topology**
 
 ```mermaid
