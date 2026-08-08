@@ -38,7 +38,13 @@ A virtual wireless interface is created with `master-interface` set to a physica
 /interface wireless add mode=ap-bridge master-interface=wlan1 ssid=guests security-profile=guests
 ```
 
-Source: [[1]]
+| Parameter | What it does here |
+| --- | --- |
+| `mode=ap-bridge` | Runs the interface as an access point. |
+| `ssid=guests` | The network name that devices see. |
+| `security-profile=guests` | The security profile that holds the password. |
+
+Full argument list: [`/interface/wireless`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless) · Source: [[1]]
 
 The guest network uses the same channel as the main one, because it is the same radio.
 
@@ -94,7 +100,13 @@ flowchart LR
 /interface/wireless/security-profiles add name=guests authentication-types=wpa2-psk mode=dynamic-keys wpa2-pre-shared-key="GUEST_PASSWORD"
 ```
 
-Source: [[3]]
+| Parameter | What it does here |
+| --- | --- |
+| `authentication-types=wpa2-psk` | Accepts WPA2 with a shared password only. |
+| `mode=dynamic-keys` | Uses WPA-style keys, which the devices negotiate for each session. |
+| `wpa2-pre-shared-key="GUEST_PASSWORD"` | The Wi-Fi password that guests type in. |
+
+Full argument list: [`/interface/wireless/security-profiles`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles/#interface-wireless-security-profiles) · Source: [[3]]
 
 ### Step 2 — Virtual AP
 
@@ -102,7 +114,11 @@ Source: [[3]]
 /interface/wireless add name=wlan-guest mode=ap-bridge master-interface=wlan1 ssid=LAB-Guest security-profile=guests disabled=no
 ```
 
-Source: [[1]]
+| Parameter | What it does here |
+| --- | --- |
+| `ssid=LAB-Guest` | The network name that devices see. |
+
+Full argument list: [`/interface/wireless`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless) · Source: [[1]]
 
 This is the manual's form with a `name` added. `disabled=no` is a general `add` parameter that sets whether the new item starts enabled. [[5]]
 
@@ -115,7 +131,14 @@ This is the manual's form with a `name` added. `disabled=no` is a general `add` 
 /ip/dhcp-server/add address-pool=pool-guest interface=wlan-guest name=dhcp-guest
 ```
 
-Source: [[4]]
+| Parameter | What it does here |
+| --- | --- |
+| `ranges=192.168.99.10-192.168.99.254` | First and last address the pool can hand out. |
+| `gateway=192.168.99.1` | Default gateway sent to clients (DHCP option 3). |
+| `dns-server=192.168.99.1` | DNS server sent to clients (DHCP option 6). |
+| `address-pool=pool-guest` | The pool that clients get their addresses from. |
+
+Full argument list: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool) · [`/ip/dhcp-server/network`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/network/#ip-dhcp-server-network) · [`/ip/dhcp-server`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/#ip-dhcp-server) · Source: [[4]]
 
 ### Step 4 — Block guests from the LAN
 
@@ -126,6 +149,22 @@ Source: [[4]]
 /ip/firewall/filter/add chain=input action=accept protocol=udp dst-port=53 in-interface-list=GUEST comment="DNS for guests" place-before=[find comment="defconf: drop all not coming from LAN"]
 /ip/firewall/filter/add chain=input action=accept protocol=tcp dst-port=53 in-interface-list=GUEST comment="DNS for guests" place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `chain=forward` | Checks packets that pass through the router. |
+| `action=drop` | Discards the packet without telling the sender. |
+| `connection-state=new` | Packets that start a new connection. |
+| `in-interface-list=GUEST` | Packets that arrive on an interface in the `GUEST` list. |
+| `out-interface-list=!WAN` | Packets about to leave through an interface outside the `WAN` list. |
+| `place-before` | Inserts the rule above the one that `find` selects, because the first matching rule decides. |
+| `chain=input` | Checks packets addressed to the router itself. |
+| `action=accept` | Lets the packet through; later rules in the chain are not checked. |
+| `protocol=udp` | Only UDP packets. |
+| `dst-port=53` | Destination port 53 (DNS). |
+| `protocol=tcp` | Only TCP packets. |
+
+Full argument list: [`/interface/list`](https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
 
 This is the manual's guest example with this lab's interface. [[2a]]
 
