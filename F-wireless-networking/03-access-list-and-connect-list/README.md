@@ -172,6 +172,8 @@ Use your upstream AP's MAC from the scan.
 /interface/wireless/set wlan1 default-authentication=yes
 ```
 
+CLI reference: [`/interface/wireless/access-list`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/access-list/#interface-wireless-access-list) · [`/interface/wireless/connect-list`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/connect-list/#interface-wireless-connect-list) · [`/interface/wireless`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/#interface-wireless)
+
 ## 🪟 Method B — WinBox (GUI)
 
 ### Step 1 — Access list
