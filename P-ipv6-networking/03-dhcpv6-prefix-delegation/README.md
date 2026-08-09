@@ -37,6 +37,10 @@ DHCPv6 provides a mechanism to delegate IPv6 prefixes automatically. [[1]] With 
 
 An address with `from-pool` takes a subnet from the pool: `::1/64` becomes `<prefix>::1/64`. [[4]] With `advertise=yes`, LAN clients use it for SLAAC (P.02). [[4]]
 
+### When the prefix changes
+
+The pool lives as long as the delegated prefix and is extended with every renewal. [[2a]] The addresses made from it and the advertisements take over these lifetimes. When the prefix ends, the hosts stop using their old addresses by themselves. [[10]] That is why you should never type a delegated prefix into an address by hand: use `from-pool`.
+
 ### Default route
 
 DHCPv6 itself does not provide a gateway; `add-default-route=yes` on the DHCPv6 client adds `::/0` towards the DHCPv6 server, and it is off by default. [[3]] The route can also come from the router advertisement of the ISP, but a RouterOS router that forwards IPv6 ignores advertisements by default. Set `accept-router-advertisements=yes` in `/ipv6/settings` if your ISP works this way. [[8]]
@@ -224,6 +228,7 @@ Each citation number opens the exact section of the source.
 7. [RouterOS CLI Reference — ipv6/dhcp-server](https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/): [[7]] ipv6/dhcp-server
 8. [RouterOS Manual — IPv6 Addresses](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/): [[8]] SLAAC IPv6 Address
 9. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[9]] defconf: documentation
+10. [RouterOS Manual — IPv6 Neighbor Discovery](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/): [[10]] Address taken from a pool
 
 [1]: https://www.rfc-editor.org/rfc/rfc8415.html#section-6.3 "Dynamic Host Configuration Protocol for IPv6, §1 › §6.3 DHCP for Prefix Delegation"
 [2a]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/ "DHCPv6 Client › top of the page"
@@ -236,6 +241,7 @@ Each citation number opens the exact section of the source.
 [7]: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/#ipv6-dhcp-server "ipv6/dhcp-server › ipv6/dhcp-server"
 [8]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#slaac-ipv6-address "IPv6 Addresses › SLAAC IPv6 Address"
 [9]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20documentation "default configuration script, router mode › defconf: documentation"
+[10]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/#address-taken-from-a-pool "IPv6 Neighbor Discovery › Address taken from a pool"
 
 ---
 
