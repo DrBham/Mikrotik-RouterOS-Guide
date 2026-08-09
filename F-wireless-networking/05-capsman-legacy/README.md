@@ -120,6 +120,24 @@ The profiles follow the manual's office guide, reduced to one SSID on 2.4 GHz [[
 /caps-man/provisioning/add action=create-dynamic-enabled master-configuration=master-cfg
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name` | Name that configuration profiles refer to. |
+| `control-channel-width=20mhz` | Width of the main channel, here 20 MHz. |
+| `extension-channel=disabled` | No second 20 MHz channel is added, so the width stays 20 MHz. |
+| `name=wpa2psk` | Name of the security profile. |
+| `authentication-types=wpa2-psk` | Accepts WPA2 with a shared password only. |
+| `encryption=aes-ccm` | Uses the AES-CCM cipher. |
+| `passphrase="YOUR_STRONG_PASSWORD"` | The WPA2 key that clients enter. |
+| `local-forwarding=yes` | The access point forwards client traffic itself instead of sending it to the manager. |
+| `name=master-cfg` | Name of the configuration profile. |
+| `ssid=LAB-CAPS` | The network name the managed access points broadcast. |
+| `country=indonesia` | Limits bands, frequencies, and transmit power to the rules of this country. |
+| `action=create-dynamic-enabled` | Creates an enabled dynamic interface for every radio that matches. |
+| `master-configuration=master-cfg` | The configuration profile given to that interface. |
+
+Full argument list: [`/caps-man/channel`](https://manual.mikrotik.com/docs/cli-reference/caps-man/channel/#caps-man-channel) · [`/caps-man/security`](https://manual.mikrotik.com/docs/cli-reference/caps-man/security/#caps-man-security) · [`/caps-man/datapath`](https://manual.mikrotik.com/docs/cli-reference/caps-man/datapath/#caps-man-datapath) · [`/caps-man/configuration`](https://manual.mikrotik.com/docs/cli-reference/caps-man/configuration/#caps-man-configuration) · [`/caps-man/provisioning`](https://manual.mikrotik.com/docs/cli-reference/caps-man/provisioning/#caps-man-provisioning)
+
 `frequency` is left out, so CAPsMAN chooses the least occupied one. [[4]] The provisioning rule has no conditions, so it matches every radio. [[2d]]
 
 ### Step 3 — Make the hAP lite a CAP
