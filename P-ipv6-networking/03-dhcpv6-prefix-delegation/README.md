@@ -90,6 +90,13 @@ On R1:
 
 A lease time of 3 minutes lets you watch the renewals, because the client renews after half of it. The default is 3 days. [[7]]
 
+Give R1 a network that plays the internet, so that you can test later:
+
+```routeros
+/interface/bridge/add name=internet
+/ipv6/address/add address=2001:db8:ffff::1/64 interface=internet advertise=no
+```
+
 ### Step 2 — DHCPv6 client
 
 On the customer router:
@@ -119,12 +126,20 @@ Each address takes its own `/64` from the pool. The prefix comes from the pool, 
 On R1:
 
 ```routeros
-/ipv6/dhcp-server/binding print
+/ipv6/dhcp-server/binding/print
+/ipv6/route/print
 ```
 
-Source: [[2c]]
+The binding shows the delegated prefix. The route list has a dynamic route to it through the customer router. [[6a]]
 
-On the laptop, `ipconfig` shows a `2001:db8:…` address.
+On the laptop:
+
+```powershell
+ipconfig
+ping 2001:db8:ffff::1
+```
+
+The laptop has a `2001:db8:…` address, and R1 answers. No NAT is involved: R1 sees the address of the laptop itself.
 
 ### Verify (CLI)
 
@@ -134,6 +149,7 @@ On the laptop, `ipconfig` shows a `2001:db8:…` address.
 | Pool | Dynamic `my-ipv6` |
 | LAN address | `2001:db8:…::1/64` |
 | Laptop | Global address by SLAAC |
+| Laptop pings `2001:db8:ffff::1` | Replies |
 
 ## 🔄 Reset Before Method B
 
@@ -189,7 +205,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RFC 8415 — Dynamic Host Configuration Protocol for IPv6, §1](https://www.rfc-editor.org/rfc/rfc8415.html): [[1]] §6.3 DHCP for Prefix Delegation
-2. [RouterOS Manual — DHCPv6 Client](https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/): [[2a]] top of the page · [[2b]] Simple DHCPv6 client · [[2c]] Use received prefix for local RA
+2. [RouterOS Manual — DHCPv6 Client](https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/): [[2a]] top of the page · [[2b]] Simple DHCPv6 client
 3. [RouterOS CLI Reference — ipv6/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client/): [[3]] ipv6/dhcp-client
 4. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/): [[4]] ipv6/address
 5. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[5]] Protect the router
@@ -200,7 +216,6 @@ Each citation number opens the exact section of the source.
 [1]: https://www.rfc-editor.org/rfc/rfc8415.html#section-6.3 "Dynamic Host Configuration Protocol for IPv6, §1 › §6.3 DHCP for Prefix Delegation"
 [2a]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/ "DHCPv6 Client › top of the page"
 [2b]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/#simple-dhcpv6-client "DHCPv6 Client › Simple DHCPv6 client"
-[2c]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/#use-received-prefix-for-local-ra "DHCPv6 Client › Use received prefix for local RA"
 [3]: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client/#ipv6-dhcp-client "ipv6/dhcp-client › ipv6/dhcp-client"
 [4]: https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address "ipv6/address › ipv6/address"
 [5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router-1 "Filter › Protect the router"
