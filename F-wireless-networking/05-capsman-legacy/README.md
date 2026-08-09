@@ -106,7 +106,9 @@ flowchart LR
 /caps-man/manager set enabled=yes
 ```
 
-[[1b]][[2c]] `enabled` (`yes` or `no`, default `no`) is the manager property that turns CAPsMAN on or off. [[1b]]
+CLI reference: [`/caps-man/manager`](https://manual.mikrotik.com/docs/cli-reference/caps-man/manager/#caps-man-manager) · Source: [[1b]][[2c]]
+
+`enabled` (`yes` or `no`, default `no`) is the manager property that turns CAPsMAN on or off. [[1b]]
 
 ### Step 2 — Security, configuration, provisioning
 
@@ -146,7 +148,9 @@ Full argument list: [`/caps-man/channel`](https://manual.mikrotik.com/docs/cli-r
 /interface/wireless/cap/set enabled=yes interfaces=wlan1 discovery-interfaces=bridge bridge=bridge
 ```
 
-[[2f]][[3]] CAP settings live in `/interface/wireless/cap`. `enabled` turns the CAP feature on, `interfaces` lists the wireless interfaces the manager controls, and `discovery-interfaces` lists the interfaces used to find the manager. [[2g]][[3]]
+CLI reference: [`/interface/wireless/cap`](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/cap/#interface-wireless-cap) · Source: [[2f]]
+
+CAP settings live in `/interface/wireless/cap`. `enabled` turns the CAP feature on, `interfaces` lists the wireless interfaces the manager controls, and `discovery-interfaces` lists the interfaces used to find the manager. [[2g]][[3]]
 
 `bridge` is the bridge for local forwarding: the CAP adds the managed interface to it, so clients get their address from the LAN. [[2g]]
 
@@ -156,7 +160,7 @@ Full argument list: [`/caps-man/channel`](https://manual.mikrotik.com/docs/cli-r
 /caps-man/interface/print
 ```
 
-Source: [[5c]]
+CLI reference: [`/caps-man/interface`](https://manual.mikrotik.com/docs/cli-reference/caps-man/interface/#caps-man-interface) · Source: [[5c]]
 
 The hAP lite's radio appears and is bound (`B` flag).
 
