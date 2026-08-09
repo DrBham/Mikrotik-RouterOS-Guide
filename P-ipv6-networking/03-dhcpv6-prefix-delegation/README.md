@@ -77,6 +77,13 @@ flowchart LR
 
 A CHR has no `bridge` yet. Create it and add the port of the PC: `/interface/bridge/add name=bridge` and `/interface/bridge/port/add bridge=bridge interface=ether2`.
 
+> [!IMPORTANT]
+> The default configuration of a hAP lite drops forwarded packets with addresses from `2001:db8::/32`, because this range is only for documentation. [[9]] For this lab, disable that one entry on the customer router:
+>
+> `/ipv6/firewall/address-list/disable [find comment="defconf: documentation"]`
+>
+> An empty CHR has no such entry.
+
 ## 💻 Method A — CLI
 
 ### Step 1 — ISP side
@@ -155,8 +162,11 @@ The laptop has a `2001:db8:…` address, and R1 answers. No NAT is involved: R1 
 
 ```routeros
 /ipv6/address/remove [find from-pool=my-ipv6]
-/ipv6/dhcp-client/remove [find]
+/ipv6/dhcp-client/remove [find interface=ether1]
+/interface/bridge/remove guest
 ```
+
+When you have finished both methods on a hAP lite, switch the firewall entry on again: `/ipv6/firewall/address-list/enable [find comment="defconf: documentation"]`.
 
 ## 🪟 Method B — WinBox (GUI)
 
@@ -178,6 +188,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | Client stays `searching...` | No DHCPv6 server, or WAN firewall drops UDP 546 | Allow DHCPv6 from `fe80::/10` (P.04). [[5]] |
 | Pool empty | `request=address` instead of `prefix` | Use `prefix`. [[3]] |
+| The router can ping `2001:db8:ffff::1`, the laptop cannot | The default IPv6 firewall drops documentation addresses | Disable the entry, see the note in Lab Environment. [[9]] |
 | LAN has addresses, no internet | No IPv6 default route on the router | `add-default-route=yes` or ISP RA. [[3]] |
 
 ## 🚧 Limitations
@@ -212,6 +223,7 @@ Each citation number opens the exact section of the source.
 6. [RouterOS Manual — DHCPv6 Server](https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server/): [[6a]] Enabling IPv6 Prefix delegation · [[6b]] top of the page
 7. [RouterOS CLI Reference — ipv6/dhcp-server](https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/): [[7]] ipv6/dhcp-server
 8. [RouterOS Manual — IPv6 Addresses](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/): [[8]] SLAAC IPv6 Address
+9. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[9]] defconf: documentation
 
 [1]: https://www.rfc-editor.org/rfc/rfc8415.html#section-6.3 "Dynamic Host Configuration Protocol for IPv6, §1 › §6.3 DHCP for Prefix Delegation"
 [2a]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/ "DHCPv6 Client › top of the page"
@@ -223,6 +235,7 @@ Each citation number opens the exact section of the source.
 [6b]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server/ "DHCPv6 Server › top of the page"
 [7]: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/#ipv6-dhcp-server "ipv6/dhcp-server › ipv6/dhcp-server"
 [8]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#slaac-ipv6-address "IPv6 Addresses › SLAAC IPv6 Address"
+[9]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20documentation "default configuration script, router mode › defconf: documentation"
 
 ---
 
