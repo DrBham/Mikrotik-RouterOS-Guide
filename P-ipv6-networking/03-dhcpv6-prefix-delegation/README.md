@@ -41,21 +41,15 @@ An address with `from-pool` takes a subnet from the pool: `::1/64` becomes `<pre
 
 DHCPv6 itself does not provide a gateway; `add-default-route=yes` on the DHCPv6 client adds `::/0` towards the DHCPv6 server, and it is off by default. [[3]] Often the ISP's router advertisement provides the default route instead.
 
-### The manual's example
+### The numbers in this lab
 
-ISP side (R1): [[2c]]
+| Who | Prefix | What it holds |
+| --- | --- | --- |
+| ISP pool | `2001:db8::/60` | 4 customers with a `/62` each |
+| One customer | A `/62`, for example `2001:db8::/62` | 4 LANs with a `/64` each |
+| One LAN | A `/64`, for example `2001:db8:0:1::/64` | All devices of this LAN |
 
-```routeros
-/ipv6/pool add name=myPool prefix=2001:db8::/62 prefix-length=64
-/ipv6/dhcp-server add prefix-pool=myPool disabled=no interface=to-CE-routers lease-time=3m name=server1
-```
-
-Customer side (CE): [[2c]]
-
-```routeros
-/ipv6/dhcp-client add interface=to-R1 request=prefix pool-name=my-ipv6
-/ipv6/address add address=::1/64 from-pool=my-ipv6 interface=to-clients advertise=yes
-```
+The pool of the ISP sets the size of a customer: `prefix-length=62`. [[6a]] The customer router sets the size of a LAN: `pool-prefix-length=64`. [[2b]] When the ISP router delegates a prefix, it also adds a route to it, so the answers find their way back. [[6b]]
 
 ### How it connects
 
@@ -87,7 +81,14 @@ A CHR has no `bridge` yet. Create it and add the port of the PC: `/interface/bri
 
 ### Step 1 — ISP side
 
-On R1, the two ISP commands. [[2c]]
+On R1:
+
+```routeros
+/ipv6/pool/add name=customers prefix=2001:db8::/60 prefix-length=62
+/ipv6/dhcp-server/add name=server1 interface=ether2 prefix-pool=customers lease-time=3m
+```
+
+A lease time of 3 minutes lets you watch the renewals, because the client renews after half of it. The default is 3 days. [[7]]
 
 ### Step 2 — DHCPv6 client
 
@@ -187,17 +188,23 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RFC 8415 — Dynamic Host Configuration Protocol for IPv6, §1](https://www.rfc-editor.org/rfc/rfc8415.html): [[1]] §6.3 DHCP for Prefix Delegation
-2. [RouterOS Manual — DHCPv6 Client](https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/): [[2a]] top of the page · [[2c]] Use received prefix for local RA
+2. [RouterOS Manual — DHCPv6 Client](https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/): [[2a]] top of the page · [[2b]] Simple DHCPv6 client · [[2c]] Use received prefix for local RA
 3. [RouterOS CLI Reference — ipv6/dhcp-client](https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client/): [[3]] ipv6/dhcp-client
 4. [RouterOS CLI Reference — ipv6/address](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/): [[4]] ipv6/address
 5. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[5]] Protect the router
+6. [RouterOS Manual — DHCPv6 Server](https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server/): [[6a]] Enabling IPv6 Prefix delegation · [[6b]] top of the page
+7. [RouterOS CLI Reference — ipv6/dhcp-server](https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/): [[7]] ipv6/dhcp-server
 
 [1]: https://www.rfc-editor.org/rfc/rfc8415.html#section-6.3 "Dynamic Host Configuration Protocol for IPv6, §1 › §6.3 DHCP for Prefix Delegation"
 [2a]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/ "DHCPv6 Client › top of the page"
+[2b]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/#simple-dhcpv6-client "DHCPv6 Client › Simple DHCPv6 client"
 [2c]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/#use-received-prefix-for-local-ra "DHCPv6 Client › Use received prefix for local RA"
 [3]: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client/#ipv6-dhcp-client "ipv6/dhcp-client › ipv6/dhcp-client"
 [4]: https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address "ipv6/address › ipv6/address"
 [5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router-1 "Filter › Protect the router"
+[6a]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server/#enabling-ipv6-prefix-delegation "DHCPv6 Server › Enabling IPv6 Prefix delegation"
+[6b]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server/ "DHCPv6 Server › top of the page"
+[7]: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/#ipv6-dhcp-server "ipv6/dhcp-server › ipv6/dhcp-server"
 
 ---
 
