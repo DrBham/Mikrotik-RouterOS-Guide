@@ -76,6 +76,14 @@ Leads to    N.02 PCC Load Balancing
 | Upload link | Set `max-limit` a little below your real upload speed |
 | Voice source | A softphone or a test that sets DSCP 46 (`TODO` tool) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    V["Voice source<br/>DSCP 46"] ---|"LAN"| R["hAP lite or CHR<br/>mangle, queue tree"]
+    R ---|"ether1 upload link"| UP["Upstream"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Exclude marked traffic from FastTrack
@@ -150,6 +158,10 @@ A `!` before a parameter name in `set` unsets that parameter, so the last line r
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -157,6 +169,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Voice queue counts nothing | Traffic not marked DSCP 46, or FastTracked | Check mangle counters; Step 1. [2] |
 | No effect on call quality | `max-limit` above the real link speed | Set it below; the queue must be the bottleneck. |
 | Priority ignored | Queue without `max-limit`, or not a leaf | Priority needs both. [3] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Prioritising upload works only when `max-limit` is set a little below the real upload speed.
 
 ## ⚡ Quick Recap
 
