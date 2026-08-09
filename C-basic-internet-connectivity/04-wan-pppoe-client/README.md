@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -235,6 +235,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 - With PPPoE, the WAN is the virtual `pppoe-out1` interface.
 - The PPPoE MTU is 1492, which explains a class of "half-working" internet problems.
 - A CHR makes a good practice ISP.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Where does the number 1492 come from?</b></summary>
+
+An Ethernet frame carries 1500 bytes. PPPoE uses 6 of them and PPP 2. [[1e]]
+
+</details>
+
+<details>
+<summary><b>2. The session is up, but the LAN has no internet. ether1 is in the `WAN` list. What is missing?</b></summary>
+
+The PPPoE client interface. It is the real WAN now and must be a member of the list. [[1d]]
+
+</details>
+
+<details>
+<summary><b>3. `scan` shows no server. Is the password wrong?</b></summary>
+
+That cannot be known yet. The scan only uses the discovery phase, before any login. Check cable, interface, and VLAN. [[1g]]
+
+</details>
+
+<details>
+<summary><b>4. Ping works, but some websites hang. Which PPP profile setting helps?</b></summary>
+
+`change-tcp-mss=yes`, which lowers the segment size of TCP connections on the link. [[1e]]
+
+</details>
 
 ## 📖 References
 
