@@ -106,11 +106,13 @@ The status is `bound`, the received prefix is a `/62`, and there is a dynamic po
 ### Step 3 — LAN address from the pool
 
 ```routeros
-/ipv6/address add address=::1/64 from-pool=my-ipv6 interface=to-clients advertise=yes
-/ipv6/address print
+/ipv6/address/add address=::1/64 from-pool=my-ipv6 interface=bridge advertise=yes
+/interface/bridge/add name=guest
+/ipv6/address/add address=::1/64 from-pool=my-ipv6 interface=guest advertise=yes
+/ipv6/address/print
 ```
 
-[[2c]][[4]]
+Each address takes its own `/64` from the pool. The prefix comes from the pool, and `::1` comes from the command. [[4]] The bridge `guest` stands for a second LAN and needs no port for this test.
 
 ### Step 4 — Check on R1 and the laptop
 
