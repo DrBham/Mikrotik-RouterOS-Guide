@@ -80,6 +80,13 @@ Leads to    G.01 Static Routes
 | CAP | hAP lite |
 | Network | Both on the same LAN segment |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ⚠️ Partly | Only as the manager. Install the `wireless` package first. |
+| hAP lite | ✅ Yes | As the CAP. Without a CHR in the same LAN, let the hAP lite manage its own radio: do Steps 1 and 2 on it, and in Step 3 use `caps-man-addresses=127.0.0.1` instead of `discovery-interfaces`. The default firewall has a rule for this case. [[6]] |
+
 **Topology**
 
 ```mermaid
@@ -197,6 +204,7 @@ Each citation number opens the exact section of the source.
 3. [RouterOS CLI Reference — interface/wireless/cap](https://manual.mikrotik.com/docs/cli-reference/interface/wireless/cap/): [[3]] interface/wireless/cap
 4. [RouterOS CLI Reference — caps-man/channel](https://manual.mikrotik.com/docs/cli-reference/caps-man/channel/): [[4]] caps-man/channel
 5. [RouterOS Manual — Wi-Fi for an office with CAPsMAN (wireless package)](https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/): [[5a]] Before you begin · [[5b]] Create the CAPsMAN profiles · [[5c]] Connect the access points
+6. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[6]] defconf: accept to local loopback (for CAPsMAN)
 
 [1a]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ "CAPsMAN › top of the page"
 [1b]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/#what-runs-where "CAPsMAN › What runs where"
@@ -212,6 +220,7 @@ Each citation number opens the exact section of the source.
 [5a]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/#before-you-begin "Wi-Fi for an office with CAPsMAN (wireless package) › Before you begin"
 [5b]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/#create-the-capsman-profiles "Wi-Fi for an office with CAPsMAN (wireless package) › Create the CAPsMAN profiles"
 [5c]: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans/#connect-the-access-points "Wi-Fi for an office with CAPsMAN (wireless package) › Connect the access points"
+[6]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20accept%20to%20local%20loopback%20%28for%20CAPsMAN%29 "default configuration script, router mode › defconf: accept to local loopback (for CAPsMAN)"
 
 ---
 
