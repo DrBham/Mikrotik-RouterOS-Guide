@@ -39,7 +39,7 @@ An address with `from-pool` takes a subnet from the pool: `::1/64` becomes `<pre
 
 ### Default route
 
-DHCPv6 itself does not provide a gateway; `add-default-route=yes` on the DHCPv6 client adds `::/0` towards the DHCPv6 server, and it is off by default. [[3]] Often the ISP's router advertisement provides the default route instead.
+DHCPv6 itself does not provide a gateway; `add-default-route=yes` on the DHCPv6 client adds `::/0` towards the DHCPv6 server, and it is off by default. [[3]] The route can also come from the router advertisement of the ISP, but a RouterOS router that forwards IPv6 ignores advertisements by default. Set `accept-router-advertisements=yes` in `/ipv6/settings` if your ISP works this way. [[8]]
 
 ### The numbers in this lab
 
@@ -95,14 +95,13 @@ A lease time of 3 minutes lets you watch the renewals, because the client renews
 On the customer router:
 
 ```routeros
-/ipv6/dhcp-client add interface=to-R1 request=prefix pool-name=my-ipv6
-/ipv6/dhcp-client print
-/ipv6/pool print
+/ipv6/dhcp-client/add interface=ether1 request=prefix pool-name=my-ipv6 pool-prefix-length=64 add-default-route=yes
+/ipv6/dhcp-client/print
+/ipv6/pool/print
+/ipv6/route/print where dst-address=::/0
 ```
 
-Source: [[2c]]
-
-Status `bound` and a dynamic pool `my-ipv6`.
+The status is `bound`, the received prefix is a `/62`, and there is a dynamic pool `my-ipv6`. [[2b]] The default route points to R1.
 
 ### Step 3 — LAN address from the pool
 
@@ -194,6 +193,7 @@ Each citation number opens the exact section of the source.
 5. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[5]] Protect the router
 6. [RouterOS Manual — DHCPv6 Server](https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server/): [[6a]] Enabling IPv6 Prefix delegation · [[6b]] top of the page
 7. [RouterOS CLI Reference — ipv6/dhcp-server](https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/): [[7]] ipv6/dhcp-server
+8. [RouterOS Manual — IPv6 Addresses](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/): [[8]] SLAAC IPv6 Address
 
 [1]: https://www.rfc-editor.org/rfc/rfc8415.html#section-6.3 "Dynamic Host Configuration Protocol for IPv6, §1 › §6.3 DHCP for Prefix Delegation"
 [2a]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/ "DHCPv6 Client › top of the page"
@@ -205,6 +205,7 @@ Each citation number opens the exact section of the source.
 [6a]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server/#enabling-ipv6-prefix-delegation "DHCPv6 Server › Enabling IPv6 Prefix delegation"
 [6b]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server/ "DHCPv6 Server › top of the page"
 [7]: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/#ipv6-dhcp-server "ipv6/dhcp-server › ipv6/dhcp-server"
+[8]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#slaac-ipv6-address "IPv6 Addresses › SLAAC IPv6 Address"
 
 ---
 
