@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -219,6 +219,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Static WAN = address + default route + DNS; test after each one.
 - The symptom points to the missing piece: no gateway reply, no internet IP, or no names.
 - Never pick a static address from another device's DHCP pool.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Which three values does the provider have to give you for a static WAN?</b></summary>
+
+An address with its prefix, the gateway, and at least one DNS server. [[1]]
+
+</details>
+
+<details>
+<summary><b>2. After Step 2 the gateway answers, but `8.8.8.8` does not. Is something wrong?</b></summary>
+
+No. The gateway is on the connected network [[4]], and the default route comes only in Step 4.
+
+</details>
+
+<details>
+<summary><b>3. The gateway stops answering. Does the static default route disappear?</b></summary>
+
+Not by itself. `check-gateway` makes the router test the gateway and stop using the route. [[2b]]
+
+</details>
+
+<details>
+<summary><b>4. You configure a static WAN on a router with the default configuration and see two default routes. Why?</b></summary>
+
+The DHCP client on ether1 is still active and added its own. Disable it first. [[1]]
+
+</details>
 
 ## 📖 References
 
