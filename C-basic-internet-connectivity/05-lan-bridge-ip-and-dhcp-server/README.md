@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -249,6 +249,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The DHCP network entry is where the client's gateway and DNS come from.
 - After this topic the LAN works locally; it reaches the internet only after NAT.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Why is `192.168.88.1/24` on `bridge-lan` and not on ether2?</b></summary>
+
+ether2 is a bridge port. An address on a port gets the slave flag, and the router adds no route for its network. [[7]]
+
+</details>
+
+<details>
+<summary><b>2. Which of the three DHCP objects holds the gateway that clients receive?</b></summary>
+
+The network entry in `/ip/dhcp-server/network`. The server combines it with the pool and an interface. [[2a]]
+
+</details>
+
+<details>
+<summary><b>3. The laptop has an address, but `nslookup` times out. Which setting do you check on the router?</b></summary>
+
+`allow-remote-requests`. Without it the router does not answer DNS queries from other devices. [[3a]]
+
+</details>
+
+<details>
+<summary><b>4. What does `/ip/dhcp-server/setup` need before you run it?</b></summary>
+
+An IP address on the interface, because it suggests its values from it. [[2b]]
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
@@ -259,6 +291,7 @@ Each citation number opens the exact section of the source.
 4. [RouterOS CLI Reference — interface/list/member](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/): [[4]] interface/list/member
 5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/): [[5]] interface/bridge/port
 6. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[6]] Build an IPv4 firewall
+7. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[7]] IP Networking
 
 [1a]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-interface-setup "Bridging and Switching › Bridge interface setup"
 [1b]: https://manual.mikrotik.com/docs/bridging-and-switching/#hosts-table "Bridging and Switching › Hosts table"
@@ -272,6 +305,7 @@ Each citation number opens the exact section of the source.
 [4]: https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member "interface/list/member › interface/list/member"
 [5]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port "interface/bridge/port › interface/bridge/port"
 [6]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv4-firewall "Filter › Build an IPv4 firewall"
+[7]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#ip-networking "Networking Fundamentals › IP Networking"
 
 ---
 
