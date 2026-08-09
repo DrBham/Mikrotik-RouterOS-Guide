@@ -70,6 +70,15 @@ Leads to    C.07 Verify and Troubleshoot Connectivity · G.02 Policy Routing · 
 | RouterOS version | `TODO` |
 | Starting state | C.02 + C.05 complete |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"WAN (C.02), masquerade"| R["hAP lite"]
+    R ---|"bridge-lan<br/>192.168.88.0/24"| PC["Laptop"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Confirm the problem
@@ -168,6 +177,10 @@ Ping and browse from the laptop. Watch the rule's **Packets** and **Bytes** colu
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -176,6 +189,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Works with ether1 WAN, not after switching to wlan1 or PPPoE | New WAN interface not in the list | Add it to `WAN`. [3] |
 | Ping by IP works, browser does not | DNS (C.05 Step 4) or MTU with PPPoE (C.04) | Check each. |
 | Old connections still use a removed rule | Conntrack keeps existing translations [4] | `/ip/firewall/connection/remove [find]`. [4] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 
 ## ⚡ Quick Recap
 
