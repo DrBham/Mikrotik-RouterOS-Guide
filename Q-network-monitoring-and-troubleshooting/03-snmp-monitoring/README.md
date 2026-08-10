@@ -68,6 +68,15 @@ Leads to    Q.04 Traffic Flow
 | Device | MikroTik hAP lite, `TODO` version |
 | Collector | Laptop `192.168.88.50` with an SNMP browser or `snmpwalk` (`TODO` tool) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop 192.168.88.50<br/>SNMP collector"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Enable SNMP with a restricted community
@@ -151,6 +160,10 @@ The manual's sample `/snmp/print` output shows `trap-target:` with no value. [1]
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -158,6 +171,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | No answer from the router | Community address list excludes the collector, or SNMP disabled | Check `addresses`. [1] |
 | Answers to anyone | `public` left open | Restrict or remove it. [1] |
 | Traps not received | Collector firewall blocks UDP 162 | Allow it. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- SNMPv1 and v2c use only a community name as a password; restrict access to one collector, or use SNMPv3.
 
 ## ⚡ Quick Recap
 
