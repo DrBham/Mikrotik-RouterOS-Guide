@@ -48,6 +48,14 @@ The manual's basic example: [1]
 
 `networks=` enables OSPF on interfaces whose addresses fall in that range. [1]
 
+### How it connects
+
+```text
+Builds on   O.01 Dynamic Routing and OSPF Concepts · G.01 Static Routes
+This topic  O.02 Single-Area OSPF
+Leads to    O.03 OSPF Areas and Default Route
+```
+
 ## Lab Environment
 
 ```text
@@ -184,6 +192,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [O.01 — Dynamic Routing and OSPF Concepts](../01-dynamic-routing-and-ospf-concepts/README.md) · **Next:** O.03 — OSPF Areas and Default Route
+**Previous:** [O.01 — Dynamic Routing and OSPF Concepts](../01-dynamic-routing-and-ospf-concepts/README.md) · **Next:** [O.03 — OSPF Areas and Default Route](../03-ospf-areas-and-default-route/README.md)
 
 [Back to the main learning journal](../../README.md)
