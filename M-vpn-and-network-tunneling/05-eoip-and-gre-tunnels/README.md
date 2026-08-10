@@ -169,6 +169,10 @@ Remove the bridges, EoIP and GRE interfaces, addresses, and routes on both route
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -176,6 +180,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | EoIP not running | Tunnel IDs differ, or protocol 47 blocked | Match IDs; allow GRE. [2] |
 | Large frames fail | MTU 1476/1458 | Account for overhead. [1][2] |
 | Routing over GRE flaps with check-gateway | `arp` check on a GRE gateway | Do not use `arp` there. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- GRE and EoIP do not encrypt; add IPsec for untrusted paths.
 
 ## ⚡ Quick Recap
 
