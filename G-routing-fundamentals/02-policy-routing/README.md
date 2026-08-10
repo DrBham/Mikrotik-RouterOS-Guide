@@ -84,6 +84,13 @@ G.02 tables + rules ──► Chapter N PCC load balancing ──► Chapter M r
 | WAN2 | ether2 removed from the bridge, gateway `10.20.0.1` (second CHR or phone tethering) |
 | Special device | `192.168.88.50` (static lease, E.01) |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Two CHRs. The second one plays the second provider. |
+| hAP lite | ⚠️ Partly | It needs a second uplink on `ether2`. |
+
 **Topology**
 
 ```mermaid
