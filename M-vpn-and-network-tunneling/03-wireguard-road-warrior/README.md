@@ -68,6 +68,15 @@ Leads to    E.08 Back To Home
 | Client | Phone with the official WireGuard app, on mobile data |
 | Endpoint | DDNS name (E.05) or public address |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    PH["Phone, WireGuard app<br/>mobile data"] --- NET(("Internet"))
+    NET ---|"DDNS name or public address"| R["hAP lite<br/>WireGuard server"]
+    R --- LAN["Home LAN"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Interface and address
@@ -166,6 +175,10 @@ As in Method A Step 3.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -173,6 +186,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | No handshake from mobile data | UDP 13231 not reachable (home router, CGN) | Port forward upstream; see B.06. |
 | Connected but cannot reach LAN | Phone's allowed IPs too narrow, or wireguard1 not in `LAN` | Fix both. [1] |
 | Names do not resolve | DNS not set in the app | DNS `192.168.100.1`. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Behind carrier-grade NAT, inbound connections are not possible; use the site-to-site direction instead.
 
 ## ⚡ Quick Recap
 
