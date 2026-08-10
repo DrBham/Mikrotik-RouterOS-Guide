@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 RouterOS can save its configuration in two forms: a binary **backup** and a text **export**. This topic makes both, copies them to the laptop, and restores them. It also produces the `configuration.rsc` files that practical topics in this guide publish.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 `/undo` only covers the last 100 changes and is cleared on reboot. [2] A backup or export taken before a risky change, a RouterOS upgrade, or a reset is what lets you return to a working router. Exports are also how configurations are shared, so it matters which one leaks passwords and which one does not.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [A.05 — Default Configuration and Reset](../05-default-configuration-and-reset/README.md) | Restoring after a reset. |
 | [A.06 — Users and Basic Router Security](../06-users-and-basic-router-security/README.md) | Gives the router a configuration worth saving. |
 
-## Theory
+## 📚 Theory
 
 ### Backup and export compared
 
@@ -68,7 +70,7 @@ A.07 export ──► configuration.rsc in every practical topic
 A.07 backup ──► taken before A.08 upgrade and before any risky lab
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -76,7 +78,7 @@ A.07 backup ──► taken before A.08 upgrade and before any risky lab
 | RouterOS version | `TODO` |
 | Starting state | A.06 configuration (own user, services limited) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Print an export
 
@@ -90,7 +92,7 @@ The first command prints the whole non-default configuration; the second only on
 > [!CAUTION]
 > **Privacy:** exports can contain SSIDs, MAC addresses in comments, and the router's serial number in the header. Cover them before publishing. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 1](images/cli/01-export.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-export.png`
 
 ### Step 2 — Save an export to a file
 
@@ -101,7 +103,7 @@ The first command prints the whole non-default configuration; the second only on
 
 `lab-a07.rsc` appears in the file list. [2]
 
-`TODO` ![Step 2](images/cli/02-export-file.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-export-file.png`
 
 ### Step 3 — Save an encrypted backup
 
@@ -112,7 +114,7 @@ The first command prints the whole non-default configuration; the second only on
 
 [1]
 
-`TODO` ![Step 3](images/cli/03-backup-save.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-backup-save.png`
 
 ### Step 4 — Copy the files to the laptop
 
@@ -128,7 +130,7 @@ The RouterOS manual documents file transfer over SFTP, which uses the router's S
 > [!NOTE]
 > The RouterOS manual does not mention the legacy SCP protocol (`scp -O`), and the OpenSSH version on your laptop may be older than 9.0. If `scp` fails, use Method B Step 3 to download the files.
 
-`TODO` ![Step 4](images/cli/04-copy-to-laptop.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-copy-to-laptop.png`
 
 ### Step 5 — Change something, then restore the backup
 
@@ -139,7 +141,7 @@ The RouterOS manual documents file transfer over SFTP, which uses the router's S
 
 Answer `y` to reboot. [1] After the reboot, `/interface/print` no longer shows the comment.
 
-`TODO` ![Step 5](images/cli/05-backup-load.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-backup-load.png`
 
 ### Step 6 — Test an import without applying it
 
@@ -149,7 +151,7 @@ Answer `y` to reboot. [1] After the reboot, `/interface/print` no longer shows t
 
 [2] On a router that already has this configuration, expect errors for entries that exist. That is the behaviour described above.
 
-`TODO` ![Step 6](images/cli/06-import-dry-run.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/06-import-dry-run.png`
 
 ### Verify (CLI)
 
@@ -159,7 +161,7 @@ Answer `y` to reboot. [1] After the reboot, `/interface/print` no longer shows t
 | After backup load | Comment from Step 5 gone | `TODO` |
 | Export file opened on laptop | Readable commands, no user passwords [2] | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Delete the two files so Method B starts clean:
 
@@ -167,9 +169,9 @@ Delete the two files so Method B starts clean:
 /file/remove [find name~"lab-a07"]
 ```
 
-`TODO` ![Reset](images/gui/00-files-removed.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/00-files-removed.png`
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -178,31 +180,31 @@ Delete the two files so Method B starts clean:
 
 Open **Files** and click **Backup**. Enter the name `lab-a07` and a password. [1]
 
-`TODO` ![Step 1](images/gui/01-backup.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-backup.png`
 
 ### Step 2 — Make an export
 
 Open **New Terminal** and run `/export file=lab-a07`. [2]
 
-`TODO` ![Step 2](images/gui/02-export.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-export.png`
 
 ### Step 3 — Download both files
 
 In **Files**, drag `lab-a07.backup` and `lab-a07.rsc` to a folder on the laptop.
 
-`TODO` ![Step 3](images/gui/03-download.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-download.png`
 
 ### Step 4 — Restore the backup
 
 Change the ether3 comment, then in **Files** select `lab-a07.backup`, click **Restore**, enter the password, and confirm the reboot. [1]
 
-`TODO` ![Step 4](images/gui/04-restore.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/04-restore.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -211,7 +213,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Exported Wi-Fi password missing | Sensitive values are hidden by default [2] | Expected. Use `show-sensitive` only for private files. |
 | Users missing after import | Exports do not contain user accounts [2] | Recreate users, or restore a backup. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -221,13 +223,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `/system/backup/load name=x` | Restore and reboot [1] |
 | `/import x.rsc dry-run` | Check a script without applying it [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Backups restore the same router; exports move configuration between routers.
 - Export without `show-sensitive` before you share or publish a configuration.
 - Take a backup before an upgrade, a reset, or a lab that could lock you out.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Backup](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/)
 2. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/)
@@ -239,4 +241,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [A.06 — Users and Basic Router Security](../06-users-and-basic-router-security/README.md) · **Next:** [A.08 — Upgrading RouterOS and Packages](../08-upgrading-routeros-and-packages/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
