@@ -131,7 +131,7 @@ The commands follow the manual's multi-WAN example. [[1c]]
 /routing/table/add name=to-wan2 fib
 ```
 
-Source: [[1c]]
+CLI reference: [`/routing/table`](https://manual.mikrotik.com/docs/cli-reference/routing/table/#routing-table) · Source: [[1c]]
 
 ### Step 2 — Default route in that table
 
@@ -203,6 +203,8 @@ From `192.168.88.50` and from another LAN device, open a "what is my IP" page or
 /interface/list/member/remove [find list=WAN interface=ether2]
 /routing/table/remove [find name=to-wan2]
 ```
+
+CLI reference: [`/routing/rule`](https://manual.mikrotik.com/docs/cli-reference/routing/rule/#routing-rule) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · [`/routing/table`](https://manual.mikrotik.com/docs/cli-reference/routing/table/#routing-table)
 
 ## 🪟 Method B — WinBox (GUI)
 
