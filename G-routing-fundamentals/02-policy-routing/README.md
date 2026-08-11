@@ -59,6 +59,12 @@ A routing rule for one device catches all its traffic, also to other networks on
 /routing/rule/add dst-address=192.168.99.0/24 action=lookup-only-in-table table=main place-before=0
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `dst-address=192.168.99.0/24` | The rule matches packets to this network. |
+
+Full argument list: [`/routing/rule`](https://manual.mikrotik.com/docs/cli-reference/routing/rule/#routing-rule)
+
 Keep the `print` line: a number in `place-before` works only after a `print` in the same session. [[5]]
 
 ### FastTrack
@@ -107,6 +113,12 @@ flowchart LR
 /ip/address/add address=10.20.0.2/24 interface=ether2 comment="WAN2 lab"
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `interface=ether2` | The interface that gets the address. |
+
+Full argument list: [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 Connect your computer to another LAN port first. After the lab, remove the address and add ether2 back to the bridge.
 
 ## 💻 Method A — CLI
@@ -127,7 +139,13 @@ Source: [[1c]]
 /ip/route/add dst-address=0.0.0.0/0 gateway=10.20.0.1 routing-table=to-wan2 check-gateway=ping
 ```
 
-Source: [[1c]]
+| Parameter | What it does here |
+| --- | --- |
+| `dst-address=0.0.0.0/0` | The network this route leads to; `0.0.0.0/0` is the default route. |
+| `gateway=10.20.0.1` | The next hop, or the tunnel interface, that the packets go to. |
+| `check-gateway=ping` | Pings the gateway and stops using the route when it does not answer. |
+
+Full argument list: [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · Source: [[1c]]
 
 ### Step 3 — Rule for one device
 
@@ -136,6 +154,14 @@ Source: [[1c]]
 /ip/firewall/filter/add chain=forward action=accept connection-state=established,related src-address=192.168.88.50 comment="Not FastTracked" place-before=[find comment="defconf: fasttrack"]
 /ip/firewall/filter/add chain=forward action=accept connection-state=established,related dst-address=192.168.88.50 comment="Not FastTracked" place-before=[find comment="defconf: fasttrack"]
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `chain=forward` | Checks packets that pass through the router. |
+| `connection-state=established,related` | Packets that belong or relate to a connection the router already knows. |
+| `dst-address=192.168.88.50` | Packets sent to `192.168.88.50`. |
+
+Full argument list: [`/routing/rule`](https://manual.mikrotik.com/docs/cli-reference/routing/rule/#routing-rule) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
 
 The two filter rules accept the device's packets before the FastTrack rule can select them. They follow the manual's example for one host. [[3b]]
 
@@ -146,6 +172,13 @@ Source: [[1c]]
 ```routeros
 /interface/list/member/add list=WAN interface=ether2
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `list=WAN` | The list that the interface joins. |
+| `interface=ether2` | The interface that joins the list. |
+
+Full argument list: [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member)
 
 The default masquerade rule and the default firewall rules now include ether2. [[2]]
 
