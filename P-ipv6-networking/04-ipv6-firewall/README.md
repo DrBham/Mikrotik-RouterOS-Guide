@@ -146,7 +146,17 @@ These lines are copied unchanged from the manual's forward block. [[1b]]
 
 ### Step 4 — Test
 
-From the WAN side (R1 in P.03), try to connect to a TCP port on a LAN host's global address: blocked. The forward chain accepts ICMPv6 only from the LAN, so a ping started on the WAN side is dropped too. [[1b]] From the LAN, browsing over IPv6 works.
+First from the laptop: `ping 2001:db8:ffff::1` works, because connections from the LAN are allowed.
+
+Then from R1, with the addresses that your customer router and your laptop have:
+
+| Command on R1 | Result | Why |
+| --- | --- | --- |
+| `/ping 2001:db8:0:1::1` (router) | Replies | The input chain accepts ICMPv6 from everywhere |
+| `/ping` to the laptop | No reply | The forward chain accepts ICMPv6 only from the LAN |
+| `/system/ssh 2001:db8:0:1::1` (router) | No connection | The address of R1 is not in `allowed` |
+
+Source for the rules: [[1a]] [[1b]]. The counters show which rule dropped the packets:
 
 ```routeros
 /ipv6/firewall/filter/print stats
@@ -156,8 +166,9 @@ From the WAN side (R1 in P.03), try to connect to a TCP port on a LAN host's glo
 
 | Check | Expected result |
 | --- | --- |
-| LAN → internet over IPv6 | Works |
-| WAN → LAN host TCP | Dropped |
+| Laptop pings `2001:db8:ffff::1` | Replies |
+| R1 pings the laptop | No reply; the last forward rule counts |
+| R1 opens SSH to the router | No connection; the last input rule counts |
 | DHCPv6-PD after reboot | Still bound (UDP 546 accepted) |
 
 ## 🔄 Reset Before Method B
@@ -198,7 +209,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Item | Meaning |
 | --- | --- |
-| No NAT in IPv6 | Firewall is the only barrier |
+| IPv6 needs no NAT | The firewall is the only barrier [[1b]] |
 | Accept ICMPv6 | ND depends on it [[1a]] |
 | Accept UDP 546 from `fe80::/10` | Prefix delegation [[1a]] |
 | Forward: new from LAN only | Default deny inbound [[1b]] |
