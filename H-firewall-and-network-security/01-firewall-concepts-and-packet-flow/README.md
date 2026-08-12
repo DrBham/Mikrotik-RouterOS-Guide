@@ -95,7 +95,9 @@ H.01 chains + order ──► H.02 input rules ──► H.03 forward rules ─�
 /ip/firewall/connection/print count-only
 ```
 
-[[1b]][[2c]] On a default configuration, identify the established/related rule, the invalid drop, the FastTrack rule, and the "drop all not coming from LAN" rule.
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/ip/firewall/connection`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection/#ip-firewall-connection) · Source: [[1b]][[2c]]
+
+On a default configuration, identify the established/related rule, the invalid drop, the FastTrack rule, and the "drop all not coming from LAN" rule.
 
 ## ⚡ Quick Recap
 
