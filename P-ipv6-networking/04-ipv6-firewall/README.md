@@ -64,11 +64,26 @@ Leads to    Q.01 Logs and Remote Syslog
 
 ```mermaid
 flowchart LR
-    ISP["ISP: CHR R1"] ---|"to-R1"| CE["Customer router<br/>IPv6 input and forward chains"]
+    ISP["ISP: CHR R1"] ---|"ether1"| CE["Customer router<br/>IPv6 input and forward chains"]
     CE ---|"global /64 from P.03"| PC["LAN devices"]
 ```
 
 ## 💻 Method A — CLI
+
+### Before you start
+
+Use the customer router from P.03 as a CHR. It has no IPv6 rules, and it has no interface lists, which the rules need:
+
+```routeros
+/ipv6/firewall/filter/print
+/interface/list/add name=WAN
+/interface/list/add name=LAN
+/interface/list/member/add list=WAN interface=ether1
+/interface/list/member/add list=LAN interface=bridge
+```
+
+> [!WARNING]
+> Do not add these rules to a hAP lite with the default configuration. It already has an IPv6 firewall that ends with a drop rule, so new rules behind it never match. [[2b]] On the hAP lite, read the rules with `/ipv6/firewall/filter/print` and compare them with the table in the theory.
 
 ### Step 1 — Safe mode and address list
 
@@ -77,11 +92,11 @@ Press Ctrl+X, then add the `allowed` list entries for link-local, your delegated
 ```routeros
 /ipv6/firewall/address-list
 add list=allowed address=fe80::/10 comment="Link-local"
-add list=allowed address=2001:db8::/62 comment="Public prefix"
+add list=allowed address=2001:db8::/60 comment="Public prefix"
 add list=allowed address=fd00:88::/64 comment="ULA prefix"
 ```
 
-This is the manual's block. [[1a]] Only the two prefixes are changed: the manual uses `2001:db8:1::/48` and `fd12:672e:6f65:8899::/64` and says to replace them with your prefixes. This lab uses the delegated prefix from P.03 (`2001:db8::/62`) and the ULA from P.02 (`fd00:88::/64`).
+This is the manual's block. [[1a]] Only the two prefixes are changed: the manual uses `2001:db8:1::/48` and `fd12:672e:6f65:8899::/64` and says to replace them with your prefixes. This lab uses the ISP pool from P.03 and the ULA from P.02 (`fd00:88::/64`). In a real network, enter the prefix that `/ipv6/dhcp-client/print` shows.
 
 ### Step 2 — Input chain
 
@@ -195,9 +210,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Protect the router · [[1b]] Protect the devices of the local network
+2. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[2b]] defconf: drop everything else not coming from LAN
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router-1 "Filter › Protect the router"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-devices-of-the-local-network-1 "Filter › Protect the devices of the local network"
+[2b]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20drop%20everything%20else%20not%20coming%20from%20LAN "default configuration script, router mode › defconf: drop everything else not coming from LAN"
 
 ---
 
