@@ -167,6 +167,9 @@ From the WAN side (R1 in P.03), try to connect to a TCP port on a LAN host's glo
 /ipv6/firewall/address-list/remove [find list=allowed]
 ```
 
+> [!CAUTION]
+> Run this only on the CHR of this lab, where every rule is your own. On a router with the default configuration, `remove [find]` deletes the default protection too, and every device in the LAN can then be reached from the internet.
+
 ## 🪟 Method B — WinBox (GUI)
 
 ### Step 1 — Address list and rules
