@@ -6,28 +6,30 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 BGP is the routing protocol between autonomous systems: ISPs, data centres, and large organisations. This topic introduces its key ideas and builds an eBGP session between two CHRs in different private ASes.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 A network with two ISPs and its own address space, or a small ISP connecting to an upstream, needs BGP. Even without that, understanding BGP explains how the internet chooses paths.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [O.01 — Dynamic Routing and OSPF Concepts](../01-dynamic-routing-and-ospf-concepts/README.md) | Protocol comparison. |
 
-## Theory
+## 📚 Theory
 
 ### Autonomous systems
 
@@ -68,7 +70,7 @@ This topic  O.04 BGP Basics
 Leads to    P.01 IPv6 Addressing
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 ```text
 AS 65531  R1 192.168.1.1 ──── 192.168.1.2 R2  AS 65532
@@ -80,7 +82,7 @@ AS 65531  R1 192.168.1.1 ──── 192.168.1.2 R2  AS 65532
 | Routers | Two CHRs in GNS3, `TODO` version |
 | ASNs | Private 65531 and 65532 (from the manual) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Instances and connections
 
@@ -100,7 +102,7 @@ R2:
 
 [2]
 
-`TODO` ![Step 1](images/cli/01-bgp.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-bgp.png`
 
 ### Step 2 — Session
 
@@ -110,7 +112,7 @@ R2:
 
 [2] The session shows the `E` (established) flag.
 
-`TODO` ![Step 2](images/cli/02-session.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-session.png`
 
 ### Step 3 — Advertise the LAN
 
@@ -130,7 +132,7 @@ R2:
 /routing/bgp/connection set toR1 output.network=bgp-networks
 ```
 
-`TODO` ![Step 3](images/cli/03-advertise.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-advertise.png`
 
 ### Step 4 — Check routes
 
@@ -143,7 +145,7 @@ Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [5] The manual fi
 > [!NOTE]
 > The manual does not print `where bgp` verbatim. The filter applies the documented flag to the documented `where` pattern.
 
-`TODO` ![Step 4](images/cli/04-routes.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-routes.png`
 
 ### Verify (CLI)
 
@@ -153,14 +155,14 @@ Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [5] The manual fi
 | Routes | Remote LAN via BGP | `TODO` |
 | LAN-to-LAN ping | Works | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /routing/bgp/connection/remove [find]
 /routing/bgp/instance/remove [find]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -169,19 +171,19 @@ Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [5] The manual fi
 
 **Routing → BGP → Instances → +**, **Connections → +**: Remote Address, Instance, Local Role `ebgp`.
 
-`TODO` ![Step 1](images/gui/01-bgp.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-bgp.png`
 
 ### Step 2 — Sessions
 
 **Routing → BGP → Sessions**.
 
-`TODO` ![Step 2](images/gui/02-session.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-session.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -189,7 +191,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Established but no routes | Nothing advertised | `output.network` (Step 3). [1] |
 | Route rejected | Own ASN in the path | Loop prevention. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -199,12 +201,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `local.role=ebgp` | Mandatory role [2] |
 | `/routing/bgp/session print` | Status [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - BGP connects networks run by different organisations.
 - An established session does not advertise anything until you tell it to.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Understanding BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/)
 2. [RouterOS Manual — BGP Peering Sessions](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/)
@@ -217,4 +219,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [O.03 — OSPF Areas and Default Route](../03-ospf-areas-and-default-route/README.md) · **Next:** [P.01 — IPv6 Addressing](../../P-ipv6-networking/01-ipv6-addressing/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
