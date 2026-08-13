@@ -37,7 +37,21 @@ NAT alone hides the LAN only by accident: it does not decide what is allowed. A 
 /ip/firewall/filter add chain=forward action=jump jump-target=icmp protocol=icmp comment="Jump to ICMP filters"
 ```
 
-Source: [[1a]]
+| Parameter | What it does here |
+| --- | --- |
+| `action=fasttrack-connection` | Turns on FastTrack for the connection, so its later packets take a faster path through the router. |
+| `connection-state=established,related` | Packets that belong or relate to a connection the router already knows. |
+| `action=accept` | Lets the packet through; later rules in the chain are not checked. |
+| `connection-state=established,related,untracked` | Packets of known connections, or packets excluded from connection tracking. |
+| `action=drop` | Discards the packet without telling the sender. |
+| `connection-state=invalid` | Packets that connection tracking cannot assign to any connection. |
+| `log=yes` | Writes a log entry for every matching packet. |
+| `log-prefix=invalid` | Text placed in front of those log entries, so they are easy to find. |
+| `action=jump` | Continues in the chain named by `jump-target`. |
+| `jump-target=icmp` | The chain where checking continues, here `icmp`. |
+| `protocol=icmp` | Only ICMP packets, such as ping. |
+
+Full argument list: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · Source: [[1a]]
 
 FastTrack must be followed by an accept rule for the same states, because not all packets of a FastTracked connection take the fast path. Without the accept rule, those packets reach the remaining rules of the chain. [[2a]]
 
@@ -56,7 +70,17 @@ FastTrack must be followed by an accept rule for the same states, because not al
 /ip/firewall/filter add chain=icmp action=drop comment="Drop all other types"
 ```
 
-Source: [[1b]]
+| Parameter | What it does here |
+| --- | --- |
+| `icmp-options=0:0` | ICMP type and code 0:0: echo reply, the answer to a ping. |
+| `icmp-options=3:0` | ICMP type and code 3:0: network unreachable. |
+| `icmp-options=3:1` | ICMP type and code 3:1: host unreachable. |
+| `icmp-options=3:4` | ICMP type and code 3:4: fragmentation needed, which path MTU discovery depends on. |
+| `icmp-options=8:0` | ICMP type and code 8:0: echo request, a ping. |
+| `icmp-options=11:0` | ICMP type and code 11:0: time exceeded, which traceroute depends on. |
+| `icmp-options=12:0` | ICMP type and code 12:0: parameter problem. |
+
+Full argument list: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · Source: [[1b]]
 
 The type numbers are the ICMP types from B.07: 0 echo reply, 3 unreachable, 8 echo request, 11 time exceeded. [[3]]
 
@@ -68,7 +92,14 @@ One rule drops new connections from the WAN that were not destination-NATed, so 
 /ip/firewall/filter add chain=forward action=drop connection-state=new connection-nat-state=!dstnat in-interface-list=WAN comment="Drop new from WAN not DSTNATed" place-before=[find comment="Jump to ICMP filters"]
 ```
 
-Source: [[1a]]
+| Parameter | What it does here |
+| --- | --- |
+| `connection-state=new` | Packets that start a new connection. |
+| `connection-nat-state=!dstnat` | Connections that no `dstnat` rule has translated. |
+| `in-interface-list=WAN` | Packets that arrive on an interface in the `WAN` list. |
+| `place-before=[find comment="Jump to ICMP filters"]` | Inserts the rule above the one that `find` selects, because the first matching rule decides. |
+
+Full argument list: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · Source: [[1a]]
 
 The manual's advanced firewall guide uses the same rule with the comment `defconf: drop all from WAN not DSTNATed`. It protects LAN clients from direct access by someone on the WAN side who knows the LAN range. [[4]]
 
