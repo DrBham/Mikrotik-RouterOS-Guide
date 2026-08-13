@@ -41,6 +41,18 @@ The manual's IPv6 input chain uses an address list of allowed sources (link-loca
 
 Accept established, related, and untracked; drop invalid; accept ICMPv6 from the LAN; accept new connections from the LAN, from the addresses of the `allowed` list; drop everything else. [[1b]] This makes the LAN reachable only by connections it started. A LAN device whose address is not in the list can send only ICMPv6 to the internet. [[1b]]
 
+### The default rules and this block
+
+| | Default configuration [[2a]] | The block in this lab [[1c]] |
+| --- | --- | --- |
+| Ping from the internet to a LAN device | Accepted | Dropped |
+| IPsec and IKE from the internet to a LAN device | Accepted | Dropped |
+| Access to the router from the LAN | Every address | Only addresses in `allowed` |
+| Invalid ranges such as `2001:db8::/32` | Dropped with the list `bad_ipv6` | Not checked |
+| New TCP or UDP from the internet to a LAN device | Dropped | Dropped |
+
+Both protect the LAN. The second one is stricter but needs the list `allowed` to be kept up to date.
+
 ### Lockout
 
 The final drop rule can lock you out; keep your management address in `allowed` and its interface in `LAN`, or use safe mode. [[1a]]
@@ -223,11 +235,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Protect the router · [[1b]] Protect the devices of the local network
-2. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[2b]] defconf: drop everything else not coming from LAN
+1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Protect the router · [[1b]] Protect the devices of the local network · [[1c]] Build an IPv6 firewall
+2. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[2a]] /ipv6 firewall · [[2b]] defconf: drop everything else not coming from LAN
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router-1 "Filter › Protect the router"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-devices-of-the-local-network-1 "Filter › Protect the devices of the local network"
+[1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv6-firewall "Filter › Build an IPv6 firewall"
+[2a]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=%2Fipv6%20firewall "default configuration script, router mode › /ipv6 firewall"
 [2b]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20drop%20everything%20else%20not%20coming%20from%20LAN "default configuration script, router mode › defconf: drop everything else not coming from LAN"
 
 ---
