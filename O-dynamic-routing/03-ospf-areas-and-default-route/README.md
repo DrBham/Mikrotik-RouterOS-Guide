@@ -67,6 +67,14 @@ An area range on the ABR replaces many routes from an area with one summary when
 
 A stub area receives no external routes; a totally stubby area (stub with `no-summaries`) also receives no inter-area routes, just a default. [1]
 
+### How it connects
+
+```text
+Builds on   O.02 Single-Area OSPF
+This topic  O.03 OSPF Areas and Default Route
+Leads to    O.04 BGP Basics
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -177,6 +185,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [O.02 — Single-Area OSPF](../02-single-area-ospf/README.md) · **Next:** O.04 — BGP Basics
+**Previous:** [O.02 — Single-Area OSPF](../02-single-area-ospf/README.md) · **Next:** [O.04 — BGP Basics](../04-bgp-basics/README.md)
 
 [Back to the main learning journal](../../README.md)
