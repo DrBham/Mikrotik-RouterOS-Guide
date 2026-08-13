@@ -85,8 +85,15 @@ H.03 forward policy ──► Chapter I port forwards pass because they are dstn
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | H.02 complete |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Continue with the CHR from H.02. |
+| hAP lite | ✅ Yes | Continue with the router from H.02. |
 
 **Topology**
 
