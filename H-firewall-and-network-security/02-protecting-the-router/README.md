@@ -83,9 +83,16 @@ Leads to    H.03 Protecting the LAN · H.04 Address Lists and RAW Rules · M.02 
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | Chapter C build (C.02 + C.05 + C.06), lists `WAN` and `LAN` |
 | Laptop | ether2, `192.168.88.x` |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Build chapter C on it first. Do not use the start file: it already has these rules. |
+| hAP lite | ✅ Yes | Build chapter C on it first. |
 
 **Topology**
 
