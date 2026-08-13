@@ -72,6 +72,15 @@ D.03 STP ──► Chapter J VLANs (MSTP per VLAN group) ──► Chapter N red
 | Starting state | Default configuration (ether2–ether4 in `bridge`) |
 | Extra | One short Ethernet cable to connect ether3 to ether4 |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    R["hAP lite<br/>bridge, RSTP"]
+    R ---|"ether2"| PC["Laptop"]
+    R ---|"ether3 to ether4<br/>short cable (loop)"| R
+```
+
 > [!WARNING]
 > Do this only with RSTP enabled (check Step 1). With STP disabled, the loop floods the LAN.
 
@@ -165,6 +174,10 @@ Open ether4 in **Bridge → Ports → STP** and set Priority `70`.
 
 Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -172,6 +185,12 @@ Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 | LAN freezes when a loop cable is connected | `protocol-mode=none` | Set `rstp`. [1] |
 | Unexpected device becomes root | Priorities left at default; lowest MAC wins [2] | Set priorities manually. [2] |
 | STP does not work through a bridge filter | BPDUs blocked | Allow `01:80:C2:00:00:00`. [2] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- A loop is created on purpose with one cable; do it only with RSTP enabled and on a lab router.
 
 ## ⚡ Quick Recap
 
