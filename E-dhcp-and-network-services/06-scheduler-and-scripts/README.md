@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 RouterOS can run commands on its own: at a time, at an interval, or at boot. This topic writes a small script that makes a nightly backup and export (A.07) and schedules it.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Backups that depend on remembering are backups that do not exist. A scheduled script also introduces RouterOS scripting, which later topics use for Netwatch and failover actions (Chapters N and Q).
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [A.07 — Backup, Export, and Restore](../../A-mikrotik-fundamentals/07-backup-export-and-restore/README.md) | What the script saves. |
 | [E.04 — NTP, Clock, and Identity](../04-ntp-clock-and-identity/README.md) | The scheduler needs the right time. |
 
-## Theory
+## 📚 Theory
 
 ### Scripts
 
@@ -57,7 +59,7 @@ The manual's example: a script that saves a backup and an export, scheduled dail
 E.06 scripts ──► Chapter N Netwatch up/down scripts ──► Chapter Q logging
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -68,7 +70,7 @@ E.06 scripts ──► Chapter N Netwatch up/down scripts ──► Chapter Q lo
 > [!WARNING]
 > The hAP lite has 16 MB of flash. Nightly files overwrite the same names, so they do not accumulate; do not add dates to the file names on this device.
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Create the script
 
@@ -82,7 +84,7 @@ E.06 scripts ──► Chapter N Netwatch up/down scripts ──► Chapter Q lo
 
 [1][2] The backup is saved without a password here; add `password=` for a real router (A.07).
 
-`TODO` ![Step 1](images/cli/01-script.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-script.png`
 
 ### Step 2 — Run it once by hand
 
@@ -94,7 +96,7 @@ E.06 scripts ──► Chapter N Netwatch up/down scripts ──► Chapter Q lo
 
 [2]
 
-`TODO` ![Step 2](images/cli/02-run.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-run.png`
 
 ### Step 3 — Schedule it
 
@@ -105,7 +107,7 @@ E.06 scripts ──► Chapter N Netwatch up/down scripts ──► Chapter Q lo
 
 [2]
 
-`TODO` ![Step 3](images/cli/03-schedule.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-schedule.png`
 
 ### Step 4 — Test with a short interval
 
@@ -115,7 +117,7 @@ E.06 scripts ──► Chapter N Netwatch up/down scripts ──► Chapter Q lo
 
 Wait two minutes and check `run-count` and the log, then set it back to `start-time=03:00:00 interval=1d`.
 
-`TODO` ![Step 4](images/cli/04-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-test.png`
 
 ### Verify (CLI)
 
@@ -125,7 +127,7 @@ Wait two minutes and check `run-count` and the log, then set it back to `start-t
 | Log | "nightly backup done" | `TODO` |
 | Scheduler run-count | Increases | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /system/scheduler/remove nightly-backup
@@ -133,7 +135,7 @@ Wait two minutes and check `run-count` and the log, then set it back to `start-t
 /file/remove [find name~"nightly"]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -142,19 +144,19 @@ Wait two minutes and check `run-count` and the log, then set it back to `start-t
 
 **System → Scripts → +**: Name `nightly-backup`, Source as in Method A. **Run Script** to test.
 
-`TODO` ![Step 1](images/gui/01-script.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-script.png`
 
 ### Step 2 — Scheduler
 
 **System → Scheduler → +**: Name `nightly-backup`, Start Time `03:00:00`, Interval `1d`, On Event `nightly-backup`.
 
-`TODO` ![Step 2](images/gui/02-scheduler.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-scheduler.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -162,7 +164,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Runs at the wrong time | Clock or time zone wrong | E.04. |
 | Not available | Device mode `home` [2] | Check device mode. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -171,12 +173,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `/system/scheduler/add start-time= interval= on-event=` | Run later or repeatedly [2] |
 | `start-time=startup` | Run at boot [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Schedule backups instead of remembering them.
 - Test a schedule with a short interval, then set the real one.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Scripting](https://manual.mikrotik.com/docs/developer-guides/scripting/)
 2. [RouterOS Manual — Scheduler](https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/)
@@ -185,4 +187,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [E.05 — IP Cloud and DDNS](../05-ip-cloud-and-ddns/README.md) · **Next:** [E.07 — DNS Adlist](../07-dns-adlist/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
