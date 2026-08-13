@@ -63,6 +63,16 @@ E.05 DDNS name ──► Chapter M WireGuard endpoint ──► Chapter I port f
 | RouterOS version | `TODO` |
 | Starting state | Default configuration + A.03 internet |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+    UP --- CLOUD(("MikroTik IP Cloud<br/>DDNS name"))
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Check the current state
@@ -127,6 +137,10 @@ Turning DDNS off asks the cloud to delete the name. [1]
 
 Same checks as [Verify (CLI)](#verify-cli). Disable DDNS afterwards unless you need it.
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -134,6 +148,12 @@ Same checks as [Verify (CLI)](#verify-cli). Disable DDNS afterwards unless you n
 | Status never updates | UDP 15252 blocked or no internet [1] | Check internet; check upstream firewall. |
 | Name resolves but nothing reachable | CGN, or the firewall blocks WAN access (by design) | See B.06 and Chapter H. |
 | `force-update` does nothing | DDNS is off [1] | Enable it first. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Behind the home router's NAT or carrier-grade NAT, the DDNS name resolves but inbound connections cannot reach the router.
 
 ## ⚡ Quick Recap
 
