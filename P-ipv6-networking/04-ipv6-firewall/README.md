@@ -33,6 +33,8 @@ An IPv4 LAN behind NAT is unreachable from outside by accident (B.10). An IPv6 L
 
 ICMPv6 carries Neighbor Discovery (P.02), so it cannot be dropped the way some IPv4 ICMP can; the manual's rules accept ICMPv6. [[1a]] DHCPv6 prefix delegation arrives on UDP 546 from link-local addresses, which must be accepted on the WAN. [[1a]]
 
+ICMPv6 also reports packets that are too large for a link on the way. In IPv6, no router can split them, so the sender has to know. [[3]] The block in this lab drops new ICMPv6 from the internet to the LAN, but these reports still pass: an error message about an open connection has the state `related` [[4]], and the first rule accepts it.
+
 ### Protect the router (input)
 
 The manual's IPv6 input chain uses an address list of allowed sources (link-local, your prefix, your ULA), accepts established/related traffic, drops invalid, accepts ICMPv6, traceroute probes (UDP 33434–33534), and DHCPv6 from `fe80::/10`, drops link-local sources arriving from the WAN, accepts the allowed list from the LAN, and drops everything else. [[1a]] Method A Steps 1 and 2 give the full block.
@@ -237,12 +239,16 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[1a]] Protect the router · [[1b]] Protect the devices of the local network · [[1c]] Build an IPv6 firewall
 2. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[2a]] /ipv6 firewall · [[2b]] defconf: drop everything else not coming from LAN
+3. [RFC 8201 — Path MTU Discovery for IP version 6](https://www.rfc-editor.org/rfc/rfc8201.html): [[3]] §3 Protocol Overview
+4. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[4]] Connection states
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router-1 "Filter › Protect the router"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-devices-of-the-local-network-1 "Filter › Protect the devices of the local network"
 [1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#build-an-ipv6-firewall "Filter › Build an IPv6 firewall"
 [2a]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=%2Fipv6%20firewall "default configuration script, router mode › /ipv6 firewall"
 [2b]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20drop%20everything%20else%20not%20coming%20from%20LAN "default configuration script, router mode › defconf: drop everything else not coming from LAN"
+[3]: https://www.rfc-editor.org/rfc/rfc8201.html#section-3 "Path MTU Discovery for IP version 6 › §3 Protocol Overview"
+[4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#connection-states "Connection tracking › Connection states"
 
 ---
 
