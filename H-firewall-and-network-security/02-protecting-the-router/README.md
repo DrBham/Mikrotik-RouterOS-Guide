@@ -138,7 +138,7 @@ Enter the six commands from the theory section, in order. [[1a]]
 /ip/firewall/filter/print stats
 ```
 
-Source: [[1d]]
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · Source: [[1d]]
 
 The established rule should count most packets.
 
@@ -169,6 +169,8 @@ Test-NetConnection <router-WAN-address> -Port 8291
 /ip/firewall/filter/remove [find chain=input]
 /ip/firewall/address-list/remove [find list=allowed_to_router]
 ```
+
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/ip/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list)
 
 > [!WARNING]
 > The router has no input filter now. Unplug the WAN until the rules of Method B are in place.
