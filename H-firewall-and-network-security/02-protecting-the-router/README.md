@@ -43,6 +43,19 @@ MikroTik's firewall guide protects the router with an address list of management
 /ip/firewall/filter add chain=input action=drop comment="Drop everything else"
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `chain=input` | Checks packets addressed to the router itself. |
+| `action=accept` | Lets the packet through; later rules in the chain are not checked. |
+| `connection-state=established,related,untracked` | Packets of known connections, or packets excluded from connection tracking. |
+| `action=drop` | Discards the packet without telling the sender. |
+| `connection-state=invalid` | Packets that connection tracking cannot assign to any connection. |
+| `src-address-list=allowed_to_router` | Packets whose source address is in the `allowed_to_router` address list. |
+| `in-interface-list=LAN` | Packets that arrive on an interface in the `LAN` list. |
+| `protocol=icmp` | Only ICMP packets, such as ping. |
+
+Full argument list: [`/ip/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
+
 | Rule | Why |
 | --- | --- |
 | Accept established/related/untracked | Replies to the router's own connections (DNS, NTP, updates) [[2]] |
@@ -66,6 +79,12 @@ The final drop also covers DNS from the WAN, so the separate rules from C.06 bec
 ```routeros
 /ipv6/settings/set disable-ipv6=yes
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `disable-ipv6=yes` | Turns IPv6 off for the whole router. |
+
+Full argument list: [`/ipv6/settings`](https://manual.mikrotik.com/docs/cli-reference/ipv6/settings/#ipv6-settings)
 
 **MAC WinBox and MAC Telnet.** They work on Layer 2, so IP firewall rules do not stop them. [[6]] Limit them to the `LAN` list, as in A.06.
 
