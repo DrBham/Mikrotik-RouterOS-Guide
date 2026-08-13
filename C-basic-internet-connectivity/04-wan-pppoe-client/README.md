@@ -69,6 +69,15 @@ Leads to    L.01 PPPoE Server, Profiles, and Secrets
 | Link | hAP lite ether1 ↔ CHR ether3 (bridged to the physical NIC) |
 | Account | user `alice`, password `Example-pass-1` (from the manual's example) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    ISP["ISP: CHR<br/>PPPoE server, pool 10.0.0.10-100"]
+    ISP ---|"CHR ether3 to hAP lite ether1<br/>PPPoE session"| R["hAP lite<br/>PPPoE client"]
+    R ---|"ether2, WinBox by MAC"| PC["Laptop"]
+```
+
 > [!NOTE]
 > `TODO` document how the CHR's ether3 is bridged to the laptop's second NIC or a USB Ethernet adapter, or run both routers as CHRs in GNS3.
 
@@ -179,6 +188,10 @@ Open the client and look at **Status**: connected, MTU 1492.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -187,6 +200,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Authentication fails | Wrong user or password | Check `/ppp/secret` on the server. |
 | Ping works, some websites hang | MTU 1492 | MSS clamping (`change-tcp-mss`) in the PPP profile. [1] |
 | LAN has no internet after switching to PPPoE | NAT still points at ether1 | Put `pppoe-out1` in the `WAN` list. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Most learners have no PPPoE line, so the provider side is a CHR running the manual's example server.
 
 ## ⚡ Quick Recap
 
