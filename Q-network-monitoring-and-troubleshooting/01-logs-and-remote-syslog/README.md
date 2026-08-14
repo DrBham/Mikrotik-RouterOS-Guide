@@ -59,7 +59,7 @@ Q.01 logs ──► Q.02 resources and graphs ──► Q.03 SNMP ──► Q.05
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite, default configuration + A.03 |
-| Syslog server | Laptop `192.168.88.50` running a free syslog receiver |
+| Syslog receiver | Laptop `192.168.88.50` with Wireshark: capture filter `udp port 514`, display filter `syslog` [[2]] |
 
 **Topology**
 
@@ -131,7 +131,7 @@ The last command writes an entry of your own, so that you can see it arrive. [[1
 | Filtered print | Only interface/DHCP lines |
 | Debug buffer | DORA messages for the laptop |
 | After reboot | Old entries in `log.0.txt` |
-| Syslog receiver | "syslog test" received |
+| Wireshark on the laptop | An entry with the text `syslog test` |
 
 ## 🔄 Reset Before Method B
 
@@ -196,6 +196,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/): [[1a]] top of the page · [[1b]] Importance topics · [[1c]] Read the log · [[1d]] How rules match entries · [[1f]] Send the log to a syslog server · [[1h]] Log debug messages for one feature · [[1k]] Keep the log across reboots · [[1l]] Troubleshoot
+2. [Wireshark Display Filter Reference — syslog](https://www.wireshark.org/docs/dfref/s/syslog.html)
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/ "Logs › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#importance-topics "Logs › Importance topics"
@@ -205,6 +206,7 @@ Each citation number opens the exact section of the source.
 [1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#log-debug-messages-for-one-feature "Logs › Log debug messages for one feature"
 [1k]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#keep-the-log-across-reboots "Logs › Keep the log across reboots"
 [1l]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#troubleshoot "Logs › Troubleshoot"
+[2]: https://www.wireshark.org/docs/dfref/s/syslog.html "syslog › top of the page"
 
 ---
 
