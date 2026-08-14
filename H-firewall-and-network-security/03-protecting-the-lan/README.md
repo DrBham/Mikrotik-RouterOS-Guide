@@ -153,6 +153,8 @@ Enter the "Drop new from WAN not DSTNATed" rule. Then check that it stands above
 /ip/firewall/filter/print where chain=forward
 ```
 
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
+
 ### Step 4 — Test and read counters
 
 From the laptop: browse, `ping 8.8.8.8`, `tracert 8.8.8.8`. Then:
@@ -162,7 +164,7 @@ From the laptop: browse, `ping 8.8.8.8`, `tracert 8.8.8.8`. Then:
 /ip/firewall/connection/print where fasttrack
 ```
 
-[[1c]][[2a]]
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/ip/firewall/connection`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection/#ip-firewall-connection) · Source: [[1c]][[2a]]
 
 ### Verify (CLI)
 
@@ -178,6 +180,8 @@ From the laptop: browse, `ping 8.8.8.8`, `tracert 8.8.8.8`. Then:
 /ip/firewall/filter/remove [find chain=forward]
 /ip/firewall/filter/remove [find chain=icmp]
 ```
+
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
 
 ## 🪟 Method B — WinBox (GUI)
 
