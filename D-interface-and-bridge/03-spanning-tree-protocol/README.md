@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -225,13 +225,45 @@ Same checks as [Verify (CLI)](#verify-cli). Unplug the loop cable afterwards.
 - Choose the root on purpose with bridge priority.
 - Never disable STP on a bridge with more than one path.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Two bridges have the priorities `0x2000` and `0x1000`. Which one becomes the root?</b></summary>
+
+The one with `0x1000`. The lowest priority wins, and the MAC address only matters when the priorities are equal. [[2b]]
+
+</details>
+
+<details>
+<summary><b>2. You want ether4 of the root bridge to win over ether3 toward the same switch. What do you change?</b></summary>
+
+The port priority on the root bridge, not on the switch behind it. Port priority affects ports that face away from the root. [[2b]]
+
+</details>
+
+<details>
+<summary><b>3. What does `role: alternate-port` with `forwarding: no` tell you?</b></summary>
+
+The port has another path to the root bridge and is blocked on purpose. [[2f]] That is the normal result of a redundant link.
+
+</details>
+
+<details>
+<summary><b>4. A user connects a small unmanaged switch and loops it. Does BPDU guard help?</b></summary>
+
+Only if BPDUs come back to the port. Loop protect was made for this case. [[3b]]
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[1a]] top of the page · [[1b]] Spanning Tree Protocol · [[1c]] Create edge ports and enable BPDU guard · [[1d]] Enable root guard · [[1e]] Monitor the bridge · [[1f]] Bridge port monitoring
 2. [RouterOS Manual — Spanning Tree Protocol](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/): [[2a]] top of the page · [[2b]] Election process · [[2c]] Default values · [[2d]] Multiple Spanning Tree Protocol · [[2e]] STP and RSTP · [[2f]] Check the STP status · [[2g]] STP example
-3. [RouterOS Manual — Loop Protect](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect/): [[3a]] Enable loop protect on access ports
+3. [RouterOS Manual — Loop Protect](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect/): [[3a]] Enable loop protect on access ports · [[3b]] top of the page
 
 [1a]: https://manual.mikrotik.com/docs/bridging-and-switching/ "Bridging and Switching › top of the page"
 [1b]: https://manual.mikrotik.com/docs/bridging-and-switching/#spanning-tree-protocol "Bridging and Switching › Spanning Tree Protocol"
@@ -247,6 +279,7 @@ Each citation number opens the exact section of the source.
 [2f]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#check-the-stp-status "Spanning Tree Protocol › Check the STP status"
 [2g]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol/#stp-example "Spanning Tree Protocol › STP example"
 [3a]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect/#enable-loop-protect-on-access-ports "Loop Protect › Enable loop protect on access ports"
+[3b]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect/ "Loop Protect › top of the page"
 
 ---
 
