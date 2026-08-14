@@ -31,7 +31,31 @@ The default log lives in memory and disappears on reboot, which is exactly when 
 
 ### Default logging
 
-By default, `info`, `error`, and `warning` messages go to `memory`, and `critical` messages go to `echo` (the console). [[1a]] The memory buffer keeps the newest 1000 entries and is lost on reboot. [[1a]] Debug messages are not logged by default. [[1b]]
+A new router has four rules: [[1a]]
+
+| Topic | Action | What happens |
+| --- | --- | --- |
+| `info` | `memory` | Kept in RAM |
+| `warning` | `memory` | Kept in RAM |
+| `error` | `memory` | Kept in RAM |
+| `critical` | `echo` | Printed on open terminals, or at the next login |
+
+The memory buffer keeps the newest 1000 entries and is lost on reboot. [[1a]] Debug messages are not logged by default. [[1b]]
+
+### Read one entry
+
+```text
+2026-10-02 17:35:45 system,error,critical login failure for user admin from 192.168.88.17 via ssh
+```
+
+| Part | Meaning |
+| --- | --- |
+| `2026-10-02 17:35:45` | When it happened, by the clock of the router |
+| `system` | Which part of RouterOS wrote it |
+| `error,critical` | How important it is |
+| The rest | Who, from which address, and with which service |
+
+This entry has three topics, so it matches two of the default rules: it is printed on the terminal and also kept in memory. [[1c]]
 
 ### Rules and actions
 
