@@ -79,9 +79,16 @@ H.04 lists + RAW ──► Chapter I restrict port forwards to a source list ─
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | H.02 + H.03 complete |
 | Test host | A device on the upstream (WAN) network |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Continue with the CHR from H.03. Set Adapter 1 to **Bridged Adapter**. `ether1` is then part of your home network, and any device there can play the outside. |
+| hAP lite | ✅ Yes | The test host is any device in the network of `ether1`. |
 
 **Topology**
 
