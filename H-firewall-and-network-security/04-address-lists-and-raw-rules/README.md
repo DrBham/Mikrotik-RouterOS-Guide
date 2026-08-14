@@ -48,6 +48,19 @@ The action `add-src-to-address-list` puts the source of a matching packet into a
 /ip/firewall/raw/add chain=prerouting action=drop in-interface-list=WAN src-address-list=port-scanners comment="Drop listed hosts"
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `chain=prerouting` | Checks packets as they arrive, before connection tracking. |
+| `action=add-src-to-address-list` | Adds the source address to the list named in `address-list`; the packet then continues with the next rule. |
+| `in-interface-list=WAN` | Packets that arrive on an interface in the `WAN` list. |
+| `protocol=tcp` | Only TCP packets. |
+| `dst-port=23` | Destination port 23 (Telnet). |
+| `src-address-list=!trusted` | Packets whose source address is not in the `trusted` address list. |
+| `action=drop` | Discards the packet without telling the sender. |
+| `src-address-list=port-scanners` | Packets whose source address is in the `port-scanners` address list. |
+
+Full argument list: [`/ip/firewall/raw`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/raw/#ip-firewall-raw)
+
 One packet is enough to list an address, and the source address of a packet can be forged. Keep the addresses you rely on in a `trusted` list: DNS servers, VPN peers, and the gateway of your provider. [[1e]]
 
 ### RAW
@@ -66,6 +79,12 @@ Against SYN floods on the router's own services, turn on SYN cookies. They are o
 ```routeros
 /ip/settings/set tcp-syncookies=yes
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `tcp-syncookies=yes` | Answers with SYN cookies when the queue of half-open connections is full. |
+
+Full argument list: [`/ip/settings`](https://manual.mikrotik.com/docs/cli-reference/ip/settings/#ip-settings)
 
 A RAW drop is stateless: it also drops the replies to connections that your own hosts open to a listed address. [[2c]]
 
