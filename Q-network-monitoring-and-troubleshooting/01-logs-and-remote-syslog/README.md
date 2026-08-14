@@ -68,6 +68,21 @@ Logging is built from **rules** (`/system/logging`: which topics) and **actions*
 | `remote` | Syslog server; default `remote=0.0.0.0`, UDP 514 |
 | `email`, `script` | Mail or a script |
 
+### What the server receives
+
+The format decides what is left of an entry. The same failed login: [[1e]]
+
+| `remote-log-format` | On the server |
+| --- | --- |
+| `default` | `system,error,critical login failure for user guest from 192.168.88.17 via ssh` |
+| `syslog` | `<27>Nov 18 10:43:49 MikroTik login failure for user guest from 192.168.88.17 via ssh` |
+
+`<27>` is the priority: the facility times 8 plus the severity. Here that is 3 (daemon) × 8 + 3 (error) = 27. [[1e]]
+
+- The format `syslog` leaves out the topics. `add-topics-string=yes` puts them in front of the message. [[1f]]
+- The time has no year and no time zone, so the clock of the router must be right (E.04). [[1f]]
+- Over UDP, entries are lost while the server is unreachable. [[1f]] To encrypt the log, use `remote-protocol=tls` with `check-certificate=yes`. [[1g]]
+
 ### Debug and secrets
 
 Debug messages can contain secrets; the manual warns, for example, that `ssh,debug` logs session keys. Keep debug output out of remote and email actions. [[1h]]
@@ -230,14 +245,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/): [[1a]] top of the page · [[1b]] Importance topics · [[1c]] Read the log · [[1d]] How rules match entries · [[1f]] Send the log to a syslog server · [[1h]] Log debug messages for one feature · [[1i]] Find what happened at a certain time · [[1j]] Find out who changed the configuration · [[1k]] Keep the log across reboots · [[1l]] Troubleshoot
+1. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/): [[1a]] top of the page · [[1b]] Importance topics · [[1c]] Read the log · [[1d]] How rules match entries · [[1e]] Message formats · [[1f]] Send the log to a syslog server · [[1g]] Send the log over TLS · [[1h]] Log debug messages for one feature · [[1i]] Find what happened at a certain time · [[1j]] Find out who changed the configuration · [[1k]] Keep the log across reboots · [[1l]] Troubleshoot
 2. [Wireshark Display Filter Reference — syslog](https://www.wireshark.org/docs/dfref/s/syslog.html)
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/ "Logs › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#importance-topics "Logs › Importance topics"
 [1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#read-the-log "Logs › Read the log"
 [1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#how-rules-match-entries "Logs › How rules match entries"
+[1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#message-formats "Logs › Message formats"
 [1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#send-the-log-to-a-syslog-server "Logs › Send the log to a syslog server"
+[1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#send-the-log-over-tls "Logs › Send the log over TLS"
 [1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#log-debug-messages-for-one-feature "Logs › Log debug messages for one feature"
 [1i]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#find-what-happened-at-a-certain-time "Logs › Find what happened at a certain time"
 [1j]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#find-out-who-changed-the-configuration "Logs › Find out who changed the configuration"
