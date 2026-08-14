@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -203,6 +203,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The host table tells you where a device is plugged in.
 - Bridged traffic does not pass the IP firewall unless you ask for it.
 - Some bridge settings restart every port; change them locally.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Where do you look to find the port that a device is connected to?</b></summary>
+
+In the bridge host table: `/interface/bridge/host/print` lists each MAC address with its `on-interface`. [[1d]]
+
+</details>
+
+<details>
+<summary><b>2. A drop rule in `/ip/firewall/filter` does not stop two PCs on the same bridge. Why?</b></summary>
+
+Bridged traffic does not pass the IP firewall unless `use-ip-firewall=yes` is set. [[1i]]
+
+</details>
+
+<details>
+<summary><b>3. The ports lost their `H` flag after a change. What does that mean?</b></summary>
+
+The switch chip no longer forwards the frames; the CPU does. On the hAP lite, VLAN filtering is a common reason. [[1h]]
+
+</details>
+
+<details>
+<summary><b>4. Why does Fast Forward not need MAC learning?</b></summary>
+
+It only works with two running ports, so a frame can leave through only one interface. [[1e]]
+
+</details>
 
 ## 📖 References
 
