@@ -37,7 +37,7 @@ An address list is a named set of addresses or ranges under `/ip/firewall/addres
 /ip/firewall/address-list/add list=blocked address=203.0.113.0/24 comment="Abuse reports"
 ```
 
-Source: [[1d]]
+CLI reference: [`/ip/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list) · Source: [[1d]]
 
 ### Adding addresses from a rule
 
@@ -125,6 +125,8 @@ flowchart LR
 /ip/firewall/address-list/add list=trusted address=192.168.1.1 comment="Upstream gateway and DNS"
 ```
 
+CLI reference: [`/ip/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list)
+
 Replace `192.168.1.1` with the gateway that `/ip/dhcp-client/print detail` shows. The detection rule skips sources in `trusted`. [[1e]] LAN devices need no entry, because both rules match only packets from the WAN.
 
 ### Step 2 — Detection and drop rules
@@ -149,7 +151,7 @@ The port test adds the device to `port-scanners`; after that even ping fails.
 /ip/firewall/raw/print stats
 ```
 
-Source: [[1e]]
+CLI reference: [`/ip/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list) · [`/ip/firewall/raw`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/raw/#ip-firewall-raw) · Source: [[1e]]
 
 ### Verify (CLI)
 
@@ -166,6 +168,8 @@ Source: [[1e]]
 /ip/firewall/address-list/remove [find list=port-scanners]
 /ip/firewall/address-list/remove [find list=trusted]
 ```
+
+CLI reference: [`/ip/firewall/raw`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/raw/#ip-firewall-raw) · [`/ip/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list)
 
 ## 🪟 Method B — WinBox (GUI)
 
