@@ -79,9 +79,7 @@ flowchart LR
 /log/print follow-only where topics~"critical"
 ```
 
-Source: [[1c]]
-
-Unplug and replug a LAN cable while the second command runs (Ctrl+C to stop).
+The first command lists link changes and DHCP events. While the second one runs, open another WinBox window and log in with a wrong password. The failed login appears at once, with your address and the service. [[1c]] Press Ctrl+C to stop.
 
 ### Step 2 — A separate debug buffer
 
