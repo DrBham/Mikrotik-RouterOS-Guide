@@ -105,6 +105,17 @@ flowchart LR
 
 The first command lists link changes and DHCP events. While the second one runs, open another WinBox window and log in with a wrong password. The failed login appears at once, with your address and the service. [[1c]] Press Ctrl+C to stop.
 
+Two more searches that help after a problem:
+
+```routeros
+/log/print where time>"2026-12-28 01:00:00" and time<"2026-12-28 06:00:00"
+/log/print where topics~"system" and message~" by "
+```
+
+The first one shows one night. [[1i]] The second one shows every change of the configuration, with the user and the command. [[1j]]
+
+When the uplink stays up but the provider stops forwarding, the log shows nothing. Use Netwatch (N.04) to log such outages. [[1i]]
+
 ### Step 2 — A separate debug buffer
 
 ```routeros
@@ -219,7 +230,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/): [[1a]] top of the page · [[1b]] Importance topics · [[1c]] Read the log · [[1d]] How rules match entries · [[1f]] Send the log to a syslog server · [[1h]] Log debug messages for one feature · [[1k]] Keep the log across reboots · [[1l]] Troubleshoot
+1. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/): [[1a]] top of the page · [[1b]] Importance topics · [[1c]] Read the log · [[1d]] How rules match entries · [[1f]] Send the log to a syslog server · [[1h]] Log debug messages for one feature · [[1i]] Find what happened at a certain time · [[1j]] Find out who changed the configuration · [[1k]] Keep the log across reboots · [[1l]] Troubleshoot
 2. [Wireshark Display Filter Reference — syslog](https://www.wireshark.org/docs/dfref/s/syslog.html)
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/ "Logs › top of the page"
@@ -228,6 +239,8 @@ Each citation number opens the exact section of the source.
 [1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#how-rules-match-entries "Logs › How rules match entries"
 [1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#send-the-log-to-a-syslog-server "Logs › Send the log to a syslog server"
 [1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#log-debug-messages-for-one-feature "Logs › Log debug messages for one feature"
+[1i]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#find-what-happened-at-a-certain-time "Logs › Find what happened at a certain time"
+[1j]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#find-out-who-changed-the-configuration "Logs › Find out who changed the configuration"
 [1k]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#keep-the-log-across-reboots "Logs › Keep the log across reboots"
 [1l]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#troubleshoot "Logs › Troubleshoot"
 [2]: https://www.wireshark.org/docs/dfref/s/syslog.html "syslog › top of the page"
