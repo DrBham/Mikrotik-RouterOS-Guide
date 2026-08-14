@@ -97,24 +97,32 @@ Renew the laptop's address (`ipconfig /renew`) and read the DHCP conversation.
 
 ```routeros
 /system/logging/add topics=info action=disk
-/file/print
+/system/logging/add topics=warning action=disk
+/system/logging/add topics=error action=disk
+/system/logging/add topics=critical action=disk
+/file/print where name~"^log"
 ```
 
-Source: [[1k]]
+Each topic needs its own rule. One rule with `topics=info,warning` would match only entries that have both topics, and that is none. [[1f]]
 
-Reboot, then check that `log.0.txt` still holds entries from before the reboot.
+Reboot, then read the entries from before the reboot: [[1k]]
 
-### Step 4 — Send warnings to a syslog server
+```routeros
+/log/print where buffer=disk
+```
+
+### Step 4 — Send the log to a syslog server
 
 ```routeros
 /system/logging/action/set remote remote=192.168.88.50 remote-log-format=syslog
+/system/logging/add topics=info action=remote
 /system/logging/add topics=warning action=remote
+/system/logging/add topics=error action=remote
+/system/logging/add topics=critical action=remote
 /log/warning "syslog test"
 ```
 
-Source: [[1f]]
-
-The message appears in the laptop's syslog receiver.
+The last command writes an entry of your own, so that you can see it arrive. [[1f]]
 
 ### Verify (CLI)
 
@@ -132,7 +140,7 @@ The message appears in the laptop's syslog receiver.
 /system/logging/action/remove dhcpdebug
 /system/logging/remove [find action=disk]
 /system/logging/remove [find action=remote]
-/system/logging/action/set remote remote=0.0.0.0
+/system/logging/action/set remote remote=0.0.0.0 remote-log-format=default
 ```
 
 Source: [[1h]]
@@ -149,7 +157,7 @@ Open **Log** and type `dhcp` in the filter box.
 
 ### Step 3 — Remote
 
-Edit the `remote` action: Remote Address `192.168.88.50`, format `syslog`. Add a rule for `warning` to it.
+Edit the `remote` action: Remote Address `192.168.88.50`, format `syslog`. Add one rule for each of `info`, `warning`, `error`, and `critical`, all with the action `remote`.
 
 ### Verify (WinBox)
 
