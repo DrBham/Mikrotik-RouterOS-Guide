@@ -108,6 +108,8 @@ flowchart LR
 /ip/firewall/address-list/add list=secured address=192.168.88.50 comment="Lab laptop"
 ```
 
+CLI reference: [`/ip/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list)
+
 The counting rules match only the WAN, so a LAN address is never counted. In real use, put the public address of your office here. [[1d]]
 
 ### Step 2 — The staged rules
@@ -163,7 +165,7 @@ From the attacker device, open four SSH connections in quick succession (cancel 
 /ip/firewall/address-list/print where list~"^connection|^bruteforce"
 ```
 
-Source: [[1f]]
+CLI reference: [`/ip/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list) · Source: [[1f]]
 
 ### Verify (CLI)
 
@@ -180,6 +182,8 @@ Source: [[1f]]
 /ip/firewall/filter/remove [find comment~"SSH brute force"]
 /ip/firewall/address-list/remove [find list~"^connection|^bruteforce|^secured"]
 ```
+
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/ip/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list)
 
 ## 🪟 Method B — WinBox (GUI)
 
