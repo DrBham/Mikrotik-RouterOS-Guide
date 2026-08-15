@@ -88,9 +88,16 @@ I.01 dst-nat ──► I.02 hairpin NAT (reach the forward from inside) ──�
 
 | Item | Value |
 | --- | --- |
-| Router | MikroTik hAP lite, default configuration + A.03 or ether1 uplink |
+| Router | MikroTik hAP lite or a CHR, default configuration + A.03 or ether1 uplink |
 | Server | Laptop `192.168.88.50` (static lease), running a web server on port 80 |
 | Tester | A phone or PC on the upstream network |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. Set Adapter 1 to **Bridged Adapter**. `ether1` is then part of your home network, and any device there can play the outside. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
