@@ -70,6 +70,13 @@ I.01 forward ──► I.02 hairpin ──► E.03 split DNS as the alternative
 | Starting state | I.01 rule in place, server `192.168.88.50:80` |
 | Client | Second LAN device, e.g. a phone on Wi-Fi |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Continue with the CHR from I.01. The second LAN device is a virtual machine on `ether3`. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
+
 **Topology**
 
 ```mermaid
