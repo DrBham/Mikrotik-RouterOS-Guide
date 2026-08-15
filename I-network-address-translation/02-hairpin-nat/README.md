@@ -40,7 +40,15 @@ A `srcnat` masquerade rule for traffic from the LAN to the server makes the rout
 /ip/firewall/nat add chain=srcnat action=masquerade protocol=tcp src-address=10.0.0.0/24 dst-address=10.0.0.3 out-interface-list=LAN comment="Hairpin NAT"
 ```
 
-Source: [[1a]]
+| Parameter | What it does here |
+| --- | --- |
+| `chain=srcnat` | Holds the rules that rewrite the source of a connection, applied as packets leave. |
+| `action=masquerade` | Rewrites the source to the current address of the outgoing interface. |
+| `protocol=tcp` | Only TCP packets. |
+| `src-address=10.0.0.0/24` | Packets whose source address is in `10.0.0.0/24`. |
+| `out-interface-list=LAN` | Packets about to leave through an interface in the `LAN` list. |
+
+Full argument list: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · Source: [[1a]]
 
 The dstnat rule must also match connections coming from the LAN: rules limited with `in-interface-list=WAN` do not; rules using `dst-address-type=local` without an interface list, or a fixed `dst-address`, do. [[1b]]
 
@@ -106,6 +114,12 @@ Try the page again. It still fails, now for the reason from the theory: the lapt
 ```routeros
 /ip/firewall/nat add chain=srcnat action=masquerade protocol=tcp src-address=192.168.88.0/24 dst-address=192.168.88.50 out-interface-list=LAN comment="Hairpin NAT"
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `src-address=192.168.88.0/24` | Packets whose source address is in `192.168.88.0/24`. |
+
+Full argument list: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
 
 This is the manual's rule with the lab addresses. [[1a]] The position does not matter: the default masquerade rule matches only traffic that leaves through the `WAN` list.
 
