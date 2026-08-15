@@ -124,6 +124,8 @@ Start a simple web server on the laptop, for example with Python: `python -m htt
 /ip/address/print where interface=wlan1
 ```
 
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 Use `ether1` if that is your WAN.
 
 ### Step 2 — Add the port forward
@@ -132,7 +134,7 @@ Use `ether1` if that is your WAN.
 /ip/firewall/nat add chain=dstnat action=dst-nat protocol=tcp dst-port=8080 in-interface-list=WAN dst-address-type=local to-addresses=192.168.88.50 to-ports=80 comment="Lab web server"
 ```
 
-Source: [[1b]]
+CLI reference: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · Source: [[1b]]
 
 ### Step 3 — Test from the upstream network
 
@@ -144,7 +146,7 @@ On the tester, open `http://<hAP-lite-WAN-address>:8080`. The laptop's directory
 /ip/firewall/nat set [find comment="Lab web server"] src-address=<tester-address>
 ```
 
-Source: [[1b]]
+CLI reference: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · Source: [[1b]]
 
 Only the tester can connect now.
 
@@ -161,6 +163,8 @@ Only the tester can connect now.
 ```routeros
 /ip/firewall/nat/remove [find comment="Lab web server"]
 ```
+
+CLI reference: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
 
 ## 🪟 Method B — WinBox (GUI)
 
