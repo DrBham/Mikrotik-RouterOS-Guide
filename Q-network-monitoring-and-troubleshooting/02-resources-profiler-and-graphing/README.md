@@ -121,14 +121,17 @@ Note which classifiers use the most CPU during the download.
 
 | Check | Expected result |
 | --- | --- |
+| CPU during the download | Clearly higher than in Step 1 |
+| Top entry of the profiler | A classifier that handles packets, for example `ethernet`, `firewall`, or `networking` |
 | `/graphs/` from laptop | Interface and resource graphs |
-| `/graphs/` from another address | Refused (`allow-address`) |
+| `/graphs/` from another address | The page opens but lists no graphs [[3c]] |
 
 ## 🔄 Reset Before Method B
 
 ```routeros
 /tool/graphing/interface/remove [find]
 /tool/graphing/resource/remove [find]
+/ip/service/set www available-from=""
 /ip/service/disable www
 ```
 
