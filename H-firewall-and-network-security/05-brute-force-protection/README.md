@@ -82,6 +82,13 @@ Leads to    I.01 Port Forwarding with dst-nat
 | Attacker | A device on the upstream (WAN) side |
 | SSH | Allowed from the WAN for this lab only |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. Set Adapter 1 to **Bridged Adapter**. `ether1` is then part of your home network, and any device there can play the outside. |
+| hAP lite | ✅ Yes | The attacker is any device in the network of `ether1`. |
+
 **Topology**
 
 ```mermaid
