@@ -31,7 +31,13 @@ The hAP lite has one 650 MHz core and 32 MB of RAM. [[4]] Firewall rules, queues
 
 ### Resources
 
-`/system/resource/print` shows the version, uptime, CPU load, memory, and storage; `/system/resource/monitor` shows CPU and memory live; `/system/resource/cpu/print` gives a per-core load summary. [[1a]]
+| Command | What it shows |
+| --- | --- |
+| `/system/resource/print` | Version, uptime, CPU load, memory, and storage [[1a]] |
+| `/system/resource/monitor` | CPU and free memory, live [[1b]] |
+| `/system/resource/cpu/print` | The load of every core [[1c]] |
+
+`cpu-load` is the average of all cores. [[1d]] On a router with four cores, 25 % can mean that one core is completely busy and the other three do nothing. Such a router is slow, although the number looks good. Check the cores.
 
 ### Profiler
 
@@ -185,7 +191,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/): [[1a]] top of the page · [[1b]] Watch usage live · [[1c]] Read per-core breakdown
+1. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/): [[1a]] top of the page · [[1b]] Watch usage live · [[1c]] Read per-core breakdown · [[1d]] Technical details
 2. [RouterOS Manual — Profiler](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/): [[2a]] top of the page · [[2c]] Find a busy process
 3. [RouterOS Manual — Graphing](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/): [[3a]] top of the page · [[3b]] Graph an interface and the router's resources · [[3c]] Control who can see the graphs · [[3e]] Web pages
 4. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
@@ -194,6 +200,7 @@ Each citation number opens the exact section of the source.
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/ "Resource › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#watch-usage-live "Resource › Watch usage live"
 [1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#read-per-core-breakdown "Resource › Read per-core breakdown"
+[1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#technical-details "Resource › Technical details"
 [2a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/ "Profiler › top of the page"
 [2c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/#find-a-busy-process "Profiler › Find a busy process"
 [3a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/ "Graphing › top of the page"
