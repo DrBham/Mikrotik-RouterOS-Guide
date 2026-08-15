@@ -87,6 +87,19 @@ The format decides what is left of an entry. The same failed login: [[1e]]
 
 Debug messages can contain secrets; the manual warns, for example, that `ssh,debug` logs session keys. Keep debug output out of remote and email actions. [[1h]]
 
+### When you need MikroTik support
+
+The support file is a snapshot of the router for the engineers of MikroTik: the configuration, the log, the state of the processes, and crash data. [[3a]] Create it while the problem is present, before you reboot or upgrade:
+
+```routeros
+/system/sup-output name=support
+```
+
+- Download `support.rif` from **Files** and send it only through the MikroTik support page. It contains your whole configuration.
+- After a crash, RouterOS writes `autosupout.rif` by itself. Send that file too. [[3b]]
+- You can look inside with the Supout.rif viewer of your MikroTik account. [[3a]]
+- If the file list has a `flash` folder, files outside it are lost on reboot. Use `name=flash/support`. [[3c]]
+
 ### How it connects
 
 ```text
@@ -219,6 +232,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 | --- | --- | --- |
 | Log empty after reboot | Only the memory action is used [[1l]] | Add a disk or remote action. |
 | Rule never matches | Entry lacks one of the listed topics [[1d]] | A rule needs all its topics. |
+| Every entry shows twice | Two actions store it, for example memory and disk | Add `where buffer=memory`. [[1l]] |
+| `action name can contain only letters and numbers` | The name has a `-` or `_` | Use a name such as `dhcpdebug`. [[1l]] |
 | Syslog receiver gets nothing | Laptop firewall blocks UDP 514 | Allow it on the laptop. |
 
 ## 🚧 Limitations
@@ -247,6 +262,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/): [[1a]] top of the page · [[1b]] Importance topics · [[1c]] Read the log · [[1d]] How rules match entries · [[1e]] Message formats · [[1f]] Send the log to a syslog server · [[1g]] Send the log over TLS · [[1h]] Log debug messages for one feature · [[1i]] Find what happened at a certain time · [[1j]] Find out who changed the configuration · [[1k]] Keep the log across reboots · [[1l]] Troubleshoot
 2. [Wireshark Display Filter Reference — syslog](https://www.wireshark.org/docs/dfref/s/syslog.html)
+3. [RouterOS Manual — Supout.rif](https://manual.mikrotik.com/docs/getting-started/supout-rif/): [[3a]] top of the page · [[3b]] Automatic supout after a crash · [[3c]] Create the file
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/ "Logs › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#importance-topics "Logs › Importance topics"
@@ -261,6 +277,9 @@ Each citation number opens the exact section of the source.
 [1k]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#keep-the-log-across-reboots "Logs › Keep the log across reboots"
 [1l]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/#troubleshoot "Logs › Troubleshoot"
 [2]: https://www.wireshark.org/docs/dfref/s/syslog.html "syslog › top of the page"
+[3a]: https://manual.mikrotik.com/docs/getting-started/supout-rif/ "Supout.rif › top of the page"
+[3b]: https://manual.mikrotik.com/docs/getting-started/supout-rif/#automatic-supout-after-a-crash "Supout.rif › Automatic supout after a crash"
+[3c]: https://manual.mikrotik.com/docs/getting-started/supout-rif/#create-the-file "Supout.rif › Create the file"
 
 ---
 
