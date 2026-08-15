@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -232,6 +232,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - A relay turns a local broadcast into a routed unicast to a central server.
 - The server matches the relay by its `local-address`.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Why can a DHCP server not serve another network without a relay?</b></summary>
+
+The client asks with a broadcast, and routers do not forward broadcasts. The relay turns the request into a message to the server. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. One server has pools for two relayed networks. How does it choose the pool?</b></summary>
+
+By the relay address in `giaddr`: each server entry answers only the requests from the relay in its `relay` property. [[1c]]
+
+</details>
+
+<details>
+<summary><b>3. The relay counters show requests but no replies. Which side do you check?</b></summary>
+
+The server side: its `relay=` value, its pool, and the link between relay and server.
+
+</details>
+
+<details>
+<summary><b>4. A relay was added, but nothing is forwarded. What is the first thing to look at?</b></summary>
+
+Whether it is enabled. New relays are created disabled. [[1b]]
+
+</details>
 
 ## 📖 References
 
