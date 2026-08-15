@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -209,6 +209,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Bonding is mainly about redundancy; one connection rarely gets faster.
 - Put the address on the bond, never on its members.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. You bond two 1 Gbps links with LACP. How fast is one download?</b></summary>
+
+At most 1 Gbps. A hash of the packet headers assigns each connection to one link. [[1d]]
+
+</details>
+
+<details>
+<summary><b>2. Where does the IP address go?</b></summary>
+
+On the bond. The member interfaces must not have addresses of their own. [[1b]]
+
+</details>
+
+<details>
+<summary><b>3. The path behind a media converter breaks, but the port stays up. Which monitoring type notices it?</b></summary>
+
+ARP monitoring. MII monitoring only looks at the local link state. [[1i]]
+
+</details>
+
+<details>
+<summary><b>4. `monitor` shows no `lacp-partner-system-id`. What does that tell you?</b></summary>
+
+The other end does not run LACP on these links. [[1d]]
+
+</details>
 
 ## 📖 References
 
