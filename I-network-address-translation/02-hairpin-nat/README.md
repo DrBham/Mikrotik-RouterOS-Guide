@@ -105,6 +105,8 @@ From the phone on the LAN, open `http://<WAN-address>:8080`: it fails. The dstna
 /ip/firewall/nat set [find comment="Lab web server"] !in-interface-list
 ```
 
+CLI reference: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
+
 A `!` before a parameter name in `set` unsets that parameter. [[2]] The rule still requires `dst-address-type=local`, so it only matches connections to the router's own addresses. [[1b]]
 
 Try the page again. It still fails, now for the reason from the theory: the laptop answers the phone directly, and the phone discards the reply because it comes from the wrong address. [[1a]]
@@ -140,6 +142,8 @@ The phone now loads the page. The laptop's web server log shows the router's add
 /ip/firewall/nat/remove [find comment="Hairpin NAT"]
 /ip/firewall/nat set [find comment="Lab web server"] in-interface-list=WAN
 ```
+
+CLI reference: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
 
 ## 🪟 Method B — WinBox (GUI)
 
