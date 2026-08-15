@@ -122,7 +122,26 @@ add chain=input action=accept protocol=tcp dst-port=22 in-interface-list=WAN src
 add chain=input action=drop protocol=tcp dst-port=22 in-interface-list=WAN comment="SSH brute force: drop blacklisted" place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
 
-Source: [[1a]]
+| Parameter | What it does here |
+| --- | --- |
+| `chain=input` | Checks packets addressed to the router itself. |
+| `action=add-src-to-address-list` | Adds the source address to the list named in `address-list`; the packet then continues with the next rule. |
+| `protocol=tcp` | Only TCP packets. |
+| `dst-port=22` | Destination port 22 (SSH). |
+| `connection-state=new` | Packets that start a new connection. |
+| `in-interface-list=WAN` | Packets that arrive on an interface in the `WAN` list. |
+| `src-address-list=connection3` | Packets whose source address is in the `connection3` address list. |
+| `address-list-timeout=1d` | The address stays in the list for 1 day, then RouterOS removes it. |
+| `src-address-list=connection2` | Packets whose source address is in the `connection2` address list. |
+| `address-list-timeout=1h` | The address stays in the list for 1 hour, then RouterOS removes it. |
+| `src-address-list=connection1` | Packets whose source address is in the `connection1` address list. |
+| `address-list-timeout=15m` | The address stays in the list for 15 minutes, then RouterOS removes it. |
+| `address-list-timeout=5m` | The address stays in the list for 5 minutes, then RouterOS removes it. |
+| `action=accept` | Lets the packet through; later rules in the chain are not checked. |
+| `src-address-list=!bruteforce_blacklist` | Packets whose source address is not in the `bruteforce_blacklist` address list. |
+| `action=drop` | Discards the packet without telling the sender. |
+
+Full argument list: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · Source: [[1a]]
 
 ### Step 3 — Exempt rule above the counters
 
@@ -130,7 +149,11 @@ Source: [[1a]]
 /ip/firewall/filter/add chain=input action=accept protocol=tcp dst-port=22 src-address-list=secured comment="SSH brute force: trusted" place-before=[find comment="SSH brute force: blacklist"]
 ```
 
-Source: [[1d]]
+| Parameter | What it does here |
+| --- | --- |
+| `src-address-list=secured` | Packets whose source address is in the `secured` address list. |
+
+Full argument list: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · Source: [[1d]]
 
 ### Step 4 — Trigger it from the WAN side
 
