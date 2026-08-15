@@ -45,7 +45,14 @@ When the WAN address changes (DHCP, PPPoE), match the WAN instead of a fixed add
 /ip/firewall/nat add chain=dstnat action=dst-nat protocol=tcp dst-port=8443 in-interface-list=WAN dst-address-type=local to-addresses=10.0.0.3 to-ports=443 comment="Web server, any public address"
 ```
 
-Source: [[1b]]
+| Parameter | What it does here |
+| --- | --- |
+| `protocol=tcp` | Only TCP packets. |
+| `dst-port=22` | Destination port 22 (SSH). |
+| `dst-port=8080` | Destination port 8080 (the public port chosen for this lab). |
+| `dst-port=8443` | Destination port 8443 (the public port chosen for this lab). |
+
+Full argument list: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · Source: [[1b]]
 
 ### One connection, step by step
 
