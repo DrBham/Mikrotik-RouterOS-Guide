@@ -43,6 +43,17 @@ The hAP lite has one 650 MHz core and 32 MB of RAM. [[4]] Firewall rules, queues
 
 `/tool/profile` shows which parts of RouterOS use the CPU, grouped by classifiers such as `console`, `wireless`, `bridging`, and `firewall`. [[2a]] `cpu=total` is the default; `cpu=all` or a core number shows individual cores. [[2a]]
 
+The name at the top tells you where to look next. The meanings come from the manual [[2b]], the advice is my own:
+
+| Classifier | Meaning | Look at |
+| --- | --- | --- |
+| `firewall` | Packets go through the firewall rules | FastTrack (H.03), the number of rules |
+| `queuing` | Packets wait in queues | Queues that nobody needs (K.02) |
+| `ethernet`, `bridging`, `wireless` | Packets are moved between ports | Normal during a transfer; hardware offload (D.02) |
+| `encrypting`, `ipsec`, `wireguard` | A VPN encrypts the traffic | The speed that this router can reach (M.02) |
+| `console` | A script or an open terminal | A script that never ends (E.06) |
+| `idle` | Free CPU time | Nothing |
+
 ### Graphing
 
 Nothing is graphed by default; rules for interfaces, resources, and queues are added under `/tool/graphing`. [[3a]] Graphs are served by the router's web service at `/graphs/`, with averages kept for a day, week, month, and year. [[3b]] The default `allow-address` is `0.0.0.0/0`, so always restrict it. [[3c]]
@@ -192,7 +203,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/): [[1a]] top of the page · [[1b]] Watch usage live · [[1c]] Read per-core breakdown · [[1d]] Technical details
-2. [RouterOS Manual — Profiler](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/): [[2a]] top of the page · [[2c]] Find a busy process
+2. [RouterOS Manual — Profiler](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/): [[2a]] top of the page · [[2b]] Classifiers · [[2c]] Find a busy process
 3. [RouterOS Manual — Graphing](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/): [[3a]] top of the page · [[3b]] Graph an interface and the router's resources · [[3c]] Control who can see the graphs · [[3e]] Web pages
 4. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
 5. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/): [[5]] Management service ports
@@ -202,6 +213,7 @@ Each citation number opens the exact section of the source.
 [1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#read-per-core-breakdown "Resource › Read per-core breakdown"
 [1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#technical-details "Resource › Technical details"
 [2a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/ "Profiler › top of the page"
+[2b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/#classifiers "Profiler › Classifiers"
 [2c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/#find-a-busy-process "Profiler › Find a busy process"
 [3a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/ "Graphing › top of the page"
 [3b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/#graph-an-interface-and-the-routers-resources "Graphing › Graph an interface and the router's resources"
