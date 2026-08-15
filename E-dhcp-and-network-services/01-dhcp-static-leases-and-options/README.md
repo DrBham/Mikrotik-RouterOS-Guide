@@ -64,6 +64,15 @@ E.01 fixed address ──► Chapter I port forwarding target ──► Chapter 
 | Client | Laptop on ether2, DHCP |
 | Fixed address | `192.168.88.50` |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>static lease 192.168.88.50"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Find the laptop's lease
@@ -156,6 +165,10 @@ Same as Method A Step 3.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -163,6 +176,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Laptop keeps the old address | Old lease not released | `ipconfig /release`, then `/renew`. |
 | Two devices with one address | Static address inside the pool given to another device | Use addresses outside the pool; static addresses are not conflict-checked. [1] |
 | Rate limit has no effect | FastTrack bypass | See Chapter K. [4] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Static addresses are not conflict-checked, so keep them outside any address used elsewhere.
 
 ## ⚡ Quick Recap
 
