@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -209,6 +209,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Use static leases, not manual addresses, for devices that need a fixed IP.
 - Keep static addresses outside the dynamic pool.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. A printer must always have the same address. Why is a static lease better than typing the address on the printer?</b></summary>
+
+The printer keeps using DHCP and still receives the right gateway and DNS, and nothing changes on the device. [[1f]]
+
+</details>
+
+<details>
+<summary><b>2. The lease time is 30 minutes. When does the client ask to renew it for the first time?</b></summary>
+
+After 15 minutes, at 50% of the lease time. [[3]]
+
+</details>
+
+<details>
+<summary><b>3. You set option 6 in the network entry and again on one lease. Which value does that client get?</b></summary>
+
+The value on the lease. The order is RADIUS, lease, server, network. [[1b]]
+
+</details>
+
+<details>
+<summary><b>4. Why does `rate-limit` fail on a dynamic lease?</b></summary>
+
+Only static leases can have a rate limit, so make the lease static first. [[1c]]
+
+</details>
 
 ## 📖 References
 
