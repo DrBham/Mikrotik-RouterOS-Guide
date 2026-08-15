@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -178,6 +178,38 @@ Same checks as [Verify (CLI)](#verify-cli). Disable mirroring afterwards.
 - The switch chip, not RouterOS, decides which hardware features exist.
 - Mirroring turns any port into a capture point.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Why does the mirror target have to be on the same switch chip as the source?</b></summary>
+
+The chip copies the frames itself, so both ports must belong to it. [[1c]]
+
+</details>
+
+<details>
+<summary><b>2. You want the frames in the router's own packet sniffer instead of on a laptop. Which target do you set?</b></summary>
+
+`mirror-target=cpu`: the chip then sends the copies to its CPU port. [[1c]]
+
+</details>
+
+<details>
+<summary><b>3. Two tenants on ether2 and ether3 must reach only the uplink ether1. Which setting do you use?</b></summary>
+
+`forwarding-override=ether1` on both ports, if all three belong to the same switch chip. [[1d]]
+
+</details>
+
+<details>
+<summary><b>4. Why is a packet sniffer on the router sometimes blind to LAN traffic?</b></summary>
+
+Hardware-forwarded frames never reach the CPU. [[6b]] Mirroring or a disabled offload makes them visible.
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
@@ -187,7 +219,7 @@ Each citation number opens the exact section of the source.
 3. [MikroTik — hAP lite (RB941-2nD) product page](https://mikrotik.com/product/RB941-2nD)
 4. [RouterOS CLI Reference — interface/ethernet/switch](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/): [[4]] interface/ethernet/switch
 5. [RouterOS CLI Reference — interface/bridge/port](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/): [[5]] interface/bridge/port
-6. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[6a]] Atheros8227, Atheros7240
+6. [RouterOS Manual — Bridging and Switching](https://manual.mikrotik.com/docs/bridging-and-switching/): [[6a]] Atheros8227, Atheros7240 · [[6b]] Bridge hardware offloading
 
 [1a]: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/ "Switch Chip Features › top of the page"
 [1b]: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features/#features "Switch Chip Features › Features"
@@ -198,6 +230,7 @@ Each citation number opens the exact section of the source.
 [4]: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/#interface-ethernet-switch-rbswitch "interface/ethernet/switch › interface/ethernet/switch"
 [5]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port "interface/bridge/port › interface/bridge/port"
 [6a]: https://manual.mikrotik.com/docs/bridging-and-switching/#atheros8227-atheros7240 "Bridging and Switching › Atheros8227, Atheros7240"
+[6b]: https://manual.mikrotik.com/docs/bridging-and-switching/#bridge-hardware-offloading "Bridging and Switching › Bridge hardware offloading"
 
 ---
 
