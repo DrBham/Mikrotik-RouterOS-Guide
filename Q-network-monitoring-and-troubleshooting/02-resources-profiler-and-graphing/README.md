@@ -65,6 +65,19 @@ Nothing is graphed by default; rules for interfaces, resources, and queues are a
 
 Source: [[3b]]
 
+Each point in a graph is an average: [[3b]]
+
+| Graph | One point covers |
+| --- | --- |
+| Daily | 5 minutes |
+| Weekly | 30 minutes |
+| Monthly | 2 hours |
+| Yearly | 1 day |
+
+That hides short peaks. A download of one minute at 50 Mbit/s appears as 10 Mbit/s in the daily graph (50 × 1 ÷ 5) and is almost invisible in the weekly one.
+
+With `store-on-disk=yes`, the default, the graphs survive a reboot but write to the flash storage. For a short test on a router with little storage, set it to `no`. [[3d]]
+
 > [!NOTE]
 > A.06 disabled the `www` service. Graphs need it, so this lab re-enables it for the LAN only (Step 4).
 
@@ -128,8 +141,8 @@ Note which classifiers use the most CPU during the download.
 ```routeros
 /ip/service/enable www
 /ip/service/set www available-from=192.168.88.0/24
-/tool/graphing/interface/add interface=ether1 allow-address=192.168.88.50/32
-/tool/graphing/resource/add allow-address=192.168.88.50/32
+/tool/graphing/interface/add interface=ether1 allow-address=192.168.88.50/32 store-on-disk=no
+/tool/graphing/resource/add allow-address=192.168.88.50/32 store-on-disk=no
 ```
 
 [[3b]][[5]] After a few minutes, open `http://192.168.88.1/graphs/` on the laptop.
@@ -164,7 +177,7 @@ Note which classifiers use the most CPU during the download.
 
 ### Step 3 — Graphing
 
-**Tools → Graphing → Interface Rules → +** and **Resource Rules → +**, Allow Address `192.168.88.50/32`.
+**Tools → Graphing → Interface Rules → +** and **Resource Rules → +**, Allow Address `192.168.88.50/32`, Store on Disk off.
 
 ### Verify (WinBox)
 
@@ -204,7 +217,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/): [[1a]] top of the page · [[1b]] Watch usage live · [[1c]] Read per-core breakdown · [[1d]] Technical details
 2. [RouterOS Manual — Profiler](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler/): [[2a]] top of the page · [[2b]] Classifiers · [[2c]] Find a busy process
-3. [RouterOS Manual — Graphing](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/): [[3a]] top of the page · [[3b]] Graph an interface and the router's resources · [[3c]] Control who can see the graphs · [[3e]] Web pages
+3. [RouterOS Manual — Graphing](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/): [[3a]] top of the page · [[3b]] Graph an interface and the router's resources · [[3c]] Control who can see the graphs · [[3d]] Keep the graphs across reboots · [[3e]] Web pages
 4. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
 5. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/): [[5]] Management service ports
 
@@ -218,6 +231,7 @@ Each citation number opens the exact section of the source.
 [3a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/ "Graphing › top of the page"
 [3b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/#graph-an-interface-and-the-routers-resources "Graphing › Graph an interface and the router's resources"
 [3c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/#control-who-can-see-the-graphs "Graphing › Control who can see the graphs"
+[3d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/#keep-the-graphs-across-reboots "Graphing › Keep the graphs across reboots"
 [3e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/#web-pages "Graphing › Web pages"
 [4]: https://mikrotik.com/product/RB941-2nD "hAP lite (RB941-2nD) › top of the page"
 [5]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#management-service-ports "Securing your router › Management service ports"
