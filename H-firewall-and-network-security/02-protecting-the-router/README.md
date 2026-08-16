@@ -79,6 +79,15 @@ Leads to    H.03 Protecting the LAN · H.04 Address Lists and RAW Rules · M.02 
 | Starting state | Chapter C build (C.02 + C.05 + C.06), lists `WAN` and `LAN` |
 | Laptop | ether2, `192.168.88.x` |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"WAN list"| R["hAP lite<br/>input chain"]
+    R ---|"LAN list, ether2<br/>192.168.88.0/24"| PC["Laptop"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Turn on safe mode
@@ -156,6 +165,10 @@ Click **Safe Mode** in WinBox.
 
 Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep the changes.
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -163,6 +176,12 @@ Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep th
 | WinBox disconnects after the last rule | Your address or interface not allowed | Safe mode undoes it; fix the list or `LAN` membership. [1] |
 | Router cannot resolve names or update | Established rule missing or below the drop | Order matters. [1] |
 | No rule counts anything | Rules in `forward` instead of `input` | H.01. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Testing from the WAN uses a device on the upstream network, not the real internet.
 
 ## ⚡ Quick Recap
 
