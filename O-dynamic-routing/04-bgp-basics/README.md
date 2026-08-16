@@ -60,6 +60,14 @@ RouterOS learns the remote AS from the peer's OPEN message rather than from conf
 > [!WARNING]
 > BGP is not supported on SMIPS devices such as the hAP lite. [1] This lab uses CHR.
 
+### How it connects
+
+```text
+Builds on   O.01 Dynamic Routing and OSPF Concepts
+This topic  O.04 BGP Basics
+Leads to    P.01 IPv6 Addressing
+```
+
 ## Lab Environment
 
 ```text
@@ -207,6 +215,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [O.03 — OSPF Areas and Default Route](../03-ospf-areas-and-default-route/README.md) · **Next:** Chapter P — IPv6 Networking
+**Previous:** [O.03 — OSPF Areas and Default Route](../03-ospf-areas-and-default-route/README.md) · **Next:** [P.01 — IPv6 Addressing](../../P-ipv6-networking/01-ipv6-addressing/README.md)
 
 [Back to the main learning journal](../../README.md)
