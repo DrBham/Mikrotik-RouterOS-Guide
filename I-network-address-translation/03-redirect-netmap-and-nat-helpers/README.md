@@ -86,8 +86,15 @@ I.03 redirect ──► E.03 local DNS for every device ──► Chapter K, L H
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite, default configuration + A.03 |
+| Device | MikroTik hAP lite or a CHR, default configuration + A.03 |
 | Laptop | DNS set manually to `8.8.8.8` to simulate a hard-coded device |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
