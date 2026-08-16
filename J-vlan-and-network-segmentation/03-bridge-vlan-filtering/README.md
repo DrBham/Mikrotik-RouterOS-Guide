@@ -81,6 +81,17 @@ Leads to    J.04 Inter-VLAN Routing and Isolation
 | Starting state | Empty configuration (A.05) |
 | Management | MAC WinBox until the MGMT VLAN works |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    SW["hAP lite or CHR<br/>bridge1, VLAN filtering"]
+    SW ---|"ether1 trunk<br/>VLAN 20, 30, 99"| UPL["Router or trunk uplink"]
+    SW ---|"ether2 access VLAN 20"| P20["PC-20"]
+    SW ---|"ether3 access VLAN 30"| P30["PC-30"]
+    SW ---|"MGMT VLAN 99"| SW
+```
+
 > [!WARNING]
 > Use safe mode (Ctrl+X). Keep a MAC WinBox session open from a port that you will not change.
 
@@ -159,6 +170,10 @@ Reset to an empty configuration (A.05) and reconnect by MAC.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -166,6 +181,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Locked out after enabling filtering | Management VLAN missing on the bridge | Safe mode, or reset. [3] |
 | Access ports see each other's traffic | Several VLAN IDs in one access entry | One entry per access VLAN. [3] |
 | PVID seems ignored | Filtering not enabled yet | PVID only works with filtering on. [3] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Mistakes while enabling VLAN filtering can cut management access; keep MAC WinBox or safe mode ready.
 
 ## ⚡ Quick Recap
 
