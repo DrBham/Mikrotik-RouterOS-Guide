@@ -78,6 +78,15 @@ A.07 backup ──► taken before A.08 upgrade and before any risky lab
 | RouterOS version | `TODO` |
 | Starting state | A.06 configuration (own user, services limited) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox, backup copies"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Print an export
@@ -204,6 +213,10 @@ Change the ether3 comment, then in **Files** select `lab-a07.backup`, click **Re
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -212,6 +225,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Import stops with an error | An entry already exists; import only adds [2] | Run on a clean router, or edit the `.rsc`. |
 | Exported Wi-Fi password missing | Sensitive values are hidden by default [2] | Expected. Use `show-sensitive` only for private files. |
 | Users missing after import | Exports do not contain user accounts [2] | Recreate users, or restore a backup. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- A binary backup is meant for the same device; use an export to move a configuration to another model.
 
 ## ⚡ Quick Recap
 
