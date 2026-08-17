@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -225,11 +225,43 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Static entries give LAN devices names without a separate DNS server.
 - FWD entries split DNS by domain.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. You add `nas.lan` on the router, but one phone cannot resolve it. What do you check?</b></summary>
+
+Which DNS server the phone uses. Static entries only work for devices that ask the router. [[1i]]
+
+</details>
+
+<details>
+<summary><b>2. `nslookup 192.168.88.20` returns `nas.lan`, but you never created a PTR record. Why?</b></summary>
+
+The router answers reverse lookups for static addresses by itself. [[1b]]
+
+</details>
+
+<details>
+<summary><b>3. You changed an entry and still get the old address. What do you flush, and in which order?</b></summary>
+
+First the router with `/ip/dns/cache/flush` [[1e]], then the laptop with `ipconfig /flushdns`.
+
+</details>
+
+<details>
+<summary><b>4. What is the difference between NXDOMAIN and a FWD entry without `forward-to`?</b></summary>
+
+NXDOMAIN says that the name does not exist. FWD without a server sends the query to the normal upstream servers. [[1d]]
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[1a]] How the router answers a query · [[1b]] Local names · [[1c]] More record types and regular expressions · [[1d]] Send a domain to another DNS server · [[1e]] Check and troubleshoot · [[1f]] Cache · [[1g]] DNS over HTTPS · [[1h]] Use the router as the DNS server for your network
+1. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[1a]] How the router answers a query · [[1b]] Local names · [[1c]] More record types and regular expressions · [[1d]] Send a domain to another DNS server · [[1e]] Check and troubleshoot · [[1f]] Cache · [[1g]] DNS over HTTPS · [[1h]] Use the router as the DNS server for your network · [[1i]] top of the page
 
 [1a]: https://manual.mikrotik.com/docs/network-management/dns/#how-the-router-answers-a-query "DNS › How the router answers a query"
 [1b]: https://manual.mikrotik.com/docs/network-management/dns/#local-names "DNS › Local names"
@@ -239,6 +271,7 @@ Each citation number opens the exact section of the source.
 [1f]: https://manual.mikrotik.com/docs/network-management/dns/#cache "DNS › Cache"
 [1g]: https://manual.mikrotik.com/docs/network-management/dns/#dns-over-https "DNS › DNS over HTTPS"
 [1h]: https://manual.mikrotik.com/docs/network-management/dns/#use-the-router-as-the-dns-server-for-your-network "DNS › Use the router as the DNS server for your network"
+[1i]: https://manual.mikrotik.com/docs/network-management/dns/ "DNS › top of the page"
 
 ---
 
