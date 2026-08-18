@@ -38,6 +38,15 @@ Devices with hard-coded DNS servers ignore DHCP and bypass the router's local na
 /ip/firewall/nat add chain=dstnat action=redirect protocol=udp dst-port=53 in-interface-list=LAN to-ports=53 comment="DNS to the router"
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `chain=dstnat` | Holds the rules that rewrite the destination of a connection, applied as packets arrive. |
+| `protocol=udp` | Only UDP packets. |
+| `dst-port=53` | Destination port 53 (DNS). |
+| `in-interface-list=LAN` | Packets that arrive on an interface in the `LAN` list. |
+
+Full argument list: [`/ip/dns`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/#ip-dns) · [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
+
 The manual adds the same rule for TCP. [[1a]]
 
 ### Netmap
@@ -49,7 +58,17 @@ The manual adds the same rule for TCP. [[1a]]
 /ip/firewall/nat add chain=srcnat action=netmap src-address=10.0.0.8/29 out-interface-list=WAN to-addresses=172.16.16.8/29 comment="1:1 NAT, to the public addresses" place-before=[find comment="Masquerade the local network"]
 ```
 
-Source: [[1b]]
+| Parameter | What it does here |
+| --- | --- |
+| `dst-address=172.16.16.8/29` | Packets whose destination address is in `172.16.16.8/29`. |
+| `in-interface-list=WAN` | Packets that arrive on an interface in the `WAN` list. |
+| `to-addresses` | The range to translate to; each address keeps its position in the range. |
+| `chain=srcnat` | Holds the rules that rewrite the source of a connection, applied as packets leave. |
+| `src-address=10.0.0.8/29` | Packets whose source address is in `10.0.0.8/29`. |
+| `out-interface-list=WAN` | Packets about to leave through an interface in the `WAN` list. |
+| `place-before=[find comment="Masquerade the local network"]` | Inserts the rule above the one that `find` selects, because the first matching rule decides. |
+
+Full argument list: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · Source: [[1b]]
 
 ### NAT helpers
 
@@ -73,6 +92,15 @@ With UPnP, an application asks the router for a port forward, and the router cre
 /ip/upnp/interfaces/add interface=ether1 type=external
 /ip/upnp/interfaces/add interface=bridge type=internal
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `enabled=yes` | Turns UPnP on, so devices on an internal interface can ask for a port forward. |
+| `interface` | The interface the entry is about. |
+| `type=external` | This side leads to the internet; ports are opened here. |
+| `type=internal` | Clients on this side may ask for a port forward. |
+
+Full argument list: [`/ip/upnp`](https://manual.mikrotik.com/docs/cli-reference/ip/upnp/#ip-upnp) · [`/ip/upnp/interfaces`](https://manual.mikrotik.com/docs/cli-reference/ip/upnp/interfaces/#ip-upnp-interfaces)
 
 The price is control: any device on the internal interface can open a port without a login, even for another device. [[2b]] Leave it off unless you need it. To see what it opened, print the dynamic rules: `/ip/firewall/nat/print where dynamic`. [[2c]]
 
@@ -119,7 +147,11 @@ Set the laptop's DNS to `8.8.8.8` manually. Run `nslookup nas.lan` (the E.03 ent
 /ip/firewall/nat add chain=dstnat action=redirect protocol=tcp dst-port=53 in-interface-list=LAN to-ports=53 comment="DNS to the router"
 ```
 
-Source: [[1a]]
+| Parameter | What it does here |
+| --- | --- |
+| `protocol=tcp` | Only TCP packets. |
+
+Full argument list: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · Source: [[1a]]
 
 ### Step 3 — Test
 
