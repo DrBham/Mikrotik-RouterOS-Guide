@@ -105,6 +105,6 @@ Flags include `L` for link-local, `G` for global, and `D` for dynamic. [5] Every
 
 ---
 
-**Previous:** [O.04 — BGP Basics](../../O-dynamic-routing/04-bgp-basics/README.md) · **Next:** P.02 — Neighbor Discovery and SLAAC
+**Previous:** [O.04 — BGP Basics](../../O-dynamic-routing/04-bgp-basics/README.md) · **Next:** [P.02 — Neighbor Discovery and SLAAC](../02-neighbor-discovery-and-slaac/README.md)
 
 [Back to the main learning journal](../../README.md)
