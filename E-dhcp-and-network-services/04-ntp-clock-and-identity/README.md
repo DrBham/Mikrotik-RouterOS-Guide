@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -200,6 +200,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Name every router; it prevents mistakes in multi-router labs.
 - Enable NTP before you rely on logs or certificates.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The NTP client shows `waiting`. What does that mean?</b></summary>
+
+No server is usable yet. Check internet access, DNS, and UDP port 123. [[4b]]
+
+</details>
+
+<details>
+<summary><b>2. NTP is synchronised, but the log is one hour off. Is NTP broken?</b></summary>
+
+No. NTP carries UTC; the time zone and daylight saving time are set in `/system/clock`. [[4a]]
+
+</details>
+
+<details>
+<summary><b>3. Why should the NTP server not use the local clock as its source?</b></summary>
+
+The router's clock drifts without an external source. [[4c]]
+
+</details>
+
+<details>
+<summary><b>4. Where else does the identity appear besides the prompt?</b></summary>
+
+In neighbour discovery, as the SNMP system name, and as the DHCP client host name. [[1a]]
+
+</details>
 
 ## 📖 References
 
