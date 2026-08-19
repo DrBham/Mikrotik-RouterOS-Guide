@@ -163,7 +163,7 @@ Full argument list: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-re
 /ip/firewall/service-port print
 ```
 
-Source: [[1c]]
+CLI reference: [`/ip/firewall/service-port`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/service-port/#ip-firewall-service-port) · Source: [[1c]]
 
 ### Verify (CLI)
 
@@ -177,6 +177,8 @@ Source: [[1c]]
 ```routeros
 /ip/firewall/nat/remove [find comment="DNS to the router"]
 ```
+
+CLI reference: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
 
 ## 🪟 Method B — WinBox (GUI)
 
