@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -162,6 +162,38 @@ Same checks as [Verify (CLI)](#verify-cli). Disable DDNS afterwards unless you n
 
 - IP Cloud gives a stable name for a changing address.
 - The name reveals the serial number and public address; treat it as private.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The router is behind another router. Which address does the DDNS name point to?</b></summary>
+
+The public address of the outer router, because the cloud uses the address it received the request from. [[1b]]
+
+</details>
+
+<details>
+<summary><b>2. Does enabling DDNS open a port on the router?</b></summary>
+
+No. It only publishes a name; the default firewall still drops connections from the internet. [[1c]]
+
+</details>
+
+<details>
+<summary><b>3. Your public address changed five minutes ago. Why does the name already work?</b></summary>
+
+Behind NAT the router sends an update every minute, and the TTL of the name is 60 seconds. [[1a]]
+
+</details>
+
+<details>
+<summary><b>4. Why should you think before you publish the name in a screenshot?</b></summary>
+
+It contains the serial number of the device. [[1a]]
+
+</details>
 
 ## 📖 References
 
