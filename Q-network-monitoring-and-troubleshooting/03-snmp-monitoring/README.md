@@ -65,7 +65,7 @@ Leads to    Q.04 Traffic Flow
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite |
-| Collector | Laptop `192.168.88.50` with an SNMP browser or `snmpwalk` |
+| Collector | The router itself for the first test; then the laptop `192.168.88.50` with an SNMP tool such as `snmpwalk` |
 
 **Topology**
 
@@ -82,7 +82,7 @@ flowchart LR
 
 ```routeros
 /snmp/set enabled=yes contact="Lab" location="Desk"
-/snmp/community/add name=monit addresses=192.168.88.50/32 security=none read-access=yes
+/snmp/community/add name=monit addresses=192.168.88.50/32,192.168.88.1/32 security=none read-access=yes
 /snmp/community/set [find name=public] addresses=192.168.88.50/32
 ```
 
@@ -96,9 +96,22 @@ Source: [[1c]]
 
 Source: [[1e]]
 
-### Step 3 — Read from the laptop
+### Step 3 — Read the values
 
-Query the router with community `monit` (for example the system name and ether1 counters).
+The router can ask itself, as long as its own address is allowed in the community: [[1b]]
+
+```routeros
+/tool/snmp-get address=192.168.88.1 version=2c community=monit oid=1.3.6.1.2.1.1.5.0
+/tool/snmp-walk address=192.168.88.1 version=2c community=monit oid=1.3.6.1.2.1.2.2.1.2
+```
+
+The first command returns the name of the router, the second one the names of all interfaces.
+
+Then ask from the laptop. With net-snmp, the second command is: [[1c]]
+
+```text
+snmpwalk -v2c -c monit 192.168.88.1 1.3.6.1.2.1.2.2.1.2
+```
 
 ### Step 4 — Send a test trap
 
@@ -113,7 +126,8 @@ Source: [[1g]]
 
 | Check | Expected result |
 | --- | --- |
-| Query from laptop | Values returned |
+| `/tool/snmp-get` on the router | The name of the router |
+| `snmpwalk` on the laptop | The names of the interfaces |
 | Query from another address | No answer |
 | Test trap | Received on UDP 162 |
 
@@ -138,7 +152,7 @@ The manual's sample `/snmp/print` output shows `trap-target:` with no value. [[1
 
 ### Step 2 — Communities
 
-**IP → SNMP → Communities**: add `monit` with Addresses `192.168.88.50/32`, Read Access.
+**IP → SNMP → Communities**: add `monit` with the Addresses `192.168.88.50/32` and `192.168.88.1/32`, Read Access.
 
 ### Verify (WinBox)
 
