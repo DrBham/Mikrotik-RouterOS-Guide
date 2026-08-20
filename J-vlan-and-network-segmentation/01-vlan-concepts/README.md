@@ -120,6 +120,8 @@ J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bri
 /interface/bridge/vlan/print
 ```
 
+CLI reference: [`/interface/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/vlan/#interface-vlan) · [`/interface/bridge/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan/#interface-bridge-vlan)
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
