@@ -134,15 +134,13 @@ Source: [[1g]]
 ## 🔄 Reset Before Method B
 
 ```routeros
-/snmp/community/remove [find name=monit]
+/snmp/set enabled=no trap-community=public trap-version=1 trap-generators=temp-exception
+/snmp/set !trap-target
+/snmp/community/remove [find name~"^monit"]
 /snmp/community/set [find name=public] addresses=::/0
-/snmp/set enabled=no !trap-target
 ```
 
-The manual's sample `/snmp/print` output shows `trap-target:` with no value. [[1c]] A `!` before a parameter name in `set` unsets that parameter. [[2]]
-
-> [!NOTE]
-> The scripting manual's `!` example is for a menu with item IDs. `/snmp` has no IDs, so confirm in the lab that `trap-target` is empty again after this command.
+The trap community must exist, so it goes back to `public` before `monit` is removed. [[1g]] A `!` in front of a parameter unsets it. [[2]] If your version refuses that line, skip it: the agent sends no traps while it is off. [[3]]
 
 ## 🪟 Method B — WinBox (GUI)
 
@@ -192,6 +190,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — SNMP](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/): [[1a]] Check and troubleshoot · [[1b]] SNMPv3 security · [[1c]] Enable SNMP for a collector · [[1d]] SNMP write · [[1e]] Find an OID · [[1g]] Receive traps · [[1h]] top of the page · [[1i]] Restrict a community
 2. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[2]] Common commands
+3. [RouterOS CLI Reference — snmp](https://manual.mikrotik.com/docs/cli-reference/snmp/): [[3]] snmp
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#check-and-troubleshoot "SNMP › Check and troubleshoot"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#snmpv3-security "SNMP › SNMPv3 security"
@@ -202,6 +201,7 @@ Each citation number opens the exact section of the source.
 [1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/ "SNMP › top of the page"
 [1i]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#restrict-a-community "SNMP › Restrict a community"
 [2]: https://manual.mikrotik.com/docs/developer-guides/scripting/#common-commands "Scripting (Common commands) › Common commands"
+[3]: https://manual.mikrotik.com/docs/cli-reference/snmp/#snmp "snmp › snmp"
 
 ---
 
