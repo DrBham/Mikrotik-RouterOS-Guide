@@ -46,7 +46,21 @@ The default `public` community is readable from any address (`::/0`), so restric
 
 Source: [[1c]]
 
-Interface OIDs can be found with `/interface print oid where name=ether1`. [[1e]]
+### OIDs and MIB files
+
+Every value has a number, the **OID**. A **MIB** file gives names to the numbers. The usual values are in standard MIBs. The values that only RouterOS has are below `1.3.6.1.4.1.14988`, and MikroTik publishes the file for them with every release. [[1e]]
+
+You do not have to search for the numbers. RouterOS prints them for every menu, for example with `/interface/print oid where name=ether1`. [[1e]]
+
+| OID | Value |
+| --- | --- |
+| `1.3.6.1.2.1.1.5.0` | Name of the router [[1f]] |
+| `1.3.6.1.2.1.2.2.1.8.<n>` | Is the interface up? [[1e]] |
+| `1.3.6.1.2.1.31.1.1.1.6.<n>` and `….10.<n>` | Bytes in and bytes out [[1e]] |
+| `1.3.6.1.2.1.2.2.1.14.<n>` | Receive errors [[1e]] |
+| `1.3.6.1.4.1.14988.1.1.3.<index>.0` | Temperature, voltage, and fans [[4]] |
+
+`<n>` is the number of the interface on this router. It differs from router to router. [[1e]]
 
 ### Traps
 
@@ -188,20 +202,23 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — SNMP](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/): [[1a]] Check and troubleshoot · [[1b]] SNMPv3 security · [[1c]] Enable SNMP for a collector · [[1d]] SNMP write · [[1e]] Find an OID · [[1g]] Receive traps · [[1h]] top of the page · [[1i]] Restrict a community
+1. [RouterOS Manual — SNMP](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/): [[1a]] Check and troubleshoot · [[1b]] SNMPv3 security · [[1c]] Enable SNMP for a collector · [[1d]] SNMP write · [[1e]] Find an OID · [[1f]] Change the identity · [[1g]] Receive traps · [[1h]] top of the page · [[1i]] Restrict a community
 2. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[2]] Common commands
 3. [RouterOS CLI Reference — snmp](https://manual.mikrotik.com/docs/cli-reference/snmp/): [[3]] snmp
+4. [RouterOS Manual — Health](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/health/): [[4]] SNMP OIDs
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#check-and-troubleshoot "SNMP › Check and troubleshoot"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#snmpv3-security "SNMP › SNMPv3 security"
 [1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#enable-snmp-for-a-collector "SNMP › Enable SNMP for a collector"
 [1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#snmp-write "SNMP › SNMP write"
 [1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#find-an-oid "SNMP › Find an OID"
+[1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#change-the-identity "SNMP › Change the identity"
 [1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#receive-traps "SNMP › Receive traps"
 [1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/ "SNMP › top of the page"
 [1i]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#restrict-a-community "SNMP › Restrict a community"
 [2]: https://manual.mikrotik.com/docs/developer-guides/scripting/#common-commands "Scripting (Common commands) › Common commands"
 [3]: https://manual.mikrotik.com/docs/cli-reference/snmp/#snmp "snmp › snmp"
+[4]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/health/#snmp-oids "Health › SNMP OIDs"
 
 ---
 
