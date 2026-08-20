@@ -84,6 +84,14 @@ add name=svlan11 vlan-id=11 interface=ether1 use-service-tag=yes
 add name=svlan11-12 vlan-id=12 interface=svlan11
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name` | Name of the VLAN interface. |
+| `vlan-id` | The VLAN number carried in the tag, 1 to 4094; it must match on every device in that VLAN. |
+| `use-service-tag=yes` | Uses the 802.1ad service tag (`0x88a8`) instead of the normal 802.1Q tag. |
+
+Full argument list: [`/interface/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/vlan/#interface-vlan)
+
 A bridge checks only the outer tag. With `ether-type=0x88a8` it treats a normal 802.1Q frame as untagged and adds the service tag around it. [[2a]]
 
 ### MTU
