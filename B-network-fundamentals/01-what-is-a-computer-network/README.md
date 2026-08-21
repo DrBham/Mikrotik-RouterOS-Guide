@@ -78,6 +78,15 @@ CLI reference: [`/interface`](https://manual.mikrotik.com/docs/cli-reference/int
 
 Expect one connected route for the LAN bridge and one for wlan1.
 
+## 🔬 Evidence from My Other Labs
+
+The smallest possible network, one host and one router, was my first lab:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| PC1 pings its router `192.168.10.1` | Every captured ping answered, `ttl=64` | [MTCNA LAB-01](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-01%20RouterOS%20Foundation/README.md#-results) |
+| Route created by the address on `ether2` | `192.168.10.0/24`, flags `DAc` | [MTCNA LAB-01](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-01%20RouterOS%20Foundation/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Term | Meaning |
