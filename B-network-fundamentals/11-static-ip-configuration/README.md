@@ -213,6 +213,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 
+## 🔬 Evidence from My Other Labs
+
+The same steps on a CHR, where no default firewall is in the way:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Static address on `ether2` and on PC1 | 3 of 3 replies from the router to PC1 | [MTCNA LAB-01](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-01%20RouterOS%20Foundation/README.md#-results) |
+| Connected route | `192.168.10.0/24` via `ether2`, flags `DAc` | [MTCNA LAB-01](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-01%20RouterOS%20Foundation/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
