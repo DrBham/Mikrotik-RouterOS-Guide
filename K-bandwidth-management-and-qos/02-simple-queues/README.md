@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Simple queues limit traffic by address with a single rule. This topic limits one device, then shares a total among a parent and children, and limits by time of day.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 "Limit the TV to 25 Mbps" or "give the server at least 5 Mbps" are everyday requests. Simple queues answer them without mangle rules.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [K.01 — Queue Concepts and HTB](../01-queue-concepts-and-htb/README.md) | limit-at, max-limit, FastTrack. |
 | [E.01 — DHCP Static Leases and Options](../../E-dhcp-and-network-services/01-dhcp-static-leases-and-options/README.md) | A fixed address to limit. |
 
-## Theory
+## 📚 Theory
 
 ### Target and direction
 
@@ -68,7 +70,7 @@ This topic  K.02 Simple Queues
 Leads to    K.03 PCQ Fair Sharing · K.05 Kid Control
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -76,7 +78,7 @@ Leads to    K.03 PCQ Fair Sharing · K.05 Kid Control
 | Client | Laptop `192.168.88.50` (static lease) |
 | Test | A browser speed test |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Disable FastTrack
 
@@ -86,7 +88,7 @@ Leads to    K.03 PCQ Fair Sharing · K.05 Kid Control
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-fasttrack-off.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-fasttrack-off.png`
 
 ### Step 2 — Limit one device
 
@@ -96,7 +98,7 @@ Leads to    K.03 PCQ Fair Sharing · K.05 Kid Control
 
 [1] Run a speed test: about 5 Mbps up, 10 Mbps down.
 
-`TODO` ![Step 2](images/cli/02-limit.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-limit.png`
 
 ### Step 3 — Watch it
 
@@ -106,13 +108,13 @@ Leads to    K.03 PCQ Fair Sharing · K.05 Kid Control
 
 [1]
 
-`TODO` ![Step 3](images/cli/03-stats.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-stats.png`
 
 ### Step 4 — Parent and children
 
 Replace the queue with the manual's parent/child structure, adapted: `server` = `192.168.88.50/32`. Test while another device downloads. [1]
 
-`TODO` ![Step 4](images/cli/04-parent-child.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-parent-child.png`
 
 ### Step 5 — Time-based limit
 
@@ -122,7 +124,7 @@ Replace the queue with the manual's parent/child structure, adapted: `server` = 
 
 [1]
 
-`TODO` ![Step 5](images/cli/05-time.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-time.png`
 
 ### Verify (CLI)
 
@@ -131,14 +133,14 @@ Replace the queue with the manual's parent/child structure, adapted: `server` = 
 | Step 2 speed | ~5/10 Mbps | `TODO` |
 | Step 4 under load | Server keeps ≥ 5/20 Mbps | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /queue/simple/remove [find]
 /ip/firewall/filter enable [find action=fasttrack-connection]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -151,19 +153,19 @@ Replace the queue with the manual's parent/child structure, adapted: `server` = 
 
 **Queues → Simple Queues → +**: Name `laptop`, Target `192.168.88.50/32`, Max Limit upload 5M, download 10M.
 
-`TODO` ![Step 2](images/gui/02-queue.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-queue.png`
 
 ### Step 3 — Watch
 
 Open the queue's **Traffic** tab during a speed test.
 
-`TODO` ![Step 3](images/gui/03-traffic.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-traffic.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -171,7 +173,7 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 | Wrong queue matches | Order | Specific above general. [1] |
 | Upload and download swapped | Order in `max-limit` | Upload first. [1] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -180,12 +182,12 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 | `parent=` + `limit-at` | Shared total with guarantees [1] |
 | `time=` | Active hours [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Disable or exclude FastTrack before testing queues.
 - Order simple queues from specific to general.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/)
 
@@ -193,4 +195,4 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 **Previous:** [K.01 — Queue Concepts and HTB](../01-queue-concepts-and-htb/README.md) · **Next:** [K.03 — PCQ Fair Sharing](../03-pcq-fair-sharing/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
