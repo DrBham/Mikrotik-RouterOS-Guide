@@ -6,28 +6,30 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 H.02 protected the router. This topic writes the `forward` chain, which protects the devices behind it: it speeds up established traffic with FastTrack, drops invalid packets, allows only useful ICMP, and drops new connections from the WAN unless they were port-forwarded.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 NAT alone hides the LAN only by accident: it does not decide what is allowed. A proper forward chain makes the policy explicit, and it is what keeps port forwards (Chapter I) from opening more than intended.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [H.02 — Protecting the Router](../02-protecting-the-router/README.md) | Input chain done; same lab. |
 
-## Theory
+## 📚 Theory
 
 ### The manual's first forward rules
 
@@ -76,7 +78,7 @@ The last rule drops new connections arriving from the WAN that were not destinat
 H.03 forward policy ──► Chapter I port forwards pass because they are dstnat ──► Chapter K FastTrack vs queues
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -84,25 +86,25 @@ H.03 forward policy ──► Chapter I port forwards pass because they are dstn
 | RouterOS version | `TODO` |
 | Starting state | H.02 complete |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Forward rules
 
 Turn on safe mode (Ctrl+X), then enter the four forward rules from the theory section. [1]
 
-`TODO` ![Step 1](images/cli/01-forward.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-forward.png`
 
 ### Step 2 — ICMP chain
 
 Enter the eight `icmp` chain rules. [1]
 
-`TODO` ![Step 2](images/cli/02-icmp-chain.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-icmp-chain.png`
 
 ### Step 3 — Final WAN drop
 
 Enter the "Drop new from WAN not DSTNATed" rule.
 
-`TODO` ![Step 3](images/cli/03-wan-drop.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-wan-drop.png`
 
 ### Step 4 — Test and read counters
 
@@ -115,7 +117,7 @@ From the laptop: browse, `ping 8.8.8.8`, `tracert 8.8.8.8`. Then:
 
 [1][2]
 
-`TODO` ![Step 4](images/cli/04-stats.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-stats.png`
 
 ### Verify (CLI)
 
@@ -125,14 +127,14 @@ From the laptop: browse, `ping 8.8.8.8`, `tracert 8.8.8.8`. Then:
 | FastTrack | Connections with the F flag [2] | `TODO` |
 | ICMP counters | Echo and time-exceeded rules count | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/firewall/filter/remove [find chain=forward]
 /ip/firewall/filter/remove [find chain=icmp]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -141,19 +143,19 @@ From the laptop: browse, `ping 8.8.8.8`, `tracert 8.8.8.8`. Then:
 
 **IP → Firewall → Filter Rules → +** for each rule. For the jump rule, Action `jump`, Jump Target `icmp`. For ICMP rules, Protocol `icmp`, ICMP Options `type:code`.
 
-`TODO` ![Step 1](images/gui/01-rules.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-rules.png`
 
 ### Step 2 — Counters
 
 Add the Packets and Bytes columns; browse from the laptop and watch them.
 
-`TODO` ![Step 2](images/gui/02-counters.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-counters.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -161,7 +163,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Traceroute shows only stars | Time exceeded (11:0) dropped | Keep it. [1] |
 | Queues stop limiting | FastTrack bypasses them [2] | Chapter K. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -169,12 +171,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `jump` to `icmp` chain | Allow only needed ICMP types [1] |
 | Drop new from WAN not dstnat | Only port forwards open inward |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Do not drop all ICMP; parts of it keep the network working.
 - Port forwards and the forward chain work together through `connection-nat-state`.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/)
 2. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/)
@@ -185,4 +187,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [H.02 — Protecting the Router](../02-protecting-the-router/README.md) · **Next:** [H.04 — Address Lists and RAW Rules](../04-address-lists-and-raw-rules/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
