@@ -78,6 +78,15 @@ Leads to    K.03 PCQ Fair Sharing · K.05 Kid Control
 | Client | Laptop `192.168.88.50` (static lease) |
 | Test | A browser speed test |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop 192.168.88.50<br/>simple queue"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Disable FastTrack
@@ -165,6 +174,10 @@ Open the queue's **Traffic** tab during a speed test.
 
 Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -172,6 +185,12 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 | No limit | FastTrack on | Disable it. [1] |
 | Wrong queue matches | Order | Specific above general. [1] |
 | Upload and download swapped | Order in `max-limit` | Upload first. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- FastTrack bypasses simple queues, so it is disabled for this lesson.
 
 ## ⚡ Quick Recap
 
