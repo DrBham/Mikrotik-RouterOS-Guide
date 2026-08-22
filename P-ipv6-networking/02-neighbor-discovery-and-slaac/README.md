@@ -47,6 +47,14 @@ Routers advertise prefixes; hosts generate an interface identifier and combine t
 | `advertise-dns` | `/ipv6/nd` | Advertise the router's DNS servers to hosts. [5] |
 | `managed-address-configuration`, `other-configuration` | `/ipv6/nd` | Tell hosts to use DHCPv6 for addresses or other settings. [5] |
 
+### How it connects
+
+```text
+Builds on   P.01 IPv6 Addressing · B.03 Ethernet, MAC Addresses, and ARP
+This topic  P.02 Neighbor Discovery and SLAAC
+Leads to    P.03 DHCPv6 Prefix Delegation
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -185,6 +193,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [P.01 — IPv6 Addressing](../01-ipv6-addressing/README.md) · **Next:** P.03 — DHCPv6 Prefix Delegation
+**Previous:** [P.01 — IPv6 Addressing](../01-ipv6-addressing/README.md) · **Next:** [P.03 — DHCPv6 Prefix Delegation](../03-dhcpv6-prefix-delegation/README.md)
 
 [Back to the main learning journal](../../README.md)
