@@ -220,6 +220,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - The upstream network must not use `192.168.88.0/24`, the LAN subnet used later in C.05.
 
+## 🔬 Evidence from My Other Labs
+
+The same client was run on a CHR router against a simulated ISP:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Status of the client | `bound`, `192.168.100.254/24`, gateway and DNS `192.168.100.1` | [MTCNA LAB-02](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-02%20WAN%20%26%20DHCP%20Client/README.md#-results) |
+| Router to the ISP gateway | 6 of 6 replies | [MTCNA LAB-02](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-02%20WAN%20%26%20DHCP%20Client/README.md#-results) |
+| Router resolves the test name `lab02.test` | Resolved, 7 of 7 replies | [MTCNA LAB-02](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-02%20WAN%20%26%20DHCP%20Client/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
