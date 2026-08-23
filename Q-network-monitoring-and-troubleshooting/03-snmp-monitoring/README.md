@@ -64,7 +64,17 @@ You do not have to search for the numbers. RouterOS prints them for every menu, 
 
 ### Traps
 
-`trap-target`, `trap-community`, `trap-version`, and `trap-generators` configure traps; `/snmp/send-trap` sends a test trap. [[1g]]
+A collector asks every few minutes. A trap is the other direction: the router reports an event at once, to UDP port 162. [[1g]]
+
+`trap-target`, `trap-community`, and `trap-version` say where and how to send. `trap-generators` says when: [[1g]]
+
+| Generator | Sends a trap when |
+| --- | --- |
+| `temp-exception` | The CPU gets too hot; the only one that is on by default |
+| `interfaces` | An interface goes up or down |
+| `start-trap` | The SNMP service starts |
+
+`/snmp/send-trap` sends one trap by hand, to test the path. [[1g]]
 
 ### How it connects
 
@@ -130,11 +140,11 @@ snmpwalk -v2c -c monit 192.168.88.1 1.3.6.1.2.1.2.2.1.2
 ### Step 4 — Send a test trap
 
 ```routeros
-/snmp/set trap-target=192.168.88.50 trap-community=monit trap-version=2
+/snmp/set trap-target=192.168.88.50 trap-community=monit trap-version=2 trap-generators=temp-exception,interfaces
 /snmp/send-trap oid=1.3.6.1.2.1.1.5.0 type=string value="test trap"
 ```
 
-Source: [[1g]]
+Wireshark on the laptop shows the trap with the capture filter `udp port 162`. [[1g]] Then unplug the cable of a second LAN device and plug it in again: two more traps arrive, link down and link up.
 
 ### Verify (CLI)
 
