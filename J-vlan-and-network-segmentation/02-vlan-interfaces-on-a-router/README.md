@@ -82,6 +82,13 @@ R2 ether1 trunk (20, 30) ─────── ether1 R1 (router role)
 | R1, R2 | MikroTik CHR in GNS3 |
 | R2 switch config | From J.03 (or any VLAN-aware switch) |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Two CHRs. Is `ether1` your management port? [Move all ports up by one](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#labs-with-two-or-more-routers). |
+| hAP lite | ⚠️ Partly | Only as R2. R1 is then a CHR, and it needs a cable to the hAP lite. |
+
 **Prepare R2.** Paste this into the GNS3 console of R2. It makes `ether1` the trunk and `ether2` and `ether3` the access ports. [[6]] J.03 explains every line.
 
 ```routeros
