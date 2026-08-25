@@ -183,6 +183,8 @@ The first two rules are the manual's standard start. [[1e]]
 /ip/firewall/filter/print stats where chain=forward
 ```
 
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
+
 ### Verify (CLI)
 
 | Check | Expected result |
@@ -201,6 +203,8 @@ The first two rules are the manual's standard start. [[1e]]
 /interface/list/remove STAFF
 /interface/list/remove GUEST
 ```
+
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · [`/interface/list`](https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list)
 
 ## 🪟 Method B — WinBox (GUI)
 
