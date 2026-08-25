@@ -58,6 +58,19 @@ A packet that matches no rule is accepted. [[1b]] A list of allows is therefore 
 /ip/firewall/filter/add chain=input action=drop connection-state=new in-interface-list=GUEST comment="Guests may not open the router"
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `chain=input` | Checks packets addressed to the router itself. |
+| `action=accept` | Lets the packet through; later rules in the chain are not checked. |
+| `protocol=udp` | Only UDP packets. |
+| `dst-port=53` | Destination port 53 (DNS). |
+| `in-interface-list=GUEST` | Packets that arrive on an interface in the `GUEST` list. |
+| `protocol=tcp` | Only TCP packets. |
+| `action=drop` | Discards the packet without telling the sender. |
+| `connection-state=new` | Packets that start a new connection. |
+
+Full argument list: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
+
 Enter them after Step 1, because they use the `GUEST` list. On a router with the default firewall, the last rule already exists in another form: it drops everything that does not come from the `LAN` list. [[1d]]
 
 ### How it connects
@@ -99,6 +112,18 @@ flowchart LR
 /ip/firewall/nat/add chain=srcnat action=masquerade out-interface-list=WAN comment="Masquerade to the internet"
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `interface=ether2` | The interface that asks the upstream network for an address. |
+| `name=WAN` | Name of the interface list that firewall and NAT rules refer to. |
+| `list=WAN` | The list that the interface joins. |
+| `interface=ether2` | The interface that joins the list. |
+| `chain=srcnat` | Holds the rules that rewrite the source of a connection, applied as packets leave. |
+| `action=masquerade` | Rewrites the source to the current address of the outgoing interface. |
+| `out-interface-list=WAN` | Packets about to leave through an interface in the `WAN` list. |
+
+Full argument list: [`/ip/dhcp-client`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client) · [`/interface/list`](https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
+
 The DHCP client also adds the default route (E.02). Masquerade gives the VLANs access through the address of the router. [[3]]
 
 ## 💻 Method A — CLI
@@ -112,7 +137,13 @@ The DHCP client also adds the default route (E.02). Masquerade gives the VLANs a
 /interface/list/member add list=GUEST interface=VLAN30
 ```
 
-[[1c]][[2]]
+| Parameter | What it does here |
+| --- | --- |
+| `name` | Name of the interface list that firewall and NAT rules refer to. |
+| `list` | The list that the interface joins. |
+| `interface` | The interface that joins the list. |
+
+Full argument list: [`/interface/list`](https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · Source: [[1c]]
 
 ### Step 2 — Forward policy
 
@@ -124,7 +155,16 @@ The DHCP client also adds the default route (E.02). Masquerade gives the VLANs a
 /ip/firewall/filter add chain=forward action=drop comment="Drop everything else"
 ```
 
-Source: [[1e]]
+| Parameter | What it does here |
+| --- | --- |
+| `chain=forward` | Checks packets that pass through the router. |
+| `connection-state=established,related,untracked` | Packets of known connections, or packets excluded from connection tracking. |
+| `connection-state=invalid` | Packets that connection tracking cannot assign to any connection. |
+| `in-interface-list=STAFF` | Packets that arrive on an interface in the `STAFF` list. |
+| `dst-address=10.10.30.50` | Packets sent to `10.10.30.50`. |
+| `out-interface-list=WAN` | Packets about to leave through an interface in the `WAN` list. |
+
+Full argument list: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · Source: [[1e]]
 
 The first two rules are the manual's standard start. [[1e]]
 
