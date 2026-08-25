@@ -149,13 +149,15 @@ Full argument list: [`/interface/vlan`](https://manual.mikrotik.com/docs/cli-ref
 /ip/address add address=10.10.30.1/24 interface=VLAN30
 ```
 
-Source: [[1b]]
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · Source: [[1b]]
 
 ### Step 3 — DHCP per VLAN
 
 ```routeros
 /ip/dhcp-server/setup
 ```
+
+CLI reference: [`/ip/dhcp-server/setup`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/setup/#ip-dhcp-server-setup)
 
 Run it once for `VLAN20` and once for `VLAN30`. [[2]]
 
@@ -180,6 +182,8 @@ PC-20 gets `10.10.20.x`, PC-30 gets `10.10.30.x`, and each can ping the other th
 /ip/address/remove [find interface~"VLAN"]
 /interface/vlan/remove [find]
 ```
+
+CLI reference: [`/ip/dhcp-server`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/#ip-dhcp-server) · [`/ip/dhcp-server/network`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/network/#ip-dhcp-server-network) · [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/vlan/#interface-vlan)
 
 ## 🪟 Method B — WinBox (GUI)
 
