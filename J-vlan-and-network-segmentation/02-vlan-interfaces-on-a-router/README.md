@@ -38,7 +38,11 @@ This "router on a stick" design is how a small office with one MikroTik and one 
 /ip/address add address=10.10.20.1/24 interface=VLAN2
 ```
 
-Source: [[1b]]
+| Parameter | What it does here |
+| --- | --- |
+| `name=VLAN2` | Name of the VLAN interface. |
+
+Full argument list: [`/interface/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/vlan/#interface-vlan) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · Source: [[1b]]
 
 ### Inter-VLAN routing
 
@@ -56,6 +60,12 @@ Put a VLAN you trust into the list:
 ```routeros
 /interface/list/member/add list=LAN interface=VLAN20
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `list=LAN` | The list that the interface joins. |
+
+Full argument list: [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member)
 
 A guest VLAN stays outside. J.04 shows the rules for it.
 
@@ -101,6 +111,20 @@ R2 ether1 trunk (20, 30) ─────── ether1 R1 (router role)
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name=bridge1` | Name of the new bridge interface. |
+| `bridge=bridge1` | The bridge the port joins. |
+| `frame-types=admit-only-vlan-tagged` | The port accepts only tagged frames, as a trunk port should. |
+| `pvid` | The VLAN that untagged frames arriving on this port are put into. |
+| `frame-types=admit-only-untagged-and-priority-tagged` | The port accepts only untagged frames, as an access port should. |
+| `bridge=bridge1` | The bridge the entry belongs to. |
+| `tagged=ether1` | Ports that carry this VLAN with a tag. |
+| `vlan-ids` | The VLAN the entry is about. |
+| `vlan-filtering=yes` | Turns VLAN filtering on; from now on the bridge VLAN table decides which VLAN may use which port. |
+
+Full argument list: [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge) · [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · [`/interface/bridge/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan/#interface-bridge-vlan)
+
 ## 💻 Method A — CLI
 
 On R1.
@@ -112,7 +136,11 @@ On R1.
 /interface/vlan add name=VLAN30 vlan-id=30 interface=ether1 disabled=no
 ```
 
-Source: [[1b]]
+| Parameter | What it does here |
+| --- | --- |
+| `name` | Name of the VLAN interface. |
+
+Full argument list: [`/interface/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/vlan/#interface-vlan) · Source: [[1b]]
 
 ### Step 2 — Addresses
 
