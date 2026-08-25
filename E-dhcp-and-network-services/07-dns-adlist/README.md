@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -219,6 +219,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Size the cache before adding a list, especially on small devices.
 - Router-level blocking only works for devices that use the router's DNS.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. You add a list with 75,000 names. How large must the cache be at least?</b></summary>
+
+About 6 MiB for the names alone, plus room for the normal cache. The manual uses `cache-size=16384`. [[1d]]
+
+</details>
+
+<details>
+<summary><b>2. The log says `max cache size reached`. You raise the cache. Is the list complete now?</b></summary>
+
+No. The import stopped. Remove the adlist and add it again. [[1d]]
+
+</details>
+
+<details>
+<summary><b>3. `example.com` is on the list. Is `ads.example.com` blocked too?</b></summary>
+
+No, only the exact name. [[1b]]
+
+</details>
+
+<details>
+<summary><b>4. One site must work although it is on the list. What do you add?</b></summary>
+
+A static entry with `type=FWD` for the name. Adlists do not apply to FWD entries. [[1a]]
+
+</details>
 
 ## 📖 References
 
