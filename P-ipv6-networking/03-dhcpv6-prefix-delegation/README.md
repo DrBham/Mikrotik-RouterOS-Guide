@@ -58,6 +58,14 @@ Customer side (CE): [2]
 /ipv6/address add address=::1/64 from-pool=my-ipv6 interface=to-clients advertise=yes
 ```
 
+### How it connects
+
+```text
+Builds on   P.02 Neighbor Discovery and SLAAC · B.09 DHCP Concepts
+This topic  P.03 DHCPv6 Prefix Delegation
+Leads to    P.04 IPv6 Firewall
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -182,6 +190,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [P.02 — Neighbor Discovery and SLAAC](../02-neighbor-discovery-and-slaac/README.md) · **Next:** P.04 — IPv6 Firewall
+**Previous:** [P.02 — Neighbor Discovery and SLAAC](../02-neighbor-discovery-and-slaac/README.md) · **Next:** [P.04 — IPv6 Firewall](../04-ipv6-firewall/README.md)
 
 [Back to the main learning journal](../../README.md)
