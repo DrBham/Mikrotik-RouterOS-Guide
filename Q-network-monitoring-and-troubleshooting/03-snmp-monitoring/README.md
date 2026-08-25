@@ -62,6 +62,19 @@ You do not have to search for the numbers. RouterOS prints them for every menu, 
 
 `<n>` is the number of the interface on this router. It differs from router to router. [[1e]]
 
+### From counters to Mbit/s
+
+A byte counter only grows. The collector reads it twice and calculates the speed itself:
+
+```text
+10:00:00   bytes-in = 1,200,000,000
+10:01:00   bytes-in = 1,275,000,000
+
+75,000,000 bytes × 8 bits ÷ 60 seconds = 10,000,000 bit/s = 10 Mbit/s
+```
+
+The old counters have 32 bits and start again at zero when they are full. At 100 Mbit/s that takes only 5.7 minutes, and a collector that asks less often gets wrong values. [[5a]] The two byte counters in the table above are the 64-bit versions. [[5b]]
+
 ### Traps
 
 A collector asks every few minutes. A trap is the other direction: the router reports an event at once, to UDP port 162. [[1g]]
@@ -216,6 +229,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[2]] Common commands
 3. [RouterOS CLI Reference — snmp](https://manual.mikrotik.com/docs/cli-reference/snmp/): [[3]] snmp
 4. [RouterOS Manual — Health](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/health/): [[4]] SNMP OIDs
+5. [RFC 2863 — The Interfaces Group MIB](https://www.rfc-editor.org/rfc/rfc2863.html): [[5a]] §3.1.6 Counter Size · [[5b]] §6 Interfaces Group Definitions
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#check-and-troubleshoot "SNMP › Check and troubleshoot"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp/#snmpv3-security "SNMP › SNMPv3 security"
@@ -229,6 +243,8 @@ Each citation number opens the exact section of the source.
 [2]: https://manual.mikrotik.com/docs/developer-guides/scripting/#common-commands "Scripting (Common commands) › Common commands"
 [3]: https://manual.mikrotik.com/docs/cli-reference/snmp/#snmp "snmp › snmp"
 [4]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/health/#snmp-oids "Health › SNMP OIDs"
+[5a]: https://www.rfc-editor.org/rfc/rfc2863.html#section-3.1.6 "The Interfaces Group MIB › §3.1.6 Counter Size"
+[5b]: https://www.rfc-editor.org/rfc/rfc2863.html#section-6 "The Interfaces Group MIB › §6 Interfaces Group Definitions"
 
 ---
 
