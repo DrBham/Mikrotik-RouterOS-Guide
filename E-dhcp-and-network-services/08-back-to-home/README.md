@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -189,6 +189,38 @@ Same checks as [Verify (CLI)](#verify-cli). The phone app (Android/iPhone) can a
 
 - Back To Home is the easy VPN for routers without a public address, on supported hardware.
 - Revoking deletes every user; plan before you turn it off.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Your provider uses CGN. Why does Back To Home still work?</b></summary>
+
+The router keeps a connection open to a MikroTik relay, and the phone reaches the router through it. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. Can MikroTik read the traffic that goes through the relay?</b></summary>
+
+No. The connection is end-to-end encrypted, also through the relay. [[1a]]
+
+</details>
+
+<details>
+<summary><b>3. A user was created without `allow-lan`. What can that user reach?</b></summary>
+
+The internet through your router, but not the home LAN. [[1e]]
+
+</details>
+
+<details>
+<summary><b>4. You revoke Back To Home and enable it again. Do the old phones still connect?</b></summary>
+
+No. The router creates new keys and a new port, so every device must be set up again. [[1d]]
+
+</details>
 
 ## 📖 References
 
