@@ -159,6 +159,23 @@ snmpwalk -v2c -c monit 192.168.88.1 1.3.6.1.2.1.2.2.1.2
 
 Wireshark on the laptop shows the trap with the capture filter `udp port 162`. [[1g]] Then unplug the cable of a second LAN device and plug it in again: two more traps arrive, link down and link up.
 
+### Step 5 — Repeat the query with SNMPv3
+
+The name of a v2c community is sent in clear text with every query. [[1c]] SNMPv3 can hide it: [[1b]]
+
+| `security` | Protection | Who can ask |
+| --- | --- | --- |
+| `none` | Only the name | v1 and v2c |
+| `authorized` | Password | v3 only |
+| `private` | Password and encryption | v3 only |
+
+```routeros
+/snmp/community/add name=monitv3 security=private addresses=192.168.88.50/32,192.168.88.1/32 authentication-protocol=SHA256 authentication-password="YOUR_AUTH_PASSWORD" encryption-protocol=AES encryption-password="YOUR_ENCRYPTION_PASSWORD"
+/tool/snmp-get address=192.168.88.1 version=3 security=private community=monitv3 authentication-protocol=SHA256 authentication-password="YOUR_AUTH_PASSWORD" encryption-protocol=AES encryption-password="YOUR_ENCRYPTION_PASSWORD" oid=1.3.6.1.2.1.1.5.0
+```
+
+Both passwords need at least 8 characters. [[1b]] The answer is the same as in Step 3, but nobody on the way can read it.
+
 ### Verify (CLI)
 
 | Check | Expected result |
@@ -198,6 +215,8 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | No answer from the router | Community address list excludes the collector, or SNMP disabled | Check `addresses`. [[1a]] |
+| A v2c tool gets no answer from `monitv3` | The levels `authorized` and `private` need SNMPv3 | Use v3, or a separate community for v2c. [[1a]] |
+| All settings are right, still no answer | A firewall drops UDP 161 | Allow it from the collector only. [[1a]] |
 | Answers to anyone | `public` left open | Restrict or remove it. [[1h]] |
 | Traps not received | Collector firewall blocks UDP 162 | Allow it. [[1a]] |
 
