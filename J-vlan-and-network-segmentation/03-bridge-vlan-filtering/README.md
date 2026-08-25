@@ -46,6 +46,17 @@ Trunk on ether1 (VLANs 20, 30, 99), access ports ether2 (VLAN 20) and ether3 (VL
 /interface/bridge set bridge1 vlan-filtering=yes
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name=bridge1` | Name of the new bridge interface. |
+| `frame-types=admit-only-vlan-tagged` | The bridge interface itself (the router's own port) accepts only tagged frames. |
+| `frame-types=admit-only-vlan-tagged` | The port accepts only tagged frames, as a trunk port should. |
+| `frame-types=admit-only-untagged-and-priority-tagged` | The port accepts only untagged frames, as an access port should. |
+| `name=MGMT` | Name of the VLAN interface. |
+| `address=192.168.99.1/24` | The router's address and prefix length on that interface. |
+
+Full argument list: [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge) · [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · [`/interface/bridge/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan/#interface-bridge-vlan) · [`/interface/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/vlan/#interface-vlan) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 | Line | Meaning |
 | --- | --- |
 | `pvid=20` with untagged frame type | Access port for VLAN 20; it is added as an untagged member automatically. [[3a]] |
@@ -83,6 +94,16 @@ On devices such as the hAP lite, the manual sets up the same trunk and access po
 /interface/ethernet/switch/port/set ether3 vlan-mode=secure vlan-header=always-strip default-vlan-id=30
 /interface/ethernet/switch/port/set switch1-cpu vlan-mode=secure vlan-header=leave-as-is
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `switch=switch1` | The switch chip that holds the entry. |
+| `vlan-mode=secure` | The switch follows its VLAN table strictly and drops everything the table does not allow. |
+| `vlan-header=add-if-missing` | Frames leave with a tag, as a trunk port needs. |
+| `vlan-header=always-strip` | Frames leave without a tag, as an access port needs. |
+| `vlan-header=leave-as-is` | The tag is not changed on the way to the CPU. |
+
+Full argument list: [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge) · [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · [`/interface/ethernet/switch/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/vlan/#interface-ethernet-switch-musicswitch-vlan) · [`/interface/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/vlan/#interface-vlan) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/ethernet/switch/port`](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port/#interface-ethernet-switch-musicswitch-port)
 
 | Question | Bridge VLAN filtering | Switch chip |
 | --- | --- | --- |
@@ -167,6 +188,13 @@ Test the management address from R1 of J.02. It needs an interface in VLAN 99:
 /ip/address/add address=192.168.99.2/24 interface=VLAN99
 /ping 192.168.99.1 count=3
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `name=VLAN99` | Name of the VLAN interface. |
+| `address=192.168.99.2/24` | The router's address and prefix length on that interface. |
+
+Full argument list: [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge) · [`/interface/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/vlan/#interface-vlan) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping)
 
 ### Verify (CLI)
 
