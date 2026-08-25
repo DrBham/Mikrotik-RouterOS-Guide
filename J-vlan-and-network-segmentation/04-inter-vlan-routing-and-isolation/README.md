@@ -73,6 +73,13 @@ J.04 VLAN policy ──► Chapter K per-VLAN queues ──► Chapter L HotSpot
 | Router | R1 from J.02 (VLAN20 = STAFF, VLAN30 = GUEST), with a WAN for internet |
 | Hosts | PC-20 (staff), PC-30 (guest, also plays the printer at `10.10.30.50`) |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | The two CHRs from J.02. |
+| hAP lite | ⚠️ Partly | Only as R2. |
+
 **Topology**
 
 ```mermaid
