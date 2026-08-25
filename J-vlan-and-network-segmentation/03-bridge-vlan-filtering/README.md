@@ -109,6 +109,13 @@ Leads to    J.04 Inter-VLAN Routing and Isolation
 | Starting state | Empty configuration (A.05) |
 | Management | MAC WinBox until the MGMT VLAN works |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | It is R2 of J.02. There is no switch chip, so only the bridge method works. |
+| hAP lite | ✅ Yes | Both methods work. For the test in Step 4, R1 is a CHR with a cable to `ether1`. |
+
 **Topology**
 
 ```mermaid
