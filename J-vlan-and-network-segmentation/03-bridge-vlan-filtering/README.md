@@ -165,7 +165,7 @@ Enter the three `/interface/bridge/vlan` commands, then:
 /interface/bridge/vlan/print
 ```
 
-Source: [[3a]]
+CLI reference: [`/interface/bridge/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan/#interface-bridge-vlan) · Source: [[3a]]
 
 The access ports appear as dynamic untagged members.
 
