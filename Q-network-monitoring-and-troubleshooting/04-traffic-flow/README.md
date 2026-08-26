@@ -29,6 +29,23 @@ SNMP counts how much traffic passes an interface; Traffic Flow says who talked t
 
 ## 📚 Theory
 
+### What a flow is
+
+A flow is a group of packets that pass the router within a certain time and have common properties, such as the same addresses, ports, and protocol. [[4a]] The router does not store the packets. It counts them and sends one record: who, to whom, how many packets, how many bytes, from when to when.
+
+Two timeouts decide when a record is finished: [[7]]
+
+| Timeout | Default | Meaning |
+| --- | --- | --- |
+| `inactive-flow-timeout` | 15 seconds | No packet for this long: the flow is over |
+| `active-flow-timeout` | 30 minutes | The flow is still running, but a record is sent anyway |
+
+| Traffic | What the collector gets |
+| --- | --- |
+| A DNS question | One small record, about 15 seconds later |
+| A download of 5 minutes | One record, about 15 seconds after the end |
+| A video call of 100 minutes | Records after 30, 60, and 90 minutes, and one at the end |
+
 ### What is exported
 
 RouterOS exports flows as NetFlow v1, v5, v9, or IPFIX. [[1a]] Only traffic that passes through the CPU is counted. Traffic that the switch chip forwards on its own never shows up. [[1a]] Frames from a mirror port are dropped before they can be counted. [[1b]]
@@ -171,9 +188,10 @@ Each citation number opens the exact section of the source.
 1. [RouterOS Manual — Traffic Flow](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/): [[1a]] top of the page · [[1b]] Notes · [[1c]] Minimal end-to-end example · [[1d]] Packet sampling · [[1e]] Watch the flow counters · [[1f]] Enable Traffic Flow and choose interfaces · [[1g]] Add export targets
 2. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[2]] FastTrack
 3. [Wireshark Display Filter Reference — cflow](https://www.wireshark.org/docs/dfref/c/cflow.html)
-4. [RFC 3954 — Cisco Systems NetFlow Services Export Version 9](https://www.rfc-editor.org/rfc/rfc3954.html): [[4b]] §9 The Collector Side
+4. [RFC 3954 — Cisco Systems NetFlow Services Export Version 9](https://www.rfc-editor.org/rfc/rfc3954.html): [[4a]] §2 Terminology · [[4b]] §9 The Collector Side
 5. [RouterOS CLI Reference — ip/traffic-flow/target](https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/target/): [[5]] ip/traffic-flow/target
 6. [Wireshark User's Guide — Control Protocol Dissection](https://www.wireshark.org/docs/wsug_html_chunked/ChCustProtocolDissectionSection.html): [[6]] User Specified Decodes
+7. [RouterOS CLI Reference — ip/traffic-flow](https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/): [[7]] ip/traffic-flow
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/ "Traffic Flow › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#notes "Traffic Flow › Notes"
@@ -184,9 +202,11 @@ Each citation number opens the exact section of the source.
 [1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#add-export-targets "Traffic Flow › Add export targets"
 [2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#fasttrack "Packet Flow in RouterOS › FastTrack"
 [3]: https://www.wireshark.org/docs/dfref/c/cflow.html "cflow › top of the page"
+[4a]: https://www.rfc-editor.org/rfc/rfc3954.html#section-2 "Cisco Systems NetFlow Services Export Version 9 › §2 Terminology"
 [4b]: https://www.rfc-editor.org/rfc/rfc3954.html#section-9 "Cisco Systems NetFlow Services Export Version 9 › §9 The Collector Side"
 [5]: https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/target/#ip-traffic-flow-target "ip/traffic-flow/target › ip/traffic-flow/target"
 [6]: https://www.wireshark.org/docs/wsug_html_chunked/ChCustProtocolDissectionSection.html#ChAdvDecodeAs "Control Protocol Dissection › User Specified Decodes"
+[7]: https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/#ip-traffic-flow "ip/traffic-flow › ip/traffic-flow"
 
 ---
 
