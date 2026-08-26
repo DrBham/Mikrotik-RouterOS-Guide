@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -208,6 +208,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Scan before choosing a channel; on 2.4 GHz prefer 20 MHz.
 - Set the correct country so the radio follows local rules.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Which driver does the hAP lite use, and what do you give up with it?</b></summary>
+
+The `wireless` package. It has no WPA3 and no fast roaming. [[2]]
+
+</details>
+
+<details>
+<summary><b>2. Your neighbour uses channel 6. Which channels do you choose from?</b></summary>
+
+1 and 11, the other two channels that do not overlap. [[1b]] Scan first and take the quieter one.
+
+</details>
+
+<details>
+<summary><b>3. Why does the router refuse a frequency that works in another country?</b></summary>
+
+`country` limits bands, frequencies, and power to the local rules. `/interface/wireless/info/allowed-channels` lists what is left. [[3e]]
+
+</details>
+
+<details>
+<summary><b>4. Does a hidden SSID protect the network?</b></summary>
+
+No. The name is still included in other frames. [[5]] Encryption protects the network.
+
+</details>
 
 ## 📖 References
 
