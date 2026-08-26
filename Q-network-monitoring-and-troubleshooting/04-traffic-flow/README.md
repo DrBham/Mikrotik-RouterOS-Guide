@@ -66,6 +66,15 @@ Source: [[1c]]
 
 With packet sampling, the router counts only a part of the packets. `sampling-interval=2222 sampling-space=1111` counts 2222 packets and then skips 1111. [[1d]] The totals are then too low by about one third, so leave it off unless you need it.
 
+### The right tool for the question
+
+| Question | Tool |
+| --- | --- |
+| How much passes this port? | Graphs (Q.02) or SNMP (Q.03) |
+| Who uses the line right now? | Torch (C.07): live, nothing is stored [[8]] |
+| Who used the line yesterday? | Traffic Flow with a collector [[1a]] |
+| What exactly is in the packets? | Packet sniffer (Q.05) |
+
 ### Privacy
 
 Flow records list every address and port your devices contact. Treat the collector's data as private.
@@ -192,6 +201,7 @@ Each citation number opens the exact section of the source.
 5. [RouterOS CLI Reference — ip/traffic-flow/target](https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/target/): [[5]] ip/traffic-flow/target
 6. [Wireshark User's Guide — Control Protocol Dissection](https://www.wireshark.org/docs/wsug_html_chunked/ChCustProtocolDissectionSection.html): [[6]] User Specified Decodes
 7. [RouterOS CLI Reference — ip/traffic-flow](https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/): [[7]] ip/traffic-flow
+8. [RouterOS Manual — Torch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/)
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/ "Traffic Flow › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#notes "Traffic Flow › Notes"
@@ -207,6 +217,7 @@ Each citation number opens the exact section of the source.
 [5]: https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/target/#ip-traffic-flow-target "ip/traffic-flow/target › ip/traffic-flow/target"
 [6]: https://www.wireshark.org/docs/wsug_html_chunked/ChCustProtocolDissectionSection.html#ChAdvDecodeAs "Control Protocol Dissection › User Specified Decodes"
 [7]: https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/#ip-traffic-flow "ip/traffic-flow › ip/traffic-flow"
+[8]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/ "Torch › top of the page"
 
 ---
 
