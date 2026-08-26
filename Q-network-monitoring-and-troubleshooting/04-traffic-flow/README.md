@@ -33,6 +33,10 @@ SNMP counts how much traffic passes an interface; Traffic Flow says who talked t
 
 RouterOS exports flows as NetFlow v1, v5, v9, or IPFIX. [[1a]] Only traffic that passes through the CPU is counted. Traffic that the switch chip forwards on its own never shows up. [[1a]] Frames from a mirror port are dropped before they can be counted. [[1b]]
 
+### FastTrack hides traffic
+
+FastTrack packets skip Traffic Flow, just as they skip the queues. [[2]] The default configuration has a FastTrack rule, so the collector would see the start of a download but not the rest. This lab switches the rule off. The router then needs more CPU for the same traffic.
+
 ### The manual's configuration
 
 ```routeros
@@ -78,6 +82,7 @@ flowchart LR
 ### Step 1 — Enable and add a target
 
 ```routeros
+/ip/firewall/filter/disable [find action=fasttrack-connection]
 /ip/traffic-flow/set enabled=yes
 /ip/traffic-flow/target/add dst-address=192.168.88.50 port=2055 version=9
 ```
@@ -108,11 +113,14 @@ Browse a few websites from a phone, then look at the collector's top talkers.
 ```routeros
 /ip/traffic-flow/target/remove [find]
 /ip/traffic-flow/set enabled=no
+/ip/firewall/filter/enable [find action=fasttrack-connection]
 ```
 
 ## 🪟 Method B — WinBox (GUI)
 
 ### Step 1 — Traffic Flow
+
+First switch FastTrack off: **IP → Firewall → Filter Rules**, select the rule with the action `fasttrack connection`, and select **Disable**. Enable it again when you have finished.
 
 **IP → Traffic Flow**: Enabled. **Targets → +**: Address `192.168.88.50`, Port `2055`, Version `9`.
 
@@ -125,6 +133,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | No flows at the collector | Laptop firewall blocks UDP 2055, or wrong version | Match version and port. [[1c]] |
+| A large download appears with only a few bytes | FastTrack is on, and its packets are not counted | Disable the rule while you measure. [[2]] |
 | Bridged LAN traffic missing | Hardware offload bypasses the CPU [[1a]] | Expected. |
 
 ## 🚧 Limitations
@@ -152,6 +161,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Traffic Flow](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/): [[1a]] top of the page · [[1b]] Notes · [[1c]] Minimal end-to-end example · [[1d]] Packet sampling · [[1e]] Watch the flow counters · [[1f]] Enable Traffic Flow and choose interfaces · [[1g]] Add export targets
+2. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[2]] FastTrack
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/ "Traffic Flow › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#notes "Traffic Flow › Notes"
@@ -160,6 +170,7 @@ Each citation number opens the exact section of the source.
 [1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#watch-the-flow-counters "Traffic Flow › Watch the flow counters"
 [1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#enable-traffic-flow-and-choose-interfaces "Traffic Flow › Enable Traffic Flow and choose interfaces"
 [1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#add-export-targets "Traffic Flow › Add export targets"
+[2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#fasttrack "Packet Flow in RouterOS › FastTrack"
 
 ---
 
