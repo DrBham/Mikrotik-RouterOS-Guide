@@ -31,7 +31,7 @@ SNMP counts how much traffic passes an interface; Traffic Flow says who talked t
 
 ### What is exported
 
-RouterOS exports flows as NetFlow v1, v5, v9, or IPFIX. [[1a]] Only traffic that passes through the CPU is counted; hardware-offloaded bridged traffic and mirrored ports are not seen. [[1a]]
+RouterOS exports flows as NetFlow v1, v5, v9, or IPFIX. [[1a]] Only traffic that passes through the CPU is counted. Traffic that the switch chip forwards on its own never shows up. [[1a]] Frames from a mirror port are dropped before they can be counted. [[1b]]
 
 ### The manual's configuration
 
@@ -43,7 +43,7 @@ RouterOS exports flows as NetFlow v1, v5, v9, or IPFIX. [[1a]] Only traffic that
 
 Source: [[1c]]
 
-Packet sampling reduces load on busy routers. [[1d]]
+With packet sampling, the router counts only a part of the packets. `sampling-interval=2222 sampling-space=1111` counts 2222 packets and then skips 1111. [[1d]] The totals are then too low by about one third, so leave it off unless you need it.
 
 ### Privacy
 
@@ -151,9 +151,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Traffic Flow](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/): [[1a]] top of the page · [[1c]] Minimal end-to-end example · [[1d]] Packet sampling · [[1e]] Watch the flow counters · [[1f]] Enable Traffic Flow and choose interfaces · [[1g]] Add export targets
+1. [RouterOS Manual — Traffic Flow](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/): [[1a]] top of the page · [[1b]] Notes · [[1c]] Minimal end-to-end example · [[1d]] Packet sampling · [[1e]] Watch the flow counters · [[1f]] Enable Traffic Flow and choose interfaces · [[1g]] Add export targets
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/ "Traffic Flow › top of the page"
+[1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#notes "Traffic Flow › Notes"
 [1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#minimal-end-to-end-example "Traffic Flow › Minimal end-to-end example"
 [1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#packet-sampling "Traffic Flow › Packet sampling"
 [1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#watch-the-flow-counters "Traffic Flow › Watch the flow counters"
