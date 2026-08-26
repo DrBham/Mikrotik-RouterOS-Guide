@@ -66,7 +66,7 @@ Leads to    Q.05 Packet Sniffer and Wireshark
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite, A.03 |
-| Collector | Laptop `192.168.88.50`, UDP 2055, NetFlow v9 collector |
+| Collector | Laptop `192.168.88.50` with Wireshark, UDP 2055, NetFlow v9 |
 
 **Topology**
 
@@ -99,7 +99,15 @@ Source: [[1e]]
 
 ### Step 3 — Read flows on the collector
 
-Browse a few websites from a phone, then look at the collector's top talkers.
+1. In Wireshark, capture on the Ethernet port of the laptop with the capture filter `udp port 2055`.
+2. Open a few websites on a phone.
+3. Set the display filter `cflow`. [[3]] Open a packet and look at the source, the destination, and the number of bytes of each flow.
+
+Version 9 describes its own format in a template, and Wireshark can read the flows only after it has seen one. [[4b]] The router repeats the template after every 20 export packets. [[5]] Until then, Wireshark reports that no template was found. That is normal.
+
+If Wireshark shows only UDP, select **Analyze → Decode As** and choose CFLOW for port 2055. [[6]]
+
+Wireshark is enough to see how it works. For lists and diagrams over weeks, you need a real collector. ntopng, for example, needs the paid nProbe to read the flows of a MikroTik router. [[1c]]
 
 ### Verify (CLI)
 
@@ -162,6 +170,10 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Traffic Flow](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/): [[1a]] top of the page · [[1b]] Notes · [[1c]] Minimal end-to-end example · [[1d]] Packet sampling · [[1e]] Watch the flow counters · [[1f]] Enable Traffic Flow and choose interfaces · [[1g]] Add export targets
 2. [RouterOS Manual — Packet Flow in RouterOS](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/): [[2]] FastTrack
+3. [Wireshark Display Filter Reference — cflow](https://www.wireshark.org/docs/dfref/c/cflow.html)
+4. [RFC 3954 — Cisco Systems NetFlow Services Export Version 9](https://www.rfc-editor.org/rfc/rfc3954.html): [[4b]] §9 The Collector Side
+5. [RouterOS CLI Reference — ip/traffic-flow/target](https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/target/): [[5]] ip/traffic-flow/target
+6. [Wireshark User's Guide — Control Protocol Dissection](https://www.wireshark.org/docs/wsug_html_chunked/ChCustProtocolDissectionSection.html): [[6]] User Specified Decodes
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/ "Traffic Flow › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#notes "Traffic Flow › Notes"
@@ -171,6 +183,10 @@ Each citation number opens the exact section of the source.
 [1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#enable-traffic-flow-and-choose-interfaces "Traffic Flow › Enable Traffic Flow and choose interfaces"
 [1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/#add-export-targets "Traffic Flow › Add export targets"
 [2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/#fasttrack "Packet Flow in RouterOS › FastTrack"
+[3]: https://www.wireshark.org/docs/dfref/c/cflow.html "cflow › top of the page"
+[4b]: https://www.rfc-editor.org/rfc/rfc3954.html#section-9 "Cisco Systems NetFlow Services Export Version 9 › §9 The Collector Side"
+[5]: https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/target/#ip-traffic-flow-target "ip/traffic-flow/target › ip/traffic-flow/target"
+[6]: https://www.wireshark.org/docs/wsug_html_chunked/ChCustProtocolDissectionSection.html#ChAdvDecodeAs "Control Protocol Dissection › User Specified Decodes"
 
 ---
 
