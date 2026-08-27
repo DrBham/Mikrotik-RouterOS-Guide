@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -214,6 +214,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Use signal ranges to keep edge clients from slowing the AP.
 - Rules are checked in order; put specific blocks first.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The list has one rule: `signal-range=-75..0 authentication=yes`. `default-authentication=yes` is still set. What happens to a phone at −85 dBm?</b></summary>
+
+It connects. No rule matches, so the default of the interface applies. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. You add a block rule and it has no effect. What do you check first?</b></summary>
+
+Its position. Only the first matching rule is applied. [[1a]]
+
+</details>
+
+<details>
+<summary><b>3. Which list belongs on a hAP lite that uses the home Wi-Fi as its uplink?</b></summary>
+
+The connect list: it controls which access points a station may join. [[1b]]
+
+</details>
+
+<details>
+<summary><b>4. A phone on your list is rejected. Which setting on the phone is a likely reason?</b></summary>
+
+The random MAC address for each network. Turn it off for this network. [[1d]]
+
+</details>
 
 ## 📖 References
 
