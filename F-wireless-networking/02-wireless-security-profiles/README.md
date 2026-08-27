@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -180,6 +180,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - WPA2 with a long random key is the strongest option on the hAP lite.
 - Keep one profile per network so keys can be changed independently.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. You created a WPA2 profile, but phones still join without a key. What did you forget?</b></summary>
+
+To set `security-profile` on the wireless interface. The `default` profile has no encryption. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. Why is `mode=dynamic-keys` needed for WPA2?</b></summary>
+
+The other modes are no encryption or WEP with static keys. WPA and WPA2 use dynamic keys. [[1a]]
+
+</details>
+
+<details>
+<summary><b>3. Can you set `management-protection=required` on a home access point?</b></summary>
+
+Only if all clients are RouterOS devices that support it. Phones could no longer connect. [[1d]]
+
+</details>
+
+<details>
+<summary><b>4. The two chosen ciphers are `aes-ccm` and `tkip`. Which one do you remove?</b></summary>
+
+`tkip`. The default is `aes-ccm` alone [[4]], and WPA2 uses it.
+
+</details>
 
 ## 📖 References
 
