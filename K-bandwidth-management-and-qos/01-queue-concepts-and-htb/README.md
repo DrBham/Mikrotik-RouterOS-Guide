@@ -96,7 +96,9 @@ K.01 HTB, CIR/MIR ──► K.02 simple queues ──► K.03 PCQ fair sharing �
 /queue/tree/print
 ```
 
-[[1b]][[6]] `/queue/interface/print` shows the default queue of each interface.
+CLI reference: [`/queue/interface`](https://manual.mikrotik.com/docs/cli-reference/queue/interface/#queue-interface) · [`/queue/type`](https://manual.mikrotik.com/docs/cli-reference/queue/type/#queue-type) · [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple) · [`/queue/tree`](https://manual.mikrotik.com/docs/cli-reference/queue/tree/#queue-tree) · Source: [[1b]][[6]]
+
+`/queue/interface/print` shows the default queue of each interface.
 
 ## ⚡ Quick Recap
 
