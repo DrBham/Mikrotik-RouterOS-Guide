@@ -75,9 +75,16 @@ Leads to    K.03 PCQ Fair Sharing · K.05 Kid Control
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite, default configuration + A.03 |
+| Device | MikroTik hAP lite or a CHR, default configuration + A.03 |
 | Client | Laptop `192.168.88.50` (static lease) |
 | Test | A browser speed test |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. The free license sends at most 1 Mbit/s on each interface [[4]], so use limits below that, for example 256k and 512k. Create the load with a second CHR and a bandwidth test (Q.06). |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
@@ -208,6 +215,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[1a]] top of the page · [[1b]] Limit a network · [[1c]] Give one device a different limit · [[1d]] Before you start: FastTrack · [[1e]] Guarantee a rate for one device · [[1f]] Limit at certain hours · [[1g]] Limit one device · [[1h]] Limit upload and download together
 2. [RouterOS Manual — CoDel and FQ-CoDel](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/): [[2]] Limit an Internet connection with FQ-CoDel
+4. [RouterOS Manual — CHR: Licensing](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/): [[4]] CHR License Levels
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/ "Simple Queue › top of the page"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-a-network "Simple Queue › Limit a network"
@@ -218,6 +226,7 @@ Each citation number opens the exact section of the source.
 [1g]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-one-device "Simple Queue › Limit one device"
 [1h]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-upload-and-download-together "Simple Queue › Limit upload and download together"
 [2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/#limit-an-internet-connection-with-fq-codel "CoDel and FQ-CoDel › Limit an Internet connection with FQ-CoDel"
+[4]: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/#chr-license-levels "CHR: Licensing › CHR License Levels"
 
 ---
 
