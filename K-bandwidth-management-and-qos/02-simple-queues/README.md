@@ -49,6 +49,8 @@ The default configuration's FastTrack rule bypasses simple queues. The manual di
 /ip/firewall/filter disable [find action=fasttrack-connection]
 ```
 
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
+
 ### Parent and children
 
 Children of a parent share the parent's `max-limit`; `limit-at` is only effective between queues with the same parent. [[1e]] The manual's example: [[1e]]
@@ -109,7 +111,7 @@ flowchart LR
 /ip/firewall/filter disable [find action=fasttrack-connection]
 ```
 
-Source: [[1d]]
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · Source: [[1d]]
 
 ### Step 2 — Limit one device
 
@@ -131,7 +133,7 @@ Run a speed test: about 5 Mbps up, 10 Mbps down.
 /queue/simple print stats where name=laptop
 ```
 
-Source: [[1h]]
+CLI reference: [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple) · Source: [[1h]]
 
 ### Step 4 — Parent and children
 
@@ -143,6 +145,8 @@ Replace the queue with the manual's structure. The laptop takes the place of the
 /queue/simple/add name=server parent=lan target=192.168.88.50/32 limit-at=5M/20M max-limit=20M/100M
 /queue/simple/add name=others parent=lan target=192.168.88.0/24 limit-at=15M/80M max-limit=20M/100M
 ```
+
+CLI reference: [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple)
 
 Set the limit of `lan` a little below the speed you really measure. The queue has to build up in your router, not at the provider. [[2]] Then test the laptop while another device downloads.
 
@@ -178,6 +182,8 @@ Outside the time range, the flag `I` stands in front of the name, and the queue 
 /queue/simple/remove [find]
 /ip/firewall/filter enable [find action=fasttrack-connection]
 ```
+
+CLI reference: [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
 
 ## 🪟 Method B — WinBox (GUI)
 
