@@ -59,6 +59,12 @@ Children of a parent share the parent's `max-limit`; `limit-at` is only effectiv
 /queue/simple add name=others parent=lan target=192.168.88.0/24 limit-at=15M/80M max-limit=20M/100M
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name` | Name of the queue. |
+
+Full argument list: [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple)
+
 ### Time
 
 `time=8h-18h,mon,tue,wed,thu,fri` makes a queue active only during those hours. [[1f]]
@@ -111,7 +117,11 @@ Source: [[1d]]
 /queue/simple add name=laptop target=192.168.88.50/32 max-limit=5M/10M
 ```
 
-Source: [[1g]]
+| Parameter | What it does here |
+| --- | --- |
+| `name=laptop` | Name of the queue. |
+
+Full argument list: [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple) · Source: [[1g]]
 
 Run a speed test: about 5 Mbps up, 10 Mbps down.
 
@@ -146,6 +156,12 @@ Remove the queues of Step 4 first. The `lan` queue has the same target and stand
 /queue/simple/print where name=work-hours
 /system/clock/print
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `name=work-hours` | Name of the queue. |
+
+Full argument list: [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple) · [`/system/clock`](https://manual.mikrotik.com/docs/cli-reference/system/clock/#system-clock)
 
 Outside the time range, the flag `I` stands in front of the name, and the queue limits nothing. The queue uses the clock of the router (E.04). [[1f]]
 
