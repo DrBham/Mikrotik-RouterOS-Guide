@@ -116,6 +116,15 @@ ipconfig
 
 Compare the laptop's IPv4 address and subnet mask with the router's address: both should be in `192.168.88.0/24`.
 
+## 🔬 Evidence from My Other Labs
+
+Address and mask were checked at both ends in these labs:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| PC1 `192.168.10.10/24` and router `192.168.10.1/24` | Replies in both directions | [MTCNA LAB-01](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-01%20RouterOS%20Foundation/README.md#-results) |
+| Address and mask handed out by DHCP | PC1 received `192.168.10.100/24` with gateway and DNS `192.168.10.1` | [MTCNA LAB-05](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-05%20DHCP%20Server%20%26%20LAN%20Client%20Management/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
