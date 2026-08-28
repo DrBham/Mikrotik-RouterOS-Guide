@@ -104,9 +104,9 @@ Download `capture.pcap` from **Files** (A.07) and open it in Wireshark. [[1d]]
 /tool/sniffer/start interface=ether1
 ```
 
-Source: [[1b]]
+In Wireshark, start a capture on the Ethernet port of the laptop with the capture filter `udp port 37008`. If the capture already runs, use the display filter `udp.port==37008`. Wireshark unpacks the stream and shows the packets of `ether1` inside. [[1b]]
 
-In Wireshark, capture on the laptop's Ethernet with filter `udp.port==37008`. Stop with `/tool/sniffer/stop`.
+`filter-stream=yes` is important: without it, the sniffer can capture its own stream and send it again, in a loop. [[1b]] Stop with `/tool/sniffer/stop`.
 
 ### Verify (CLI)
 
@@ -120,9 +120,11 @@ In Wireshark, capture on the laptop's Ethernet with filter `udp.port==37008`. St
 
 ```routeros
 /tool/sniffer/stop
-/tool/sniffer/set streaming-enabled=no
+/tool/sniffer/reset
 /file/remove capture.pcap
 ```
+
+`reset` clears all settings of the sniffer. Otherwise, a saved filter would also apply to the next capture. [[1g]]
 
 ## 🪟 Method B — WinBox (GUI)
 
@@ -169,7 +171,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/): [[1a]] top of the page · [[1b]] Stream packets to Wireshark · [[1c]] What the sniffer sees · [[1d]] Capture packets and open them in Wireshark · [[1e]] Watch packets live
+1. [RouterOS Manual — Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/): [[1a]] top of the page · [[1b]] Stream packets to Wireshark · [[1c]] What the sniffer sees · [[1d]] Capture packets and open them in Wireshark · [[1e]] Watch packets live · [[1g]] Choose what to capture
 2. [RouterOS CLI Reference — tool/sniffer/save](https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/save/): [[2]] tool/sniffer/save
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/ "Packet Sniffer › top of the page"
@@ -177,6 +179,7 @@ Each citation number opens the exact section of the source.
 [1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#what-the-sniffer-sees "Packet Sniffer › What the sniffer sees"
 [1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#capture-packets-and-open-them-in-wireshark "Packet Sniffer › Capture packets and open them in Wireshark"
 [1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#watch-packets-live "Packet Sniffer › Watch packets live"
+[1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#choose-what-to-capture "Packet Sniffer › Choose what to capture"
 [2]: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/save/#tool-sniffer-save "tool/sniffer/save › tool/sniffer/save"
 
 ---
