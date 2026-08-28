@@ -86,13 +86,16 @@ While it runs, `ipconfig /renew` on the laptop.
 
 ```routeros
 /tool/sniffer/start interface=bridge ip-address=192.168.88.50/32
+```
+
+Now open a website on the laptop, so that there is something to capture. Then stop and save:
+
+```routeros
 /tool/sniffer/stop
 /tool/sniffer/save file-name=capture.pcap
 ```
 
-Source: [[1d]]
-
-Download `capture.pcap` (A.07) and open it in Wireshark.
+Download `capture.pcap` from **Files** (A.07) and open it in Wireshark. [[1d]]
 
 ### Step 3 — Stream to Wireshark
 
