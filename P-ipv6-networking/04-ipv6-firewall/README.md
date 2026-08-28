@@ -46,6 +46,14 @@ Accept established, related, and untracked; drop invalid; accept ICMPv6 from the
 
 The final drop rule can lock you out; keep your management address in `allowed` and its interface in `LAN`, or use safe mode. [1]
 
+### How it connects
+
+```text
+Builds on   H.02 Protecting the Router · P.03 DHCPv6 Prefix Delegation
+This topic  P.04 IPv6 Firewall
+Leads to    Q.01 Logs and Remote Syslog
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -188,6 +196,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [P.03 — DHCPv6 Prefix Delegation](../03-dhcpv6-prefix-delegation/README.md) · **Next:** Chapter Q — Network Monitoring & Troubleshooting
+**Previous:** [P.03 — DHCPv6 Prefix Delegation](../03-dhcpv6-prefix-delegation/README.md) · **Next:** [Q.01 — Logs and Remote Syslog](../../Q-network-monitoring-and-troubleshooting/01-logs-and-remote-syslog/README.md)
 
 [Back to the main learning journal](../../README.md)
