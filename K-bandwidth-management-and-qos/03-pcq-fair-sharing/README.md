@@ -62,7 +62,13 @@ PCQ gives every device on a network its own speed limit with one queue. [[2a]] I
 /queue/simple add name=lan-pcq target=192.168.88.0/24 queue=PCQ_upload/PCQ_download
 ```
 
-Source: [[2b]]
+| Parameter | What it does here |
+| --- | --- |
+| `name` | Name that queues refer to. |
+| `name=lan-pcq` | Name of the queue. |
+| `target=192.168.88.0/24` | The addresses that are limited; what they send counts as upload. |
+
+Full argument list: [`/queue/type`](https://manual.mikrotik.com/docs/cli-reference/queue/type/#queue-type) · [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple) · Source: [[2b]]
 
 FastTrack must be disabled first, as in K.02. [[2c]]
 
@@ -73,6 +79,12 @@ With `pcq-rate=0`, a sub-stream has no limit of its own. All active devices shar
 ```routeros
 /queue/simple/add name=lan target=192.168.88.0/24 max-limit=20M/100M queue=pcq-upload-default/pcq-download-default
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `name=lan` | Name of the queue. |
+
+Full argument list: [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple)
 
 | | `pcq-rate=10M` | `pcq-rate=0` with `max-limit=100M` |
 | --- | --- | --- |
