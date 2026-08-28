@@ -109,6 +109,16 @@ ipconfig /renew
 ipconfig
 ```
 
+## 🔬 Evidence from My Other Labs
+
+Both roles, client and server, were tested on CHR routers:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| DHCP client on the WAN port | `bound`, `192.168.100.254/24`, gateway and DNS `192.168.100.1` | [MTCNA LAB-02](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-02%20WAN%20%26%20DHCP%20Client/README.md#-results) |
+| PC1 as a client of the router | `192.168.10.100/24`, gateway and DNS `192.168.10.1` | [MTCNA LAB-05](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-05%20DHCP%20Server%20%26%20LAN%20Client%20Management/README.md#-results) |
+| Lease table on the router | Entry with status `bound` on server `DHCP-LAN` | [MTCNA LAB-05](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-05%20DHCP%20Server%20%26%20LAN%20Client%20Management/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
