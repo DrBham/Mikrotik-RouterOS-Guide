@@ -93,8 +93,15 @@ Leads to    K.04 Queue Tree with Mangle
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite, default configuration + A.03 |
+| Device | MikroTik hAP lite or a CHR, default configuration + A.03 |
 | Clients | Laptop and a phone |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. The free license sends at most 1 Mbit/s on each interface [[9]], so use limits below that, for example 256k and 512k. Create the load with a second CHR and a bandwidth test (Q.06). |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
@@ -213,6 +220,7 @@ Each citation number opens the exact section of the source.
 6. [RouterOS Manual — PCQ](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq/): [[6a]] top of the page · [[6b]] Share a rate equally between devices
 7. [RouterOS Manual — CoDel and FQ-CoDel](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/)
 8. [RouterOS Manual — CAKE](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/cake/)
+9. [RouterOS Manual — CHR: Licensing](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/): [[9]] CHR License Levels
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/#kinds "Queue Types › Kinds"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/ "Queue Types › top of the page"
@@ -229,6 +237,7 @@ Each citation number opens the exact section of the source.
 [6b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq/#share-a-rate-equally-between-devices "PCQ › Share a rate equally between devices"
 [7]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/ "CoDel and FQ-CoDel › top of the page"
 [8]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/cake/ "CAKE › top of the page"
+[9]: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/#chr-license-levels "CHR: Licensing › CHR License Levels"
 
 ---
 
