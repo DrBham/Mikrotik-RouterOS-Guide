@@ -39,9 +39,22 @@ Seeing the actual DORA exchange (B.09), a failing TCP handshake, or a missing DN
 
 Streaming uses TZSP on UDP 37008; in Wireshark, filter with `udp.port==37008`. [[1b]] From RouterOS 7.20, saved files are pcapng. [[2]]
 
+### Where to capture
+
+The sniffer sees received packets before the firewall and NAT, and sent packets after them. [[1c]] The same ping from the laptop to `8.8.8.8` looks like this:
+
+| Capture on | Source | Destination |
+| --- | --- | --- |
+| `bridge` (LAN) | `192.168.88.50` | `8.8.8.8` |
+| `ether1` (WAN) | The WAN address of the router | `8.8.8.8` |
+
+- A filter for the address of the laptop finds nothing on the WAN side. Capture on the LAN side. [[1d]]
+- A packet that the firewall drops is still visible, but only as received. [[1c]] So you can tell "never arrived" from "dropped here".
+- Traffic between two ports of the switch chip never reaches the CPU and is not captured. [[1c]] Use port mirroring for that (D.04).
+
 ### Cost
 
-While running, the sniffer disables the IPv4 fast path. [[1c]] On a small router, capture briefly and with filters.
+While it runs, the router turns off the IPv4 fast path, and with it FastTrack, so all traffic needs more CPU. [[1c]] On a small router, capture briefly and with filters.
 
 ### Privacy
 
