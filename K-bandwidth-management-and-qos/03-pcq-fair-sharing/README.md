@@ -133,7 +133,7 @@ flowchart LR
 /ip/firewall/filter disable [find action=fasttrack-connection]
 ```
 
-Source: [[2c]]
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · Source: [[2c]]
 
 ### Step 2 — Queue types
 
@@ -142,7 +142,7 @@ Source: [[2c]]
 /queue/type add name=PCQ_upload kind=pcq pcq-rate=5M pcq-classifier=src-address
 ```
 
-Source: [[2b]]
+CLI reference: [`/queue/type`](https://manual.mikrotik.com/docs/cli-reference/queue/type/#queue-type) · Source: [[2b]]
 
 ### Step 3 — One queue for the LAN
 
@@ -150,7 +150,7 @@ Source: [[2b]]
 /queue/simple add name=lan-pcq target=192.168.88.0/24 queue=PCQ_upload/PCQ_download
 ```
 
-Source: [[2d]]
+CLI reference: [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple) · Source: [[2d]]
 
 ### Step 4 — Test with two devices
 
@@ -160,7 +160,7 @@ Run speed tests on both devices at the same time, then on one alone. Each is cap
 /queue/simple print stats
 ```
 
-Source: [[2d]]
+CLI reference: [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple) · Source: [[2d]]
 
 ### Verify (CLI)
 
@@ -177,6 +177,8 @@ Source: [[2d]]
 /queue/type remove [find name~"PCQ_"]
 /ip/firewall/filter enable [find action=fasttrack-connection]
 ```
+
+CLI reference: [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple) · [`/queue/type`](https://manual.mikrotik.com/docs/cli-reference/queue/type/#queue-type) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
 
 ## 🪟 Method B — WinBox (GUI)
 
