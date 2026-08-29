@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -251,6 +251,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - A virtual AP gives a second SSID without a second radio.
 - Separation comes from the subnet plus a forward-chain drop rule.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Why must `wlan-guest` not be in the `LAN` list?</b></summary>
+
+The default input rule drops everything that is not from `LAN`. That rule keeps guests away from WinBox and WebFig. [[2a]]
+
+</details>
+
+<details>
+<summary><b>2. Guests have an address and can ping `8.8.8.8`, but no page opens. Which rules do you check?</b></summary>
+
+The two input rules for port 53. The guests use the router as their DNS server. [[2a]]
+
+</details>
+
+<details>
+<summary><b>3. Can a PC in the LAN open a connection to a printer in the guest network?</b></summary>
+
+Yes. The drop rule only matches new connections that come from the guest side. [[2a]]
+
+</details>
+
+<details>
+<summary><b>4. Can the guest SSID use another channel than the main SSID?</b></summary>
+
+No. The virtual AP shares the physical radio of its master interface. [[1]]
+
+</details>
 
 ## 📖 References
 
