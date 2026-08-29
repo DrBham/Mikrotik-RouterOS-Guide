@@ -121,6 +121,15 @@ Now open a website on the laptop, so that there is something to capture. Then st
 
 Download `capture.pcap` from **Files** (A.07) and open it in Wireshark. [[1d]]
 
+Without Wireshark, look at the same packets on the router. They stay in memory for 10 minutes after the stop: [[1f]]
+
+| Command | Shows |
+| --- | --- |
+| `/tool/sniffer/packet/print` | The packets, one line each |
+| `/tool/sniffer/protocol/print` | How much each protocol and port sent |
+| `/tool/sniffer/host/print` | How much each address sent and received |
+| `/tool/sniffer/connection/print` | TCP connections with their resends |
+
 ### Step 3 — Stream to Wireshark
 
 ```routeros
@@ -195,7 +204,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/): [[1a]] top of the page · [[1b]] Stream packets to Wireshark · [[1c]] What the sniffer sees · [[1d]] Capture packets and open them in Wireshark · [[1e]] Watch packets live · [[1g]] Choose what to capture
+1. [RouterOS Manual — Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/): [[1a]] top of the page · [[1b]] Stream packets to Wireshark · [[1c]] What the sniffer sees · [[1d]] Capture packets and open them in Wireshark · [[1e]] Watch packets live · [[1f]] Look at a capture in the console · [[1g]] Choose what to capture
 2. [RouterOS CLI Reference — tool/sniffer/save](https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/save/): [[2]] tool/sniffer/save
 4. [Wireshark Display Filter Reference — dhcp](https://www.wireshark.org/docs/dfref/d/dhcp.html)
 5. [Wireshark Display Filter Reference — dns](https://www.wireshark.org/docs/dfref/d/dns.html)
@@ -209,6 +218,7 @@ Each citation number opens the exact section of the source.
 [1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#what-the-sniffer-sees "Packet Sniffer › What the sniffer sees"
 [1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#capture-packets-and-open-them-in-wireshark "Packet Sniffer › Capture packets and open them in Wireshark"
 [1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#watch-packets-live "Packet Sniffer › Watch packets live"
+[1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#look-at-a-capture-in-the-console "Packet Sniffer › Look at a capture in the console"
 [1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#choose-what-to-capture "Packet Sniffer › Choose what to capture"
 [2]: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/save/#tool-sniffer-save "tool/sniffer/save › tool/sniffer/save"
 [4]: https://www.wireshark.org/docs/dfref/d/dhcp.html "dhcp › top of the page"
