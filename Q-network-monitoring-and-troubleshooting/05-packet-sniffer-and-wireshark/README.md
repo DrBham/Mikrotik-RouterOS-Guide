@@ -56,6 +56,17 @@ The sniffer sees received packets before the firewall and NAT, and sent packets 
 
 While it runs, the router turns off the IPv4 fast path, and with it FastTrack, so all traffic needs more CPU. [[1c]] On a small router, capture briefly and with filters.
 
+### What to look for in Wireshark
+
+| Problem | Display filter | A fault looks like this |
+| --- | --- | --- |
+| No address | `dhcp` [[4]] | DISCOVER repeats without an OFFER: no server answers |
+| A name does not open | `dns.flags.rcode != 0` [[5]] | The server answers with an error, for example 3: the name does not exist [[6]] |
+| No connection | `tcp.flags.syn == 1` [[7]] | SYN repeats without SYN, ACK: the host is off, or a firewall drops the packets |
+| Refused at once | `tcp.flags.reset == 1` [[7]] | RST right after SYN: the host is there, but nothing listens on this port [[8]] |
+| Slow transfer | `tcp.analysis.retransmission` [[7]] | Many repeats: packets are lost on the way |
+| Ping | `icmp` [[9]] | Requests without replies |
+
 ### Privacy
 
 Captures contain addresses, host names, and sometimes unencrypted content. Do not publish raw capture files.
@@ -186,6 +197,12 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/): [[1a]] top of the page · [[1b]] Stream packets to Wireshark · [[1c]] What the sniffer sees · [[1d]] Capture packets and open them in Wireshark · [[1e]] Watch packets live · [[1g]] Choose what to capture
 2. [RouterOS CLI Reference — tool/sniffer/save](https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/save/): [[2]] tool/sniffer/save
+4. [Wireshark Display Filter Reference — dhcp](https://www.wireshark.org/docs/dfref/d/dhcp.html)
+5. [Wireshark Display Filter Reference — dns](https://www.wireshark.org/docs/dfref/d/dns.html)
+6. [RFC 1035 — Domain Names: Implementation and Specification](https://www.rfc-editor.org/rfc/rfc1035.html): [[6]] §4.1.1 Header section format
+7. [Wireshark Display Filter Reference — tcp](https://www.wireshark.org/docs/dfref/t/tcp.html)
+8. [RFC 9293 — Transmission Control Protocol (TCP)](https://www.rfc-editor.org/rfc/rfc9293.html): [[8]] §3.5.2 Reset Generation
+9. [Wireshark Display Filter Reference — icmp](https://www.wireshark.org/docs/dfref/i/icmp.html)
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/ "Packet Sniffer › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#stream-packets-to-wireshark "Packet Sniffer › Stream packets to Wireshark"
@@ -194,6 +211,12 @@ Each citation number opens the exact section of the source.
 [1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#watch-packets-live "Packet Sniffer › Watch packets live"
 [1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#choose-what-to-capture "Packet Sniffer › Choose what to capture"
 [2]: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/save/#tool-sniffer-save "tool/sniffer/save › tool/sniffer/save"
+[4]: https://www.wireshark.org/docs/dfref/d/dhcp.html "dhcp › top of the page"
+[5]: https://www.wireshark.org/docs/dfref/d/dns.html "dns › top of the page"
+[6]: https://www.rfc-editor.org/rfc/rfc1035.html#section-4.1.1 "Domain Names: Implementation and Specification › §4.1.1 Header section format"
+[7]: https://www.wireshark.org/docs/dfref/t/tcp.html "tcp › top of the page"
+[8]: https://www.rfc-editor.org/rfc/rfc9293.html#section-3.5.2 "Transmission Control Protocol (TCP) › §3.5.2 Reset Generation"
+[9]: https://www.wireshark.org/docs/dfref/i/icmp.html "icmp › top of the page"
 
 ---
 
