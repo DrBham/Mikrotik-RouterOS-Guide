@@ -75,6 +75,15 @@ Leads to    L.01 PPPoE Server, Profiles, and Secrets
 | Device | MikroTik hAP lite, `TODO` version, A.03, NTP synchronised (E.04) |
 | Client | Phone with MAC randomisation off for this network |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite<br/>Kid Control, NTP synced"]
+    R -.-|"wlan1"| PH["Phone<br/>MAC randomisation off"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Profile
@@ -164,6 +173,10 @@ Select the profile and use **Pause** / **Resume**.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -171,6 +184,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Device not affected | Random MAC on the phone [1] | Turn off MAC randomisation for this network. |
 | Wrong hours | Router clock or time zone [1] | E.04. |
 | Limit ignored | FastTrack bypassing queues | Chapter K. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Kid Control follows devices by MAC address, so MAC randomisation must be off on the controlled device.
 
 ## ⚡ Quick Recap
 
