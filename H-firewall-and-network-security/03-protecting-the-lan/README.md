@@ -86,6 +86,15 @@ H.03 forward policy ──► Chapter I port forwards pass because they are dstn
 | RouterOS version | `TODO` |
 | Starting state | H.02 complete |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"WAN list"| R["hAP lite<br/>forward chain"]
+    R ---|"LAN list<br/>192.168.88.0/24"| PC["Laptop"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Forward rules
@@ -155,6 +164,10 @@ Add the Packets and Bytes columns; browse from the laptop and watch them.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -162,6 +175,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Some websites hang | ICMP type 3:4 dropped, MTU discovery broken | Keep "Fragmentation required". [1] |
 | Traceroute shows only stars | Time exceeded (11:0) dropped | Keep it. [1] |
 | Queues stop limiting | FastTrack bypasses them [2] | Chapter K. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- FastTracked connections bypass queues (Chapter K).
 
 ## ⚡ Quick Recap
 
