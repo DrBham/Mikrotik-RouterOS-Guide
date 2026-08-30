@@ -6,28 +6,30 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Writing one simple queue per device does not scale. Per Connection Queue (PCQ) gives every device its own limit with a single queue. This topic sets a 10 Mbps download and 5 Mbps upload per device for the whole LAN.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Cafés, boarding houses, and offices want "everyone gets the same share" without maintaining a list of addresses. PCQ does exactly that, and new devices are covered automatically.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [K.02 — Simple Queues](../02-simple-queues/README.md) | Simple queues and FastTrack. |
 
-## Theory
+## 📚 Theory
 
 ### Queue types
 
@@ -62,14 +64,14 @@ This topic  K.03 PCQ Fair Sharing
 Leads to    K.04 Queue Tree with Mangle
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite, `TODO` version, default configuration + A.03 |
 | Clients | Laptop and a phone |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Disable FastTrack
 
@@ -88,7 +90,7 @@ Leads to    K.04 Queue Tree with Mangle
 
 [2]
 
-`TODO` ![Step 2](images/cli/02-types.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-types.png`
 
 ### Step 3 — One queue for the LAN
 
@@ -98,7 +100,7 @@ Leads to    K.04 Queue Tree with Mangle
 
 [2]
 
-`TODO` ![Step 3](images/cli/03-queue.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-queue.png`
 
 ### Step 4 — Test with two devices
 
@@ -110,7 +112,7 @@ Run speed tests on both devices at the same time, then on one alone. Each is cap
 
 [2]
 
-`TODO` ![Step 4](images/cli/04-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-test.png`
 
 ### Verify (CLI)
 
@@ -119,7 +121,7 @@ Run speed tests on both devices at the same time, then on one alone. Each is cap
 | One device | ~10 down / 5 up | `TODO` |
 | Two devices together | Each ~10 / 5 | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /queue/simple remove lan-pcq
@@ -127,7 +129,7 @@ Run speed tests on both devices at the same time, then on one alone. Each is cap
 /ip/firewall/filter enable [find action=fasttrack-connection]
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -136,19 +138,19 @@ Run speed tests on both devices at the same time, then on one alone. Each is cap
 
 **Queues → Queue Types → +**: Type Name `PCQ_download`, Kind `pcq`, Rate `10M`, Classifier `Dst. Address`. Repeat for upload with `Src. Address`, 5M.
 
-`TODO` ![Step 1](images/gui/01-types.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-types.png`
 
 ### Step 2 — Simple queue
 
 **Queues → Simple Queues → +**: Target `192.168.88.0/24`; Advanced tab: Queue Type upload `PCQ_upload`, download `PCQ_download`.
 
-`TODO` ![Step 2](images/gui/02-queue.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-queue.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -156,7 +158,7 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 | No limit | FastTrack on | Disable it. [2] |
 | Upload and download swapped | Order in `queue=` | Upload type first. [2] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -165,12 +167,12 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 | `pcq-limit` | Queue size, not speed [2] |
 | `queue=UP/DOWN` | Simple queue types [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - One PCQ queue replaces a queue per device.
 - Classify downloads by destination and uploads by source.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Queue Types](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/)
 2. [RouterOS Manual — PCQ example](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example/)
@@ -179,4 +181,4 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 **Previous:** [K.02 — Simple Queues](../02-simple-queues/README.md) · **Next:** [K.04 — Queue Tree with Mangle](../04-queue-tree-with-mangle/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
