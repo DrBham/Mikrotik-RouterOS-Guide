@@ -91,6 +91,13 @@ Leads to    N.02 PCC Load Balancing
 | Upload link | Set `max-limit` a little below your real upload speed |
 | Voice source | An IP phone or softphone that sends DSCP 46, or any phone marked by its address (Step 2) |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. The free license sends at most 1 Mbit/s on each interface [[7]], so use limits below that, for example 256k and 512k. Create the load with a second CHR and a bandwidth test (Q.06). |
+| hAP lite | ✅ Yes | Follow the steps as written. |
+
 **Topology**
 
 ```mermaid
@@ -204,6 +211,7 @@ Each citation number opens the exact section of the source.
 4. [RouterOS Manual — Scripting (Common commands)](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[4]] Common commands
 5. [RouterOS Manual — CoDel and FQ-CoDel](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/): [[5]] Limit an Internet connection with FQ-CoDel
 6. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[6a]] top of the page · [[6b]] Before you start: FastTrack
+7. [RouterOS Manual — CHR: Licensing](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/): [[7]] CHR License Levels
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/ "Mangle › top of the page"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#mark-connections-and-packets "Mangle › Mark connections and packets"
@@ -217,6 +225,7 @@ Each citation number opens the exact section of the source.
 [5]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/#limit-an-internet-connection-with-fq-codel "CoDel and FQ-CoDel › Limit an Internet connection with FQ-CoDel"
 [6a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/ "Simple Queue › top of the page"
 [6b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#before-you-start-fasttrack "Simple Queue › Before you start: FastTrack"
+[7]: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/#chr-license-levels "CHR: Licensing › CHR License Levels"
 
 ---
 
