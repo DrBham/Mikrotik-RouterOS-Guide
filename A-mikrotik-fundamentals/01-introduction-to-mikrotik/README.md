@@ -6,11 +6,13 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Quick Recap](#quick-recap) · [Key Takeaways](#key-takeaways) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Quick Recap](#-quick-recap) · [Key Takeaways](#-key-takeaways) · [References](#-references)
+
+**Type:** theory · **Evidence:** cited sources; no lab steps
 
 </div>
 
-## Overview
+## 📝 Overview
 
 Before learning how to configure a MikroTik router, it helps to understand what MikroTik is, what RouterOS does, and how we interact with it. These names often appear together, but they refer to different things.
 
@@ -22,15 +24,15 @@ This is the first topic in my RouterOS learning journal. I want to build a clear
 | Cloud Hosted Router (CHR) | Understand how RouterOS can be used in a virtual lab. |
 | Management tools | Know how to access a router and why closing a management application does not stop the router. |
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Every later lesson uses the names MikroTik, RouterOS, RouterBOARD, CHR, and WinBox. Mixing them up leads to wrong assumptions, for example that closing WinBox stops the router, or that every feature works the same on a hAP lite and on a virtual CHR.
 
-## Prerequisites
+## 📋 Prerequisites
 
 None. This is the first lesson of the guide.
 
-## Theory
+## 📚 Theory
 
 ### 1. What is MikroTik?
 
@@ -98,7 +100,7 @@ This topic  A.01 Introduction to MikroTik
 Leads to    A.02 Connecting to RouterOS Using WinBox
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Physical environment | Virtual environment |
 | --- | --- |
@@ -107,7 +109,7 @@ Leads to    A.02 Connecting to RouterOS Using WinBox
 
 This topic is a theory introduction. No configuration changes or new lab tests are required, and the example above illustrates expected behavior rather than a recorded test result. The actual RouterOS version and test environment will be recorded in each practical tutorial.
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Term | Meaning |
 | --- | --- |
@@ -117,7 +119,7 @@ This topic is a theory introduction. No configuration changes or new lab tests a
 | CHR | RouterOS for virtual machines (x86_64). |
 | WinBox / WebFig / Console | Ways to manage RouterOS, not RouterOS itself. |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - MikroTik is the company; RouterOS is the network operating system.
 - RouterBOARD is the hardware platform, while CHR is a virtual edition of RouterOS.
@@ -125,7 +127,7 @@ This topic is a theory introduction. No configuration changes or new lab tests a
 - Closing a management application does not stop normal router operation.
 - Physical and virtual labs are both useful, but their capabilities are not always identical.
 
-## References
+## 📖 References
 
 1. [MikroTik — Company](https://mikrotik.com/aboutus/company)
 2. [MikroTik — RouterOS](https://mikrotik.com/software)
@@ -143,4 +145,4 @@ This topic is a theory introduction. No configuration changes or new lab tests a
 
 **Previous:** Start of the guide · **Next:** [A.02 — Connecting to RouterOS Using WinBox](../02-connecting-to-routeros-using-winbox/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
