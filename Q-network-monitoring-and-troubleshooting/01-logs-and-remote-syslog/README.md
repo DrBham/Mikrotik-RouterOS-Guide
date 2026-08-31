@@ -189,6 +189,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [P.04 — IPv6 Firewall](../../P-ipv6-networking/04-ipv6-firewall/README.md) · **Next:** Q.02 — Resources, Profiler, and Graphing
+**Previous:** [P.04 — IPv6 Firewall](../../P-ipv6-networking/04-ipv6-firewall/README.md) · **Next:** [Q.02 — Resources, Profiler, and Graphing](../02-resources-profiler-and-graphing/README.md)
 
 [Back to the main learning journal](../../README.md)
