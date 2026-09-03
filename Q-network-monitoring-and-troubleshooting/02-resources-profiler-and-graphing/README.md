@@ -52,6 +52,14 @@ Nothing is graphed by default; rules for interfaces, resources, and queues are a
 > [!NOTE]
 > A.06 disabled the `www` service. Graphs need it, so this lab re-enables it for the LAN only (Step 4).
 
+### How it connects
+
+```text
+Builds on   A.08 Upgrading RouterOS and Packages · K.01 Queue Concepts and HTB
+This topic  Q.02 Resources, Profiler, and Graphing
+Leads to    Q.03 SNMP Monitoring · Q.06 Bandwidth Test
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -183,6 +191,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [Q.01 — Logs and Remote Syslog](../01-logs-and-remote-syslog/README.md) · **Next:** Q.03 — SNMP Monitoring
+**Previous:** [Q.01 — Logs and Remote Syslog](../01-logs-and-remote-syslog/README.md) · **Next:** [Q.03 — SNMP Monitoring](../03-snmp-monitoring/README.md)
 
 [Back to the main learning journal](../../README.md)
