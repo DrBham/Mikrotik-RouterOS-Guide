@@ -81,9 +81,16 @@ Leads to    M.04 L2TP over IPsec
 
 | Item | Value |
 | --- | --- |
-| Server | MikroTik hAP lite, internet via ether1 or A.03 |
+| Server | MikroTik hAP lite or a CHR, internet via ether1 or A.03 |
 | Client port | ether3, removed from the LAN bridge, no IP |
 | Client | Windows laptop (PPPoE dial-up) or a second MikroTik |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | A second CHR is the client. |
+| hAP lite | ✅ Yes | The Windows laptop is the client. |
 
 **Topology**
 
