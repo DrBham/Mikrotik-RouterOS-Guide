@@ -67,6 +67,8 @@ FastTracked packets skip mangle and queues with `parent=global`. [[2c]] Queues w
 /ip/firewall/filter set [find action=fasttrack-connection] connection-mark=no-mark
 ```
 
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
+
 ### The manual's voice example
 
 ```routeros
@@ -132,7 +134,7 @@ flowchart LR
 /ip/firewall/filter set [find action=fasttrack-connection] connection-mark=no-mark
 ```
 
-Source: [[2c]]
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · Source: [[2c]]
 
 ### Step 2 — Mangle rules
 
@@ -163,7 +165,7 @@ Start a large upload from one device and a call from another.
 /ip/firewall/mangle/print stats
 ```
 
-Source: [[2d]]
+CLI reference: [`/queue/tree`](https://manual.mikrotik.com/docs/cli-reference/queue/tree/#queue-tree) · [`/ip/firewall/mangle`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/mangle/#ip-firewall-mangle) · Source: [[2d]]
 
 ### Verify (CLI)
 
@@ -180,6 +182,8 @@ Source: [[2d]]
 /ip/firewall/mangle/remove [find new-packet-mark=voice]
 /ip/firewall/filter set [find action=fasttrack-connection] !connection-mark
 ```
+
+CLI reference: [`/queue/tree`](https://manual.mikrotik.com/docs/cli-reference/queue/tree/#queue-tree) · [`/ip/firewall/mangle`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/mangle/#ip-firewall-mangle) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
 
 A `!` before a parameter name in `set` unsets that parameter, so the last line removes the `connection-mark` matcher from the FastTrack rule. [[4]]
 
