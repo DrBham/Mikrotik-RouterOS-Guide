@@ -46,6 +46,8 @@ The manual creates a user that can only run tests: [[1b]]
 
 Device mode must allow `bandwidth-test`; the `home` and `basic` modes turn it off. [[1b]]
 
+On a hAP lite, run `/system/device-mode/update bandwidth-test=yes` and press the reset or mode button, or unplug the power, within 5 minutes. [[4]]
+
 ### CPU limits
 
 Generating traffic is CPU-heavy, so a small device may measure its own CPU limit instead of the link. Watch the CPU (Q.02) during the test.
@@ -148,8 +150,10 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Connection refused | Server disabled (A.06) or address not allowed | Step 1. [[1h]] |
-| Not available | Device mode `home` or `basic` [[1b]] | Check device mode. |
+| `can not connect` | The server is off (A.06), TCP port 2000 is blocked, or your address is not in `allowed-addresses4` | Step 1. [[1h]] |
+| `authentication failed` | Wrong name or password, or the group lacks the policy `test` or `winbox` | Check the user on the server. [[1h]] |
+| UDP with `direction=receive` shows 0 bps | The client is behind NAT or a firewall | Use TCP, or `direction=transmit`. [[1h]] |
+| `not allowed by device-mode` | The device mode is `home` or `basic` [[1b]] | Allow `bandwidth-test`, see Device mode. |
 | Result far below the link speed | CPU at 100% | Test between faster devices. [[1d]] |
 
 ## 🚧 Limitations
@@ -179,6 +183,7 @@ Each citation number opens the exact section of the source.
 1. [RouterOS Manual — Bandwidth Test](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/): [[1a]] top of the page · [[1b]] Prerequisites · [[1c]] Secure the server · [[1d]] Read the results · [[1e]] Measure the maximum throughput · [[1g]] Test a link · [[1h]] Troubleshoot
 2. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/): [[2]] Watch usage live
 3. [RouterOS Manual — CHR: Licensing](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/): [[3]] CHR License Levels
+4. [RouterOS Manual — Device Mode](https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/): [[4]] Change device-mode
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/ "Bandwidth Test › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#prerequisites "Bandwidth Test › Prerequisites"
@@ -189,6 +194,7 @@ Each citation number opens the exact section of the source.
 [1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#troubleshoot "Bandwidth Test › Troubleshoot"
 [2]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#watch-usage-live "Resource › Watch usage live"
 [3]: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/#chr-license-levels "CHR: Licensing › CHR License Levels"
+[4]: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/#change-device-mode "Device Mode › Change device-mode"
 
 ---
 
