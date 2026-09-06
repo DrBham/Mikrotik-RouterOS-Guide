@@ -58,7 +58,12 @@ The router adds dynamic firewall rules (`jump to kid-control rules` in the forwa
 /ip/kid-control/device add name=Tablet user=Anna mac-address=00:00:5E:00:53:63
 ```
 
-Source: [[1b]]
+| Parameter | What it does here |
+| --- | --- |
+| `wed=16h-20h` | Hours on Wednesday when internet access is allowed. |
+| `fri=16h-20h` | Hours on Friday when internet access is allowed. |
+
+Full argument list: [`/ip/kid-control`](https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/#ip-kid-control) · [`/ip/kid-control/device`](https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/device/#ip-kid-control-device) · Source: [[1b]]
 
 ### How it connects
 
