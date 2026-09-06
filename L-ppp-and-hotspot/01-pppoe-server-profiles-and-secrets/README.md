@@ -67,7 +67,18 @@ The server runs on the client-facing interface, which must not have an IP addres
 /interface/pppoe-server/server/add service-name=internet interface=ether3 default-profile=subscribers disabled=no
 ```
 
-Source: [[2a]]
+| Parameter | What it does here |
+| --- | --- |
+| `name=pppoe-pool` | Name of the address pool. |
+| `ranges=10.0.0.10-10.0.0.100` | First and last address the pool can hand out. |
+| `name=subscribers` | Name of the profile that users refer to. |
+| `name=alice` | The user name the client logs in with. |
+| `password=Example-pass-1` | The password for that user name. |
+| `service-name=internet` | The service name the server answers to; clients may also leave it empty. |
+| `interface=ether3` | The interface where the subscribers are connected. |
+| `default-profile=subscribers` | The PPP profile used for sessions on this server. |
+
+Full argument list: [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool) · [`/ppp/profile`](https://manual.mikrotik.com/docs/cli-reference/ppp/profile/#ppp-profile) · [`/ppp/secret`](https://manual.mikrotik.com/docs/cli-reference/ppp/secret/#ppp-secret) · [`/interface/pppoe-server/server`](https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-server/server/#interface-pppoe-server-server) · Source: [[2a]]
 
 ### How it connects
 
@@ -121,6 +132,17 @@ Enter the four commands from the theory section. [[2a]]
 /ip/firewall/filter/add chain=forward action=accept connection-state=established,related dst-address=10.0.0.0/24 comment="Subscribers: no FastTrack" place-before=[find comment="defconf: fasttrack"]
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `chain=forward` | Checks packets that pass through the router. |
+| `action=accept` | Lets the packet through; later rules in the chain are not checked. |
+| `connection-state=established,related` | Packets that belong or relate to a connection the router already knows. |
+| `src-address=10.0.0.0/24` | Packets whose source address is in `10.0.0.0/24`. |
+| `place-before=[find comment="defconf: fasttrack"]` | Inserts the rule above the one that `find` selects, because the first matching rule decides. |
+| `dst-address=10.0.0.0/24` | Packets whose destination address is in `10.0.0.0/24`. |
+
+Full argument list: [`/ppp/profile`](https://manual.mikrotik.com/docs/cli-reference/ppp/profile/#ppp-profile) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
+
 The limit works with a simple queue, and simple queues do not limit FastTracked connections. [[1c]] The two rules accept the packets of the subscribers before the FastTrack rule sees them. [[4]] A changed limit applies when the user connects again. [[1c]]
 
 `dns-server` is sent to the client during the login. [[1k]] Do not enter `10.0.0.1` here: with the default firewall, a subscriber can only ping the router, so its DNS server would not answer. [[1i]]
@@ -131,6 +153,14 @@ The limit works with a simple queue, and simple queues do not limit FastTracked 
 /ip/firewall/nat/print where action=masquerade
 /ip/firewall/filter/add chain=forward action=drop connection-state=new src-address=10.0.0.0/24 out-interface-list=LAN comment="Subscribers: not into the LAN" place-before=[find comment="defconf: fasttrack"]
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `action=drop` | Discards the packet without telling the sender. |
+| `connection-state=new` | Packets that start a new connection. |
+| `out-interface-list=LAN` | Packets about to leave through an interface in the `LAN` list. |
+
+Full argument list: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
 
 - **NAT:** nothing to add. The default rule translates everything that leaves through the `WAN` list, also the packets of the subscribers. [[3]] Without the default configuration, create the list and the rule first (C.06).
 - **Firewall:** with the default rules, a connected user can reach all devices of the LAN. [[1i]] The drop rule follows the manual's example for a guest network. [[5]]
