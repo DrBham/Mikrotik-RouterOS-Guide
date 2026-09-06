@@ -48,6 +48,20 @@ Device mode must allow `bandwidth-test`; the `home` and `basic` modes turn it of
 
 On a hAP lite, run `/system/device-mode/update bandwidth-test=yes` and press the reset or mode button, or unplug the power, within 5 minutes. [[4]]
 
+### Read the result
+
+| Value | Meaning [[1d]] |
+| --- | --- |
+| `tx-…` | What the client sends |
+| `rx-…` | What the client receives |
+| `…-current` | The last second |
+| `…-10-second-average` | The last 10 seconds |
+| `…-total-average` | The whole test; use this one |
+| `lost-packets` | UDP packets lost in the last second, not in total |
+| `local-cpu-load`, `remote-cpu-load` | CPU load of the client and of the server |
+
+TCP counts only the data, without headers. That is why a TCP result is a few percent below the speed of the link. [[1d]] The test uses 20 connections at the same time. One download uses one connection and is often slower. For a fair comparison, set `connection-count=1`. [[1e]]
+
 ### CPU limits
 
 Generating traffic is CPU-heavy, so a small device may measure its own CPU limit instead of the link. Watch the CPU (Q.02) during the test.
