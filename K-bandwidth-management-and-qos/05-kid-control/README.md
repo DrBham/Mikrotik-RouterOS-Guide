@@ -88,6 +88,13 @@ A `tur-` range never opens the internet by itself. It only removes the limit ins
 | Device | MikroTik hAP lite, A.03, NTP synchronised (E.04) |
 | Client | Phone with MAC randomisation off for this network |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ⚠️ Partly | The rules work for a virtual machine, but there is no phone and no Wi-Fi. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
+
 **Topology**
 
 ```mermaid
