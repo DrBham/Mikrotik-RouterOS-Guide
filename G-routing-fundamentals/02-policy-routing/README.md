@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -251,6 +251,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Policy routing = extra tables + a rule or mark that picks them.
 - Every uplink belongs in the `WAN` list: that gives it NAT and the firewall.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. WAN2 is down. What happens with `action=lookup`, and what with `lookup-only-in-table`?</b></summary>
+
+With `lookup`, the device falls back to WAN1. With `lookup-only-in-table`, it has no internet until WAN2 is back. [[1c]]
+
+</details>
+
+<details>
+<summary><b>2. A mangle rule marks a device for one table and a routing rule sends it to another. Which one wins?</b></summary>
+
+Mangle, with the default order. The packet never reaches the routing rules if the marked table can resolve it. [[1a]]
+
+</details>
+
+<details>
+<summary><b>3. The first packets of a download use WAN2, then the download stops. What do you suspect?</b></summary>
+
+FastTrack. It works only with the `main` table, so later packets can go through WAN1. [[3a]]
+
+</details>
+
+<details>
+<summary><b>4. The special device can no longer open the printer in the guest network. Why?</b></summary>
+
+The rule sends all its traffic to `to-wan2`, which has only a default route. Add a rule for the guest network before it. [[1c]]
+
+</details>
 
 ## 📖 References
 
