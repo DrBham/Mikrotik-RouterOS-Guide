@@ -51,6 +51,14 @@ The default `public` community is readable from any address (`::/0`), so restric
 
 `trap-target`, `trap-community`, `trap-version`, and `trap-generators` configure traps; `/snmp/send-trap` sends a test trap. [1]
 
+### How it connects
+
+```text
+Builds on   Q.02 Resources, Profiler, and Graphing · H.02 Protecting the Router
+This topic  Q.03 SNMP Monitoring
+Leads to    Q.04 Traffic Flow
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -170,6 +178,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [Q.02 — Resources, Profiler, and Graphing](../02-resources-profiler-and-graphing/README.md) · **Next:** Q.04 — Traffic Flow
+**Previous:** [Q.02 — Resources, Profiler, and Graphing](../02-resources-profiler-and-graphing/README.md) · **Next:** [Q.04 — Traffic Flow](../04-traffic-flow/README.md)
 
 [Back to the main learning journal](../../README.md)
