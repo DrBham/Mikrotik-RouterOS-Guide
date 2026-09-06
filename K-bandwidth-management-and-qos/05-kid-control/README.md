@@ -117,7 +117,7 @@ flowchart LR
 /ip/kid-control add name=Lab mon=16h-20h tue=16h-20h wed=16h-20h thu=16h-20h fri=16h-20h sat=9h-21h sun=9h-21h rate-limit=5M
 ```
 
-Source: [[1b]]
+CLI reference: [`/ip/kid-control`](https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/#ip-kid-control) · Source: [[1b]]
 
 Adjust today's hours so the phone is currently outside them, for the test.
 
@@ -128,7 +128,7 @@ Adjust today's hours so the phone is currently outside them, for the test.
 /ip/kid-control/device/print
 ```
 
-Source: [[1b]]
+CLI reference: [`/ip/kid-control/device`](https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/device/#ip-kid-control-device) · Source: [[1b]]
 
 Use the phone's real MAC.
 
@@ -142,7 +142,7 @@ Outside the hours, the phone has no internet. Change today's hours to include no
 /ip/kid-control/device/print stats
 ```
 
-Source: [[1c]]
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple) · [`/ip/kid-control/device`](https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/device/#ip-kid-control-device) · Source: [[1c]]
 
 ### Step 4 — Pause and resume
 
@@ -151,7 +151,7 @@ Source: [[1c]]
 /ip/kid-control/resume Lab
 ```
 
-Source: [[1d]]
+CLI reference: [`/ip/kid-control/pause`](https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/pause/#ip-kid-control-pause) · [`/ip/kid-control/resume`](https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/resume/#ip-kid-control-resume) · Source: [[1d]]
 
 ### Verify (CLI)
 
@@ -168,7 +168,7 @@ Source: [[1d]]
 /ip/kid-control/remove Lab
 ```
 
-Source: [[1d]]
+CLI reference: [`/ip/kid-control/device`](https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/device/#ip-kid-control-device) · [`/ip/kid-control`](https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/#ip-kid-control) · Source: [[1d]]
 
 ## 🪟 Method B — WinBox (GUI)
 
