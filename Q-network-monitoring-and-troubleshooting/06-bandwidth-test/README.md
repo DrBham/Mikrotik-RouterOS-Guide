@@ -50,6 +50,10 @@ Device mode must allow `bandwidth-test`; the `home` and `basic` modes turn it of
 
 Generating traffic is CPU-heavy, so a small device may measure its own CPU limit instead of the link. Watch the CPU (Q.02) during the test.
 
+### What a free CHR can show
+
+A CHR with the free license sends at most 1 Mbit/s on each interface. Received traffic is not limited. [[3]] For this lab that is useful: you know the right answer before you measure. A result near 1 Mbit/s shows that you use the tool correctly. For real speeds you need hardware.
+
 ### How it connects
 
 ```text
@@ -61,50 +65,67 @@ This topic  Q.06 Bandwidth Test
 
 | Item | Value |
 | --- | --- |
-| Server | CHR on the laptop's network |
-| Client | hAP lite |
-| Path | hAP lite LAN ↔ CHR (wired), later through the M.02 tunnel |
+| R1, client | CHR, `ether2` with `10.0.0.1/30` |
+| R2, server | CHR, `ether2` with `10.0.0.2/30` |
+| Path | A direct link between the two `ether2` ports; later through the M.02 tunnel |
 
 **Topology**
 
 ```mermaid
 flowchart LR
-    R["hAP lite<br/>bandwidth-test client"] ---|"wired"| S["CHR<br/>bandwidth-test server"]
+    R["R1<br/>bandwidth-test client"] ---|"ether2 to ether2<br/>10.0.0.0/30"| S["R2<br/>bandwidth-test server"]
     R -.-|"later: M.02 tunnel"| S
 ```
 
 ## 💻 Method A — CLI
 
-### Step 1 — Server side (CHR)
+### Step 1 — Server side (R2)
 
 ```routeros
+/ip/address/add address=10.0.0.2/30 interface=ether2
 /user/group/add name=btest policy=test,winbox
 /user/add name=btest group=btest password="YOUR_TEST_PASSWORD"
-/tool/bandwidth-server/set enabled=yes allowed-addresses4=192.168.88.0/24
+/tool/bandwidth-server/set enabled=yes allowed-addresses4=10.0.0.0/30
 ```
 
 Source: [[1b]]
 
-### Step 2 — Run a test (hAP lite)
+### Step 2 — Run a test (R1)
 
 ```routeros
-/tool/bandwidth-test address=<CHR-address> user=btest password="YOUR_TEST_PASSWORD" protocol=tcp direction=both duration=10s
+/ip/address/add address=10.0.0.1/30 interface=ether2
+/ping 10.0.0.2 count=3
+/tool/bandwidth-test address=10.0.0.2 user=btest password="YOUR_TEST_PASSWORD" protocol=tcp direction=both duration=10s
 ```
 
 Source: [[1g]]
 
 ### Step 3 — Compare UDP and watch CPU
 
-Repeat with `protocol=udp local-tx-speed=50M remote-tx-speed=50M` while `/system/resource/monitor` runs in a second session. [[1g]][[2]]
+Open a second terminal with `/system/resource/monitor`. [[2]] Then let R2 send UDP, first below the limit and then above it:
+
+```routeros
+/tool/bandwidth-test address=10.0.0.2 user=btest password="YOUR_TEST_PASSWORD" protocol=udp direction=receive remote-tx-speed=500k duration=10s
+/tool/bandwidth-test address=10.0.0.2 user=btest password="YOUR_TEST_PASSWORD" protocol=udp direction=receive remote-tx-speed=2M duration=10s
+```
+
+TCP slows down when the path is full. UDP does not: the sender continues, and what does not fit is lost. [[1e]]
 
 ### Verify (CLI)
 
+| Check | Expected result |
+| --- | --- |
+| TCP in both directions | About 1 Mbit/s each way: the license limit |
+| UDP at 500 kbit/s | About 500 kbit/s, no lost packets |
+| UDP at 2 Mbit/s | About 1 Mbit/s arrives; `lost-packets` stays above zero |
+| CPU during the tests | Low: the license is the limit, not the CPU |
+
 ## 🔄 Reset Before Method B
 
-On the CHR:
+On R2:
 
 ```routeros
-/tool/bandwidth-server/set enabled=no
+/tool/bandwidth-server/set enabled=no allowed-addresses4=""
 /user/remove btest
 /user/group/remove btest
 ```
@@ -113,11 +134,11 @@ On the CHR:
 
 ### Step 1 — Server
 
-On the CHR: **Tools → BTest Server**: Enabled, Authenticate; create the `btest` group and user in **System → Users**.
+On R2: **Tools → BTest Server**: Enabled, Authenticate; create the `btest` group and user in **System → Users**.
 
 ### Step 2 — Client
 
-On the hAP lite: **Tools → Bandwidth Test**: Test To, Protocol, Direction, User, Password, **Start**.
+On R1: **Tools → Bandwidth Test**: Test To, Protocol, Direction, User, Password, **Start**.
 
 ### Verify (WinBox)
 
@@ -155,16 +176,19 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Bandwidth Test](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/): [[1a]] top of the page · [[1b]] Prerequisites · [[1c]] Secure the server · [[1d]] Read the results · [[1g]] Test a link · [[1h]] Troubleshoot
+1. [RouterOS Manual — Bandwidth Test](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/): [[1a]] top of the page · [[1b]] Prerequisites · [[1c]] Secure the server · [[1d]] Read the results · [[1e]] Measure the maximum throughput · [[1g]] Test a link · [[1h]] Troubleshoot
 2. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/): [[2]] Watch usage live
+3. [RouterOS Manual — CHR: Licensing](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/): [[3]] CHR License Levels
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/ "Bandwidth Test › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#prerequisites "Bandwidth Test › Prerequisites"
 [1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#secure-the-server "Bandwidth Test › Secure the server"
 [1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#read-the-results "Bandwidth Test › Read the results"
+[1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#measure-the-maximum-throughput "Bandwidth Test › Measure the maximum throughput"
 [1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#test-a-link "Bandwidth Test › Test a link"
 [1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#troubleshoot "Bandwidth Test › Troubleshoot"
 [2]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#watch-usage-live "Resource › Watch usage live"
+[3]: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/#chr-license-levels "CHR: Licensing › CHR License Levels"
 
 ---
 
