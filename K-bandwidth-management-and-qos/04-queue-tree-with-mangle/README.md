@@ -51,6 +51,12 @@ The smallest useful tree limits the whole connection. It needs no mangle rules, 
 /queue/tree/add name=download parent=bridge packet-mark=no-mark max-limit=100M
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name` | Name of the queue; child queues use it as their `parent`. |
+
+Full argument list: [`/queue/tree`](https://manual.mikrotik.com/docs/cli-reference/queue/tree/#queue-tree)
+
 Upload leaves the router through the WAN interface, download leaves through the bridge. Do not add it together with the voice example below, because both use the name `upload`.
 
 ### FastTrack and queue trees
@@ -71,7 +77,19 @@ FastTracked packets skip mangle and queues with `parent=global`. [[2c]] Queues w
 /queue/tree add name=upload-other parent=upload packet-mark=no-mark priority=8 limit-at=18M max-limit=20M
 ```
 
-Source: [[2d]]
+| Parameter | What it does here |
+| --- | --- |
+| `chain=forward` | Checks packets that pass through the router. |
+| `dscp=46` | Packets whose DSCP field has the value 46. |
+| `action=mark-connection` | Puts the mark from `new-connection-mark` on the whole connection. |
+| `new-connection-mark=voice` | The connection mark to set, here `voice`. |
+| `chain=postrouting` | Checks packets just before they leave the router. |
+| `out-interface-list=WAN` | Packets about to leave through an interface in the `WAN` list. |
+| `action=mark-packet` | Puts the mark from `new-packet-mark` on this packet, for the queues to match. |
+| `new-packet-mark=voice` | The packet mark to set, here `voice`; the queue tree matches it. |
+| `name` | Name of the queue; child queues use it as their `parent`. |
+
+Full argument list: [`/ip/firewall/mangle`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/mangle/#ip-firewall-mangle) · [`/queue/tree`](https://manual.mikrotik.com/docs/cli-reference/queue/tree/#queue-tree) · Source: [[2d]]
 
 DSCP 46 is the value many VoIP phones put on voice packets; the manual's mangle page also shows a rule that sets it. [[1c]]
 
@@ -125,6 +143,12 @@ Not every app sets DSCP 46. If the first rule counts nothing during a call, mark
 ```routeros
 /ip/firewall/mangle/add chain=forward src-address=192.168.88.60 connection-mark=no-mark action=mark-connection new-connection-mark=voice
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `src-address=192.168.88.60` | Packets that come from `192.168.88.60`. |
+
+Full argument list: [`/ip/firewall/mangle`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/mangle/#ip-firewall-mangle)
 
 ### Step 3 — Queue tree
 
