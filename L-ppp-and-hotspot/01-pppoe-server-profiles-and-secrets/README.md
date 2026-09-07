@@ -120,6 +120,8 @@ flowchart LR
 /interface/bridge/port/remove [find interface=ether3]
 ```
 
+CLI reference: [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port)
+
 ### Step 2 — Pool, profile, secret, server
 
 Enter the four commands from the theory section. [[2a]]
@@ -174,7 +176,7 @@ On Windows: **Settings → Network & internet → Dial-up → Set up a new conne
 /queue/simple/print
 ```
 
-Source: [[1c]]
+CLI reference: [`/ppp/active`](https://manual.mikrotik.com/docs/cli-reference/ppp/active/#ppp-active) · [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple) · Source: [[1c]]
 
 The session and its dynamic queue appear.
 
@@ -184,7 +186,7 @@ The session and its dynamic queue appear.
 /ppp/active/remove [find name=alice]
 ```
 
-Source: [[1l]]
+CLI reference: [`/ppp/active`](https://manual.mikrotik.com/docs/cli-reference/ppp/active/#ppp-active) · Source: [[1l]]
 
 ### Verify (CLI)
 
@@ -203,6 +205,8 @@ Source: [[1l]]
 /ppp/profile/remove subscribers
 /ip/pool/remove pppoe-pool
 ```
+
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/interface/pppoe-server/server`](https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-server/server/#interface-pppoe-server-server) · [`/ppp/secret`](https://manual.mikrotik.com/docs/cli-reference/ppp/secret/#ppp-secret) · [`/ppp/profile`](https://manual.mikrotik.com/docs/cli-reference/ppp/profile/#ppp-profile) · [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool)
 
 ## 🪟 Method B — WinBox (GUI)
 
