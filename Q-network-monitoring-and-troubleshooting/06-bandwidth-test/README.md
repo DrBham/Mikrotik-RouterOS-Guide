@@ -64,7 +64,15 @@ TCP counts only the data, without headers. That is why a TCP result is a few per
 
 ### CPU limits
 
-Generating traffic is CPU-heavy, so a small device may measure its own CPU limit instead of the link. Watch the CPU (Q.02) during the test.
+Creating and receiving test traffic costs CPU time. When `local-cpu-load` or `remote-cpu-load` is near 100 %, you have measured the router, not the link. [[1d]]
+
+To find out how much a router can forward, do not run the test on it. Put it in the middle: [[1f]]
+
+```text
+client router ──── router under test ──── server router
+```
+
+The two routers at the ends must be faster than the one in the middle.
 
 ### What a free CHR can show
 
@@ -194,7 +202,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Bandwidth Test](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/): [[1a]] top of the page · [[1b]] Prerequisites · [[1c]] Secure the server · [[1d]] Read the results · [[1e]] Measure the maximum throughput · [[1g]] Test a link · [[1h]] Troubleshoot
+1. [RouterOS Manual — Bandwidth Test](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/): [[1a]] top of the page · [[1b]] Prerequisites · [[1c]] Secure the server · [[1d]] Read the results · [[1e]] Measure the maximum throughput · [[1f]] Test a router's forwarding capacity · [[1g]] Test a link · [[1h]] Troubleshoot
 2. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/): [[2]] Watch usage live
 3. [RouterOS Manual — CHR: Licensing](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/): [[3]] CHR License Levels
 4. [RouterOS Manual — Device Mode](https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/): [[4]] Change device-mode
@@ -204,6 +212,7 @@ Each citation number opens the exact section of the source.
 [1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#secure-the-server "Bandwidth Test › Secure the server"
 [1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#read-the-results "Bandwidth Test › Read the results"
 [1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#measure-the-maximum-throughput "Bandwidth Test › Measure the maximum throughput"
+[1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#test-a-routers-forwarding-capacity "Bandwidth Test › Test a router's forwarding capacity"
 [1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#test-a-link "Bandwidth Test › Test a link"
 [1h]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#troubleshoot "Bandwidth Test › Troubleshoot"
 [2]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#watch-usage-live "Resource › Watch usage live"
