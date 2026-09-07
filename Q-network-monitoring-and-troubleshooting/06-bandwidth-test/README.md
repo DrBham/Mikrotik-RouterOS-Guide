@@ -135,6 +135,16 @@ Open a second terminal with `/system/resource/monitor`. [[2]] Then let R2 send U
 
 TCP slows down when the path is full. UDP does not: the sender continues, and what does not fit is lost. [[1e]]
 
+### Step 4 — Everything in one run with Speed Test
+
+Speed Test uses the same server and user, but measures five things one after the other: ping, TCP download, TCP upload, UDP download, and UDP upload. [[5a]]
+
+```routeros
+/tool/speed-test address=10.0.0.2 user=btest password="YOUR_TEST_PASSWORD" test-duration=5s
+```
+
+Each part takes 5 seconds here. The default is 10. [[5a]] Download means from R2 to R1. The pings run before the other parts, on an empty link, so they do not show the delay under load. [[5b]]
+
 ### Verify (CLI)
 
 | Check | Expected result |
@@ -206,6 +216,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/): [[2]] Watch usage live
 3. [RouterOS Manual — CHR: Licensing](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/): [[3]] CHR License Levels
 4. [RouterOS Manual — Device Mode](https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/): [[4]] Change device-mode
+5. [RouterOS Manual — Speed Test](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/speed-test/): [[5a]] Test phases · [[5b]] Read the results
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/ "Bandwidth Test › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/#prerequisites "Bandwidth Test › Prerequisites"
@@ -218,6 +229,8 @@ Each citation number opens the exact section of the source.
 [2]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#watch-usage-live "Resource › Watch usage live"
 [3]: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/#chr-license-levels "CHR: Licensing › CHR License Levels"
 [4]: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/#change-device-mode "Device Mode › Change device-mode"
+[5a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/speed-test/#test-phases "Speed Test › Test phases"
+[5b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/speed-test/#read-the-results "Speed Test › Read the results"
 
 ---
 
