@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -114,6 +114,38 @@ On a default configuration, identify the established/related rule, the invalid d
 - Put "accept established, related" and "drop invalid" first.
 - Protect the router in `input`, the LAN in `forward`.
 - End with a drop rule, or everything not matched is accepted.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. You want to stop LAN devices from opening Telnet connections to the internet. Which chain does the rule belong in?</b></summary>
+
+`forward`, because the packets pass through the router. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. A port forward sends WAN port 8080 to `192.168.88.50` port 80. Which destination does a `forward` rule see?</b></summary>
+
+`192.168.88.50` port 80. Destination NAT runs before the filter. [[3d]]
+
+</details>
+
+<details>
+<summary><b>3. A drop rule has a counter of zero, although the traffic exists. What is the usual reason?</b></summary>
+
+A rule above it already accepted the packets, and the router does not check the remaining rules. [[1a]]
+
+</details>
+
+<details>
+<summary><b>4. A simple queue does not slow down a running download. Which feature do you check first?</b></summary>
+
+FastTrack. FastTracked packets bypass simple queues. [[2b]]
+
+</details>
 
 ## 📖 References
 
