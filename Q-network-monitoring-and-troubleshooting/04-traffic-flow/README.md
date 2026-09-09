@@ -48,6 +48,14 @@ RouterOS exports flows as NetFlow v1, v5, v9, or IPFIX. [1] Only traffic that pa
 
 Flow records list every address and port your devices contact. Treat the collector's data as private.
 
+### How it connects
+
+```text
+Builds on   C.07 Verify and Troubleshoot Connectivity · Q.03 SNMP Monitoring
+This topic  Q.04 Traffic Flow
+Leads to    Q.05 Packet Sniffer and Wireshark
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -143,6 +151,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [Q.03 — SNMP Monitoring](../03-snmp-monitoring/README.md) · **Next:** Q.05 — Packet Sniffer and Wireshark
+**Previous:** [Q.03 — SNMP Monitoring](../03-snmp-monitoring/README.md) · **Next:** [Q.05 — Packet Sniffer and Wireshark](../05-packet-sniffer-and-wireshark/README.md)
 
 [Back to the main learning journal](../../README.md)
