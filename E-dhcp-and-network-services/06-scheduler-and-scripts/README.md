@@ -67,6 +67,15 @@ E.06 scripts ──► Chapter N Netwatch up/down scripts ──► Chapter Q lo
 | RouterOS version | `TODO` |
 | Starting state | E.04 done (NTP synchronised) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>receives backup files"]
+```
+
 > [!WARNING]
 > The hAP lite has 16 MB of flash. Nightly files overwrite the same names, so they do not accumulate; do not add dates to the file names on this device.
 
@@ -156,6 +165,10 @@ Wait two minutes and check `run-count` and the log, then set it back to `start-t
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -163,6 +176,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Script runs by hand, not from the scheduler | Scheduler user lacks permissions [2] | Add it as a full-rights user. |
 | Runs at the wrong time | Clock or time zone wrong | E.04. |
 | Not available | Device mode `home` [2] | Check device mode. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The hAP lite has 16 MB of flash, so the nightly files keep fixed names instead of dated ones.
 
 ## ⚡ Quick Recap
 
