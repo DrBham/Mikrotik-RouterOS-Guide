@@ -88,6 +88,13 @@ Leads to    L.03 HotSpot Users and Profiles
 | Management | Laptop on ether2 (not on the HotSpot) |
 | Client | Phone on `LAB-Guest` |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ⚠️ Partly | Without Wi-Fi: run HotSpot on `ether3`, with a virtual machine that has a browser as the guest. |
+| hAP lite | ✅ Yes | Install the package and allow `hotspot` in device mode first, see Step 1. |
+
 **Topology**
 
 ```mermaid
