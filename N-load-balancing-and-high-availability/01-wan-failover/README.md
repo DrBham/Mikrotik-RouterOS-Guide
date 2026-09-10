@@ -80,6 +80,15 @@ Leads to    N.02 PCC Load Balancing · N.04 Netwatch
 | ISP1 | ether1, gateway `10.111.0.1` (CHR) |
 | ISP2 | ether2, gateway `10.112.0.1` (CHR) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    I1["ISP1 CHR<br/>10.111.0.1"] ---|"ether1"| R["Router"]
+    I2["ISP2 CHR<br/>10.112.0.1"] ---|"ether2"| R
+    R --- LAN["LAN"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Second WAN and NAT
@@ -150,6 +159,10 @@ Disconnect ISP1 and watch the route flags change.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -157,6 +170,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 | No failover when ISP1's internet fails | Only the gateway is checked | Method 2. [1] |
 | Method 2 routes inactive | Host routes left at scope 30 | `scope=10`. [1] |
 | Backup works, internet still fails | No NAT on ether2 | Step 1. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 
 ## ⚡ Quick Recap
 
