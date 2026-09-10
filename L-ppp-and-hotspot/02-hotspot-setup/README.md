@@ -69,7 +69,11 @@ The walled garden lists sites that can be opened without logging in, for example
 /ip/hotspot/walled-garden add dst-host=example.com
 ```
 
-Source: [[1g]]
+| Parameter | What it does here |
+| --- | --- |
+| `dst-host=example.com` | The web host that guests may open without logging in; it must match the whole name. |
+
+Full argument list: [`/ip/hotspot/walled-garden`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/walled-garden/#ip-hotspot-walled-garden) · Source: [[1g]]
 
 ### How it connects
 
