@@ -126,6 +126,8 @@ flowchart LR
 /system/package/apply-changes
 ```
 
+CLI reference: [`/system/package`](https://manual.mikrotik.com/docs/cli-reference/system/package/#system-package) · [`/system/device-mode`](https://manual.mikrotik.com/docs/cli-reference/system/device-mode/#system-device-mode) · [`/ip/dhcp-server`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/#ip-dhcp-server) · [`/system/package/update/check-for-updates`](https://manual.mikrotik.com/docs/cli-reference/system/package/update/check-for-updates/#system-package-update-check-for-updates) · [`/system/package/enable`](https://manual.mikrotik.com/docs/cli-reference/system/package/enable/#system-package-enable) · [`/system/package/apply-changes`](https://manual.mikrotik.com/docs/cli-reference/system/package/apply-changes/#system-package-apply-changes)
+
 - **Device mode.** `hotspot` must be `yes`. [[1d]] The mode `home` does not allow it. [[4a]] Run `/system/device-mode/update hotspot=yes`, and confirm it within the shown time with the button or by cutting the power. [[4b]]
 - **DHCP.** Keep the DHCP server of F.04. The wizard offers its pool. [[1e]]
 
@@ -135,7 +137,7 @@ flowchart LR
 /ip/hotspot/setup
 ```
 
-Source: [[1e]]
+CLI reference: [`/ip/hotspot/setup`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/setup/#ip-hotspot-setup) · Source: [[1e]]
 
 The wizard asks these questions:
 
@@ -161,7 +163,7 @@ The answer to `dns servers` is written to `/ip/dns`. Do not enter the address of
 /ip/hotspot/user print
 ```
 
-Source: [[1e]]
+CLI reference: [`/ip/hotspot`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/#ip-hotspot) · [`/ip/hotspot/profile`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/profile/#ip-hotspot-profile) · [`/ip/hotspot/user`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/user/#ip-hotspot-user) · Source: [[1e]]
 
 ### Step 4 — Log in from the phone
 
@@ -172,7 +174,7 @@ Join `LAB-Guest`, open any `http://` page (or wait for the phone's login prompt)
 /ip/hotspot/active print
 ```
 
-Source: [[1h]]
+CLI reference: [`/ip/hotspot/host`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/host/#ip-hotspot-host) · [`/ip/hotspot/active`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/active/#ip-hotspot-active) · Source: [[1h]]
 
 ### Step 5 — Walled garden
 
@@ -180,7 +182,7 @@ Source: [[1h]]
 /ip/hotspot/walled-garden add dst-host=example.com
 ```
 
-Source: [[1g]]
+CLI reference: [`/ip/hotspot/walled-garden`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/walled-garden/#ip-hotspot-walled-garden) · Source: [[1g]]
 
 Log out and check that `http://example.com` opens without login.
 
@@ -201,6 +203,8 @@ Log out and check that `http://example.com` opens without login.
 /ip/hotspot/walled-garden/remove [find]
 /ip/firewall/nat/remove [find comment="masquerade hotspot network"]
 ```
+
+CLI reference: [`/ip/hotspot`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/#ip-hotspot) · [`/ip/hotspot/profile`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/profile/#ip-hotspot-profile) · [`/ip/hotspot/user`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/user/#ip-hotspot-user) · [`/ip/hotspot/walled-garden`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/walled-garden/#ip-hotspot-walled-garden) · [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
 
 The last command removes the NAT rule of the wizard. Keep the DHCP server and the pool, because they belong to F.04.
 
