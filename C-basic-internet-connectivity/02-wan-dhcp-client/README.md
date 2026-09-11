@@ -6,22 +6,24 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Starting from an empty configuration, this topic connects the router itself to the internet with a DHCP client on the WAN interface. At the end, the router can ping `8.8.8.8` and `google.com`. The LAN comes in C.05.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Most home and office uplinks hand out addresses by DHCP: a home router, a phone hotspot, most cable and fibre modems in router mode. This is the most common WAN type and the one the default configuration uses on ether1. [1]
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
@@ -29,7 +31,7 @@ Most home and office uplinks hand out addresses by DHCP: a home router, a phone 
 | [B.09 — DHCP Concepts](../../B-network-fundamentals/09-dhcp-concepts/README.md) | DORA, leases, options. |
 | [A.03 — Lab Internet Access](../../A-mikrotik-fundamentals/03-lab-internet-access/README.md) | Wireless station steps, if your WAN is wlan1. |
 
-## Theory
+## 📚 Theory
 
 ### What the DHCP client does
 
@@ -60,7 +62,7 @@ This topic  C.02 WAN via DHCP Client
 Leads to    C.03 WAN via Static IP, Route, and DNS · C.04 WAN via PPPoE Client · C.05 LAN Bridge, IP, and DHCP Server
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -70,7 +72,7 @@ Leads to    C.03 WAN via Static IP, Route, and DNS · C.04 WAN via PPPoE Client 
 | Laptop | ether2, WinBox by MAC |
 | Starting state | Empty configuration |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Start from an empty configuration
 
@@ -83,7 +85,7 @@ Leads to    C.03 WAN via Static IP, Route, and DNS · C.04 WAN via PPPoE Client 
 > [!CAUTION]
 > **Privacy:** cover the MAC address in the Neighbors list. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 1](images/cli/01-empty-config.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-empty-config.png`
 
 ### Step 2 — Create the interface lists
 
@@ -94,7 +96,7 @@ Leads to    C.03 WAN via Static IP, Route, and DNS · C.04 WAN via PPPoE Client 
 
 [6]
 
-`TODO` ![Step 2](images/cli/02-interface-lists.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-interface-lists.png`
 
 ### Step 3 — Prepare the WAN interface
 
@@ -102,7 +104,7 @@ Leads to    C.03 WAN via Static IP, Route, and DNS · C.04 WAN via PPPoE Client 
 
 **wlan1:** repeat A.03 Steps 3 and 5 (security profile and station mode). In an empty configuration wlan1 is not in any bridge, so A.03 Step 4 is not needed. [9]
 
-`TODO` ![Step 3](images/cli/03-wan-interface.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-wan-interface.png`
 
 ### Step 4 — Add the DHCP client
 
@@ -113,7 +115,7 @@ Leads to    C.03 WAN via Static IP, Route, and DNS · C.04 WAN via PPPoE Client 
 
 [2] Use `interface=wlan1` if that is your WAN. Wait for `status=bound`. [2]
 
-`TODO` ![Step 4](images/cli/04-dhcp-client-bound.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-dhcp-client-bound.png`
 
 ### Step 5 — Put the WAN interface in the WAN list
 
@@ -123,7 +125,7 @@ Leads to    C.03 WAN via Static IP, Route, and DNS · C.04 WAN via PPPoE Client 
 
 [6]
 
-`TODO` ![Step 5](images/cli/05-wan-list.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-wan-list.png`
 
 ### Step 6 — Check address, route, and DNS
 
@@ -135,7 +137,7 @@ Leads to    C.03 WAN via Static IP, Route, and DNS · C.04 WAN via PPPoE Client 
 
 Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP flag and distance 1, and dynamic DNS servers. [2][3][10]
 
-`TODO` ![Step 6](images/cli/06-address-route-dns.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/06-address-route-dns.png`
 
 ### Step 7 — Test from the router
 
@@ -146,7 +148,7 @@ Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP f
 
 [11][1]
 
-`TODO` ![Step 7](images/cli/07-ping.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/07-ping.png`
 
 ### Verify (CLI)
 
@@ -157,7 +159,7 @@ Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP f
 | DNS | Dynamic servers listed [3] | `TODO` |
 | Ping 8.8.8.8 and google.com | Replies | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /system/reset-configuration no-defaults=yes skip-backup=yes
@@ -165,9 +167,9 @@ Expect a dynamic address on the WAN, a default route `0.0.0.0/0` with the DHCP f
 
 Reconnect by MAC. For wlan1, repeat the station steps first.
 
-`TODO` ![Reset](images/gui/00-reset.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/00-reset.png`
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -176,37 +178,37 @@ Reconnect by MAC. For wlan1, repeat the station steps first.
 
 **Interfaces → Interface List → Lists → +**: `WAN`, then `LAN`.
 
-`TODO` ![Step 1](images/gui/01-interface-lists.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-interface-lists.png`
 
 ### Step 2 — Add the DHCP client
 
 **IP → DHCP Client → +**: Interface `ether1` (or `wlan1`). Leave **Use Peer DNS** and **Add Default Route** on. Click **OK** and wait for **Bound**. [2]
 
-`TODO` ![Step 2](images/gui/02-dhcp-client.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-dhcp-client.png`
 
 ### Step 3 — Put the WAN interface in the WAN list
 
 **Interfaces → Interface List → +**: List `WAN`, Interface `ether1`.
 
-`TODO` ![Step 3](images/gui/03-wan-list.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-wan-list.png`
 
 ### Step 4 — Check routes and DNS
 
 Open **IP → Routes** and **IP → DNS**.
 
-`TODO` ![Step 4](images/gui/04-routes-dns.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/04-routes-dns.png`
 
 ### Step 5 — Test
 
 **Tools → Ping**: `8.8.8.8`, then `google.com`.
 
-`TODO` ![Step 5](images/gui/05-ping.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/05-ping.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -215,7 +217,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Ping 8.8.8.8 works, google.com fails | No DNS servers | `use-peer-dns=yes`, or set static `servers`. [2][3] |
 | WAN address is in `192.168.88.0/24` | Upstream uses the planned LAN subnet | Change the LAN plan (C.01). |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -225,13 +227,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `use-peer-dns=yes` | Router uses upstream DNS [2][3] |
 | `WAN` list member | Role used by NAT and firewall [6] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - One DHCP client gives the router an address, a default route, and DNS servers.
 - Test the router itself before building the LAN.
 - Put the WAN interface in the `WAN` list now so later rules work unchanged.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
 2. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/)
@@ -249,4 +251,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [C.01 — Lab Topology and Planning](../01-lab-topology-and-planning/README.md) · **Next:** [C.03 — WAN via Static IP, Route, and DNS](../03-wan-static-ip-route-and-dns/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
