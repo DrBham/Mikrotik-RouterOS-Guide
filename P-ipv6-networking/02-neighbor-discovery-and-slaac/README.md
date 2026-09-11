@@ -65,6 +65,13 @@ Leads to    P.03 DHCPv6 Prefix Delegation
 | Prefix | ULA `fd00:88::/64` (works without ISP IPv6) |
 | Client | Laptop on ether2 |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    R["hAP lite<br/>fd00:88::/64, router advertisements"] ---|"ether2"| PC["Laptop<br/>SLAAC address"]
+```
+
 > [!NOTE]
 > A ULA prefix gives working IPv6 inside the LAN without internet IPv6. P.03 adds a global prefix from the ISP. `TODO` choose a random ULA Global ID as RFC 4193 recommends; `fd00:88::` is a simple lab example.
 
@@ -161,6 +168,10 @@ The laptop shows a `fd00:88::` address it built itself, and the router's link-lo
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -168,6 +179,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Laptop gets no IPv6 | `advertise=no`, or prefix not `/64` | SLAAC needs an advertised `/64`. [4] |
 | Address but no gateway | `ra-lifetime=0` | Router not advertised as default. [5] |
 | Address shows "duplicate" | DAD found a conflict [3] | Change the address. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The lab uses a ULA prefix, which works without IPv6 from the ISP but does not reach the IPv6 internet.
 
 ## ⚡ Quick Recap
 
