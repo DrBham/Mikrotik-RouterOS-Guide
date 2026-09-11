@@ -81,6 +81,15 @@ Leads to    C.04 WAN via PPPoE Client
 | Chosen static address | `TODO` outside the upstream DHCP pool |
 | Starting state | Empty configuration + `WAN`/`LAN` lists (C.02 Steps 1–3, 5) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>e.g. 192.168.1.0/24, gateway 192.168.1.1"]
+    UP ---|"WAN: ether1 or wlan1<br/>static address"| R["hAP lite"]
+    R ---|"ether2, WinBox by MAC"| PC["Laptop"]
+```
+
 The examples below use `192.168.1.50/24` and gateway `192.168.1.1`. Replace them with your values.
 
 ## 💻 Method A — CLI
@@ -187,6 +196,10 @@ Repeat Method A Step 1 preparation (lists and WAN membership) in WinBox or the t
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -195,6 +208,13 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Gateway answers, 8.8.8.8 does not | No default route, or gateway typo | `/ip/route/print`. [2] |
 | 8.8.8.8 answers, names fail | No DNS server | `/ip/dns/print`. [5] |
 | Works for a while, then another device loses access | Static address inside upstream DHCP pool | Choose an address outside the pool. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The upstream values are examples; use the address, gateway, and DNS your provider gives you.
+- A static default route stays active when the gateway stops answering unless `check-gateway` is set.
 
 ## ⚡ Quick Recap
 
