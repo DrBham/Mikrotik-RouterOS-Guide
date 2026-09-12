@@ -129,6 +129,8 @@ Office 2:
 /ip/address/add address=10.1.101.1/24 interface=ether2
 ```
 
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 The manual only gives the addresses. The mask `/20` is our choice for this lab: `192.168.80.0/20` contains both WAN addresses, so the routers reach each other without a provider router (B.04). Connect a PC to `ether2` on each side, so that the LAN interfaces are running.
 
 Check the link before you build the tunnel: `/ping 192.168.80.1` on Office 1.
@@ -142,7 +144,7 @@ On both routers:
 :put [/interface/wireguard/get [find name=wireguard1] public-key]
 ```
 
-Source: [[1b]]
+CLI reference: [`/interface/wireguard`](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/#interface-wireguard) · Source: [[1b]]
 
 Copy each router's public key.
 
@@ -207,6 +209,8 @@ On both routers:
 /interface/wireguard/peers/remove [find]
 /interface/wireguard/remove wireguard1
 ```
+
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/wireguard/peers`](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/#interface-wireguard-peers) · [`/interface/wireguard`](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/#interface-wireguard)
 
 ## 🪟 Method B — WinBox (GUI)
 
