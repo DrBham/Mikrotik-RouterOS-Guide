@@ -181,7 +181,7 @@ Log in as `guest1` on phone 1, then on phone 2. The second login fails because o
 /ip/hotspot/ip-binding add mac-address=00:00:5E:00:53:20 type=bypassed comment="lab bypass"
 ```
 
-Source: [[1g]]
+CLI reference: [`/ip/hotspot/ip-binding`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/ip-binding/#ip-hotspot-ip-binding) · Source: [[1g]]
 
 Use phone 2's MAC. It now reaches the internet without logging in.
 
@@ -218,6 +218,8 @@ The login page now offers a free 30-minute trial.
 /ip/firewall/filter/remove [find comment="HotSpot guests: no FastTrack"]
 /ip/hotspot/profile set hsprof1 login-by=cookie,http-chap
 ```
+
+CLI reference: [`/ip/hotspot/ip-binding`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/ip-binding/#ip-hotspot-ip-binding) · [`/ip/hotspot/user`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/user/#ip-hotspot-user) · [`/ip/hotspot/user/profile`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/user/profile/#ip-hotspot-user-profile) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/ip/hotspot/profile`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/profile/#ip-hotspot-profile)
 
 ## 🪟 Method B — WinBox (GUI)
 
