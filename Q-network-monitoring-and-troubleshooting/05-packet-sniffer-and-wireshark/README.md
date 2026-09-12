@@ -48,6 +48,14 @@ While running, the sniffer disables the IPv4 fast path. [1] On a small router, c
 
 Captures contain addresses, host names, and sometimes unencrypted content. Do not publish raw capture files.
 
+### How it connects
+
+```text
+Builds on   B.09 DHCP Concepts · D.04 Port Mirroring with the Switch Chip
+This topic  Q.05 Packet Sniffer and Wireshark
+Leads to    Q.06 Bandwidth Test
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -157,6 +165,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [Q.04 — Traffic Flow](../04-traffic-flow/README.md) · **Next:** Q.06 — Bandwidth Test
+**Previous:** [Q.04 — Traffic Flow](../04-traffic-flow/README.md) · **Next:** [Q.06 — Bandwidth Test](../06-bandwidth-test/README.md)
 
 [Back to the main learning journal](../../README.md)
