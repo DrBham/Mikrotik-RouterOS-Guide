@@ -36,6 +36,12 @@ A user profile holds settings shared by many users. The manual's example [[1a]]:
 /ip/hotspot/user/profile add name=guest rate-limit=512k/2M session-timeout=1h shared-users=1 address-list=hotspot-guests
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name=guest` | Name of the profile that users refer to. |
+
+Full argument list: [`/ip/hotspot/user/profile`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/user/profile/#ip-hotspot-user-profile)
+
 | Setting | Meaning [[1a]] |
 | --- | --- |
 | `rate-limit=512k/2M` | Upload, then download |
@@ -50,6 +56,13 @@ Users can have their own limits, such as total time and total data: [[1b]]
 ```routeros
 /ip/hotspot/user add name=daypass password=ChangeMe-3 limit-uptime=1d limit-bytes-total=2G
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `name=daypass` | The user name typed on the login page. |
+| `password=ChangeMe-3` | The password for that user. |
+
+Full argument list: [`/ip/hotspot/user`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/user/#ip-hotspot-user)
 
 `/ip/hotspot/user/reset-counters daypass` resets the totals. [[1b]]
 
@@ -84,7 +97,11 @@ An IP binding with `type=bypassed` lets one device use the network without loggi
 /ip/hotspot/ip-binding add mac-address=00:00:5E:00:53:20 type=bypassed comment="office printer"
 ```
 
-Source: [[1g]]
+| Parameter | What it does here |
+| --- | --- |
+| `mac-address=00:00:5E:00:53:20` | The MAC address of the device the rule is for. |
+
+Full argument list: [`/ip/hotspot/ip-binding`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/ip-binding/#ip-hotspot-ip-binding) · Source: [[1g]]
 
 ### How it connects
 
@@ -127,6 +144,17 @@ flowchart LR
 /ip/firewall/filter/add chain=forward action=accept connection-state=established,related dst-address-list=hotspot-guests comment="HotSpot guests: no FastTrack" place-before=[find comment="defconf: fasttrack"]
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `chain=forward` | Checks packets that pass through the router. |
+| `action=accept` | Lets the packet through; later rules in the chain are not checked. |
+| `connection-state=established,related` | Packets that belong or relate to a connection the router already knows. |
+| `src-address-list=hotspot-guests` | Packets whose source address is in the `hotspot-guests` address list. |
+| `place-before=[find comment="defconf: fasttrack"]` | Inserts the rule above the one that `find` selects, because the first matching rule decides. |
+| `dst-address-list=hotspot-guests` | Packets whose destination is in the `hotspot-guests` address list. |
+
+Full argument list: [`/ip/hotspot/user/profile`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/user/profile/#ip-hotspot-user-profile) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
+
 The rate limit of a user is a simple queue, and simple queues do not limit FastTracked connections. [[1h]] The two rules follow the manual's exclusion of a host [[2]], with the address list of the profile in place of one address.
 
 ### Step 2 — Users
@@ -136,7 +164,12 @@ The rate limit of a user is a simple queue, and simple queues do not limit FastT
 /ip/hotspot/user add name=daypass password=ChangeMe-3 limit-uptime=1d limit-bytes-total=2G
 ```
 
-Source: [[1b]]
+| Parameter | What it does here |
+| --- | --- |
+| `name=guest1` | The user name typed on the login page. |
+| `password=ChangeMe-2` | The password for that user. |
+
+Full argument list: [`/ip/hotspot/user`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/user/#ip-hotspot-user) · Source: [[1b]]
 
 ### Step 3 — Test shared-users
 
@@ -158,7 +191,11 @@ Use phone 2's MAC. It now reaches the internet without logging in.
 /ip/hotspot/profile set hsprof1 login-by=cookie,http-chap,trial trial-uptime-limit=30m trial-uptime-reset=1d
 ```
 
-Source: [[1d]]
+| Parameter | What it does here |
+| --- | --- |
+| `trial-uptime-reset=1d` | How long a device waits before it can use the trial again. |
+
+Full argument list: [`/ip/hotspot/profile`](https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/profile/#ip-hotspot-profile) · Source: [[1d]]
 
 The login page now offers a free 30-minute trial.
 
