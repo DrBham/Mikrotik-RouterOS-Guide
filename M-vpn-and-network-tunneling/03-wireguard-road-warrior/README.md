@@ -90,9 +90,16 @@ Leads to    E.08 Back To Home
 
 | Item | Value |
 | --- | --- |
-| Server | MikroTik hAP lite, H.02 firewall |
+| Server | MikroTik hAP lite or a CHR, H.02 firewall |
 | Client | Phone with the official WireGuard app, on mobile data |
 | Endpoint | DDNS name (E.05) or public address |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | This also works without a public address. Set Adapter 1 to **Bridged Adapter**. `ether1` is then part of your home network, and any device there can play the outside. A phone in your home Wi-Fi is the client, and the endpoint is the address of `ether1`. |
+| hAP lite | ✅ Yes | From mobile data it needs a public address (E.05). Without one, test it like the CHR: a phone in the Wi-Fi of the home router is outside too. |
 
 **Topology**
 
