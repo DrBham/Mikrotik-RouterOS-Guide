@@ -39,7 +39,19 @@ This is the safe way to manage the router and reach home devices from outside: t
 /interface/list/member add interface=wireguard1 list=LAN
 ```
 
-Source: [[1a]]
+| Parameter | What it does here |
+| --- | --- |
+| `listen-port=13231` | The UDP port where this router accepts WireGuard sessions. |
+| `name=wireguard1` | Name of the WireGuard interface. |
+| `public-key="<paste public key from remote device here>"` | The public key of the other side; it identifies the peer. |
+| `chain=input` | Checks packets addressed to the router itself. |
+| `action=accept` | Lets the packet through; later rules in the chain are not checked. |
+| `dst-port=13231` | Destination port 13231 (the WireGuard port chosen in this lab). |
+| `protocol=udp` | Only UDP packets. |
+| `place-before=([find chain=input]->0)` | Inserts the rule above the one that `find` selects, because the first matching rule decides. |
+| `list=LAN` | The list that the interface joins. |
+
+Full argument list: [`/interface/wireguard`](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/#interface-wireguard) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/wireguard/peers`](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/#interface-wireguard-peers) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · Source: [[1a]]
 
 Each client gets one `/32` in `allowed-address`. Adding `wireguard1` to the `LAN` list lets clients manage the router and reach the LAN under the H.02 rules. [[1a]]
 
@@ -129,7 +141,11 @@ Create a tunnel in the phone app; it generates its own key pair. Copy the phone'
 /interface/wireguard/peers add allowed-address=192.168.100.2/32 interface=wireguard1 public-key="<phone-public-key>"
 ```
 
-Source: [[1e]]
+| Parameter | What it does here |
+| --- | --- |
+| `public-key="<phone-public-key>"` | The public key of the other side; it identifies the peer. |
+
+Full argument list: [`/interface/wireguard/peers`](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/#interface-wireguard-peers) · Source: [[1e]]
 
 ### Step 3 — Firewall and LAN membership
 
