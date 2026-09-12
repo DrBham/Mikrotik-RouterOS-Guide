@@ -131,7 +131,7 @@ flowchart LR
 /ip/address add address=192.168.100.1/24 interface=wireguard1
 ```
 
-Source: [[1e]]
+CLI reference: [`/interface/wireguard`](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/#interface-wireguard) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · Source: [[1e]]
 
 ### Step 2 — Client keys and peer
 
@@ -154,7 +154,7 @@ Full argument list: [`/interface/wireguard/peers`](https://manual.mikrotik.com/d
 /interface/list/member add interface=wireguard1 list=LAN
 ```
 
-Source: [[1a]]
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · Source: [[1a]]
 
 Add a port forward for UDP 13231 on the home router if the hAP lite is behind it.
 
@@ -169,6 +169,8 @@ On mobile data, connect and open WinBox Mobile or ping `192.168.88.1`. On the ro
 ```routeros
 /interface/wireguard/peers/print detail
 ```
+
+CLI reference: [`/interface/wireguard/peers`](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/#interface-wireguard-peers)
 
 ### Verify (CLI)
 
@@ -187,6 +189,8 @@ On mobile data, connect and open WinBox Mobile or ping `192.168.88.1`. On the ro
 /ip/address/remove [find interface=wireguard1]
 /interface/wireguard/remove wireguard1
 ```
+
+CLI reference: [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/interface/wireguard/peers`](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/#interface-wireguard-peers) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/wireguard`](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/#interface-wireguard)
 
 ## 🪟 Method B — WinBox (GUI)
 
