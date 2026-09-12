@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -183,6 +183,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 ## 💡 Key Takeaways
 
 - A forward that works outside but not inside needs hairpin NAT or split DNS.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The port forward works from outside but not from the LAN. What does the server do wrong?</b></summary>
+
+Nothing. It sees a client of its own network and answers directly, without the router. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. You add only the hairpin rule and keep `in-interface-list=WAN` on the dstnat rule. Does it work?</b></summary>
+
+No. Connections from the LAN never match the dstnat rule, so there is nothing to translate. [[1b]]
+
+</details>
+
+<details>
+<summary><b>3. Which information does the server lose with hairpin NAT?</b></summary>
+
+The real address of LAN clients. It sees the router's own address in the local network. [[1a]]
+
+</details>
+
+<details>
+<summary><b>4. Which solution needs no NAT for LAN clients at all?</b></summary>
+
+A static DNS entry that gives LAN clients the server's local address (E.03).
+
+</details>
 
 ## 📖 References
 
