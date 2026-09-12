@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -226,6 +226,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Rate-based blocking slows attackers; key-only login stops password guessing.
 - Better still, do not expose SSH to the internet at all.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Why are the rules written from the last stage to the first?</b></summary>
+
+Adding to a list does not stop the packet. In the other order, one connection would pass all stages at once. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. An attacker opens one connection every 6 minutes. Do the rules stop it?</b></summary>
+
+No. The first list forgets a source after 5 minutes, so it never reaches the second stage. That leaves up to 9 guesses each time. [[1b]]
+
+</details>
+
+<details>
+<summary><b>3. You logged in correctly four times in a few minutes and are blocked. Why?</b></summary>
+
+The rules count connections, not failed logins. [[1a]]
+
+</details>
+
+<details>
+<summary><b>4. Which measures remove the risk instead of slowing the attacker down?</b></summary>
+
+SSH only through a VPN, or keys with password logins turned off. [[1c]]
+
+</details>
 
 ## 📖 References
 
