@@ -68,7 +68,18 @@ The tunnel gets its own small subnet, and each router needs a route to the other
 /ip/firewall/filter add chain=input action=accept dst-port=13231 protocol=udp src-address=192.168.80.1 place-before=([find chain=input]->0)
 ```
 
-Source: [[1c]]
+| Parameter | What it does here |
+| --- | --- |
+| `name=wireguard1` | Name of the WireGuard interface. |
+| `dst-address=10.1.101.0/24` | The network this route leads to; `0.0.0.0/0` is the default route. |
+| `gateway=wireguard1` | The next hop, or the tunnel interface, that the packets go to. |
+| `chain=input` | Checks packets addressed to the router itself. |
+| `action=accept` | Lets the packet through; later rules in the chain are not checked. |
+| `dst-port=13231` | Destination port 13231 (the WireGuard port chosen in this lab). |
+| `protocol=udp` | Only UDP packets. |
+| `src-address=192.168.80.1` | Packets that come from `192.168.80.1`. |
+
+Full argument list: [`/interface/wireguard`](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/#interface-wireguard) · [`/interface/wireguard/peers`](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/#interface-wireguard-peers) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · Source: [[1c]]
 
 Office 2 mirrors it with `allowed-address=10.1.202.0/24,10.255.255.1/32`, endpoint `192.168.90.1`, address `10.255.255.2/30`, and a route to `10.1.202.0/24`. [[1e]]
 
@@ -151,12 +162,28 @@ Enter the address, route, and firewall lines of the theory section on both route
 /ip/firewall/filter/add chain=forward action=accept src-address=10.1.202.0/24 dst-address=10.1.101.0/24 comment="WireGuard sites" place-before=([find chain=forward]->0)
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `chain=forward` | Checks packets that pass through the router. |
+| `src-address=10.1.101.0/24` | Packets whose source address is in `10.1.101.0/24`. |
+| `dst-address=10.1.202.0/24` | Packets whose destination address is in `10.1.202.0/24`. |
+| `src-address=10.1.202.0/24` | Packets whose source address is in `10.1.202.0/24`. |
+| `dst-address=10.1.101.0/24` | Packets whose destination address is in `10.1.101.0/24`. |
+
+Full argument list: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
+
 ### Step 4 — Test
 
 ```routeros
 /interface/wireguard/peers/print detail
 /ping 10.1.101.1 src-address=10.1.202.1
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `src-address=10.1.202.1` | The address the ping is sent from, so the reply must come back through the tunnel. |
+
+Full argument list: [`/interface/wireguard/peers`](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/#interface-wireguard-peers) · [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping)
 
 The peer shows a recent handshake, and the ping crosses the tunnel.
 
