@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -212,6 +212,38 @@ Trigger from the WAN side and watch **Address Lists** fill.
 
 - Lists turn many rules into one.
 - RAW is the cheapest place to drop traffic you never want.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Why do the rules sit in RAW and not in the filter?</b></summary>
+
+RAW runs before connection tracking, so the router creates no connection entry for the dropped packets. [[2c]]
+
+</details>
+
+<details>
+<summary><b>2. Someone sends one packet to port 23 with the forged address of your DNS server. What happens?</b></summary>
+
+The server is listed, and its answers are dropped for a day, unless its address is in `trusted`. [[1e]]
+
+</details>
+
+<details>
+<summary><b>3. A listed scanner tries again after 20 hours. When does its entry expire now?</b></summary>
+
+A full day after the new probe. Each match resets the timeout. [[1c]]
+
+</details>
+
+<details>
+<summary><b>4. How do you keep learned entries after a reboot, and what is the price?</b></summary>
+
+Use `address-list-timeout=none-static`. [[1b]] The list then grows until you remove entries yourself. [[1e]]
+
+</details>
 
 ## 📖 References
 
