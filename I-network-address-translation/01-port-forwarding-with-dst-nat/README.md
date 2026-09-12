@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -207,6 +207,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Give the server a static lease before forwarding to it.
 - Forward the minimum, restrict the source when possible.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The rule counter increases, but the page does not load. Name two places to look.</b></summary>
+
+The firewall of the laptop, and its default gateway: the reply has to go back through the router, which undoes the translation. [[1c]]
+
+</details>
+
+<details>
+<summary><b>2. You restrict the rule to one source address, but the other device still works. Why?</b></summary>
+
+Its connection was already open. A changed NAT rule does not affect open connections. [[1d]]
+
+</details>
+
+<details>
+<summary><b>3. Why is `in-interface-list=WAN dst-address-type=local` better than a fixed `dst-address` at home?</b></summary>
+
+The WAN address can change. The rule matches any address of the router. [[1b]]
+
+</details>
+
+<details>
+<summary><b>4. Does the default firewall need an extra filter rule for a port forward?</b></summary>
+
+No. It accepts forwarded connections that are destination-NATed. [[1b]]
+
+</details>
 
 ## 📖 References
 
