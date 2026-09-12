@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -221,6 +221,38 @@ Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep th
 
 - Always work in safe mode when changing input rules.
 - The router should answer management only from the LAN.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. You add the final drop rule first, before the others. What happens to your WinBox session?</b></summary>
+
+It is cut, because no rule above accepts its packets. With safe mode on, the router undoes the change when the session ends. [[4]]
+
+</details>
+
+<details>
+<summary><b>2. Why does the management rule check the interface list and not only the address list?</b></summary>
+
+A packet from the internet can claim to have a LAN address. The interface check rejects it. [[1a]]
+
+</details>
+
+<details>
+<summary><b>3. The router can ping `1.1.1.1`, but it cannot resolve names. Which rule is missing?</b></summary>
+
+The first one. DNS answers come back as `established` packets [[2]], and without that rule the final drop removes them. The ping works because ICMP has its own accept rule.
+
+</details>
+
+<details>
+<summary><b>4. Do these rules protect the laptop in the LAN?</b></summary>
+
+No. Packets to the laptop pass through the router, so they are a job for the `forward` chain. [[1e]]
+
+</details>
 
 ## 📖 References
 
