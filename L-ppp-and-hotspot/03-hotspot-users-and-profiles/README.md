@@ -101,6 +101,13 @@ Leads to    M.01 VPN and Tunnel Concepts
 | Device | MikroTik hAP lite, L.02 complete |
 | Clients | Two phones |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ⚠️ Partly | Continue with the CHR from L.02. The guests are virtual machines. |
+| hAP lite | ✅ Yes | Continue with the router from L.02. |
+
 **Topology**
 
 ```mermaid
