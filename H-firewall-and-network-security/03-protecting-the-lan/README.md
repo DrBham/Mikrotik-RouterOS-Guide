@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -223,6 +223,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Do not drop all ICMP; parts of it keep the network working.
 - Port forwards and the forward chain work together through `connection-nat-state`.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Why does an accept rule for the same states follow the FastTrack rule?</b></summary>
+
+Not all packets of a FastTracked connection take the fast path. The accept rule catches the rest. [[2a]]
+
+</details>
+
+<details>
+<summary><b>2. Which traffic from the WAN can still open a connection to a LAN device?</b></summary>
+
+Traffic that a dstnat rule forwarded. `connection-nat-state=!dstnat` leaves it out of the drop. [[1a]]
+
+</details>
+
+<details>
+<summary><b>3. A traceroute works, but the "Time exceeded" counter stays at 0. Is the chain broken?</b></summary>
+
+No. The answers are `related` to the traceroute, so the rule above the jump accepts them. [[1b]]
+
+</details>
+
+<details>
+<summary><b>4. NAT already hides the LAN addresses. Why do you need the WAN drop?</b></summary>
+
+NAT does not filter. Somebody on the WAN side who knows the LAN network could send packets to it directly. [[4]]
+
+</details>
 
 ## 📖 References
 
