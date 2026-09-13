@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -221,16 +221,49 @@ Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic
 - Redirect enforces the router's DNS for devices that ignore DHCP.
 - Netmap exposes every port of the mapped hosts; filter it.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. A smart TV has `8.8.8.8` built in. How do you make it use the router's DNS server?</b></summary>
+
+Redirect TCP and UDP port 53 from the LAN to the router, and let the router answer with `allow-remote-requests=yes`. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. What is the difference between `redirect` and `dst-nat`?</b></summary>
+
+`redirect` always sends the connection to the router itself. [[1a]] `dst-nat` sends it to the address in `to-addresses`. [[1d]]
+
+</details>
+
+<details>
+<summary><b>3. Why must the second `netmap` rule stand before the masquerade rule?</b></summary>
+
+The masquerade rule would match first, and the hosts would leave with the shared address. [[1b]]
+
+</details>
+
+<details>
+<summary><b>4. A camera appears on the internet, but you never added a port forward. What do you check?</b></summary>
+
+UPnP. Look for dynamic dstnat rules, and turn the service off. [[2c]]
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Redirect DNS requests to the router · [[1b]] Map a public subnet to local addresses · [[1c]] NAT helpers
+1. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[1a]] Redirect DNS requests to the router · [[1b]] Map a public subnet to local addresses · [[1c]] NAT helpers · [[1d]] Destination NAT
 2. [RouterOS Manual — UPnP](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/upnp/): [[2a]] top of the page · [[2b]] Security considerations · [[2c]] Configuration example
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#redirect-dns-requests-to-the-router "NAT › Redirect DNS requests to the router"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#map-a-public-subnet-to-local-addresses "NAT › Map a public subnet to local addresses"
 [1c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#nat-helpers "NAT › NAT helpers"
+[1d]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#destination-nat "NAT › Destination NAT"
 [2a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/upnp/ "UPnP › top of the page"
 [2b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/upnp/#security-considerations "UPnP › Security considerations"
 [2c]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/upnp/#configuration-example "UPnP › Configuration example"
