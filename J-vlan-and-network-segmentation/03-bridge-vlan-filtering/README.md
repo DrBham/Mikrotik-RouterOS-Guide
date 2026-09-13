@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -253,6 +253,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Build management access before turning on filtering.
 - One VLAN per access port; trunks carry many.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Which command must come last, and why?</b></summary>
+
+`vlan-filtering=yes`. Before the management VLAN works, it can cut your access to the device. [[3a]]
+
+</details>
+
+<details>
+<summary><b>2. Why is `bridge1` listed as a tagged member of VLAN 99 but not of VLAN 20?</b></summary>
+
+The bridge interface is the port to the router's own CPU. Only the management VLAN needs it. [[3b]]
+
+</details>
+
+<details>
+<summary><b>3. You add one entry with `untagged=ether2,ether3 vlan-ids=20,30`. What goes wrong?</b></summary>
+
+Both VLANs leave through both access ports, so traffic leaks between them. [[3a]]
+
+</details>
+
+<details>
+<summary><b>4. The H flag disappears from all ports of the hAP lite after you turn filtering on. Is it broken?</b></summary>
+
+No. This switch chip cannot filter VLANs for the bridge, so the CPU forwards the frames. [[4b]]
+
+</details>
 
 ## 📖 References
 
