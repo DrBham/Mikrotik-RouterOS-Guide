@@ -105,6 +105,13 @@ Leads to    N.02 PCC Load Balancing · N.04 Netwatch
 | ISP1 | ether1, gateway `10.111.0.1` (CHR) |
 | ISP2 | ether2, gateway `10.112.0.1` (CHR) |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Three CHRs: two providers and your router. Is `ether1` your management port? [Move all ports up by one](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#labs-with-two-or-more-routers). |
+| hAP lite | ⚠️ Partly | Two uplinks on one router: `ether1` by cable, and `wlan1` on a phone hotspot (A.03). Both gateways then come from DHCP. |
+
 **Topology**
 
 ```mermaid
