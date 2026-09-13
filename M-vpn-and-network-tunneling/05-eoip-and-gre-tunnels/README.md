@@ -56,7 +56,7 @@ EoIP is a MikroTik protocol that carries full Ethernet frames, including broadca
 /interface/bridge/port/add bridge=bridge1 interface=eoip-remote
 ```
 
-Source: [[2c]]
+CLI reference: [`/interface/eoip`](https://manual.mikrotik.com/docs/cli-reference/interface/eoip/#interface-eoip) · [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · Source: [[2c]]
 
 ### IPIP
 
@@ -143,6 +143,8 @@ R2:
 /ip/address/add address=10.1.202.1/24 interface=ether2
 ```
 
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 The manual only gives the addresses. The mask `/20` is our choice for this lab: `192.168.80.0/20` contains both WAN addresses, so the routers reach each other without a provider router (B.04). Connect a PC to `ether2` on each side, so that the LAN interfaces are running.
 
 ### Step 1 — GRE on both routers
@@ -216,6 +218,8 @@ R2:
 /ip/address/add address=10.1.1.11/24 interface=bridge1
 ```
 
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge) · [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port)
+
 Test from R2 with `/ping 10.1.1.10`. If the router already has a LAN bridge, add the EoIP interface to that bridge and do not create a second one. Only one of the two routers may be the DHCP server and the gateway. [[2c]]
 
 ### Verify (CLI)
@@ -240,6 +244,8 @@ On both routers. The last line is for R1; on R2 use `10.1.202.1/24`.
 /interface/gre/remove myGre
 /ip/address/add address=10.1.101.1/24 interface=ether2
 ```
+
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge) · [`/interface/eoip`](https://manual.mikrotik.com/docs/cli-reference/interface/eoip/#interface-eoip) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · [`/interface/gre`](https://manual.mikrotik.com/docs/cli-reference/interface/gre/#interface-gre)
 
 ## 🪟 Method B — WinBox (GUI)
 
