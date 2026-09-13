@@ -66,7 +66,21 @@ A pre-shared key can be attacked offline, also with IKEv2. Use certificates wher
 /ip/ipsec/policy/add peer=office2 tunnel=yes src-address=10.1.202.0/24 dst-address=10.1.101.0/24 proposal=office2
 ```
 
-Source: [[2a]]
+| Parameter | What it does here |
+| --- | --- |
+| `name=office2` | Name of the phase 1 settings. |
+| `hash-algorithm=sha256` | Hash used to protect phase 1. |
+| `enc-algorithm=aes-256` | Cipher used in phase 1. |
+| `dh-group=ecp256` | Diffie-Hellman group used to agree on keys. |
+| `name=office2` | Name of the phase 2 settings. |
+| `auth-algorithms=sha256` | Hash that protects the tunnelled packets. |
+| `enc-algorithms=aes-256-cbc` | Cipher that encrypts the tunnelled packets. |
+| `pfs-group=ecp256` | Group used for perfect forward secrecy, so each new key is independent of the old ones. |
+| `name=office2` | Name of the peer. |
+| `exchange-mode=ike2` | Uses the IKEv2 key exchange. |
+| `dst-address=10.1.101.0/24` | The remote network behind the other router. |
+
+Full argument list: [`/ip/ipsec/profile`](https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/profile/#ip-ipsec-profile) · [`/ip/ipsec/proposal`](https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/proposal/#ip-ipsec-proposal) · [`/ip/ipsec/peer`](https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/peer/#ip-ipsec-peer) · [`/ip/ipsec/identity`](https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/identity/#ip-ipsec-identity) · [`/ip/ipsec/policy`](https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/policy/#ip-ipsec-policy) · Source: [[2a]]
 
 Office 2 is the mirror image. [[2b]]
 
@@ -126,6 +140,14 @@ Office 2:
 /ip/route/add dst-address=0.0.0.0/0 gateway=203.0.113.1
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `interface` | The interface that gets the address. |
+| `dst-address=0.0.0.0/0` | The network this route leads to; `0.0.0.0/0` is the default route. |
+| `gateway` | The next hop, or the tunnel interface, that the packets go to. |
+
+Full argument list: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route)
+
 In a real network, the default route points to the provider. It is needed here too: IPsec has no interface of its own, and the router compares a packet with the policies only at the end, after routing. [[3]] Connect a PC to `ether2` on each side, so that the LAN interfaces are running.
 
 ### Step 1 — Phase 1 and 2, peer, identity
@@ -156,6 +178,15 @@ The bypass rule on Office 1. On Office 2, swap the two addresses:
 /ip/firewall/nat/add chain=srcnat action=accept src-address=10.1.202.0/24 dst-address=10.1.101.0/24 comment="IPsec: no NAT" place-before=[find action=masquerade]
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `chain=srcnat` | Holds the rules that rewrite the source of a connection, applied as packets leave. |
+| `action=accept` | Leaves matching packets untranslated; no later NAT rule is checked. |
+| `dst-address=10.1.101.0/24` | Packets whose destination address is in `10.1.101.0/24`. |
+| `place-before=[find action=masquerade]` | Inserts the rule above the one that `find` selects, because the first matching rule decides. |
+
+Full argument list: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
+
 Connections from before the rule keep their NAT. Remove them, or restart the router. [[2c]]
 
 ### Step 4 — Firewall
@@ -164,6 +195,17 @@ Connections from before the rule keep their NAT. Remove them, or restart the rou
 /ip/firewall/filter add chain=input action=accept protocol=udp dst-port=500,4500 src-address=203.0.113.2 comment="accept IKE" place-before=[find comment="defconf: drop all not coming from LAN"]
 /ip/firewall/filter add chain=input action=accept protocol=ipsec-esp src-address=203.0.113.2 comment="accept IPsec ESP" place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `chain=input` | Checks packets addressed to the router itself. |
+| `action=accept` | Lets the packet through; later rules in the chain are not checked. |
+| `protocol=udp` | Only UDP packets. |
+| `dst-port=500,4500` | Destination port 500,4500 (IKE and IPsec NAT traversal). |
+| `place-before=[find comment="defconf: drop all not coming…` | Inserts the rule above the one that `find` selects, because the first matching rule decides. |
+| `protocol=ipsec-esp` | Only ESP packets, the encrypted part of IPsec. |
+
+Full argument list: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
 
 Use the address of the other office on each side. [[2e]] With the firewall of H.02, search for `comment="Drop everything else"`. On an empty CHR nothing is dropped, so skip this step.
 
