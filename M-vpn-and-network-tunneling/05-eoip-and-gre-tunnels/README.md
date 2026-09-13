@@ -96,6 +96,13 @@ LAN-A ─ [R1] 192.168.80.1 ─── 192.168.90.1 [R2] ─ LAN-B
 | Part 1 (GRE) | LAN-A `10.1.101.0/24`, LAN-B `10.1.202.0/24` |
 | Part 2 (EoIP) | Both LANs in one subnet `10.1.1.0/24` via bridge1 |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Two CHRs. Is `ether1` your management port? [Move all ports up by one](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#labs-with-two-or-more-routers). |
+| hAP lite | ⚠️ Partly | Only as one of the two routers. The other one is always a CHR, and it needs a cable to the hAP lite. |
+
 ## 💻 Method A — CLI
 
 ### Before you start — addresses
