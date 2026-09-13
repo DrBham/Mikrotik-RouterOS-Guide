@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -227,11 +227,43 @@ Same checks as [Verify (CLI)](#verify-cli).
 - A VLAN interface is a normal interface for IP, DHCP, and firewall purposes.
 - Routing between VLANs is on unless the firewall says otherwise.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Which address do the PCs in VLAN 30 use as their gateway?</b></summary>
+
+The address of the router in their own VLAN, `10.10.30.1`. [[1b]]
+
+</details>
+
+<details>
+<summary><b>2. Can `ether1` carry traffic without a tag at the same time?</b></summary>
+
+Yes. Untagged traffic belongs to `ether1` itself, tagged traffic to the VLAN interfaces. The manual shows a router that uses the port without a VLAN next to two that use VLAN 2. [[1c]]
+
+</details>
+
+<details>
+<summary><b>3. After the lab, PC-20 can reach PC-30. Is that a mistake?</b></summary>
+
+No. Without firewall rules, the router routes between all its VLANs. [[1b]] J.04 limits it.
+
+</details>
+
+<details>
+<summary><b>4. You need a VLAN on a port that is already in a bridge. Where do you create the VLAN interface?</b></summary>
+
+On the bridge, not on the port. [[3]]
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/): [[1a]] top of the page · [[1b]] Route between VLANs
+1. [RouterOS Manual — VLAN](https://manual.mikrotik.com/docs/bridging-and-switching/vlan/): [[1a]] top of the page · [[1b]] Route between VLANs · [[1c]] Connect routers in a VLAN
 2. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[2]] Setup
 3. [RouterOS Manual — Layer2 misconfiguration](https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/layer2-misconfiguration/): [[3]] VLAN interface on a slave interface
 4. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[4a]] Protect the router · [[4b]] Keep a guest network away from the local network
@@ -240,6 +272,7 @@ Each citation number opens the exact section of the source.
 
 [1a]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/ "VLAN › top of the page"
 [1b]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#route-between-vlans "VLAN › Route between VLANs"
+[1c]: https://manual.mikrotik.com/docs/bridging-and-switching/vlan/#connect-routers-in-a-vlan "VLAN › Connect routers in a VLAN"
 [2]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#setup "DHCP Server › Setup"
 [3]: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/layer2-misconfiguration/#vlan-interface-on-a-slave-interface "Layer2 misconfiguration › VLAN interface on a slave interface"
 [4a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router "Filter › Protect the router"
