@@ -217,7 +217,7 @@ Use the address of the other office on each side. [[2e]] With the firewall of H.
 /ping 10.1.101.1 src-address=10.1.202.1
 ```
 
-Source: [[2f]]
+CLI reference: [`/ip/ipsec/active-peers`](https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/active-peers/#ip-ipsec-active-peers) · [`/ip/ipsec/installed-sa`](https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/installed-sa/#ip-ipsec-installed-sa) · [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping) · Source: [[2f]]
 
 The peer shows `established`.
 
@@ -242,6 +242,8 @@ On Office 1. On Office 2, the name is `office1`.
 /ip/firewall/nat/remove [find comment="IPsec: no NAT"]
 /ip/firewall/filter/remove [find comment~"^accept I"]
 ```
+
+CLI reference: [`/ip/ipsec/policy`](https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/policy/#ip-ipsec-policy) · [`/ip/ipsec/identity`](https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/identity/#ip-ipsec-identity) · [`/ip/ipsec/peer`](https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/peer/#ip-ipsec-peer) · [`/ip/ipsec/proposal`](https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/proposal/#ip-ipsec-proposal) · [`/ip/ipsec/profile`](https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/profile/#ip-ipsec-profile) · [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
 
 Remove the policy and the identity first, because they use the peer.
 
