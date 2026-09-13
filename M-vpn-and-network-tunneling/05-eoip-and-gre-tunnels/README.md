@@ -39,6 +39,14 @@ GRE is a layer-3 tunnel that carries only IPv4 and IPv6 packets. [[1a]] It is st
 /ip/route/add dst-address=10.1.202.0/24 gateway=172.16.1.2
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `local-address=192.168.80.1` | The address on this router where the tunnel starts. |
+| `dst-address=10.1.202.0/24` | The network this route leads to; `0.0.0.0/0` is the default route. |
+| `gateway=172.16.1.2` | The next hop, or the tunnel interface, that the packets go to. |
+
+Full argument list: [`/interface/gre`](https://manual.mikrotik.com/docs/cli-reference/interface/gre/#interface-gre) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route)
+
 ### EoIP
 
 EoIP is a MikroTik protocol that carries full Ethernet frames, including broadcasts and non-IP traffic, over IP using GRE encapsulation (IP protocol 47). [[2a]] Both ends must use the same `tunnel-id`. [[2a]] It adds 42 bytes, giving an MTU of 1458 on a 1500-byte path. [[2a]] Each EoIP interface on a bridge needs its own MAC address. [[2b]]
@@ -58,6 +66,12 @@ IPIP is the simplest of the three. It puts one IPv4 packet into another and noth
 /interface/ipip/add name=ipip1 local-address=192.168.80.1 remote-address=192.168.90.1
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `local-address=192.168.80.1` | The address of this router on the side of the other router. |
+
+Full argument list: [`/interface/ipip`](https://manual.mikrotik.com/docs/cli-reference/interface/ipip/#interface-ipip)
+
 | | GRE | IPIP | EoIP |
 | --- | --- | --- | --- |
 | Carries | IPv4 and IPv6 [[1a]] | IPv4 only [[4a]] | Ethernet frames [[2d]] |
@@ -75,6 +89,12 @@ Both tunnels can be encrypted with the same `ipsec-secret` on both ends. The rou
 /interface/gre/set myGre allow-fast-path=no
 /interface/gre/set myGre ipsec-secret=Example-ipsec-secret-1
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `allow-fast-path=no` | Turns FastPath off for this tunnel, because IPsec does not work with it. |
+
+Full argument list: [`/interface/gre`](https://manual.mikrotik.com/docs/cli-reference/interface/gre/#interface-gre)
 
 ### How it connects
 
@@ -143,7 +163,13 @@ R2:
 /ip/route/add dst-address=10.1.101.0/24 gateway=172.16.1.1
 ```
 
-Source: [[1c]]
+| Parameter | What it does here |
+| --- | --- |
+| `local-address=192.168.90.1` | The address on this router where the tunnel starts. |
+| `dst-address=10.1.101.0/24` | The network this route leads to; `0.0.0.0/0` is the default route. |
+| `gateway=172.16.1.1` | The next hop, or the tunnel interface, that the packets go to. |
+
+Full argument list: [`/interface/gre`](https://manual.mikrotik.com/docs/cli-reference/interface/gre/#interface-gre) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · Source: [[1c]]
 
 ### Step 2 — Test GRE
 
@@ -153,7 +179,11 @@ Source: [[1c]]
 /interface/gre/print where name=myGre
 ```
 
-Source: [[1c]]
+| Parameter | What it does here |
+| --- | --- |
+| `src-address=10.1.101.1` | The address the ping is sent from, so the reply must come back through the tunnel. |
+
+Full argument list: [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping) · [`/interface/gre`](https://manual.mikrotik.com/docs/cli-reference/interface/gre/#interface-gre) · Source: [[1c]]
 
 ### Step 3 — EoIP with matching tunnel IDs
 
