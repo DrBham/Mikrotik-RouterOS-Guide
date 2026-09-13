@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -136,6 +136,38 @@ CLI reference: [`/interface/vlan`](https://manual.mikrotik.com/docs/cli-referenc
 
 - One VLAN = one broadcast domain = usually one subnet.
 - Between VLANs, traffic must be routed, which is where the firewall applies.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. PC-20 and PC-30 have addresses of the same subnet but are in different VLANs of one switch. Can they ping each other?</b></summary>
+
+No. Each VLAN is its own broadcast domain, and traffic between VLANs needs a router. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. Why should you not use VLAN 1 for your own networks?</b></summary>
+
+It is the default PVID of every bridge port and of the bridge itself, so untagged frames end up in it without any configuration. [[1a]]
+
+</details>
+
+<details>
+<summary><b>3. An access port has `pvid=20`. A frame arrives with tag 40. Does the port change the tag to 20?</b></summary>
+
+No. The PVID applies only to untagged frames. The bridge VLAN table decides about the tagged frame. [[2c]]
+
+</details>
+
+<details>
+<summary><b>4. Which tag does a provider switch look at in a Q-in-Q frame?</b></summary>
+
+The outer one. The bridge ignores all other tags. [[2a]]
+
+</details>
 
 ## 📖 References
 
