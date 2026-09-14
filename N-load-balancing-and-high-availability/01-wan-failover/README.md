@@ -66,7 +66,11 @@ The manual's second method pins one public host to each link with a host route o
 /ip/route add distance=2 gateway=8.8.4.4 target-scope=11 check-gateway=ping
 ```
 
-Source: [[1c]]
+| Parameter | What it does here |
+| --- | --- |
+| `dst-address` | The network this route leads to; `0.0.0.0/0` is the default route. |
+
+Full argument list: [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · Source: [[1c]]
 
 Static routes have scope 30 by default, which is why the host routes need `scope=10` to be usable as gateways. [[1c]]
 
@@ -141,6 +145,15 @@ ISP2 gets the same commands with `10.112.0.1/24`. Your router, if it is a CHR:
 /ip/address/add address=192.168.88.1/24 interface=ether3
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `address` | The router's address and prefix length on that interface. |
+| `chain=srcnat` | Holds the rules that rewrite the source of a connection, applied as packets leave. |
+| `action=masquerade` | Rewrites the source to the current address of the outgoing interface. |
+| `out-interface=ether1` | Packets about to leave through `ether1`. |
+
+Full argument list: [`/ip/dhcp-client`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
+
 The two gateways are the ones of the manual. [[1i]] The other addresses are our choice for this lab. A new CHR can already have a DHCP client on `ether1`. Keep it on the provider routers, and remove it on your router.
 
 ### Step 1 — Second WAN and NAT
@@ -158,6 +171,13 @@ The two gateways are the ones of the manual. [[1i]] The other addresses are our 
 /ip/firewall/nat/add chain=srcnat action=masquerade out-interface=ether1
 /ip/firewall/nat/add chain=srcnat action=masquerade out-interface=ether2
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `list=WAN` | The list that the interface joins. |
+| `out-interface=ether2` | Packets about to leave through `ether2`. |
+
+Full argument list: [`/interface/bridge/port`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/#interface-bridge-port) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
 
 ### Step 2 — Method 1 routes
 
