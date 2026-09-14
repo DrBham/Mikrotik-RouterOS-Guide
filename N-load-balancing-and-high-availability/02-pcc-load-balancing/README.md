@@ -109,6 +109,13 @@ Leads to    N.03 VRRP Gateway Redundancy
 | ISP2 | `ether_ISP2` `10.10.5.100/24`, gateway `10.10.5.1` |
 | LAN | `ether_LAN` `192.168.100.1/24` |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Three CHRs: two providers and your router. |
+| hAP lite | ⚠️ Partly | Two uplinks on one router: `ether1` by cable, and `wlan1` on a phone hotspot (A.03). Both gateways then come from DHCP. |
+
 **Topology**
 
 ```mermaid
