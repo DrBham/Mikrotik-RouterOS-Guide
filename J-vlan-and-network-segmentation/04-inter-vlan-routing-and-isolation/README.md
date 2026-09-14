@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -245,6 +245,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - VLANs separate traffic; the forward chain decides what may cross.
 - Write the policy as a table first, then turn each row into a rule.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. PC-30 cannot ping PC-20, but it can open WebFig on `10.10.20.1`. Why?</b></summary>
+
+`10.10.20.1` is an address of the router, so the packets go through `input`, not `forward`. [[1b]]
+
+</details>
+
+<details>
+<summary><b>2. Why does the staff VLAN get answers from the printer although no rule allows printer to staff?</b></summary>
+
+The answers belong to a connection that the staff opened, so the first rule accepts them as `established`. [[1e]]
+
+</details>
+
+<details>
+<summary><b>3. You add a third VLAN and no rule for it. What can it reach?</b></summary>
+
+The internet, because the allow rule for `WAN` has no source. Everything else falls to the last drop.
+
+</details>
+
+<details>
+<summary><b>4. What is the advantage of lists over interface names?</b></summary>
+
+You add a new VLAN to a list, and all rules apply to it without a change. Lists group interfaces for the firewall and other menus. [[2]]
+
+</details>
 
 ## 📖 References
 
