@@ -65,7 +65,29 @@ PCC only matches. The steps are: mark new connections with PCC, turn connection 
 /ip/route add gateway=10.10.5.1 distance=2 check-gateway=ping
 ```
 
-Source: [[1c]]
+| Parameter | What it does here |
+| --- | --- |
+| `name=ISP1_table` | The table that holds the default route through ISP1. |
+| `name=ISP2_table` | The table that holds the default route through ISP2. |
+| `chain=prerouting` | Checks packets as they arrive, before the routing decision. |
+| `action=mark-connection` | Puts the mark from `new-connection-mark` on the whole connection. |
+| `connection-mark=no-mark` | Only connections that have no mark yet. |
+| `connection-state=new` | Packets that start a new connection. |
+| `dst-address-type=!local` | Packets whose destination is not one of the router's own addresses. |
+| `in-interface=ether_LAN` | Packets that arrive on `ether_LAN`. |
+| `new-connection-mark=ISP1` | The connection mark to set, here `ISP1`. |
+| `new-connection-mark=ISP2` | The connection mark to set, here `ISP2`. |
+| `action=mark-routing` | Selects the routing table named in `new-routing-mark` for this packet. |
+| `connection-mark=ISP1` | Only connections marked `ISP1`. |
+| `new-routing-mark=ISP1_table` | The routing table to use, here `ISP1_table`; it must already exist in `/routing/table`. |
+| `connection-mark=ISP2` | Only connections marked `ISP2`. |
+| `new-routing-mark=ISP2_table` | The routing table to use, here `ISP2_table`; it must already exist in `/routing/table`. |
+| `gateway` | The next hop, or the tunnel interface, that the packets go to. |
+| `routing-table` | The routing table the route belongs to. |
+| `check-gateway=ping` | Pings the gateway and stops using the route when it does not answer. |
+| `distance` | Priority between routes to the same network; the lowest value wins. |
+
+Full argument list: [`/routing/table`](https://manual.mikrotik.com/docs/cli-reference/routing/table/#routing-table) · [`/ip/firewall/mangle`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/mangle/#ip-firewall-mangle) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · Source: [[1c]]
 
 Traffic to networks that are connected to the router must stay out of these rules. Step 2 takes care of that. [[1d]]
 
@@ -80,6 +102,15 @@ The rules above handle only the LAN. If the router offers a service on the inter
 /ip/firewall/mangle/add chain=output action=mark-routing connection-mark=ISP2 new-routing-mark=ISP2_table
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `chain=input` | Checks packets addressed to the router itself. |
+| `in-interface=ether_ISP1` | Packets that arrive on `ether_ISP1`. |
+| `in-interface=ether_ISP2` | Packets that arrive on `ether_ISP2`. |
+| `chain=output` | Checks packets the router itself creates. |
+
+Full argument list: [`/ip/firewall/mangle`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/mangle/#ip-firewall-mangle)
+
 The input rules do not use PCC. They only remember the port. [[1e]]
 
 ### Limits
@@ -89,6 +120,12 @@ PCC does not work with HotSpot. [[1a]] FastTrack looks up the route before the r
 ```routeros
 /ip/firewall/filter/set [find comment="defconf: fasttrack"] connection-mark=no-mark
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `connection-mark=no-mark` | Only connections that have no mark yet. |
+
+Full argument list: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
 
 The rule then takes only connections without a mark. An empty CHR has no FastTrack rule, so there is nothing to change.
 
@@ -139,6 +176,14 @@ The manual uses names that say what a port does. Give your ports the same names:
 /interface/set ether3 name=ether_LAN
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name=ether_ISP1` | The new name of the port to ISP1. |
+| `name=ether_ISP2` | The new name of the port to ISP2. |
+| `name=ether_LAN` | The new name of the port to the LAN. |
+
+Full argument list: [`/interface`](https://manual.mikrotik.com/docs/cli-reference/interface/#interface)
+
 ### Step 1 — Addresses and tables
 
 ```routeros
@@ -149,7 +194,11 @@ The manual uses names that say what a port does. Give your ports the same names:
 /routing/table add name=ISP2_table fib
 ```
 
-Source: [[1g]]
+| Parameter | What it does here |
+| --- | --- |
+| `interface` | The interface that gets the address. |
+
+Full argument list: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/routing/table`](https://manual.mikrotik.com/docs/cli-reference/routing/table/#routing-table) · Source: [[1g]]
 
 ### Step 2 — Exclude connected networks
 
@@ -161,7 +210,13 @@ Source: [[1g]]
 /ip/firewall/mangle add chain=output action=accept dst-address-list=ConnectedNetworks
 ```
 
-Source: [[1d]]
+| Parameter | What it does here |
+| --- | --- |
+| `list=ConnectedNetworks` | Name of the address list; a new name creates the list. |
+| `action=accept` | Stops checking the remaining mangle rules for this packet. |
+| `dst-address-list=ConnectedNetworks` | Packets whose destination is in the `ConnectedNetworks` address list. |
+
+Full argument list: [`/ip/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list) · [`/ip/firewall/mangle`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/mangle/#ip-firewall-mangle) · Source: [[1d]]
 
 ### Step 3 — Classify and route
 
@@ -174,7 +229,14 @@ Enter the four mangle rules and the four routes from the theory section. [[1c]] 
 /ip/firewall/nat add chain=srcnat action=masquerade out-interface=ether_ISP2
 ```
 
-Source: [[1f]]
+| Parameter | What it does here |
+| --- | --- |
+| `chain=srcnat` | Holds the rules that rewrite the source of a connection, applied as packets leave. |
+| `action=masquerade` | Rewrites the source to the current address of the outgoing interface. |
+| `out-interface=ether_ISP1` | Packets about to leave through `ether_ISP1`. |
+| `out-interface=ether_ISP2` | Packets about to leave through `ether_ISP2`. |
+
+Full argument list: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · Source: [[1f]]
 
 ### Step 5 — Watch the split
 
