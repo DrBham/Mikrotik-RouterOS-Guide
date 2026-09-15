@@ -51,6 +51,14 @@ Device mode must allow `bandwidth-test`; the `home` and `basic` modes turn it of
 
 Generating traffic is CPU-heavy, so a small device may measure its own CPU limit instead of the link. Watch the CPU (Q.02) during the test.
 
+### How it connects
+
+```text
+Builds on   A.06 Users and Basic Router Security · Q.02 Resources, Profiler, and Graphing
+This topic  Q.06 Bandwidth Test
+Leads to    R.01 Complete Home Network
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -157,6 +165,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [Q.05 — Packet Sniffer and Wireshark](../05-packet-sniffer-and-wireshark/README.md) · **Next:** End of the roadmap. Return to the [main learning journal](../../README.md).
+**Previous:** [Q.05 — Packet Sniffer and Wireshark](../05-packet-sniffer-and-wireshark/README.md) · **Next:** [R.01 — Complete Home Network](../../R-capstone-projects/01-complete-home-network/README.md)
 
 [Back to the main learning journal](../../README.md)
