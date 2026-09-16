@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -113,6 +113,38 @@ CLI reference: [`/queue/interface`](https://manual.mikrotik.com/docs/cli-referen
 
 - Guarantee with `limit-at`, cap with `max-limit`.
 - Decide on FastTrack before building queues.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. You set a limit on the WAN interface queue. Which direction does it slow down?</b></summary>
+
+Uploads. An interface queue handles only packets that leave through the interface, and downloads leave through the LAN side. [[1b]]
+
+</details>
+
+<details>
+<summary><b>2. The children of a queue have guarantees of 12M and 2M, but the parent has `max-limit=10M`. What happens?</b></summary>
+
+The guarantees are given out anyway, and the parent goes above its own limit. Keep the sum of the children at or below the parent. [[3d]]
+
+</details>
+
+<details>
+<summary><b>3. You raise a queue from 10 to 50 packets. What gets better, and what gets worse?</b></summary>
+
+Fewer packets are dropped, but more of them wait. [[7d]]
+
+</details>
+
+<details>
+<summary><b>4. You give a parent queue `priority=1`. Does its traffic go first?</b></summary>
+
+No. Priority has no meaning in an inner queue. Set it on the leaf queues. [[3e]]
+
+</details>
 
 ## 📖 References
 
