@@ -247,7 +247,7 @@ Open many different websites from two or more LAN devices. Do not test with a sp
 /ip/firewall/connection/print
 ```
 
-Source: [[1i]]
+CLI reference: [`/ip/firewall/mangle`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/mangle/#ip-firewall-mangle) · [`/ip/firewall/connection`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection/#ip-firewall-connection) · Source: [[1i]]
 
 ### Verify (CLI)
 
@@ -267,6 +267,8 @@ The lab router is an empty CHR, so it is safe to remove all its mangle and masqu
 /routing/table/remove [find name~"^ISP"]
 /ip/firewall/nat/remove [find action=masquerade]
 ```
+
+CLI reference: [`/ip/firewall/mangle`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/mangle/#ip-firewall-mangle) · [`/ip/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · [`/routing/table`](https://manual.mikrotik.com/docs/cli-reference/routing/table/#routing-table) · [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat)
 
 ## 🪟 Method B — WinBox (GUI)
 
