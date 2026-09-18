@@ -101,6 +101,13 @@ LAN ──────┤        virtual 192.168.1.1                 ├── u
 | Routers | Two CHRs in GNS3 |
 | Client | VPCS: `ip 192.168.1.100/24 192.168.1.1` |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Two CHRs and one VPCS. Is `ether1` your management port? [Move all ports up by one](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#labs-with-two-or-more-routers). |
+| hAP lite | ❌ No | The lab needs two routers. |
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Real addresses
