@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -211,6 +211,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Kid Control is a friendly front end to firewall rules and queues.
 - MAC randomisation and a wrong clock are the usual reasons it seems not to work.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. What is the difference between `mon=""` and not setting `mon` at all?</b></summary>
+
+An empty value blocks the whole day. Without the setting, the default of 7:00 to 21:00 applies. [[1b]]
+
+</details>
+
+<details>
+<summary><b>2. You set `tur-sun=0h-24h`. Is the phone online the whole Sunday?</b></summary>
+
+No. The range removes only the rate limit. Access still follows `sun`. [[1b]]
+
+</details>
+
+<details>
+<summary><b>3. Do you have to disable FastTrack for the rate limit?</b></summary>
+
+No. The rules of Kid Control come before the FastTrack rule. [[1c]]
+
+</details>
+
+<details>
+<summary><b>4. Dinner is ready, and the phone should go offline now. Which command do you use?</b></summary>
+
+`/ip/kid-control/pause` with the name of the profile. `resume` returns to the schedule. [[1d]]
+
+</details>
 
 ## 📖 References
 
