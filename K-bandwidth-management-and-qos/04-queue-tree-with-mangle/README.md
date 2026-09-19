@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -228,6 +228,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Queue trees prioritise kinds of traffic; simple queues limit devices.
 - The queue only helps if it is the slowest point on the link.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. FastTrack stays on. Why do voice packets still reach the queue?</b></summary>
+
+The FastTrack rule takes only connections without a mark, and mangle has marked the voice connections. [[2c]]
+
+</details>
+
+<details>
+<summary><b>2. Why mark the connection first instead of every packet by address?</b></summary>
+
+The first rule looks only at the first packet of a connection. The other packets are found by the mark that connection tracking keeps. [[1b]]
+
+</details>
+
+<details>
+<summary><b>3. Which queue gets a packet without any mark?</b></summary>
+
+`upload-other`, because it has `packet-mark=no-mark`. [[2d]]
+
+</details>
+
+<details>
+<summary><b>4. Do these marks help the router of your provider?</b></summary>
+
+No. Marks exist only inside your router. [[1a]] The DSCP value is part of the packet and does travel. [[1c]]
+
+</details>
 
 ## 📖 References
 
