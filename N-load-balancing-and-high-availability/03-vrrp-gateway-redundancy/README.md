@@ -61,6 +61,12 @@ Each router needs a real address on the parent interface; without it, VRRP repor
 /ip/address add address=192.168.1.1/32 interface=vrrp1
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name=vrrp1` | Name of the VRRP interface; the shared address goes on it. |
+
+Full argument list: [`/interface/vrrp`](https://manual.mikrotik.com/docs/cli-reference/interface/vrrp/#interface-vrrp) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 ### Use both routers
 
 With one group, the backup only waits. Two groups share the work [[2b]]:
