@@ -105,7 +105,7 @@ flowchart LR
 /tool/netwatch/add host=8.8.8.8 type=icmp up-script=":log info \"internet up\"" down-script=":log warning \"internet down\""
 ```
 
-[[1c]][[2a]]
+CLI reference: [`/tool/netwatch`](https://manual.mikrotik.com/docs/cli-reference/tool/netwatch/#tool-netwatch) · Source: [[1c]][[2a]]
 
 ### Step 2 — Watch a LAN service
 
@@ -130,7 +130,7 @@ Stop the laptop's web server, wait about 10 seconds, then:
 /log/print where message~"down|up"
 ```
 
-[[1h]][[2b]]
+CLI reference: [`/tool/netwatch`](https://manual.mikrotik.com/docs/cli-reference/tool/netwatch/#tool-netwatch) · [`/log`](https://manual.mikrotik.com/docs/cli-reference/log/#log) · Source: [[1h]][[2b]]
 
 ### Verify (CLI)
 
@@ -144,6 +144,8 @@ Stop the laptop's web server, wait about 10 seconds, then:
 ```routeros
 /tool/netwatch/remove [find]
 ```
+
+CLI reference: [`/tool/netwatch`](https://manual.mikrotik.com/docs/cli-reference/tool/netwatch/#tool-netwatch)
 
 ## 🪟 Method B — WinBox (GUI)
 
