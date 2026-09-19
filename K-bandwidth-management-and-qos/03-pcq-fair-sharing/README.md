@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -221,6 +221,38 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 
 - One PCQ queue replaces a queue per device.
 - Classify downloads by destination and uploads by source.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Why is the classifier `dst-address` for downloads?</b></summary>
+
+A download is addressed to the LAN device, so its address separates one device from another. [[6a]]
+
+</details>
+
+<details>
+<summary><b>2. PCQ runs on a router that also does NAT. Do all uploads look like one device?</b></summary>
+
+No. PCQ classifies by the address of the device, even when the router translates it. [[6a]]
+
+</details>
+
+<details>
+<summary><b>3. A guest starts a big download, and calls of other people begin to stutter. Which queue type caused it, `pfifo` or `fq-codel`?</b></summary>
+
+`pfifo`. All packets wait in the same line behind the download. [[1c]]
+
+</details>
+
+<details>
+<summary><b>4. You set `pcq-limit=10000` to allow 10 Mbps. What did you really change?</b></summary>
+
+The size of the queue for each device, in KiB. The rate is `pcq-rate`. [[2b]]
+
+</details>
 
 ## 📖 References
 
