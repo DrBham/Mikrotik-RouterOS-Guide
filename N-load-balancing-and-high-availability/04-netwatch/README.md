@@ -49,6 +49,14 @@ Three of the manual's examples:
 /tool/netwatch/add host=mikrotik.com type=dns dns-server=8.8.8.8 record-type=A
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `port=53` | The TCP port the probe connects to. |
+| `dns-server=8.8.8.8` | The DNS server the probe asks. |
+| `record-type=A` | The DNS record type to ask for. |
+
+Full argument list: [`/tool/netwatch`](https://manual.mikrotik.com/docs/cli-reference/tool/netwatch/#tool-netwatch)
+
 ### Scripts
 
 `up-script` and `down-script` run when the state changes. They run as the system user with only the `read`, `write`, `test`, and `reboot` policies. [[1g]] `/tool/netwatch/print stats` shows each probe's status. [[1h]]
@@ -105,7 +113,11 @@ flowchart LR
 /tool/netwatch/add host=192.168.88.50 type=tcp-conn port=80 down-script=":log warning \"web server down\""
 ```
 
-Source: [[1d]]
+| Parameter | What it does here |
+| --- | --- |
+| `port=80` | The TCP port the probe connects to. |
+
+Full argument list: [`/tool/netwatch`](https://manual.mikrotik.com/docs/cli-reference/tool/netwatch/#tool-netwatch) · Source: [[1d]]
 
 Run the web server from I.01 on the laptop.
 
