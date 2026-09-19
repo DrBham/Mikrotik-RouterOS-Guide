@@ -91,6 +91,13 @@ Leads to    O.03 OSPF Areas and Default Route
 | Routers | Three CHRs in GNS3 |
 | Addresses | `.1` on the lower-numbered router of each link |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Three CHRs. Is `ether1` your management port? [Move all ports up by one](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#labs-with-two-or-more-routers). |
+| hAP lite | ❌ No | The lab needs three routers. |
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Addresses
