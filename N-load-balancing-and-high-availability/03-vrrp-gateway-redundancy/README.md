@@ -139,7 +139,7 @@ R2:
 /ip/address add address=192.168.1.1/32 interface=vrrp1
 ```
 
-Source: [[1d]]
+CLI reference: [`/interface/vrrp`](https://manual.mikrotik.com/docs/cli-reference/interface/vrrp/#interface-vrrp) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · Source: [[1d]]
 
 ### Step 3 — Check roles
 
@@ -147,7 +147,7 @@ Source: [[1d]]
 /interface/vrrp print
 ```
 
-Source: [[1d]]
+CLI reference: [`/interface/vrrp`](https://manual.mikrotik.com/docs/cli-reference/interface/vrrp/#interface-vrrp) · Source: [[1d]]
 
 R1 is master, R2 backup.
 
@@ -180,6 +180,8 @@ On both routers. The real addresses on `ether5` stay.
 /ip/address/remove [find interface=vrrp1]
 /interface/vrrp/remove vrrp1
 ```
+
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/vrrp`](https://manual.mikrotik.com/docs/cli-reference/interface/vrrp/#interface-vrrp)
 
 ## 🪟 Method B — WinBox (GUI)
 
