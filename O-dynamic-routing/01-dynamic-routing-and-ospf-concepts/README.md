@@ -107,6 +107,8 @@ O.01 concepts ──► O.02 single-area OSPF ──► O.03 areas and default r
 /ip/route/print
 ```
 
+CLI reference: [`/routing/ospf/instance`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance/#routing-ospf-instance) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route)
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
