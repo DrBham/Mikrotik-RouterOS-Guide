@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -231,12 +231,45 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 - Disable or exclude FastTrack before testing queues.
 - Order simple queues from specific to general.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. `max-limit=5M/25M` on a TV. Which number limits the video stream?</b></summary>
+
+`25M`. The second value is the download of the target. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. The `lan` queue stands above the `server` queue. What limit does the server get?</b></summary>
+
+The one of `lan`. The first matching queue gets the packet, and all following queues are skipped. [[1a]]
+
+</details>
+
+<details>
+<summary><b>3. Two queues without a parent both have `limit-at`. Which one is guaranteed?</b></summary>
+
+Neither. `limit-at` has an effect only between queues with the same parent. [[1e]]
+
+</details>
+
+<details>
+<summary><b>4. A queue has threshold 1500k, burst time 16 s, and burst limit 4M. How long is the longest burst?</b></summary>
+
+6 seconds: 1.5 × 16 / 4. [[3b]]
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[1a]] top of the page · [[1b]] Limit a network · [[1c]] Give one device a different limit · [[1d]] Before you start: FastTrack · [[1e]] Guarantee a rate for one device · [[1f]] Limit at certain hours · [[1g]] Limit one device · [[1h]] Limit upload and download together
 2. [RouterOS Manual — CoDel and FQ-CoDel](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/): [[2]] Limit an Internet connection with FQ-CoDel
+3. [RouterOS Manual — Queue Burst](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-burst/): [[3b]] Burst-time=16s
 4. [RouterOS Manual — CHR: Licensing](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/): [[4]] CHR License Levels
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/ "Simple Queue › top of the page"
@@ -248,6 +281,7 @@ Each citation number opens the exact section of the source.
 [1g]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-one-device "Simple Queue › Limit one device"
 [1h]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-upload-and-download-together "Simple Queue › Limit upload and download together"
 [2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/#limit-an-internet-connection-with-fq-codel "CoDel and FQ-CoDel › Limit an Internet connection with FQ-CoDel"
+[3b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-burst/#burst-time16s "Queue Burst › Burst-time=16s"
 [4]: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/#chr-license-levels "CHR: Licensing › CHR License Levels"
 
 ---
