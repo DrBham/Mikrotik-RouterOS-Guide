@@ -69,8 +69,15 @@ N.04 Netwatch ──► E.06 scripts ──► Chapter Q logs and alerts
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite, default configuration + A.03 |
+| Device | MikroTik hAP lite or a CHR, default configuration + A.03 |
 | LAN server | Laptop `192.168.88.50` |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
