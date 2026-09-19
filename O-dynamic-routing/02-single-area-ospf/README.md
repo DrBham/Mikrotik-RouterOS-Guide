@@ -45,6 +45,14 @@ The smallest configuration, with the names that the manual uses in its area exam
 /routing/ospf/interface-template add networks=192.168.0.0/24 area=backbone_v2
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name=v2inst` | Name that areas use to refer to this instance. |
+| `version=2` | OSPF version 2, the version for IPv4. |
+| `name=backbone_v2` | Name of the area. |
+
+Full argument list: [`/routing/ospf/instance`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance/#routing-ospf-instance) · [`/routing/ospf/area`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area/#routing-ospf-area) · [`/routing/ospf/interface-template`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/#routing-ospf-interface-template)
+
 `networks=` enables OSPF on interfaces whose addresses fall in that range. [[1a]]
 
 ### Prefer a path
@@ -54,6 +62,12 @@ OSPF takes the path with the lowest total cost, and every interface has cost 1. 
 ```routeros
 /routing/ospf/interface-template/add networks=10.0.12.0/30 area=backbone_v2 cost=10
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `cost=10` | The cost of the interfaces that this template matches; without it, the cost is 1. |
+
+Full argument list: [`/routing/ospf/interface-template`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/#routing-ospf-interface-template)
 
 In this lab, one template covers all three links. Use one template per link if you want different costs.
 
@@ -131,6 +145,12 @@ R3:
 /ip/address/add address=10.0.23.2/30 interface=ether2
 /ip/address/add address=10.3.3.1/24 interface=ether3
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `address` | The router's address and prefix length on that interface. |
+
+Full argument list: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
 
 Connect a PC to `ether3` of each router, so that the LAN ports are running. Add no static routes. If a CHR has a DHCP client on `ether1`, remove it: `/ip/dhcp-client/remove [find interface=ether1]`.
 
