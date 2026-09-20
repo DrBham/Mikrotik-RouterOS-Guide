@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -254,6 +254,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Never run the HotSpot on the interface you manage the router from.
 - Before login, guests have DHCP and DNS only.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. A phone joins the network and cannot ping the router before login. Is something broken?</b></summary>
+
+No. Before login, everything except DNS, the walled garden, and the login page is rejected, also ping. [[1b]]
+
+</details>
+
+<details>
+<summary><b>2. A laptop has a fixed address from another network. Can it still use the HotSpot?</b></summary>
+
+Yes, if the server has an address pool. The router answers for the gateway that the laptop expects, and translates its address. [[1e]]
+
+</details>
+
+<details>
+<summary><b>3. You want the login page on `ether3`, which is a port of `bridge`. Where do you run the HotSpot?</b></summary>
+
+On the bridge interface, not on the bridge port. [[1d]]
+
+</details>
+
+<details>
+<summary><b>4. A walled garden rule has `dst-host` and `path`. Does it open an HTTPS page of that site?</b></summary>
+
+No. HTTPS requests are matched by the host name only, and a rule with `path` matches only HTTP. [[1g]]
+
+</details>
 
 ## 📖 References
 
