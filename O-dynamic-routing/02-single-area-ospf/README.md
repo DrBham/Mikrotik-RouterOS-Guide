@@ -165,7 +165,7 @@ R1 (change the router ID on R2 and R3):
 /routing/ospf/interface-template add networks=10.1.1.0/24 area=backbone_v2 passive
 ```
 
-Source: [[1a]]
+CLI reference: [`/routing/ospf/instance`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance/#routing-ospf-instance) · [`/routing/ospf/area`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area/#routing-ospf-area) · [`/routing/ospf/interface-template`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/#routing-ospf-interface-template) · Source: [[1a]]
 
 The `10.0.0.0/16` template covers all three transit links; the second template adds the LAN (use `10.2.2.0/24` and `10.3.3.0/24` on R2 and R3). With `passive`, OSPF advertises the LAN but sends no Hello packets into it. Do this for every LAN without another router. [[7d]]
 
@@ -175,6 +175,8 @@ The `10.0.0.0/16` template covers all three transit links; the second template a
 /routing/ospf/neighbor/print
 /ip/route/print where ospf
 ```
+
+CLI reference: [`/routing/ospf/neighbor`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/neighbor/#routing-ospf-neighbor) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route)
 
 The `/routing/ospf/neighbor` menu lists the active OSPF neighbours. A neighbour in the `Full` state is fully adjacent. [[4]] In `/ip/route`, routes added by OSPF carry the `o` (`ospf`) flag. [[5]] The manual checks its own example with the same command. [[7e]]
 
@@ -187,6 +189,8 @@ Disable the R1–R2 link. After the dead interval (40 s by default [[1b]]), R1 r
 ```routeros
 /tool/traceroute 10.2.2.1 count=1
 ```
+
+CLI reference: [`/tool/traceroute`](https://manual.mikrotik.com/docs/cli-reference/tool/traceroute/#tool-traceroute)
 
 ### Verify (CLI)
 
@@ -205,6 +209,8 @@ On each router:
 /routing/ospf/area/remove [find]
 /routing/ospf/instance/remove [find]
 ```
+
+CLI reference: [`/routing/ospf/interface-template`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/#routing-ospf-interface-template) · [`/routing/ospf/area`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area/#routing-ospf-area) · [`/routing/ospf/instance`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance/#routing-ospf-instance)
 
 ## 🪟 Method B — WinBox (GUI)
 
