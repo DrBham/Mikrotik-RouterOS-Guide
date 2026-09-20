@@ -116,6 +116,13 @@ Leads to    O.04 BGP Basics
 | Routers | O.02 lab; R1 also gets an internet uplink (`ether4`, DHCP) |
 | Area 1 | R3's LAN moves to area 1 (`10.3.0.0/16`, with `10.3.3.0/24` and `10.3.4.0/24`) |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | The three CHRs from O.02. |
+| hAP lite | ❌ No | The lab needs three routers. |
+
 **Topology**
 
 ```mermaid
