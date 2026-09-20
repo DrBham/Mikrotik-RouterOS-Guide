@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -254,6 +254,38 @@ Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**
 
 - Profiles hold policy, secrets hold users.
 - Each connected user gets a dynamic queue from `rate-limit`.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The profile has a pool, and Alice's secret has `remote-address=10.0.0.5`. Which address does she get?</b></summary>
+
+`10.0.0.5`. The secret has the highest priority. [[1b]]
+
+</details>
+
+<details>
+<summary><b>2. Why must `ether3` have no IP address and no DHCP server?</b></summary>
+
+A device could then use the network without a login. [[2a]]
+
+</details>
+
+<details>
+<summary><b>3. Ping works on the subscriber's laptop, but some web pages never finish loading. What do you check first?</b></summary>
+
+The MTU. A PPPoE link carries 1492 bytes, so larger packets do not pass. `change-tcp-mss=yes` in the profile helps TCP. [[2b]]
+
+</details>
+
+<details>
+<summary><b>4. A profile has the value `default` in one of its fields. Where does the real value come from?</b></summary>
+
+From the default profile of the PPPoE server. [[1b]]
+
+</details>
 
 ## 📖 References
 
