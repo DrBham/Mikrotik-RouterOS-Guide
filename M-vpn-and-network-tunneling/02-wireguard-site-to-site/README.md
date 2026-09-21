@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -256,6 +256,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Exchange only public keys.
 - `allowed-address` and routes must agree on both sides.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The handshake is recent, but a ping to the other LAN fails. Which two settings do you compare?</b></summary>
+
+The route to the remote LAN [[1e]] and `allowed-address` on both sides. [[3]]
+
+</details>
+
+<details>
+<summary><b>2. The other office asks for your private key to finish its peer. What do you send?</b></summary>
+
+Only the public key. The private key is never needed on the other side. [[1b]]
+
+</details>
+
+<details>
+<summary><b>3. Two peers on `wireguard1` both have `allowed-address=0.0.0.0/0`. Does that work?</b></summary>
+
+No. The ranges must not overlap on one interface. [[3]]
+
+</details>
+
+<details>
+<summary><b>4. Office 2 has a changing public address. Where do you see the current one?</b></summary>
+
+In `current-endpoint-address` of the peer on Office 1. [[3]]
+
+</details>
 
 ## 📖 References
 
