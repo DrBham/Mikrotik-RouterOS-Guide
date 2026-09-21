@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -266,6 +266,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Profiles set the rules, users carry the totals.
 - MAC-based access is convenient but easy to spoof.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The hour of `guest1` is over. Can the guest log in again?</b></summary>
+
+Yes. `session-timeout` limits one session only. [[1b]]
+
+</details>
+
+<details>
+<summary><b>2. `daypass` has used its 2 GB. What do you do to let the guest in again?</b></summary>
+
+Reset the counters with `/ip/hotspot/user/reset-counters daypass`. [[1b]]
+
+</details>
+
+<details>
+<summary><b>3. A TV has no browser. Name two ways to get it online.</b></summary>
+
+An IP binding with `type=bypassed` [[1g]], or a user with the MAC address of the TV and the login method `mac`. [[1e]]
+
+</details>
+
+<details>
+<summary><b>4. An external page sends the password directly, and the login fails with "web browser did not send challenge response". What is missing?</b></summary>
+
+The login method `http-pap`. [[1c]]
+
+</details>
 
 ## 📖 References
 
