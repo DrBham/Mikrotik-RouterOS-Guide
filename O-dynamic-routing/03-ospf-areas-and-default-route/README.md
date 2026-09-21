@@ -72,7 +72,12 @@ Every area attaches to the backbone `0.0.0.0`; a router with interfaces in two a
 /routing/ospf/area add name=area1 area-id=1.1.1.1 type=default instance=v2inst
 ```
 
-Source: [[1d]]
+| Parameter | What it does here |
+| --- | --- |
+| `name=area1` | Name of the area. |
+| `instance=v2inst` | The OSPF instance the area belongs to. |
+
+Full argument list: [`/routing/ospf/area`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area/#routing-ospf-area) · Source: [[1d]]
 
 ### Summarisation
 
@@ -82,7 +87,12 @@ An area range on the ABR replaces many routes from an area with one summary when
 /routing/ospf/area/range add prefix=10.0.0.0/16 area=area1 advertise=yes cost=10
 ```
 
-Source: [[1e]]
+| Parameter | What it does here |
+| --- | --- |
+| `prefix=10.0.0.0/16` | The summary network that replaces the more specific routes. |
+| `advertise=yes` | Announces one summary for the range to the other areas. |
+
+Full argument list: [`/routing/ospf/area/range`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area/range/#routing-ospf-area-range) · Source: [[1e]]
 
 While a range is active, the ABR also adds a `blackhole` route for it. [[1e]] It drops packets for addresses in the range that do not exist, so they do not run in a circle over the default route.
 
@@ -146,7 +156,13 @@ R1:
 /routing/ospf/instance set v2inst originate-default=if-installed
 ```
 
-Source: [[1a]]
+| Parameter | What it does here |
+| --- | --- |
+| `chain=srcnat` | Holds the rules that rewrite the source of a connection, applied as packets leave. |
+| `action=masquerade` | Rewrites the source to the current address of the outgoing interface. |
+| `out-interface=ether4` | Packets about to leave through `ether4`. |
+
+Full argument list: [`/ip/dhcp-client`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client) · [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · [`/routing/ospf/instance`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance/#routing-ospf-instance) · Source: [[1a]]
 
 R2 and R3 now learn `0.0.0.0/0` from OSPF. The masquerade rule is needed because their LANs have private addresses (C.06). Test it on R2 with `/ping 8.8.8.8 src-address=10.2.2.1`.
 
@@ -169,6 +185,13 @@ The summary needs two networks to replace. A bridge without ports can stand in f
 /ip/address/add address=10.3.4.1/24 interface=lan4
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `networks=10.3.0.0/16` | OSPF runs on interfaces whose network falls in this range. |
+| `name=lan4` | Name of the new bridge interface. |
+
+Full argument list: [`/routing/ospf/area`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area/#routing-ospf-area) · [`/routing/ospf/interface-template`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/#routing-ospf-interface-template) · [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 ### Step 3 — Summarise on the ABR
 
 R3:
@@ -177,7 +200,11 @@ R3:
 /routing/ospf/area/range add prefix=10.3.0.0/16 area=area1 advertise=yes
 ```
 
-Source: [[1e]]
+| Parameter | What it does here |
+| --- | --- |
+| `prefix=10.3.0.0/16` | The summary network that replaces the more specific routes. |
+
+Full argument list: [`/routing/ospf/area/range`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area/range/#routing-ospf-area-range) · Source: [[1e]]
 
 R1 and R2 now see one `10.3.0.0/16` route instead of two `/24`s.
 
@@ -205,6 +232,12 @@ R1:
 ```routeros
 /routing/ospf/instance/set v2inst originate-default=never
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `networks=10.3.3.0/24` | OSPF runs on interfaces whose network falls in this range. |
+
+Full argument list: [`/routing/ospf/area/range`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area/range/#routing-ospf-area-range) · [`/routing/ospf/interface-template`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/#routing-ospf-interface-template) · [`/routing/ospf/area`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area/#routing-ospf-area) · [`/routing/ospf/instance`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance/#routing-ospf-instance)
 
 ## 🪟 Method B — WinBox (GUI)
 
