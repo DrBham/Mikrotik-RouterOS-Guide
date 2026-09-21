@@ -181,7 +181,7 @@ Full argument list: [`/routing/bgp/instance`](https://manual.mikrotik.com/docs/c
 /routing/bgp/session print
 ```
 
-Source: [[2c]]
+CLI reference: [`/routing/bgp/session`](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/session/#routing-bgp-session) · Source: [[2c]]
 
 The session shows the `E` (established) flag.
 
@@ -203,11 +203,15 @@ R2:
 /routing/bgp/connection set toR1 output.network=bgp-networks
 ```
 
+CLI reference: [`/ip/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list) · [`/routing/bgp/connection`](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/#routing-bgp-connection)
+
 ### Step 4 — Check routes
 
 ```routeros
 /ip/route/print where bgp
 ```
+
+CLI reference: [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route)
 
 Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [[5]] The manual checks its own example with the same command. [[2c]] R1 should have `10.2.2.0/24` from BGP, with the distance 20.
 
@@ -225,6 +229,8 @@ Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [[5]] The manual 
 /routing/bgp/connection/remove [find]
 /routing/bgp/instance/remove [find]
 ```
+
+CLI reference: [`/routing/bgp/connection`](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/#routing-bgp-connection) · [`/routing/bgp/instance`](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/instance/#routing-bgp-instance)
 
 ## 🪟 Method B — WinBox (GUI)
 
