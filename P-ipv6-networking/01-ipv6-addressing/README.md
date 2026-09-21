@@ -155,6 +155,8 @@ P.01 addresses ──► P.02 Neighbor Discovery and SLAAC ──► P.03 DHCPv6
 /ipv6/address/print
 ```
 
+CLI reference: [`/ipv6/address`](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address)
+
 Flags include `L` for link-local, `G` for global, and `D` for dynamic. [[5]] Every active interface has an `fe80::` address that the router made by itself. A bridge port is the exception: its own address is removed, and only the bridge keeps one. [[6d]] Unique local addresses get the `G` flag too. The flag does not tell you whether an address works on the internet. [[6e]]
 
 ## ⚡ Quick Recap
