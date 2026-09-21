@@ -111,6 +111,13 @@ AS 65531  R1 192.168.1.1 ──── 192.168.1.2 R2  AS 65532
 | Routers | Two CHRs in GNS3 |
 | ASNs | Private 65531 and 65532 (from the manual) |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Two CHRs. Is `ether1` your management port? [Move all ports up by one](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#labs-with-two-or-more-routers). |
+| hAP lite | ❌ No | There is no BGP on SMIPS. [[9]] |
+
 ## 💻 Method A — CLI
 
 ### Before you start — addresses
@@ -256,6 +263,7 @@ Each citation number opens the exact section of the source.
 6. [RouterOS Help — IP Routing (Hardware Offloaded Route example)](https://help.mikrotik.com/docs/spaces/ROS/pages/328084/IP+Routing)
 7. [RouterOS Manual — Connect to two providers with BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/)
 8. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[8]] Allow routing protocols
+9. [RouterOS Manual — Feature Support Based on Architecture](https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/): [[9]] Feature Support by Architecture
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#terminology "Understanding BGP › Terminology"
 [1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#protocol-basics "Understanding BGP › Protocol basics"
@@ -273,6 +281,7 @@ Each citation number opens the exact section of the source.
 [5]: https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route "ip/route › ip/route"
 [7]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/ "Connect to two providers with BGP › top of the page"
 [8]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols "Filter › Allow routing protocols"
+[9]: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/#feature-support-by-architecture "Feature Support Based on Architecture › Feature Support by Architecture"
 
 ---
 
