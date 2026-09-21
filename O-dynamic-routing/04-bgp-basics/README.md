@@ -81,6 +81,14 @@ RouterOS learns the AS number of the other side from its OPEN message, so you do
 /routing/bgp/connection add name=toR2 remote.address=192.168.1.2 instance=myInstance local.role=ebgp
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name=myInstance` | Name that connections refer to. |
+| `name=toR2` | Name of the connection. |
+| `remote.address=192.168.1.2` | Address of the other BGP router. |
+
+Full argument list: [`/routing/bgp/instance`](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/instance/#routing-bgp-instance) · [`/routing/bgp/connection`](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/#routing-bgp-connection)
+
 > [!WARNING]
 > BGP is not supported on SMIPS devices such as the hAP lite. [[1f]] This lab uses CHR.
 
@@ -136,6 +144,12 @@ R2:
 /ip/address/add address=10.2.2.1/24 interface=ether2
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `interface` | The interface that gets the address. |
+
+Full argument list: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 Connect a PC to `ether2` on each side. BGP advertises a network only while its route is active [[2d]], and the route of a port without a link is not.
 
 ### Step 1 — Instances and connections
@@ -154,7 +168,12 @@ R2:
 /routing/bgp/connection add name=toR1 remote.address=192.168.1.1 instance=myInstance local.role=ebgp
 ```
 
-Source: [[2d]]
+| Parameter | What it does here |
+| --- | --- |
+| `name=toR1` | Name of the connection. |
+| `remote.address=192.168.1.1` | Address of the other BGP router. |
+
+Full argument list: [`/routing/bgp/instance`](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/instance/#routing-bgp-instance) · [`/routing/bgp/connection`](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/#routing-bgp-connection) · Source: [[2d]]
 
 ### Step 2 — Session
 
