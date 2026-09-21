@@ -36,7 +36,7 @@ In real networks only the edge router knows the way to the internet, and branche
 /routing/ospf/instance set v2inst originate-default=if-installed
 ```
 
-Source: [[1a]]
+CLI reference: [`/routing/ospf/instance`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance/#routing-ospf-instance) · Source: [[1a]]
 
 ### Redistribution
 
