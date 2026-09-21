@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 Bandwidth Test measures throughput between two MikroTik devices, such as across a wireless link or a VPN tunnel. This topic runs a test between the hAP lite and a CHR with a dedicated test user, then closes the server again.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Speed tests on the internet measure the whole path. Bandwidth Test measures one link you control, which tells you whether a slow tunnel or wireless bridge is the bottleneck.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [A.06 — Users and Basic Router Security](../../A-mikrotik-fundamentals/06-users-and-basic-router-security/README.md) | A.06 disabled the bandwidth server. |
 | [Q.02 — Resources, Profiler, and Graphing](../02-resources-profiler-and-graphing/README.md) | Watching CPU during the test. |
 
-## Theory
+## 📚 Theory
 
 ### Client and server
 
@@ -59,7 +61,7 @@ This topic  Q.06 Bandwidth Test
 Leads to    R.01 Complete Home Network
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -67,7 +69,7 @@ Leads to    R.01 Complete Home Network
 | Client | hAP lite, `TODO` version |
 | Path | hAP lite LAN ↔ CHR (wired), later through the M.02 tunnel |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Server side (CHR)
 
@@ -79,7 +81,7 @@ Leads to    R.01 Complete Home Network
 
 [1]
 
-`TODO` ![Step 1](images/cli/01-server.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-server.png`
 
 ### Step 2 — Run a test (hAP lite)
 
@@ -89,13 +91,13 @@ Leads to    R.01 Complete Home Network
 
 [1]
 
-`TODO` ![Step 2](images/cli/02-test.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-test.png`
 
 ### Step 3 — Compare UDP and watch CPU
 
 Repeat with `protocol=udp local-tx-speed=50M remote-tx-speed=50M` while `/system/resource/monitor` runs in a second session. [1][2]
 
-`TODO` ![Step 3](images/cli/03-udp-cpu.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-udp-cpu.png`
 
 ### Verify (CLI)
 
@@ -105,7 +107,7 @@ Repeat with `protocol=udp local-tx-speed=50M remote-tx-speed=50M` while `/system
 | UDP 50M | `TODO` Mbps, loss `TODO` | `TODO` |
 | hAP lite CPU | `TODO` % | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 On the CHR:
 
@@ -115,7 +117,7 @@ On the CHR:
 /user/group/remove btest
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -124,19 +126,19 @@ On the CHR:
 
 On the CHR: **Tools → BTest Server**: Enabled, Authenticate; create the `btest` group and user in **System → Users**.
 
-`TODO` ![Step 1](images/gui/01-server.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-server.png`
 
 ### Step 2 — Client
 
 On the hAP lite: **Tools → Bandwidth Test**: Test To, Protocol, Direction, User, Password, **Start**.
 
-`TODO` ![Step 2](images/gui/02-client.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-client.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -144,7 +146,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Not available | Device mode `home` or `basic` [1] | Check device mode. |
 | Result far below the link speed | CPU at 100% | Test between faster devices. [2] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -153,12 +155,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | TCP 2000 + UDP 2000–65535 | Ports [1] |
 | `btest` user with `test` policy | Least privilege [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Measure one link at a time with Bandwidth Test.
 - Turn the server off again after testing.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Bandwidth Test](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test/)
 2. [RouterOS Manual — Resource](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/)
@@ -167,4 +169,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [Q.05 — Packet Sniffer and Wireshark](../05-packet-sniffer-and-wireshark/README.md) · **Next:** [R.01 — Complete Home Network](../../R-capstone-projects/01-complete-home-network/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
