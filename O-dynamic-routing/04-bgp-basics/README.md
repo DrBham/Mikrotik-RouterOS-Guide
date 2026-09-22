@@ -183,6 +183,10 @@ Routes added by BGP carry the `b` (`bgp`) flag in `/ip/route`. [5] The manual fi
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -190,6 +194,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Session not established | TCP 179 blocked, wrong address, or peer not directly connected | Firewall; eBGP needs `multihop` for non-adjacent peers. [2] |
 | Established but no routes | Nothing advertised | `output.network` (Step 3). [1] |
 | Route rejected | Own ASN in the path | Loop prevention. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- BGP is not supported on SMIPS devices such as the hAP lite, so this lesson needs CHR or a larger router.
 
 ## ⚡ Quick Recap
 
