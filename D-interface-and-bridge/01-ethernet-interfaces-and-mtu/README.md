@@ -69,6 +69,15 @@ MTU ──► C.04 PPPoE 1492 ──► Chapter J VLAN tags ──► Chapter M 
 | Starting state | Default configuration + A.03 |
 | Laptop | ether2 |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — List interfaces and MTU
@@ -174,6 +183,10 @@ Open **ether2 → Cable Test**.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -182,6 +195,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Link at 10 Mbps instead of 100 | Bad cable pair or forced speed | Cable test; keep auto-negotiation on both ends. [1] |
 | FCS errors increasing | Damaged cable or interference | Replace the cable. [1] |
 | Small pings work, large fail | MTU too small somewhere | Path MTU test. [3] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The hAP lite ports are 10/100 Mbps, so gigabit behaviour cannot be tested on this device.
 
 ## ⚡ Quick Recap
 
