@@ -69,6 +69,15 @@ Leads to    Q.03 SNMP Monitoring · Q.06 Bandwidth Test
 | Device | MikroTik hAP lite, `TODO` version, A.03 + A.06 |
 | Laptop | `192.168.88.50` |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop 192.168.88.50"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Baseline
@@ -161,6 +170,10 @@ Start a large download on the laptop, then:
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -168,6 +181,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | CPU at 100% during transfers | Firewall, queues, or no FastTrack | Profile; review Chapters H and K. [2] |
 | `/graphs/` does not open | `www` disabled or `available-from` excludes the laptop | Step 4. [5] |
 | Graphs visible to everyone | `allow-address` left at `0.0.0.0/0` | Restrict it. [3] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The profiler and graphs show this one router only; they do not monitor other devices.
 
 ## ⚡ Quick Recap
 
