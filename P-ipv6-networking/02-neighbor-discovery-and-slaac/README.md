@@ -89,9 +89,16 @@ Leads to    P.03 DHCPv6 Prefix Delegation
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite, default configuration |
+| Device | MikroTik hAP lite or a CHR, default configuration |
 | Prefix | ULA `fd00:88::/64` (works without ISP IPv6) |
 | Client | Laptop on ether2 |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
