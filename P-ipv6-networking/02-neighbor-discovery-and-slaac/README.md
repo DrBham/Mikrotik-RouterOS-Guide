@@ -136,6 +136,12 @@ Check what the router now advertises:
 /ipv6/nd/prefix/print
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `interface=bridge` | The interface that gets the address. |
+
+Full argument list: [`/ipv6/address`](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address) · [`/ipv6/nd/prefix`](https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/prefix/#ipv6-nd-prefix)
+
 Because of `advertise=yes`, the list has a dynamic entry for `fd00:88::/64` with `autonomous=yes`, a valid lifetime of 30 days (`4w2d`), and a preferred lifetime of 7 days (`1w`). [[7e]]
 
 ### Step 3 — Advertise DNS
