@@ -120,7 +120,7 @@ flowchart LR
 /ipv6/address/print
 ```
 
-Source: [[4]]
+CLI reference: [`/ipv6/address`](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address)
 
 ### Step 2 — Add a LAN prefix
 
@@ -151,7 +151,7 @@ Because of `advertise=yes`, the list has a dynamic entry for `fd00:88::/64` with
 /ipv6/nd/set [find interface=all] dns="" advertise-dns=self
 ```
 
-Source: [[5]]
+CLI reference: [`/ipv6/nd`](https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/#ipv6-nd)
 
 An advertisement can carry only IPv6 addresses of DNS servers. [[8]] The router in this lab knows only the IPv4 servers of your upstream network, so `yes` alone would send nothing useful. With `self`, the router answers the queries. That needs `allow-remote-requests=yes` in `/ip/dns`, which the default configuration sets. [[7d]] [[9]]
 
@@ -171,6 +171,8 @@ The laptop shows a `fd00:88::` address it built itself, and the router's link-lo
 /ipv6/neighbor/print
 ```
 
+CLI reference: [`/ipv6/neighbor`](https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor/#ipv6-neighbor)
+
 `/ipv6/neighbor` lists the nodes discovered by IPv6 Neighbor Discovery, with their address, MAC address, and interface. [[6]] The laptop appears with its link-local and ULA addresses.
 
 ### Verify (CLI)
@@ -187,6 +189,8 @@ The laptop shows a `fd00:88::` address it built itself, and the router's link-lo
 /ipv6/address/remove [find address="fd00:88::1/64"]
 /ipv6/nd/set [find interface=all] dns="" advertise-dns=no
 ```
+
+CLI reference: [`/ipv6/address`](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address) · [`/ipv6/nd`](https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/#ipv6-nd)
 
 ## 🪟 Method B — WinBox (GUI)
 
