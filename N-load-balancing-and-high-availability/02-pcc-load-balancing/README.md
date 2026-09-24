@@ -79,6 +79,15 @@ Leads to    N.03 VRRP Gateway Redundancy
 | ISP2 | `ether_ISP2` `10.10.5.100/24`, gateway `10.10.5.1` |
 | LAN | `ether_LAN` `192.168.100.1/24` |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    I1["ISP1<br/>10.10.4.1"] ---|"ether_ISP1 10.10.4.100/24"| R["CHR<br/>PCC"]
+    I2["ISP2<br/>10.10.5.1"] ---|"ether_ISP2 10.10.5.100/24"| R
+    R ---|"ether_LAN 192.168.100.1/24"| LAN["LAN"]
+```
+
 Rename interfaces with `/interface/set ether1 name=ether_ISP1` etc. to match the manual.
 
 ## 💻 Method A — CLI
@@ -171,6 +180,10 @@ Remove the mangle rules, address list, routing tables and their routes, and the 
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -178,6 +191,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | LAN cannot reach the router or local subnets | Connected networks not excluded | Step 2. [1] |
 | All traffic on one ISP | FastTrack, or rules not in prerouting | Exclude marked traffic from FastTrack; check chains. [1] |
 | HotSpot users broken | PCC is incompatible with HotSpot [1] | Do not combine them. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
+- PCC does not work together with HotSpot.
 
 ## ⚡ Quick Recap
 
