@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -237,11 +237,43 @@ Same checks as [Verify (CLI)](#verify-cli).
 - A road-warrior VPN replaces open management ports.
 - Inbound VPN needs a reachable public address.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The phone reaches a printer at home, but not the DNS server of the router. What is missing?</b></summary>
+
+The input chain drops the requests. Add `wireguard1` to the `LAN` list, or accept the WireGuard network there. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. The generated configuration has the address `192.168.177.2/24`. Why?</b></summary>
+
+`client-address` of the peer is empty. [[1b]]
+
+</details>
+
+<details>
+<summary><b>3. Can two phones share one peer entry with `192.168.100.2/32`?</b></summary>
+
+Give each phone its own peer and address. A peer is identified by one public key [[1f]], and the addresses of two peers must not overlap. [[2]]
+
+</details>
+
+<details>
+<summary><b>4. Your provider uses carrier-grade NAT. Does a port forward on your home router help?</b></summary>
+
+No. The provider's router also needs a forward, and you cannot set it. [[3]]
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[1a]] Firewall considerations · [[1b]] Exporting client configurations · [[1c]] Exporting a WireGuard interface · [[1d]] iOS configuration · [[1e]] RouterOS configuration
+1. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[1a]] Firewall considerations · [[1b]] Exporting client configurations · [[1c]] Exporting a WireGuard interface · [[1d]] iOS configuration · [[1e]] RouterOS configuration · [[1f]] Peer configuration
 2. [RouterOS CLI Reference — interface/wireguard/peers](https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/): [[2]] interface/wireguard/peers
 3. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[3]] CGNAT (NAT444)
 
@@ -250,6 +282,7 @@ Each citation number opens the exact section of the source.
 [1c]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#exporting-a-wireguard-interface "WireGuard › Exporting a WireGuard interface"
 [1d]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#ios-configuration "WireGuard › iOS configuration"
 [1e]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#routeros-configuration "WireGuard › RouterOS configuration"
+[1f]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#peer-configuration "WireGuard › Peer configuration"
 [2]: https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/#interface-wireguard-peers "interface/wireguard/peers › interface/wireguard/peers"
 [3]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/#cgnat-nat444 "NAT › CGNAT (NAT444)"
 
