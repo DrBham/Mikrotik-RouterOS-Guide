@@ -103,6 +103,13 @@ Use the customer router from P.03 as a CHR. It has no IPv6 rules, and it has no 
 /interface/list/member/add list=LAN interface=bridge
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name` | Name of the interface list that firewall and NAT rules refer to. |
+| `interface` | The interface that joins the list. |
+
+Full argument list: [`/ipv6/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/filter/#ipv6-firewall-filter) · [`/interface/list`](https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member)
+
 > [!WARNING]
 > Do not add these rules to a hAP lite with the default configuration. It already has an IPv6 firewall that ends with a drop rule, so new rules behind it never match. [[2b]] On the hAP lite, read the rules with `/ipv6/firewall/filter/print` and compare them with the table in the theory.
 
@@ -116,6 +123,12 @@ add list=allowed address=fe80::/10 comment="Link-local"
 add list=allowed address=2001:db8::/60 comment="Public prefix"
 add list=allowed address=fd00:88::/64 comment="ULA prefix"
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `address` | The IPv6 address or prefix that joins the list; ranges are not accepted. |
+
+Full argument list: [`/ipv6/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/address-list/#ipv6-firewall-address-list)
 
 This is the manual's block. [[1a]] Only the two prefixes are changed: the manual uses `2001:db8:1::/48` and `fd12:672e:6f65:8899::/64` and says to replace them with your prefixes. This lab uses the ISP pool from P.03 and the ULA from P.02 (`fd00:88::/64`). In a real network, enter the prefix that `/ipv6/dhcp-client/print` shows.
 
@@ -145,6 +158,26 @@ add chain=input action=accept src-address-list=allowed \
 add chain=input action=drop comment="Drop everything else"
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `chain=input` | Checks packets addressed to the router itself. |
+| `action=accept` | Lets the packet through; later rules in the chain are not checked. |
+| `connection-state=established,related,untracked` | Packets of known connections, or packets excluded from connection tracking. |
+| `action=drop` | Discards the packet without telling the sender. |
+| `connection-state=invalid` | Packets that connection tracking cannot assign to any connection. |
+| `protocol=icmpv6` | Only ICMPv6 packets, which IPv6 needs to work. |
+| `protocol=udp` | Only UDP packets. |
+| `dst-port=33434-33534` | Destination port 33434-33534 (UDP traceroute). |
+| `dst-port=546` | Destination port 546 (the DHCPv6 client port). |
+| `src-address=fe80::/10` | Packets whose source address is in `fe80::/10`. |
+| `in-interface-list=WAN` | Packets that arrive on an interface in the `WAN` list. |
+| `log=yes` | Writes a log entry for every matching packet. |
+| `log-prefix=dropLL_from_public` | Text placed in front of those log entries, so they are easy to find. |
+| `src-address-list=allowed` | Packets whose source address is in the `allowed` address list. |
+| `in-interface-list=LAN` | Packets that arrive on an interface in the `LAN` list. |
+
+Full argument list: [`/ipv6/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/filter/#ipv6-firewall-filter)
+
 These lines are copied unchanged from the manual. [[1a]]
 
 ### Step 3 — Forward chain
@@ -162,6 +195,13 @@ add chain=forward action=accept src-address-list=allowed \
     in-interface-list=LAN comment="Accept new connections from the LAN"
 add chain=forward action=drop comment="Drop everything else"
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `chain=forward` | Checks packets that pass through the router. |
+| `log-prefix=ipv6,invalid` | Text placed in front of those log entries, so they are easy to find. |
+
+Full argument list: [`/ipv6/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/filter/#ipv6-firewall-filter)
 
 These lines are copied unchanged from the manual's forward block. [[1b]]
 
