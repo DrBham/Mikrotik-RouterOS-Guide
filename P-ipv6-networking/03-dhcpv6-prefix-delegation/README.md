@@ -115,6 +115,13 @@ Give R1 a network that plays the internet, so that you can test later:
 /ipv6/address/add address=2001:db8:ffff::1/64 interface=internet advertise=no
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `prefix-pool=customers` | The pool that customer prefixes are taken from. |
+| `lease-time=3m` | How long a delegated prefix is valid; three minutes keeps the lab quick to test. |
+
+Full argument list: [`/ipv6/pool`](https://manual.mikrotik.com/docs/cli-reference/ipv6/pool/#ipv6-pool) · [`/ipv6/dhcp-server`](https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/#ipv6-dhcp-server) · [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge) · [`/ipv6/address`](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address)
+
 ### Step 2 — DHCPv6 client
 
 On the customer router:
