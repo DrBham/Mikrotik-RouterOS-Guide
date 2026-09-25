@@ -223,6 +223,8 @@ Source for the rules: [[1a]] [[1b]]. The counters show which rule dropped the pa
 /ipv6/firewall/filter/print stats
 ```
 
+CLI reference: [`/ipv6/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/filter/#ipv6-firewall-filter)
+
 ### Verify (CLI)
 
 | Check | Expected result |
@@ -238,6 +240,8 @@ Source for the rules: [[1a]] [[1b]]. The counters show which rule dropped the pa
 /ipv6/firewall/filter/remove [find]
 /ipv6/firewall/address-list/remove [find list=allowed]
 ```
+
+CLI reference: [`/ipv6/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/filter/#ipv6-firewall-filter) · [`/ipv6/firewall/address-list`](https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/address-list/#ipv6-firewall-address-list)
 
 > [!CAUTION]
 > Run this only on the CHR of this lab, where every rule is your own. On a router with the default configuration, `remove [find]` deletes the default protection too, and every device in the LAN can then be reached from the internet.
