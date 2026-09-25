@@ -74,6 +74,13 @@ Leads to    Q.01 Logs and Remote Syslog
 | Device | P.03 customer router |
 | LAN | Global prefix from P.03 |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | The customer router from P.03. |
+| hAP lite | ⚠️ Partly | Read and compare only. Its default configuration already has these rules. |
+
 **Topology**
 
 ```mermaid
