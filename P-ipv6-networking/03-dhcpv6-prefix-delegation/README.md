@@ -71,6 +71,13 @@ Leads to    P.04 IPv6 Firewall
 | Customer | hAP lite or a second CHR; WAN `ether1`, LAN `bridge` |
 | Prefix | `2001:db8::/60` (documentation), one `/62` for each customer |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Two CHRs: the ISP and the customer. |
+| hAP lite | ⚠️ Partly | Only as the customer. The ISP is always a CHR, and it needs a cable to the hAP lite. |
+
 **Topology**
 
 ```mermaid
