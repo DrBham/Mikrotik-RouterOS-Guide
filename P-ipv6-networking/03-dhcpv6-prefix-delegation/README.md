@@ -133,6 +133,8 @@ On the customer router:
 /ipv6/route/print where dst-address=::/0
 ```
 
+CLI reference: [`/ipv6/dhcp-client`](https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client/#ipv6-dhcp-client) · [`/ipv6/pool`](https://manual.mikrotik.com/docs/cli-reference/ipv6/pool/#ipv6-pool) · [`/ipv6/route`](https://manual.mikrotik.com/docs/cli-reference/ipv6/route/#ipv6-route)
+
 The status is `bound`, the received prefix is a `/62`, and there is a dynamic pool `my-ipv6`. [[2b]] The default route points to R1.
 
 ### Step 3 — LAN address from the pool
@@ -144,6 +146,8 @@ The status is `bound`, the received prefix is a `/62`, and there is a dynamic po
 /ipv6/address/print
 ```
 
+CLI reference: [`/ipv6/address`](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address) · [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge)
+
 Each address takes its own `/64` from the pool. The prefix comes from the pool, and `::1` comes from the command. [[4]] The bridge `guest` stands for a second LAN and needs no port for this test.
 
 ### Step 4 — Check on R1 and the laptop
@@ -154,6 +158,8 @@ On R1:
 /ipv6/dhcp-server/binding/print
 /ipv6/route/print
 ```
+
+CLI reference: [`/ipv6/dhcp-server/binding`](https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/binding/#ipv6-dhcp-server-binding) · [`/ipv6/route`](https://manual.mikrotik.com/docs/cli-reference/ipv6/route/#ipv6-route)
 
 The binding shows the delegated prefix. The route list has a dynamic route to it through the customer router. [[6a]]
 
@@ -183,6 +189,8 @@ The laptop has a `2001:db8:…` address, and R1 answers. No NAT is involved: R1 
 /ipv6/dhcp-client/remove [find interface=ether1]
 /interface/bridge/remove guest
 ```
+
+CLI reference: [`/ipv6/address`](https://manual.mikrotik.com/docs/cli-reference/ipv6/address/#ipv6-address) · [`/ipv6/dhcp-client`](https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client/#ipv6-dhcp-client) · [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge)
 
 When you have finished both methods on a hAP lite, switch the firewall entry on again: `/ipv6/firewall/address-list/enable [find comment="defconf: documentation"]`.
 
