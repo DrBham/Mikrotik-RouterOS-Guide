@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -287,6 +287,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Route through GRE; bridge through EoIP.
 - Neither encrypts unless you add IPsec.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The other router is switched off. After how long does a GRE tunnel lose its `R` flag?</b></summary>
+
+After about 100 seconds, with the default keepalive of 10 seconds and 10 tries. [[1b]]
+
+</details>
+
+<details>
+<summary><b>2. Both offices used DHCP before. What do you change when EoIP joins the LANs?</b></summary>
+
+Only one router may stay DHCP server and gateway. Turn the server off on the other one. [[2c]]
+
+</details>
+
+<details>
+<summary><b>3. The EoIP interface has no `R` flag, but the other router answers a ping. What do you compare?</b></summary>
+
+`tunnel-id` on both routers. Keepalives with another ID are dropped. [[2f]]
+
+</details>
+
+<details>
+<summary><b>4. You need IPv6 through the tunnel. Can you use IPIP?</b></summary>
+
+No. IPIP carries IPv4 only. Use GRE. [[4a]]
+
+</details>
 
 ## 📖 References
 
