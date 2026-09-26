@@ -110,8 +110,15 @@ Q.01 logs ──► Q.02 resources and graphs ──► Q.03 SNMP ──► Q.05
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite, default configuration + A.03 |
+| Device | MikroTik hAP lite or a CHR, default configuration + A.03 |
 | Syslog receiver | Laptop `192.168.88.50` with Wireshark: capture filter `udp port 514`, display filter `syslog` [[2]] |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
