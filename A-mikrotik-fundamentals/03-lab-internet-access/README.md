@@ -6,14 +6,16 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Option 1 — Wired](#option-1--wired-uplink-on-ether1) · [Option 2 — Wireless](#option-2--wireless-uplink-on-wlan1) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Option 1 — Wired](#-option-1--wired-uplink-on-ether1) · [Option 2 — Wireless](#-option-2--wireless-uplink-on-wlan1) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 When a laptop is connected to the MikroTik by cable, it may stop using its own Wi-Fi, so the reader loses access to this guide. This topic gives the lab router an internet connection, so the laptop can browse through the MikroTik while you practise every later topic.
 
@@ -21,25 +23,25 @@ There are two ways to do it, depending on what you have at home:
 
 | Option | Uplink | Configuration needed |
 | --- | --- | --- |
-| [Option 1 — Wired](#option-1--wired-uplink-on-ether1) | Cable from the home router or ISP modem to **ether1** | None (default configuration) |
-| [Option 2 — Wireless](#option-2--wireless-uplink-on-wlan1) | MikroTik **wlan1** connects as a Wi-Fi client to home Wi-Fi or a phone hotspot | Yes |
+| [Option 1 — Wired](#-option-1--wired-uplink-on-ether1) | Cable from the home router or ISP modem to **ether1** | None (default configuration) |
+| [Option 2 — Wireless](#-option-2--wireless-uplink-on-wlan1) | MikroTik **wlan1** connects as a Wi-Fi client to home Wi-Fi or a phone hotspot | Yes |
 
 Most learners do not have a free cable from their ISP modem, so **Option 2 is the main lab method** in this guide.
 
 > [!TIP]
 > While you are configuring this topic, the laptop may not have internet yet. Open this page on your phone, or save it before connecting the cable.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Every later topic needs a working lab with internet access, so that we can test results such as "the LAN can reach the internet" and so the reader can keep the guide open. This topic is also the first time we change the router's configuration, using ideas that Chapter C explains in depth: WAN and LAN, DHCP client, and NAT.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [A.02 — Connecting to RouterOS Using WinBox](../02-connecting-to-routeros-using-winbox/README.md) | You must be able to log in by CLI and WinBox. |
 
-## Theory
+## 📚 Theory
 
 ### WAN and LAN on the default configuration
 
@@ -81,7 +83,7 @@ Laptop ── ether2 ─[ LAN bridge 192.168.88.1 ]─ hAP lite ─[ wlan1: DHCP
 
 Chapter B explains the theory (IP addressing, gateway, DHCP, NAT), and Chapter C builds the same gateway from an empty configuration.
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -92,7 +94,7 @@ Chapter B explains the theory (IP addressing, gateway, DHCP, NAT), and Chapter C
 | Laptop | Lenovo LOQ 15IAX9 on **ether2** |
 | Starting state | Factory default configuration ([reset steps](../02-connecting-to-routeros-using-winbox/README.md#starting-state-reset-to-defaults)) |
 
-`TODO` ![Lab topology](images/topology.svg)
+`TODO` 📷 *Screenshot pending:* `images/topology.svg`
 
 > [!IMPORTANT]
 > The upstream network must **not** use `192.168.88.0/24`, the same subnet as the MikroTik LAN. Check the address your phone or laptop gets from it before you start. Chapter B explains why two networks on a router cannot share a subnet.
@@ -102,7 +104,7 @@ Chapter B explains the theory (IP addressing, gateway, DHCP, NAT), and Chapter C
 
 ---
 
-## Option 1 — Wired uplink on ether1
+## 🔌 Option 1 — Wired uplink on ether1
 
 Use this if you can run a cable from your home router or ISP modem.
 
@@ -122,11 +124,11 @@ ping 8.8.8.8
 
 No other configuration is needed because the default configuration already has a DHCP client, NAT, and firewall on ether1. [2]
 
-`TODO` ![Option 1 verify](images/cli/00-option1-dhcp-client-bound.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/00-option1-dhcp-client-bound.png`
 
 ---
 
-## Option 2 — Wireless uplink on wlan1
+## 📶 Option 2 — Wireless uplink on wlan1
 
 ### Method A — CLI
 
@@ -144,7 +146,7 @@ Before changing anything, see how the default configuration handles NAT and inte
 
 Note which interface list the masquerade rule uses (for example `out-interface-list=WAN`) and which interfaces are members of that list.
 
-`TODO` ![Step 1](images/cli/01-default-config-check.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-default-config-check.png`
 
 The hAP family uses the AP Router default configuration. [2] Its script creates the interface lists `WAN` and `LAN`, adds ether1 to `WAN` and the bridge to `LAN`, and adds a masquerade rule with `out-interface-list=WAN` and the comment `defconf: masquerade`. [12] `/system/default-configuration/print` shows the exact default script of your device. [2]
 
@@ -159,7 +161,7 @@ Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** t
 > [!CAUTION]
 > **Privacy:** cover every BSSID (MAC address) and every SSID except your own with a solid box before publishing. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 2](images/cli/02-wireless-scan.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-wireless-scan.png`
 
 #### Step 3 — Create a security profile
 
@@ -177,7 +179,7 @@ Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** t
 > [!CAUTION]
 > **Privacy:** cover the Wi-Fi password with a solid box before publishing. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 3](images/cli/03-security-profile.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-security-profile.png`
 
 #### Step 4 — Remove wlan1 from the LAN bridge
 
@@ -187,7 +189,7 @@ Find your home Wi-Fi or hotspot name (SSID) in the list, then press **Ctrl+C** t
 
 The bridge port menu is `/interface/bridge/port`. [8] `find` selects the entry by its properties instead of by item number. [10] wlan1 is about to become the WAN side, so it must no longer be part of the LAN.
 
-`TODO` ![Step 4](images/cli/04-bridge-port-remove.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-bridge-port-remove.png`
 
 #### Step 5 — Switch wlan1 to station mode
 
@@ -204,7 +206,7 @@ This replaces the MikroTik's own Wi-Fi access point with a client connection. Th
 > [!CAUTION]
 > **Privacy:** cover the access point MAC address and your SSID if it contains personal information with a solid box before publishing. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 5](images/cli/05-station-connected.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-station-connected.png`
 
 #### Step 6 — Add a DHCP client on wlan1
 
@@ -215,7 +217,7 @@ This replaces the MikroTik's own Wi-Fi access point with a client connection. Th
 
 Wait until the wlan1 entry shows `bound`. [7] The router now has an address from the upstream network, a default route, and DNS servers. [7]
 
-`TODO` ![Step 6](images/cli/06-dhcp-client-bound.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/06-dhcp-client-bound.png`
 
 #### Step 7 — Make wlan1 a WAN interface for NAT and the firewall
 
@@ -231,7 +233,7 @@ If the masquerade rule uses `out-interface=ether1` instead, add a rule for wlan1
 /ip/firewall/nat/add chain=srcnat out-interface=wlan1 action=masquerade
 ```
 
-`TODO` ![Step 7](images/cli/07-wan-list-member.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/07-wan-list-member.png`
 
 #### Step 8 — Test from the router
 
@@ -242,7 +244,7 @@ If the masquerade rule uses `out-interface=ether1` instead, add a rule for wlan1
 
 The first test checks routing; the second also checks DNS. [1]
 
-`TODO` ![Step 8](images/cli/08-router-ping.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/08-router-ping.png`
 
 #### Verify (CLI)
 
@@ -262,13 +264,13 @@ ping google.com
 | Laptop IP | `192.168.88.x`, gateway `192.168.88.1` [2] | `TODO` |
 | Laptop ping / browser | Replies; this guide opens | `TODO` |
 
-`TODO` ![Verify](images/cli/09-laptop-verify.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/09-laptop-verify.png`
 
 ### Reset Before Method B
 
 Reset the router to the default configuration with the reset button, as in [A.02](../02-connecting-to-routeros-using-winbox/README.md#starting-state-reset-to-defaults). [11] Log in again; the configuration from Method A is gone.
 
-`TODO` ![Reset](images/gui/00-after-reset.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/00-after-reset.png`
 
 ### Method B — WinBox (GUI)
 
@@ -279,7 +281,7 @@ Reset the router to the default configuration with the reset button, as in [A.02
 
 Open **Bridge → Ports**, **Interfaces → Interface List**, and **IP → Firewall → NAT**. Note the same things as CLI Step 1.
 
-`TODO` ![Step 1](images/gui/01-default-config-check.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-default-config-check.png`
 
 #### Step 2 — Scan for the upstream Wi-Fi
 
@@ -288,7 +290,7 @@ Open **Wireless**, double-click **wlan1**, and click **Scan**. Start the scan an
 > [!CAUTION]
 > **Privacy:** cover every BSSID (MAC address) and every SSID except your own with a solid box before publishing. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 2](images/gui/02-wireless-scan.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-wireless-scan.png`
 
 #### Step 3 — Create a security profile
 
@@ -297,13 +299,13 @@ Open **Wireless**, double-click **wlan1**, and click **Scan**. Start the scan an
 > [!CAUTION]
 > **Privacy:** cover the Wi-Fi password with a solid box before publishing. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 3](images/gui/03-security-profile.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-security-profile.png`
 
 #### Step 4 — Remove wlan1 from the LAN bridge
 
 **Bridge → Ports**, select the `wlan1` entry, click **−** (remove).
 
-`TODO` ![Step 4](images/gui/04-bridge-port-remove.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/04-bridge-port-remove.png`
 
 #### Step 5 — Switch wlan1 to station mode
 
@@ -312,35 +314,35 @@ Open **Wireless**, double-click **wlan1**, and click **Scan**. Start the scan an
 > [!CAUTION]
 > **Privacy:** cover the access point MAC address and your SSID if it contains personal information with a solid box before publishing. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 5](images/gui/05-station-connected.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/05-station-connected.png`
 
 #### Step 6 — Add a DHCP client on wlan1
 
 **IP → DHCP Client → +**, Interface `wlan1`, **OK**. Wait for status `bound`.
 
-`TODO` ![Step 6](images/gui/06-dhcp-client-bound.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/06-dhcp-client-bound.png`
 
 #### Step 7 — Make wlan1 a WAN interface
 
 **Interfaces → Interface List → +**, List `WAN`, Interface `wlan1`. (Or add a NAT masquerade rule for wlan1 if the default rule uses ether1, as in CLI Step 7.)
 
-`TODO` ![Step 7](images/gui/07-wan-list-member.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/07-wan-list-member.png`
 
 #### Step 8 — Test from the router
 
 **Tools → Ping**, address `8.8.8.8`, then `google.com`.
 
-`TODO` ![Step 8](images/gui/08-router-ping.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/08-router-ping.png`
 
 #### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**, **IP → DHCP Client**, and the laptop.
 
-`TODO` ![Verify](images/gui/09-laptop-verify.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/09-laptop-verify.png`
 
 ---
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -352,7 +354,7 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 | Upstream gives `192.168.88.x` | Same subnet as the MikroTik LAN | Use another upstream or change the hotspot subnet. Chapter C covers changing the LAN subnet. |
 | Lost access after Step 4/5 | Changed the interface you were connected through | Connect by cable on ether2 and log in again. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Value |
 | --- | --- |
@@ -364,13 +366,13 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 | NAT | wlan1 in the `WAN` list, or a masquerade rule on wlan1 [1] |
 | Checks | Registration table, DHCP `bound`, ping 8.8.8.8 and google.com |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - The default configuration is already an internet gateway when the internet arrives on ether1.
 - Moving the WAN to wireless means: take wlan1 out of the LAN, make it a station, give it a DHCP client, and cover it with NAT.
 - The configuration file for this topic must never contain a real Wi-Fi password, SSID, or MAC address.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
 2. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/)
@@ -389,4 +391,4 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 
 **Previous:** [A.02 — Connecting to RouterOS Using WinBox](../02-connecting-to-routeros-using-winbox/README.md) · **Next:** [A.04 — RouterOS CLI Basics](../04-routeros-cli-basics/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
