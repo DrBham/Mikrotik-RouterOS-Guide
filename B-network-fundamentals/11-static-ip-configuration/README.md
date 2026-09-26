@@ -69,6 +69,16 @@ Leads to    F.04 Virtual AP Guest Network · G.01 Static Routes
 | Starting state | Default configuration + A.03 (internet over wlan1) |
 | Laptop | Moves from ether2 to **ether3** during the lab |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether3<br/>10.10.10.1/24"| PC["Laptop<br/>10.10.10.2/24, gateway 10.10.10.1"]
+    R ---|"bridge, ether2<br/>192.168.88.0/24"| LAN["Default LAN"]
+```
+
 > [!WARNING]
 > Keep the laptop on ether2 until Step 3 is done, so you do not lose access to the router.
 
@@ -197,6 +207,10 @@ Run the three pings from the laptop, then check **IP → Routes** and **IP → A
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -205,6 +219,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Can ping 10.10.10.1 but not 8.8.8.8 | Wrong laptop gateway, or NAT limited to `192.168.88.0/24` | Check gateway; check NAT `src-address`. [4] |
 | Can ping 8.8.8.8 but not google.com | Laptop DNS not set | Set DNS to `10.10.10.1`. |
 | Lost WinBox access | Laptop moved before ether3 was configured | Move back to ether2. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 
 ## ⚡ Quick Recap
 
