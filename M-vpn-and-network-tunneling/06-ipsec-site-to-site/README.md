@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -296,6 +296,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Every phase 1 and phase 2 value must match on both ends.
 - Keep tunnel traffic away from NAT and FastTrack.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The peer is established, but the LANs cannot reach each other. What do you check first?</b></summary>
+
+NAT. If a rule changes the source address, the packets no longer match the policy. [[2c]]
+
+</details>
+
+<details>
+<summary><b>2. You test with `/ping 10.1.101.1` on Office 1, and it fails. The PCs reach each other. Why?</b></summary>
+
+The ping leaves from the public address, which the policy does not cover. Add `src-address=10.1.202.1`. [[2f]]
+
+</details>
+
+<details>
+<summary><b>3. Which menu holds the phase 1 algorithms, and which one those of phase 2?</b></summary>
+
+`profile` for phase 1, `proposal` for phase 2. [[1a]]
+
+</details>
+
+<details>
+<summary><b>4. Does IPsec add an interface that you can use in a route?</b></summary>
+
+No. IPsec has no logical interface. The policies decide which traffic is encrypted. [[3]]
+
+</details>
 
 ## 📖 References
 
