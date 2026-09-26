@@ -50,6 +50,14 @@ There is no allow list. A static FWD entry for the name makes the router resolve
 
 Lists are checked for changes every 4 hours; `reload` checks immediately and `pause` stops all adlists for a set time. [1] Disabling a list does not free its memory; only removing it does. [1]
 
+### How it connects
+
+```text
+Builds on   E.03 DNS Static Entries and Forwarding · I.03 Redirect, Netmap, and NAT Helpers
+This topic  E.07 DNS Adlist
+Leads to    E.08 Back To Home
+```
+
 ## Lab Environment
 
 | Item | Value |
@@ -188,6 +196,6 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 ---
 
-**Previous:** [E.06 — Scheduler and Scripts](../06-scheduler-and-scripts/README.md) · **Next:** E.08 — Back To Home
+**Previous:** [E.06 — Scheduler and Scripts](../06-scheduler-and-scripts/README.md) · **Next:** [E.08 — Back To Home](../08-back-to-home/README.md)
 
 [Back to the main learning journal](../../README.md)
