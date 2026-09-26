@@ -80,6 +80,15 @@ F.01 radio ──► F.02 security ──► F.03 who may connect ──► F.04
 | Client | Phone |
 | Uplink | ether1 to the home router (wlan1 cannot be AP and A.03 station at once) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Home router"] ---|"ether1"| R["hAP lite"]
+    R -.-|"wlan1 AP, 2.4 GHz"| PH["Phone"]
+    R ---|"ether2"| PC["Laptop<br/>WinBox"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Read the current settings
@@ -164,6 +173,10 @@ Mode `ap bridge`, Band `2GHz-B/G/N`, Channel Width `20MHz`, Frequency, SSID, Cou
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -171,6 +184,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Frequency not accepted | Not allowed in the selected country [3] | Pick another channel. |
 | Slow, unstable Wi-Fi | Crowded channel or 40 MHz width | Scan; use 20 MHz on a quieter channel. [1][3] |
 | Phone connects but gets no address | wlan1 not in the LAN bridge | Check bridge ports (D.02). |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The legacy `wireless` package has no WPA3 or fast roaming; those need the newer `wifi` package and hardware.
 
 ## ⚡ Quick Recap
 
