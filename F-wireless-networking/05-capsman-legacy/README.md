@@ -78,6 +78,14 @@ Leads to    G.01 Static Routes
 | CAP | hAP lite, `TODO` version |
 | Network | Both on the same LAN segment |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    M["CAPsMAN manager<br/>CHR or RouterOS device"] ---|"same LAN segment"| C["CAP: hAP lite"]
+    C -.-|"radio managed by CAPsMAN"| PH["Wireless clients"]
+```
+
 > [!NOTE]
 > A 2.4 GHz configuration is needed for the hAP lite. Valid `channel.band` values include `2ghz-b/g/n`. [2] If `channel.frequency` is left blank, CAPsMAN picks the least occupied frequency itself. [2]
 
@@ -163,6 +171,10 @@ On the hAP lite: **Wireless → CAP**: Enabled, Interfaces `wlan1`, Discovery In
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -170,6 +182,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | CAP never appears | Manager disabled, or wrong discovery interface | Check both sides. [1] |
 | CAP joins but no SSID | No provisioning rule match | Add a rule. [1] |
 | A newer AP cannot join | It runs `wifi`, not `wireless` [1] | Use WiFi CAPsMAN for it. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Legacy CAPsMAN manages only devices with the `wireless` package; WiFi CAPsMAN devices cannot join it.
 
 ## ⚡ Quick Recap
 
