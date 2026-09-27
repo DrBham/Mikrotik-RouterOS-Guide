@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -225,6 +225,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - VRRP makes the gateway address survive a router failure.
 - Each router still needs its own real address.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Both routers show the flag `M`. What do you compare?</b></summary>
+
+VRID, virtual address, interval, and version on both, and whether a firewall drops IP protocol 112. [[1i]]
+
+</details>
+
+<details>
+<summary><b>2. Which MAC address does a PC have for the gateway with VRID 1, and what is it after a failover?</b></summary>
+
+`00:00:5E:00:01:01`, before and after. The last part is the VRID in hexadecimal. [[1c]]
+
+</details>
+
+<details>
+<summary><b>3. You set the virtual address with `/24` instead of `/32`. What goes wrong?</b></summary>
+
+The master gets a second connected route to the same network, and its own traffic alternates between the two interfaces. [[1d]]
+
+</details>
+
+<details>
+<summary><b>4. Can you give R1 the priority 255?</b></summary>
+
+No. RouterOS accepts 1 to 254. [[1e]]
+
+</details>
 
 ## 📖 References
 
