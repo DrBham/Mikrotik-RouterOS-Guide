@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -264,6 +264,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Check something beyond the ISP's router to detect real outages.
 - Expect existing connections to drop at the switch-over.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The modem of ISP1 answers pings, but no website opens. Which method notices this?</b></summary>
+
+Method 2. It pings a host on the internet through that link. [[1c]] Method 1 only asks the gateway. [[1b]]
+
+</details>
+
+<details>
+<summary><b>2. You add the four routes of Method 2 but forget `scope=10`. What do you see?</b></summary>
+
+The default routes stay inactive, because a host route with the default scope of 30 cannot resolve their gateway. [[1c]]
+
+</details>
+
+<details>
+<summary><b>3. Why is `8.8.8.8` a bad check host if your LAN uses it as DNS server?</b></summary>
+
+The host is reachable only through its own link. When that link is down, the DNS server is gone for the LAN too. [[1c]]
+
+</details>
+
+<details>
+<summary><b>4. A video call drops at the moment of the failover. Is the setup wrong?</b></summary>
+
+No. Open connections can break when the route changes. New ones use the other link. [[1h]]
+
+</details>
 
 ## 📖 References
 
