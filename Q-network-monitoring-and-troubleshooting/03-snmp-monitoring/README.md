@@ -44,6 +44,15 @@ The default `public` community is readable from any address (`::/0`), so restric
 /snmp/community/add name=monit addresses=192.0.2.0/24 security=none read-access=yes
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `enabled=yes` | Lets the SNMP agent answer queries and send traps. |
+| `contact="NOC"` | Contact text that any collector can read. |
+| `location="Server room"` | Location text that any collector can read. |
+| `read-access=yes` | Collectors may read values. |
+
+Full argument list: [`/snmp`](https://manual.mikrotik.com/docs/cli-reference/snmp/#snmp) · [`/snmp/community`](https://manual.mikrotik.com/docs/cli-reference/snmp/community/#snmp-community)
+
 Source: [[1c]]
 
 ### OIDs and MIB files
@@ -130,7 +139,12 @@ flowchart LR
 /snmp/community/set [find name=public] addresses=192.168.88.50/32
 ```
 
-Source: [[1c]]
+| Parameter | What it does here |
+| --- | --- |
+| `contact="Lab"` | Contact text that any collector can read. |
+| `location="Desk"` | Location text that any collector can read. |
+
+Full argument list: [`/snmp`](https://manual.mikrotik.com/docs/cli-reference/snmp/#snmp) · [`/snmp/community`](https://manual.mikrotik.com/docs/cli-reference/snmp/community/#snmp-community) · Source: [[1c]]
 
 ### Step 2 — Find an OID
 
@@ -149,6 +163,12 @@ The router can ask itself, as long as its own address is allowed in the communit
 /tool/snmp-walk address=192.168.88.1 version=2c community=monit oid=1.3.6.1.2.1.2.2.1.2
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `address=192.168.88.1` | The router to ask. |
+
+Full argument list: [`/tool/snmp-get`](https://manual.mikrotik.com/docs/cli-reference/tool/snmp-get/#tool-snmp-get) · [`/tool/snmp-walk`](https://manual.mikrotik.com/docs/cli-reference/tool/snmp-walk/#tool-snmp-walk)
+
 The first command returns the name of the router, the second one the names of all interfaces.
 
 Then ask from the laptop. With net-snmp, the second command is: [[1c]]
@@ -163,6 +183,13 @@ snmpwalk -v2c -c monit 192.168.88.1 1.3.6.1.2.1.2.2.1.2
 /snmp/set trap-target=192.168.88.50 trap-community=monit trap-version=2 trap-generators=temp-exception,interfaces
 /snmp/send-trap oid=1.3.6.1.2.1.1.5.0 type=string value="test trap"
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `type=string` | Data type of the value, here text. |
+| `value="test trap"` | The text the trap carries. |
+
+Full argument list: [`/snmp`](https://manual.mikrotik.com/docs/cli-reference/snmp/#snmp) · [`/snmp/send-trap`](https://manual.mikrotik.com/docs/cli-reference/snmp/send-trap/#snmp-send-trap)
 
 Wireshark on the laptop shows the trap with the capture filter `udp port 162`. [[1g]] Then unplug the cable of a second LAN device and plug it in again: two more traps arrive, link down and link up.
 
@@ -180,6 +207,15 @@ The name of a v2c community is sent in clear text with every query. [[1c]] SNMPv
 /snmp/community/add name=monitv3 security=private addresses=192.168.88.50/32,192.168.88.1/32 authentication-protocol=SHA256 authentication-password="YOUR_AUTH_PASSWORD" encryption-protocol=AES encryption-password="YOUR_ENCRYPTION_PASSWORD"
 /tool/snmp-get address=192.168.88.1 version=3 security=private community=monitv3 authentication-protocol=SHA256 authentication-password="YOUR_AUTH_PASSWORD" encryption-protocol=AES encryption-password="YOUR_ENCRYPTION_PASSWORD" oid=1.3.6.1.2.1.1.5.0
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `authentication-protocol=SHA256` | How the password is checked; the same on both sides. |
+| `authentication-password="YOUR_AUTH_PASSWORD"` | The password for the login, at least 8 characters. |
+| `encryption-protocol=AES` | How the values are encrypted; the same on both sides. |
+| `encryption-password="YOUR_ENCRYPTION_PASSWORD"` | The password for the encryption, at least 8 characters. |
+
+Full argument list: [`/snmp/community`](https://manual.mikrotik.com/docs/cli-reference/snmp/community/#snmp-community) · [`/tool/snmp-get`](https://manual.mikrotik.com/docs/cli-reference/tool/snmp-get/#tool-snmp-get)
 
 Both passwords need at least 8 characters. [[1b]] The answer is the same as in Step 3, but nobody on the way can read it.
 
@@ -200,6 +236,12 @@ Both passwords need at least 8 characters. [[1b]] The answer is the same as in S
 /snmp/community/remove [find name~"^monit"]
 /snmp/community/set [find name=public] addresses=::/0
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `enabled=no` | Turns the SNMP agent off. |
+
+Full argument list: [`/snmp`](https://manual.mikrotik.com/docs/cli-reference/snmp/#snmp) · [`/snmp/community`](https://manual.mikrotik.com/docs/cli-reference/snmp/community/#snmp-community)
 
 The trap community must exist, so it goes back to `public` before `monit` is removed. [[1g]] A `!` in front of a parameter unsets it. [[2]] If your version refuses that line, skip it: the agent sends no traps while it is off. [[3]]
 
