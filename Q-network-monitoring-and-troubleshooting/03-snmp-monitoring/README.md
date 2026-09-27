@@ -152,7 +152,7 @@ Full argument list: [`/snmp`](https://manual.mikrotik.com/docs/cli-reference/snm
 /interface print oid where name=ether1
 ```
 
-Source: [[1e]]
+CLI reference: [`/interface`](https://manual.mikrotik.com/docs/cli-reference/interface/#interface) · Source: [[1e]]
 
 ### Step 3 — Read the values
 
