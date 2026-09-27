@@ -125,7 +125,7 @@ flowchart LR
 /system/resource/cpu/print
 ```
 
-Source: [[1c]]
+CLI reference: [`/system/resource`](https://manual.mikrotik.com/docs/cli-reference/system/resource/#system-resource) · [`/system/resource/cpu`](https://manual.mikrotik.com/docs/cli-reference/system/resource/cpu/#system-resource-cpu) · Source: [[1c]]
 
 ### Step 2 — Load the CPU and watch
 
@@ -135,7 +135,7 @@ Start a large download on the laptop, then:
 /system/resource/monitor duration=10
 ```
 
-Source: [[1b]]
+CLI reference: [`/system/resource/monitor`](https://manual.mikrotik.com/docs/cli-reference/system/resource/monitor/#system-resource-monitor) · Source: [[1b]]
 
 ### Step 3 — Find the cause
 
@@ -143,7 +143,7 @@ Source: [[1b]]
 /tool/profile cpu=total duration=5
 ```
 
-Source: [[2c]]
+CLI reference: [`/tool/profile`](https://manual.mikrotik.com/docs/cli-reference/tool/profile/#tool-profile) · Source: [[2c]]
 
 Note which classifiers use the most CPU during the download.
 
@@ -156,7 +156,9 @@ Note which classifiers use the most CPU during the download.
 /tool/graphing/resource/add allow-address=192.168.88.50/32 store-on-disk=no
 ```
 
-[[3b]][[5]] After a few minutes, open `http://192.168.88.1/graphs/` on the laptop.
+CLI reference: [`/ip/service`](https://manual.mikrotik.com/docs/cli-reference/ip/service/#ip-service) · [`/tool/graphing/interface`](https://manual.mikrotik.com/docs/cli-reference/tool/graphing/interface/#tool-graphing-interface) · [`/tool/graphing/resource`](https://manual.mikrotik.com/docs/cli-reference/tool/graphing/resource/#tool-graphing-resource) · Source: [[3b]][[5]]
+
+After a few minutes, open `http://192.168.88.1/graphs/` on the laptop.
 
 ### Verify (CLI)
 
@@ -175,6 +177,8 @@ Note which classifiers use the most CPU during the download.
 /ip/service/set www available-from=""
 /ip/service/disable www
 ```
+
+CLI reference: [`/tool/graphing/interface`](https://manual.mikrotik.com/docs/cli-reference/tool/graphing/interface/#tool-graphing-interface) · [`/tool/graphing/resource`](https://manual.mikrotik.com/docs/cli-reference/tool/graphing/resource/#tool-graphing-resource) · [`/ip/service`](https://manual.mikrotik.com/docs/cli-reference/ip/service/#ip-service)
 
 ## 🪟 Method B — WinBox (GUI)
 
