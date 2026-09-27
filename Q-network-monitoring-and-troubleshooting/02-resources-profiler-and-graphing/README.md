@@ -93,8 +93,15 @@ Leads to    Q.03 SNMP Monitoring · Q.06 Bandwidth Test
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite, A.03 + A.06 |
+| Device | MikroTik hAP lite or a CHR, A.03 + A.06 |
 | Laptop | `192.168.88.50` |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. There are no sensors, and the load is the one of a virtual processor. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
