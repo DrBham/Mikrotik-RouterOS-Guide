@@ -101,8 +101,15 @@ Leads to    Q.04 Traffic Flow
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite |
+| Device | MikroTik hAP lite or a CHR |
 | Collector | The router itself for the first test; then the laptop `192.168.88.50` with an SNMP tool such as `snmpwalk` |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
