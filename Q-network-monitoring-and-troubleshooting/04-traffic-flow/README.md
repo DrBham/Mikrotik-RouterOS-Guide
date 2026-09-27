@@ -91,8 +91,15 @@ Leads to    Q.05 Packet Sniffer and Wireshark
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite, A.03 |
+| Device | MikroTik hAP lite or a CHR, A.03 |
 | Collector | Laptop `192.168.88.50` with Wireshark, UDP 2055, NetFlow v9 |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
