@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -311,6 +311,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - PCC balances connections, not packets, so sessions stay on one line.
 - Always exclude local networks before marking.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. A speed test shows only the speed of one line. Is PCC broken?</b></summary>
+
+No. One device and one server always use the same link with `both-addresses`. Test with several servers. [[1i]]
+
+</details>
+
+<details>
+<summary><b>2. Why do the marking rules match only `connection-state=new` and `connection-mark=no-mark`?</b></summary>
+
+The choice is made once, at the start of the connection. All later packets keep the mark. [[1c]]
+
+</details>
+
+<details>
+<summary><b>3. After you add PCC, the LAN cannot reach a second subnet on the router. What is missing?</b></summary>
+
+The accept rule for connected networks above the marking rules. [[1d]]
+
+</details>
+
+<details>
+<summary><b>4. ISP1 fails. What happens to the connections of group ISP1?</b></summary>
+
+The route in its table becomes inactive, and the traffic falls back to the main table, where the route through ISP2 is active. Open connections can break. [[1h]]
+
+</details>
 
 ## 📖 References
 
