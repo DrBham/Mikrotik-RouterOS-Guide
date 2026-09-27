@@ -95,6 +95,8 @@ The support file is a snapshot of the router for the engineers of MikroTik: the 
 /system/sup-output name=support
 ```
 
+CLI reference: [`/system/sup-output`](https://manual.mikrotik.com/docs/cli-reference/system/sup-output/#system-sup-output)
+
 - Download `support.rif` from **Files** and send it only through the MikroTik support page. It contains your whole configuration.
 - After a crash, RouterOS writes `autosupout.rif` by itself. Send that file too. [[3b]]
 - You can look inside with the Supout.rif viewer of your MikroTik account. [[3a]]
@@ -147,6 +149,8 @@ Two more searches that help after a problem:
 /log/print where topics~"system" and message~" by "
 ```
 
+CLI reference: [`/log`](https://manual.mikrotik.com/docs/cli-reference/log/#log)
+
 The first one shows one night. [[1i]] The second one shows every change of the configuration, with the user and the command. [[1j]]
 
 When the uplink stays up but the provider stops forwarding, the log shows nothing. Use Netwatch (N.04) to log such outages. [[1i]]
@@ -186,6 +190,8 @@ Reboot, then read the entries from before the reboot: [[1k]]
 /log/print where buffer=disk
 ```
 
+CLI reference: [`/system/logging`](https://manual.mikrotik.com/docs/cli-reference/system/logging/#system-logging) · [`/file`](https://manual.mikrotik.com/docs/cli-reference/file/#file) · [`/log`](https://manual.mikrotik.com/docs/cli-reference/log/#log)
+
 ### Step 4 — Send the log to a syslog server
 
 ```routeros
@@ -196,6 +202,8 @@ Reboot, then read the entries from before the reboot: [[1k]]
 /system/logging/add topics=critical action=remote
 /log/warning "syslog test"
 ```
+
+CLI reference: [`/system/logging/action`](https://manual.mikrotik.com/docs/cli-reference/system/logging/action/#system-logging-action) · [`/system/logging`](https://manual.mikrotik.com/docs/cli-reference/system/logging/#system-logging) · [`/log`](https://manual.mikrotik.com/docs/cli-reference/log/#log)
 
 The last command writes an entry of your own, so that you can see it arrive. [[1f]]
 
@@ -218,7 +226,7 @@ The last command writes an entry of your own, so that you can see it arrive. [[1
 /system/logging/action/set remote remote=0.0.0.0 remote-log-format=default
 ```
 
-Source: [[1h]]
+CLI reference: [`/system/logging`](https://manual.mikrotik.com/docs/cli-reference/system/logging/#system-logging) · [`/system/logging/action`](https://manual.mikrotik.com/docs/cli-reference/system/logging/action/#system-logging-action) · Source: [[1h]]
 
 ## 🪟 Method B — WinBox (GUI)
 
