@@ -63,7 +63,11 @@ Nothing is graphed by default; rules for interfaces, resources, and queues are a
 /tool/graphing/resource/add allow-address=192.168.88.10/32
 ```
 
-Source: [[3b]]
+| Parameter | What it does here |
+| --- | --- |
+| `interface=ether1` | The interface to graph. |
+
+Full argument list: [`/tool/graphing/interface`](https://manual.mikrotik.com/docs/cli-reference/tool/graphing/interface/#tool-graphing-interface) · [`/tool/graphing/resource`](https://manual.mikrotik.com/docs/cli-reference/tool/graphing/resource/#tool-graphing-resource) · Source: [[3b]]
 
 Each point in a graph is an average: [[3b]]
 
