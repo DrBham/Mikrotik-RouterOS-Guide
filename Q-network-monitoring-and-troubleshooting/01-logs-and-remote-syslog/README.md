@@ -159,7 +159,12 @@ When the uplink stays up but the provider stops forwarding, the log shows nothin
 /log/print where buffer=dhcpdebug
 ```
 
-Source: [[1h]]
+| Parameter | What it does here |
+| --- | --- |
+| `target=memory` | Keeps the messages in a memory buffer on the router. |
+| `memory-lines=2000` | Size of the buffer in entries; the oldest entry is dropped when it is full. |
+
+Full argument list: [`/system/logging/action`](https://manual.mikrotik.com/docs/cli-reference/system/logging/action/#system-logging-action) · [`/system/logging`](https://manual.mikrotik.com/docs/cli-reference/system/logging/#system-logging) · [`/log`](https://manual.mikrotik.com/docs/cli-reference/log/#log) · Source: [[1h]]
 
 Renew the laptop's address (`ipconfig /renew`) and read the DHCP conversation.
 
