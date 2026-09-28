@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -188,6 +188,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Netwatch watches services, not just gateways.
 - Keep scripts small and log every change.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The web server answers a ping, but its website is down. Which probe type notices this?</b></summary>
+
+`http-get` or `https-get`. They check the answer of the web server, not only the connection. [[1e]]
+
+</details>
+
+<details>
+<summary><b>2. The router was restarted two minutes ago, and every probe says `unknown`. What do you do?</b></summary>
+
+Wait. The first test starts 5 minutes after a reboot. [[1i]]
+
+</details>
+
+<details>
+<summary><b>3. Where do you see when the last outage began?</b></summary>
+
+In `since` of `/tool/netwatch/print stats`, and in the log with the topic `netwatch`. [[1h]]
+
+</details>
+
+<details>
+<summary><b>4. A down-script needs a policy that Netwatch does not have. What are your options?</b></summary>
+
+Use other commands, or a script in `/system/script` with `dont-require-permissions=yes`. [[1g]]
+
+</details>
 
 ## 📖 References
 
