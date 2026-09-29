@@ -62,6 +62,8 @@ FastTrack packets skip Traffic Flow, just as they skip the queues. [[2]] The def
 /ip/traffic-flow/monitor duration=3
 ```
 
+CLI reference: [`/ip/traffic-flow`](https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/#ip-traffic-flow) · [`/ip/traffic-flow/target`](https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/target/#ip-traffic-flow-target) · [`/ip/traffic-flow/monitor`](https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/monitor/#ip-traffic-flow-monitor)
+
 Source: [[1c]]
 
 With packet sampling, the router counts only a part of the packets. `sampling-interval=2222 sampling-space=1111` counts 2222 packets and then skips 1111. [[1d]] The totals are then too low by about one third, so leave it off unless you need it.
@@ -120,7 +122,7 @@ flowchart LR
 /ip/traffic-flow/target/add dst-address=192.168.88.50 port=2055 version=9
 ```
 
-Source: [[1c]]
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/ip/traffic-flow`](https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/#ip-traffic-flow) · [`/ip/traffic-flow/target`](https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/target/#ip-traffic-flow-target) · Source: [[1c]]
 
 ### Step 2 — Monitor the export
 
@@ -128,7 +130,7 @@ Source: [[1c]]
 /ip/traffic-flow/monitor duration=3
 ```
 
-Source: [[1e]]
+CLI reference: [`/ip/traffic-flow/monitor`](https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/monitor/#ip-traffic-flow-monitor) · Source: [[1e]]
 
 ### Step 3 — Read flows on the collector
 
@@ -156,6 +158,8 @@ Wireshark is enough to see how it works. For lists and diagrams over weeks, you 
 /ip/traffic-flow/set enabled=no
 /ip/firewall/filter/enable [find action=fasttrack-connection]
 ```
+
+CLI reference: [`/ip/traffic-flow/target`](https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/target/#ip-traffic-flow-target) · [`/ip/traffic-flow`](https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/#ip-traffic-flow) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
 
 ## 🪟 Method B — WinBox (GUI)
 
