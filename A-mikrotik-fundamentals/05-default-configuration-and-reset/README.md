@@ -100,6 +100,13 @@ A.05 Reset to empty    ──► Chapter C builds the gateway by hand
 | Device | MikroTik hAP lite (RB941-2nD) |
 | Laptop | On ether2 |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ⚠️ Partly | A CHR has no default configuration and no reset button. Practise the empty reset, then use the start file below. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
+
 **Topology**
 
 ```mermaid
