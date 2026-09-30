@@ -128,6 +128,16 @@ A CHR is RouterOS in a virtual machine. With two network adapters it takes the p
 
 The manual describes the installation itself. [[10a]]
 
+### The same starting point on a CHR
+
+A new CHR has a DHCP client on `ether1` [[10b]], but no LAN, no NAT, and no firewall [[11]]. The file [`chr-start.rsc`](chr-start.rsc) gives it what the hAP lite has by default. The settings come from the script of MikroTik. [[12]] Copy the file to the router (A.07), then run:
+
+```routeros
+/system/reset-configuration no-defaults=yes keep-users=yes skip-backup=yes run-after-reset=chr-start.rsc
+```
+
+From now on, this command is the reset to defaults of your CHR. The file survives the reset, so you can use it before every lab. [[3a]] If a line of the file fails, the log shows `error while running run-after-reset script`. [[3b]]
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Read the default configuration script
@@ -255,14 +265,16 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[1a]] top of the page · [[1b]] AP router · [[1c]] IP only · [[1d]] Read the default configuration of your device
 2. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/): [[2a]] Reset from RouterOS · [[2b]] Reset with the reset button · [[2c]] Other reset button functions
-3. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/): [[3a]] Reset the configuration
+3. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/): [[3a]] Reset the configuration · [[3b]] Import a configuration
 4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[4]] Safe Mode
 5. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/): [[5a]] Connect with MAC Telnet
 6. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[6]] Login section
 7. [RouterOS Manual — Netinstall](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/)
 8. [RouterOS Manual — FlashFig](https://manual.mikrotik.com/docs/management-tools/flashfig/)
 9. [VirtualBox User Guide — Networking](https://www.virtualbox.org/manual/topics/networkingdetails.html): [[9a]] Network Address Translation (NAT) · [[9b]] Host-Only Networking · [[9c]] Internal Networking
-10. [RouterOS Manual — CHR: Installation](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/): [[10a]] Create the virtual machine
+10. [RouterOS Manual — CHR: Installation](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/): [[10a]] Create the virtual machine · [[10b]] First login
+11. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/): [[11]] Securing access to the device
+12. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt)
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/ "Default configurations › top of the page"
 [1b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
@@ -272,6 +284,7 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#reset-with-the-reset-button "RouterOS configuration reset › Reset with the reset button"
 [2c]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#other-reset-button-functions "RouterOS configuration reset › Other reset button functions"
 [3a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#reset-the-configuration "Configuration Management › Reset the configuration"
+[3b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#import-a-configuration "Configuration Management › Import a configuration"
 [4]: https://manual.mikrotik.com/docs/management-tools/console/#safe-mode "Console › Safe Mode"
 [5a]: https://manual.mikrotik.com/docs/management-tools/mac-server/#connect-with-mac-telnet "MAC server › Connect with MAC Telnet"
 [6]: https://manual.mikrotik.com/docs/management-tools/winbox/#login-section "WinBox › Login section"
@@ -281,6 +294,9 @@ Each citation number opens the exact section of the source.
 [9b]: https://www.virtualbox.org/manual/topics/networkingdetails.html#network_hostonly "Networking › Host-Only Networking"
 [9c]: https://www.virtualbox.org/manual/topics/networkingdetails.html#network_internal "Networking › Internal Networking"
 [10a]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/#create-the-virtual-machine "CHR: Installation › Create the virtual machine"
+[10b]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/#first-login "CHR: Installation › First login"
+[11]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#securing-access-to-the-device "Securing your router › Securing access to the device"
+[12]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt "default configuration script, router mode › top of the page"
 
 ---
 
