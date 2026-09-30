@@ -68,6 +68,22 @@ Uploaded package files are removed after the reboot. [[1e]][[2c]] The correct pa
 
 On RouterBOARD devices, the bootloader (RouterBOOT) is upgraded separately after RouterOS, with `/system/routerboard/upgrade` followed by a reboot. [[1f]]
 
+### Device-mode
+
+Device-mode limits which features can be used, so that an attacker who gets in cannot turn the router into a tool against other networks. New home routers ship in `home` mode; older devices keep `advanced` after an upgrade. [[6a]]
+
+```routeros
+/system/device-mode/print
+```
+
+`home` mode turns off tools such as the bandwidth test, fetch, e-mail, and HotSpot. [[6b]] If a later lesson fails with a device-mode error, allow only the feature you need, for example:
+
+```routeros
+/system/device-mode/update hotspot=yes
+```
+
+The change becomes active only after you press the reset or mode button, or cut the power, within five minutes. [[6c]] That proves someone is standing next to the router.
+
 ### Version numbers
 
 RouterOS version numbers are not decimals: the manual notes that the dot does not mean a decimal point. [[1a]] So 7.10 is newer than 7.9.
@@ -227,6 +243,7 @@ Each citation number opens the exact section of the source.
 3. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD): [[3]] Specification
 4. [RouterOS Manual — Backup](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/): [[4]] Save a backup
 5. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/): [[5]] RouterOS Version
+6. [RouterOS Manual — Device Mode](https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/): [[6a]] top of the page · [[6b]] Available device-mode modes · [[6c]] Change device-mode
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/#version-numbering "Upgrade › Version numbering"
 [1b]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade/#check-for-updates-settings "Upgrade › Check for Updates settings"
@@ -243,6 +260,9 @@ Each citation number opens the exact section of the source.
 [3]: https://mikrotik.com/product/RB941-2nD#:~:text=QCA9533 "hAP lite (RB941-2nD) › Specification"
 [4]: https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/#save-a-backup "Backup › Save a backup"
 [5]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#routeros-version "Securing your router › RouterOS Version"
+[6a]: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/ "Device Mode › top of the page"
+[6b]: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/#available-device-mode-modes "Device Mode › Available device-mode modes"
+[6c]: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/#change-device-mode "Device Mode › Change device-mode"
 
 ---
 
