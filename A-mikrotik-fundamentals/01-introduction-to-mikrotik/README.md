@@ -98,6 +98,17 @@ For example, if you configure a DHCP server on a hAP lite and then close WinBox,
 
 Receiving an IP address is not the same as having internet access. Internet connectivity also depends on the upstream connection, routing, firewall policy, and, where needed, NAT and DNS.
 
+### 5. License levels
+
+Every RouterOS installation has a license, and `/system/license/print` shows its level. MikroTik hardware comes with a numbered level; the hAP lite has level 4. [[4a]]
+
+| License | Where it is used | What it allows |
+| --- | --- | --- |
+| Level 3 | Wireless client (CPE) devices | Station use only: no access point mode on the older wireless package. [[14]] |
+| Level 4 | hAP lite and other access points | Access point mode, up to 200 PPPoE tunnels and 200 active HotSpot users. [[14]] |
+| CHR free | Virtual machines | All features, 1 Mbit/s sent per interface. [[12]] |
+| CHR P1, P10, P-Unlimited | Virtual machines | 1 Gbit/s, 10 Gbit/s, or no limit. [[12]] |
+
 ### How it connects
 
 ```text
@@ -150,6 +161,7 @@ Each citation number opens the exact section of the source.
 11. [RouterOS Manual — Product Naming, "RouterBOARD (short version RB)"](https://manual.mikrotik.com/docs/hardware/product-naming/): [[11]] RouterBOARD naming
 12. [RouterOS Manual — CHR: Licensing](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/): [[12]] CHR License Levels
 13. [RouterOS Manual — Feature Support Based on Architecture](https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/): [[13a]] Feature Support by Architecture · [[13b]] Find the architecture of a router
+14. [RouterOS Manual — MikroTik Hardware Licensing](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/mikrotik-hardware/): [[14]] RouterOS License Key Levels
 
 [1]: https://mikrotik.com/aboutus/company "Company › top of the page"
 [2]: https://mikrotik.com/software "RouterOS › top of the page"
@@ -165,6 +177,7 @@ Each citation number opens the exact section of the source.
 [12]: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/#chr-license-levels "CHR: Licensing › CHR License Levels"
 [13a]: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/#feature-support-by-architecture "Feature Support Based on Architecture › Feature Support by Architecture"
 [13b]: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/#find-the-architecture-of-a-router "Feature Support Based on Architecture › Find the architecture of a router"
+[14]: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/mikrotik-hardware/#routeros-license-key-levels "MikroTik Hardware Licensing › RouterOS License Key Levels"
 
 ---
 
