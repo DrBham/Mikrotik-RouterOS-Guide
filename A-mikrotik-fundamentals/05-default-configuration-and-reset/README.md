@@ -138,6 +138,17 @@ A new CHR has a DHCP client on `ether1` [[10b]], but no LAN, no NAT, and no fire
 
 From now on, this command is the reset to defaults of your CHR. The file survives the reset, so you can use it before every lab. [[3a]] If a line of the file fails, the log shows `error while running run-after-reset script`. [[3b]]
 
+### Labs with two or more routers
+
+These labs use CHRs in GNS3, so one hAP lite is enough for the whole guide. The PCs can be VPCS, which support DHCP and ping. [[13]]
+
+In my setup, `ether1` of every CHR belongs to a host-only network for WinBox, and the cables of a lab start at `ether2` ([MTCRE LAB-00](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-00%20GNS3%20and%20VirtualBox%20Setup/README.md) shows how to build it). If you do the same:
+
+- Move all ports of a lab up by one. Read `ether1` as `ether2`, and `ether2` as `ether3`.
+- For the start file, set `wan` to `ether2`, `lan` to `ether3` and `ether4`, and `mgmt` to `ether1`. Without the last one, the firewall blocks WinBox.
+
+A lab may give `ether1` a fixed address. A new CHR has a DHCP client there, so remove it first: `/ip/dhcp-client/remove [find interface=ether1]`.
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Read the default configuration script
@@ -275,6 +286,7 @@ Each citation number opens the exact section of the source.
 10. [RouterOS Manual — CHR: Installation](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/): [[10a]] Create the virtual machine · [[10b]] First login
 11. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/): [[11]] Securing access to the device
 12. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt)
+13. [GNS3 Documentation — VPCS](https://docs.gns3.com/docs/emulators/vpcs)
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/ "Default configurations › top of the page"
 [1b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
@@ -297,6 +309,7 @@ Each citation number opens the exact section of the source.
 [10b]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/#first-login "CHR: Installation › First login"
 [11]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#securing-access-to-the-device "Securing your router › Securing access to the device"
 [12]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt "default configuration script, router mode › top of the page"
+[13]: https://docs.gns3.com/docs/emulators/vpcs "VPCS › top of the page"
 
 ---
 
