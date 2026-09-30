@@ -82,6 +82,12 @@ Device-mode limits which features can be used, so that an attacker who gets in c
 /system/device-mode/update hotspot=yes
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `hotspot=yes` | Allows the HotSpot feature, which some device modes block. |
+
+Full argument list: [`/system/device-mode`](https://manual.mikrotik.com/docs/cli-reference/system/device-mode/#system-device-mode) · [`/system/device-mode/update`](https://manual.mikrotik.com/docs/cli-reference/system/device-mode/update/#system-device-mode-update)
+
 The change becomes active only after you press the reset or mode button, or cut the power, within five minutes. [[6c]] That proves someone is standing next to the router.
 
 ### Version numbers
@@ -139,7 +145,11 @@ Note `version`, `architecture-name`, and the free storage, the installed package
 /system/backup/save name=before-upgrade password="YOUR_BACKUP_PASSWORD"
 ```
 
-Source: [[4]]
+| Parameter | What it does here |
+| --- | --- |
+| `password="YOUR_BACKUP_PASSWORD"` | Encrypts the backup file; without a password the file is saved unencrypted. |
+
+Full argument list: [`/system/backup/save`](https://manual.mikrotik.com/docs/cli-reference/system/backup/save/#system-backup-save) · Source: [[4]]
 
 ### Step 3 — Check for updates
 
