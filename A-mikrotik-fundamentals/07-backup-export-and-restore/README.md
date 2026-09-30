@@ -98,8 +98,15 @@ A.07 backup ──► taken before A.08 upgrade and before any risky lab
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | A.06 configuration (own user, services limited) |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Continue with the CHR from A.06. Do not restore its backup on the hAP lite: a backup belongs to the device it was made on. [[1a]] |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
