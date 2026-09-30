@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -287,6 +287,38 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 - A reset cannot be undone with safe mode or `/undo`.
 - After an empty reset, the MAC connection is the way back in.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. What is the difference between a default reset and `no-defaults=yes`?</b></summary>
+
+A default reset removes your configuration and applies the default one. `no-defaults=yes` leaves the router without any configuration. [[3a]]
+
+</details>
+
+<details>
+<summary><b>2. After an empty reset, why does the browser or SSH no longer reach `192.168.88.1`?</b></summary>
+
+That address came from the default configuration. [[1b]] Without it the router has no IP address, so only a MAC connection works. [[5b]]
+
+</details>
+
+<details>
+<summary><b>3. You reset the wrong router. Which file can save you?</b></summary>
+
+`auto-before-reset.backup`, saved automatically before the reset unless `skip-backup=yes` was used. [[3a]]
+
+</details>
+
+<details>
+<summary><b>4. The router does not start any more. Reset or Netinstall?</b></summary>
+
+Netinstall. It installs RouterOS again over the network and does not need a working system. [[7]]
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
@@ -295,7 +327,7 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/): [[2a]] Reset from RouterOS · [[2b]] Reset with the reset button · [[2c]] Other reset button functions
 3. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/): [[3a]] Reset the configuration · [[3b]] Import a configuration
 4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[4]] Safe Mode
-5. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/): [[5a]] Connect with MAC Telnet
+5. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/): [[5a]] Connect with MAC Telnet · [[5b]] top of the page
 6. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[6]] Login section
 7. [RouterOS Manual — Netinstall](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/)
 8. [RouterOS Manual — FlashFig](https://manual.mikrotik.com/docs/management-tools/flashfig/)
@@ -316,6 +348,7 @@ Each citation number opens the exact section of the source.
 [3b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#import-a-configuration "Configuration Management › Import a configuration"
 [4]: https://manual.mikrotik.com/docs/management-tools/console/#safe-mode "Console › Safe Mode"
 [5a]: https://manual.mikrotik.com/docs/management-tools/mac-server/#connect-with-mac-telnet "MAC server › Connect with MAC Telnet"
+[5b]: https://manual.mikrotik.com/docs/management-tools/mac-server/ "MAC server › top of the page"
 [6]: https://manual.mikrotik.com/docs/management-tools/winbox/#login-section "WinBox › Login section"
 [7]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/ "Netinstall › top of the page"
 [8]: https://manual.mikrotik.com/docs/management-tools/flashfig/ "FlashFig › top of the page"
