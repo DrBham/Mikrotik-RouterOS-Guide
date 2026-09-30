@@ -41,7 +41,7 @@ The exact commands that build the default configuration can be printed on the ro
 /system/default-configuration/print
 ```
 
-Source: [[1d]]
+CLI reference: [`/system/default-configuration`](https://manual.mikrotik.com/docs/cli-reference/system/default-configuration/#system-default-configuration) · Source: [[1d]]
 
 ### What a reset does
 
@@ -61,7 +61,7 @@ The manual's example for an empty router is:
 /system/reset-configuration no-defaults=yes skip-backup=yes
 ```
 
-Source: [[3a]]
+CLI reference: [`/system/reset-configuration`](https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration/#system-reset-configuration) · Source: [[3a]]
 
 ### The reset button
 
@@ -143,6 +143,8 @@ A new CHR has a DHCP client on `ether1` [[10b]], but no LAN, no NAT, and no fire
 /system/reset-configuration no-defaults=yes keep-users=yes skip-backup=yes run-after-reset=chr-start.rsc
 ```
 
+CLI reference: [`/system/reset-configuration`](https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration/#system-reset-configuration)
+
 From now on, this command is the reset to defaults of your CHR. The file survives the reset, so you can use it before every lab. [[3a]] If a line of the file fails, the log shows `error while running run-after-reset script`. [[3b]]
 
 ### Labs with two or more routers
@@ -164,6 +166,8 @@ A lab may give `ether1` a fixed address. A new CHR has a DHCP client there, so r
 /system/default-configuration/print
 ```
 
+CLI reference: [`/system/default-configuration`](https://manual.mikrotik.com/docs/cli-reference/system/default-configuration/#system-default-configuration)
+
 Look for the parts described in the theory: the bridge, the address `192.168.88.1/24`, the DHCP server, the DHCP client on ether1, and the NAT rule. [[1b]]
 
 ### Step 2 — Reset to the default configuration
@@ -171,6 +175,8 @@ Look for the parts described in the theory: the bridge, the address `192.168.88.
 ```routeros
 /system/reset-configuration
 ```
+
+CLI reference: [`/system/reset-configuration`](https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration/#system-reset-configuration)
 
 Answer `y`. [[3a]] The router reboots. Log in again by SSH at `192.168.88.1` after about a minute.
 
@@ -180,6 +186,8 @@ Answer `y`. [[3a]] The router reboots. Log in again by SSH at `192.168.88.1` aft
 /file/print
 ```
 
+CLI reference: [`/file`](https://manual.mikrotik.com/docs/cli-reference/file/#file)
+
 The reset saved `auto-before-reset.backup`. [[3a]]
 
 ### Step 4 — Reset to an empty configuration
@@ -188,7 +196,7 @@ The reset saved `auto-before-reset.backup`. [[3a]]
 /system/reset-configuration no-defaults=yes skip-backup=yes
 ```
 
-Source: [[3a]]
+CLI reference: [`/system/reset-configuration`](https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration/#system-reset-configuration) · Source: [[3a]]
 
 After the reboot, SSH to `192.168.88.1` no longer works because the router has no IP address.
 
@@ -200,6 +208,8 @@ Open WinBox, connect to the router's MAC address from **Neighbors**, and open **
 /ip/address/print
 /interface/bridge/print
 ```
+
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/interface/bridge`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge)
 
 Both lists are empty.
 
