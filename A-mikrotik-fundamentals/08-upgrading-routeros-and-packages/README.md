@@ -39,6 +39,15 @@ RouterOS updates come from four channels: long-term, stable, testing, and develo
 
 Source: [[1b]]
 
+| Channel | What it contains [[1a]] |
+| --- | --- |
+| `long-term` | Released rarely, with only the most critical fixes and no new features inside one branch. |
+| `stable` | Released every few months, with all tested new features and fixes. |
+| `testing` | Released every few weeks after only basic internal testing; not for production. |
+| `development` | Raw changes for enthusiasts who want to test new features. |
+
+Read the changelog before you install. In WinBox, **Check For Updates** shows the changelog of the new version, or of the current one when the router is up to date. [[1c]]
+
 ### Packages
 
 RouterOS software is distributed as `.npk` packages. `routeros` is the main package; extra packages add features such as `container`, `wifi-qcom`, `user-manager`, or `iot`. [[2a]] Packages can be enabled, disabled, or uninstalled, and the change is applied with `/system/package/apply-changes`. [[2b]]
