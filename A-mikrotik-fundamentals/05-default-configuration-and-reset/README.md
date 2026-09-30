@@ -111,6 +111,23 @@ flowchart LR
 > [!WARNING]
 > Both resets erase the A.03 internet setup. Save this page on your phone first. After the topic, reset to defaults and repeat A.03.
 
+### A virtual lab with the same ports
+
+A CHR is RouterOS in a virtual machine. With two network adapters it takes the place of the hAP lite, and your laptop stays the LAN client:
+
+| Port | hAP lite | CHR in VirtualBox |
+| --- | --- | --- |
+| `ether1` | Cable to the home router | Adapter 1, **NAT**: the router gets an address and reaches the internet [[9a]] |
+| `ether2` | Cable to the laptop | Adapter 2, **Host-only Adapter**: works like a cable between the CHR and the laptop [[9b]] |
+| `ether3`, `ether4` | More devices | Adapters 3 and 4, **Internal Network**: for more virtual machines [[9c]] |
+| `wlan1` | Wi-Fi | Not available |
+
+1. Create a host-only network only for this lab, and turn its DHCP server off. The CHR gives out the addresses.
+2. In Windows, leave the new network adapter on automatic addressing (DHCP).
+3. Turn the adapter off in Windows when you have finished. Otherwise, Windows may send its own internet traffic through the CHR.
+
+The manual describes the installation itself. [[10a]]
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Read the default configuration script
@@ -244,6 +261,8 @@ Each citation number opens the exact section of the source.
 6. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[6]] Login section
 7. [RouterOS Manual — Netinstall](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/)
 8. [RouterOS Manual — FlashFig](https://manual.mikrotik.com/docs/management-tools/flashfig/)
+9. [VirtualBox User Guide — Networking](https://www.virtualbox.org/manual/topics/networkingdetails.html): [[9a]] Network Address Translation (NAT) · [[9b]] Host-Only Networking · [[9c]] Internal Networking
+10. [RouterOS Manual — CHR: Installation](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/): [[10a]] Create the virtual machine
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/ "Default configurations › top of the page"
 [1b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
@@ -258,6 +277,10 @@ Each citation number opens the exact section of the source.
 [6]: https://manual.mikrotik.com/docs/management-tools/winbox/#login-section "WinBox › Login section"
 [7]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/ "Netinstall › top of the page"
 [8]: https://manual.mikrotik.com/docs/management-tools/flashfig/ "FlashFig › top of the page"
+[9a]: https://www.virtualbox.org/manual/topics/networkingdetails.html#network_nat "Networking › Network Address Translation (NAT)"
+[9b]: https://www.virtualbox.org/manual/topics/networkingdetails.html#network_hostonly "Networking › Host-Only Networking"
+[9c]: https://www.virtualbox.org/manual/topics/networkingdetails.html#network_internal "Networking › Internal Networking"
+[10a]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/#create-the-virtual-machine "CHR: Installation › Create the virtual machine"
 
 ---
 
