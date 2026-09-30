@@ -56,6 +56,21 @@ A backup without a password is stored unencrypted. [[1b]] A backup should be res
 
 `/import name.rsc` runs the commands in the file. It adds to the existing configuration and removes nothing, so an existing entry can make it fail. The import stops at the first failing line, and the lines before it stay applied. [[2c]] `verbose=yes dry-run` checks only the syntax: it changes nothing and does not find entries that already exist. [[2d]]
 
+### Editing an export for another router
+
+An export is plain text, so it can be edited before it is used elsewhere. Check these points first:
+
+1. Remove or adapt the items that the target router already has, such as the default address. A duplicate entry stops the import. [[2c]]
+2. Compare the interface names. A line for `wlan1` fails on a router without that interface.
+3. Add the passwords and keys by hand, because a normal export leaves them out. [[2b]]
+4. To replace the whole configuration, reset the router and run the file instead of the default configuration: [[2c]]
+
+```routeros
+/system/reset-configuration no-defaults=yes keep-users=yes run-after-reset=config.rsc
+```
+
+Keep a MAC connection or the reset button ready: a file that stops halfway can leave the router without an address.
+
 ### Restore
 
 `/system/backup/load name=… password=…` restores a backup and asks to reboot. The name is given without `.backup`. [[1c]]
