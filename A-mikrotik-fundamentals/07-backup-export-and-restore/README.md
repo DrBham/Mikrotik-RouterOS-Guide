@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -263,6 +263,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Backups restore the same router; exports move configuration between routers.
 - Export without `show-sensitive` before you share or publish a configuration.
 - Take a backup before an upgrade, a reset, or a lab that could lock you out.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. You want to move a configuration to a different model. Backup or export?</b></summary>
+
+Export. A backup contains device-specific data such as MAC addresses and is meant for the same device. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. Why does an exported configuration not contain the Wi-Fi password?</b></summary>
+
+Sensitive values are left out unless `show-sensitive` is used. [[2b]]
+
+</details>
+
+<details>
+<summary><b>3. A dry run reports no errors, yet the real import stops at line 5. Why?</b></summary>
+
+The dry run checks syntax only. It does not see that an entry, for example an address, already exists. [[2d]]
+
+</details>
+
+<details>
+<summary><b>4. Are the lines before the failing line undone?</b></summary>
+
+No. They stay applied. [[2c]]
+
+</details>
 
 ## 📖 References
 
