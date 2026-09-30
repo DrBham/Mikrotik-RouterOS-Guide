@@ -134,6 +134,8 @@ flowchart LR
 /ip/address/export
 ```
 
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 The first command prints the whole non-default configuration; the second only one menu. [[2b]]
 
 ### Step 2 — Save an export to a file
@@ -142,6 +144,8 @@ The first command prints the whole non-default configuration; the second only on
 /export file=lab-a07
 /file/print
 ```
+
+CLI reference: [`/file`](https://manual.mikrotik.com/docs/cli-reference/file/#file)
 
 `lab-a07.rsc` appears in the file list. [[2b]]
 
@@ -152,7 +156,7 @@ The first command prints the whole non-default configuration; the second only on
 /file/print
 ```
 
-Source: [[1b]]
+CLI reference: [`/system/backup/save`](https://manual.mikrotik.com/docs/cli-reference/system/backup/save/#system-backup-save) · [`/file`](https://manual.mikrotik.com/docs/cli-reference/file/#file) · Source: [[1b]]
 
 ### Step 4 — Copy the files to the laptop
 
@@ -175,6 +179,8 @@ The RouterOS manual documents file transfer over SFTP, which uses the router's S
 /system/backup/load name=lab-a07 password="YOUR_BACKUP_PASSWORD"
 ```
 
+CLI reference: [`/interface`](https://manual.mikrotik.com/docs/cli-reference/interface/#interface) · [`/system/backup/load`](https://manual.mikrotik.com/docs/cli-reference/system/backup/load/#system-backup-load)
+
 Answer `y` to reboot. [[1c]] After the reboot, `/interface/print` no longer shows the comment.
 
 ### Step 6 — Test an import without applying it
@@ -182,6 +188,8 @@ Answer `y` to reboot. [[1c]] After the reboot, `/interface/print` no longer show
 ```routeros
 /import lab-a07.rsc verbose=yes dry-run
 ```
+
+CLI reference: [`/import`](https://manual.mikrotik.com/docs/cli-reference/import/#import)
 
 RouterOS prints every line with its number and ends with `No syntax errors found in the import file`. `dry-run` works only together with `verbose=yes`. [[2d]] A clean result does not mean the import will succeed: an address that already exists still stops a real import.
 
@@ -200,6 +208,8 @@ Delete the two files so Method B starts clean:
 ```routeros
 /file/remove [find name~"lab-a07"]
 ```
+
+CLI reference: [`/file`](https://manual.mikrotik.com/docs/cli-reference/file/#file)
 
 ## 🪟 Method B — WinBox (GUI)
 
