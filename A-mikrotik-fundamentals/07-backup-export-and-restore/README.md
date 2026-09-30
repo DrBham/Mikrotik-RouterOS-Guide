@@ -69,6 +69,14 @@ An export is plain text, so it can be edited before it is used elsewhere. Check 
 /system/reset-configuration no-defaults=yes keep-users=yes run-after-reset=config.rsc
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `no-defaults=yes` | The router starts empty: the default configuration is not loaded after the reset. |
+| `keep-users=yes` | Users and their passwords survive the reset. |
+| `run-after-reset=config.rsc` | The script that runs after the reset instead of the default configuration. |
+
+Full argument list: [`/system/reset-configuration`](https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration/#system-reset-configuration)
+
 Keep a MAC connection or the reset button ready: a file that stops halfway can leave the router without an address.
 
 ### Before you share an export or a screenshot
