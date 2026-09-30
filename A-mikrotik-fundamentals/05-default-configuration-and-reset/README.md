@@ -75,6 +75,17 @@ Safe mode ignores commands that require a reboot, such as resetting the configur
 
 With `no-defaults=yes` the router has no IP address on any port. You reach it again through a MAC connection in WinBox, which works without an IP address. [[5a]]
 
+### When a reset is not enough: Netinstall and FlashFig
+
+A reset only rebuilds the configuration. Two other tools work over the network from a computer on the same layer 2 segment:
+
+| Tool | What it does | Use it when |
+| --- | --- | --- |
+| Netinstall | Starts the device from the network, formats its storage, and installs the packages you selected. [[7]] | The router no longer starts, cannot be reached, or RouterOS itself is damaged. [[7]] |
+| FlashFig | Sends a configuration file to a new RouterBOARD in about three seconds. [[8]] | Many identical devices need the same first configuration. [[8]] |
+
+Formatting removes everything on the router, so keep a backup and an export on the computer first (A.07).
+
 ### How it connects
 
 ```text
@@ -231,6 +242,8 @@ Each citation number opens the exact section of the source.
 4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[4]] Safe Mode
 5. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/): [[5a]] Connect with MAC Telnet
 6. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[6]] Login section
+7. [RouterOS Manual — Netinstall](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/)
+8. [RouterOS Manual — FlashFig](https://manual.mikrotik.com/docs/management-tools/flashfig/)
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/ "Default configurations › top of the page"
 [1b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
@@ -243,6 +256,8 @@ Each citation number opens the exact section of the source.
 [4]: https://manual.mikrotik.com/docs/management-tools/console/#safe-mode "Console › Safe Mode"
 [5a]: https://manual.mikrotik.com/docs/management-tools/mac-server/#connect-with-mac-telnet "MAC server › Connect with MAC Telnet"
 [6]: https://manual.mikrotik.com/docs/management-tools/winbox/#login-section "WinBox › Login section"
+[7]: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/ "Netinstall › top of the page"
+[8]: https://manual.mikrotik.com/docs/management-tools/flashfig/ "FlashFig › top of the page"
 
 ---
 
