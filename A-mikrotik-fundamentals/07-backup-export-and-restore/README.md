@@ -71,6 +71,19 @@ An export is plain text, so it can be edited before it is used elsewhere. Check 
 
 Keep a MAC connection or the reset button ready: a file that stops halfway can leave the router without an address.
 
+### Before you share an export or a screenshot
+
+A normal export leaves out passwords and keys. [[2b]] It can still show whose router it is. Check these items before you post a configuration or a picture of WinBox:
+
+| Hide | Where it appears | Write instead |
+| --- | --- | --- |
+| Passwords, Wi-Fi keys, private keys | An export with `show-sensitive`, WinBox windows, QR codes | `YOUR_PASSWORD` |
+| System ID, serial number | Header of an export, `/system/routerboard/print` | Leave it out |
+| DDNS name | `/ip/cloud/print`; the name is the serial number of the router [[6]] | `example.com` |
+| MAC addresses | Neighbors list, leases, wireless registration table | `00:00:5E:00:53:01`, from the documentation range [[7]] |
+| Public IP addresses | WAN address, routes, address lists | `203.0.113.10`, from a documentation block [[8]] |
+| Network and device names | SSIDs, host names in the lease list, comments | A neutral name |
+
 ### Restore
 
 `/system/backup/load name=… password=…` restores a backup and asks to reboot. The name is given without `.backup`. [[1c]]
@@ -235,6 +248,9 @@ Each citation number opens the exact section of the source.
 3. [RouterOS Manual — SSH, upload a key file over SFTP](https://manual.mikrotik.com/docs/management-tools/ssh/): [[3]] Log in with an SSH key
 4. [RouterOS Manual — Fetch, download and upload files (SFTP)](https://manual.mikrotik.com/docs/system-information-and-utilities/fetch/): [[4]] Download and upload files
 5. [OpenSSH 9.0 release notes — scp uses SFTP by default](https://www.openssh.org/txt/release-9.0)
+6. [RouterOS Manual — Cloud](https://manual.mikrotik.com/docs/network-management/cloud/): [[6]] DDNS updates
+7. [RFC 9542 — IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters](https://www.rfc-editor.org/rfc/rfc9542.html): [[7]] §2.1.4 48-Bit MAC Documentation Values
+8. [RFC 5737 — IPv4 Address Blocks Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc5737.html): [[8]] §3 Documentation Address Blocks
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/ "Backup › top of the page"
 [1b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/#save-a-backup "Backup › Save a backup"
@@ -246,6 +262,9 @@ Each citation number opens the exact section of the source.
 [3]: https://manual.mikrotik.com/docs/management-tools/ssh/#log-in-with-an-ssh-key "SSH, upload a key file over SFTP › Log in with an SSH key"
 [4]: https://manual.mikrotik.com/docs/system-information-and-utilities/fetch/#download-and-upload-files "Fetch, download and upload files (SFTP) › Download and upload files"
 [5]: https://www.openssh.org/txt/release-9.0 "scp uses SFTP by default › top of the page"
+[6]: https://manual.mikrotik.com/docs/network-management/cloud/#ddns-updates "Cloud › DDNS updates"
+[7]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1.4 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters › §2.1.4 48-Bit MAC Documentation Values"
+[8]: https://www.rfc-editor.org/rfc/rfc5737.html#section-3 "IPv4 Address Blocks Reserved for Documentation › §3 Documentation Address Blocks"
 
 ---
 
