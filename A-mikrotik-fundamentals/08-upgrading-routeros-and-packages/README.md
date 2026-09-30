@@ -101,6 +101,13 @@ A.07 backup ──► A.08 upgrade ──► every later topic runs on a current
 | Device | MikroTik hAP lite (RB941-2nD) |
 | Starting state | A.06/A.07 configuration with internet access |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ⚠️ Partly | Continue with the CHR from A.07. A virtual machine has no RouterBOOT. Skip Step 5 and `/system/routerboard`. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
+
 **Topology**
 
 ```mermaid
