@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [Quick Recap](#-quick-recap) · [Key Takeaways](#-key-takeaways) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Quick Recap](#-quick-recap) · [Key Takeaways](#-key-takeaways) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -143,6 +143,38 @@ This lesson is theory only, so there is nothing to configure. The header of ever
 - WinBox, WebFig, and SSH provide ways to manage RouterOS; they are not the operating system itself.
 - Closing a management application does not stop normal router operation.
 - Physical and virtual labs are both useful, but their capabilities are not always identical.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. What is the difference between RouterOS and RouterBOARD?</b></summary>
+
+RouterOS is the operating system. [[2]] RouterBOARD is MikroTik's hardware line, with its own firmware, RouterBOOT. [[10]]
+
+</details>
+
+<details>
+<summary><b>2. You close WinBox after configuring a DHCP server. Does the server stop?</b></summary>
+
+No. WinBox is only an application that administers the router [[7]]; the DHCP server runs in RouterOS on the router itself.
+
+</details>
+
+<details>
+<summary><b>3. A download test through a free CHR never passes 1 Mbit/s. Is the lab broken?</b></summary>
+
+No. The free license limits the traffic each interface sends to 1 Mbit/s. [[12]]
+
+</details>
+
+<details>
+<summary><b>4. Why can a BGP lab not run on a hAP lite?</b></summary>
+
+The hAP lite is an SMIPS device, and RouterOS does not support BGP on SMIPS. [[13a]] Use a CHR instead.
+
+</details>
 
 ## 📖 References
 
