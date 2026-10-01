@@ -37,7 +37,7 @@ RouterOS updates come from four channels: long-term, stable, testing, and develo
 /system/package/update/set channel=stable
 ```
 
-Source: [[1b]]
+CLI reference: [`/system/package/update`](https://manual.mikrotik.com/docs/cli-reference/system/package/update/#system-package-update) · Source: [[1b]]
 
 | Channel | What it contains [[1a]] |
 | --- | --- |
@@ -137,6 +137,8 @@ flowchart LR
 /system/routerboard/print
 ```
 
+CLI reference: [`/system/resource`](https://manual.mikrotik.com/docs/cli-reference/system/resource/#system-resource) · [`/system/package`](https://manual.mikrotik.com/docs/cli-reference/system/package/#system-package) · [`/system/routerboard`](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/#system-routerboard)
+
 Note `version`, `architecture-name`, and the free storage, the installed packages, and the current and upgrade firmware versions.
 
 ### Step 2 — Back up
@@ -158,6 +160,8 @@ Full argument list: [`/system/backup/save`](https://manual.mikrotik.com/docs/cli
 /system/package/update/check-for-updates
 ```
 
+CLI reference: [`/system/package/update`](https://manual.mikrotik.com/docs/cli-reference/system/package/update/#system-package-update) · [`/system/package/update/check-for-updates`](https://manual.mikrotik.com/docs/cli-reference/system/package/update/check-for-updates/#system-package-update-check-for-updates)
+
 The status says either that a new version is available or that the system is up to date. [[1c]]
 
 ### Step 4 — Install
@@ -165,6 +169,8 @@ The status says either that a new version is available or that the system is up 
 ```routeros
 /system/package/update/install
 ```
+
+CLI reference: [`/system/package/update/install`](https://manual.mikrotik.com/docs/cli-reference/system/package/update/install/#system-package-update-install)
 
 The router downloads the packages and reboots. [[1c]] Log in again after a few minutes.
 
@@ -175,7 +181,7 @@ The router downloads the packages and reboots. [[1c]] Log in again after a few m
 /system/reboot
 ```
 
-Source: [[1f]]
+CLI reference: [`/system/routerboard/upgrade`](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/upgrade/#system-routerboard-upgrade) · [`/system/reboot`](https://manual.mikrotik.com/docs/cli-reference/system/reboot/#system-reboot) · Source: [[1f]]
 
 ### Step 6 — Confirm
 
@@ -184,6 +190,8 @@ Source: [[1f]]
 /system/routerboard/print
 /log/print where message~"install"
 ```
+
+CLI reference: [`/system/resource`](https://manual.mikrotik.com/docs/cli-reference/system/resource/#system-resource) · [`/system/routerboard`](https://manual.mikrotik.com/docs/cli-reference/system/routerboard/#system-routerboard) · [`/log`](https://manual.mikrotik.com/docs/cli-reference/log/#log)
 
 ### Verify (CLI)
 
