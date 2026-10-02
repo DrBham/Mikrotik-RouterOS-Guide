@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -258,6 +258,38 @@ Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and *
 - Back up, upgrade RouterOS, then upgrade RouterBOOT.
 - The hAP lite uses the `wireless` package and has little flash; keep extra packages to a minimum.
 - 7.10 is newer than 7.9: RouterOS versions are not decimals.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Is RouterOS 7.10 older or newer than 7.9?</b></summary>
+
+Newer. The dot separates sequences and is not a decimal point. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. After upgrading RouterOS, what else should be upgraded on a RouterBOARD?</b></summary>
+
+RouterBOOT, the firmware, with `/system/routerboard/upgrade` and a second reboot. [[1f]]
+
+</details>
+
+<details>
+<summary><b>3. Which release channel fits a router that must not surprise you?</b></summary>
+
+`long-term`: it is released rarely and includes only the most critical fixes. [[1a]]
+
+</details>
+
+<details>
+<summary><b>4. HotSpot setup fails with a device-mode message. Is it a bug?</b></summary>
+
+No. The `home` and `basic` modes do not allow HotSpot. [[6b]] Change device-mode and confirm it at the router. [[6c]]
+
+</details>
 
 ## 📖 References
 
