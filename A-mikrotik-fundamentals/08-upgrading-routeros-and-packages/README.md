@@ -81,6 +81,16 @@ A.07 backup ──► A.08 upgrade ──► every later topic runs on a current
 | RouterOS version after | `TODO` |
 | Starting state | A.06/A.07 configuration with internet access |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+    UP --- NET(("MikroTik<br/>update server"))
+```
+
 > [!WARNING]
 > Do not power off the router during an upgrade. Make a backup (A.07) first.
 
@@ -198,6 +208,10 @@ Open **System → RouterBOARD**, click **Upgrade**, then **System → Reboot**. 
 
 Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and **System → RouterBOARD**.
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -206,6 +220,12 @@ Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and *
 | Not enough space | Too many packages on 16 MB flash [3] | Remove unused packages with `/system/package/uninstall`. [2] |
 | Package uploaded but nothing happened | Router not rebooted, or wrong architecture | Reboot; check `architecture-name`. [1][2] |
 | Wireless disappeared after upgrade | `wireless` package missing | Check `/system/package/print`; install `wireless`. [2][3] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- An upgrade needs internet access and a reboot, so plan a short outage.
 
 ## ⚡ Quick Recap
 
