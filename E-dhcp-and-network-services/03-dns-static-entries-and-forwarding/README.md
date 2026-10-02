@@ -64,6 +64,15 @@ E.03 local names ──► Chapter I hairpin NAT is often avoided with a static 
 | Starting state | Default configuration + A.03 internet |
 | Laptop | ether2, DNS `192.168.88.1` from DHCP |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>DNS 192.168.88.1"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Add local names
@@ -163,6 +172,10 @@ Remove only the entries this topic added:
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -170,6 +183,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Local name not found | Laptop uses another DNS server | `ipconfig /all` DNS must be `192.168.88.1`. |
 | Old answer still returned | Cache on the router or laptop | `/ip/dns/cache/flush`; `ipconfig /flushdns`. [1] |
 | LAN cannot use the router's DNS | `allow-remote-requests=no` | Enable it. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Static DNS entries only affect clients that use the router as their DNS server.
 
 ## ⚡ Quick Recap
 
