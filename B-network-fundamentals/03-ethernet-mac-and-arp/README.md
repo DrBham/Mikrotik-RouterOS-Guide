@@ -90,7 +90,15 @@ B.03 MAC + ARP (deliver within one LAN)
 | `/ip/arp/print` | IP-to-MAC entries. Flags: `D` dynamic, `C` complete, `H` added by the DHCP server, `P` published. Status values such as `reachable`, `stale`, `failed`. [[6]] |
 | `/interface/bridge/host/print` | Which MAC address was learned on which bridge port [[4c]] |
 
-Each interface also has an `arp` mode: `enabled`, `disabled`, `proxy-arp`, `reply-only`, or `local-proxy-arp`. [[5]][[6]] `enabled` is normal behaviour.
+Each interface also has an `arp` mode [[5]], which decides how the router uses ARP there [[8b]]:
+
+| Mode | What the router does | Typical use |
+| --- | --- | --- |
+| `enabled` | Resolves addresses and adds dynamic entries. This is the default. | Normal LAN |
+| `disabled` | Neither asks nor answers. Both sides need static entries. | Fixed links with static ARP |
+| `reply-only` | Answers requests but learns nothing, so it reaches only neighbours with a static entry. | Blocking devices that set their own address |
+| `proxy-arp` | Also answers for addresses it reaches through another interface. | VPN and PPP clients with addresses from the LAN range |
+| `local-proxy-arp` | Does proxy ARP for traffic that enters and leaves the same interface. | Ports or clients that are isolated from each other |
 
 From the laptop, the Windows ARP cache shows the router's entry:
 
@@ -126,7 +134,7 @@ Each citation number opens the exact section of the source.
 5. [RouterOS CLI Reference — interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/): [[5]] interface/ethernet
 6. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/): [[6]] ip/arp
 7. [RouterOS CLI Reference — interface/bridge](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/): [[7]] interface/bridge
-8. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[8a]] Ethernet
+8. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[8a]] Ethernet · [[8b]] ARP modes
 
 [1a]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1 › §2.1 48-Bit MAC Identifiers, OUIs, and Other Prefixes"
 [1b]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1.4 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1 › §2.1.4 48-Bit MAC Documentation Values"
@@ -140,6 +148,7 @@ Each citation number opens the exact section of the source.
 [6]: https://manual.mikrotik.com/docs/cli-reference/ip/arp/#ip-arp "ip/arp › ip/arp"
 [7]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge "interface/bridge › interface/bridge"
 [8a]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#ethernet "Networking Fundamentals › Ethernet"
+[8b]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#arp-modes "Networking Fundamentals › ARP modes"
 
 ---
 
