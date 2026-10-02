@@ -84,6 +84,17 @@ Leads to    O.04 BGP Basics
 | Routers | O.02 lab; R1 also gets an internet uplink (`ether4`, DHCP) |
 | Area 1 | R3's LAN moves to area 1 (`10.3.0.0/16`, with `10.3.3.0/24` and `10.3.4.0/24`) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    NET["Internet"] ---|"ether4, DHCP"| R1["R1<br/>default route into OSPF"]
+    R1 --- R2["R2"]
+    R1 --- R3["R3, ABR"]
+    R2 --- R3
+    R3 ---|"area 1, range 10.3.0.0/16"| A1["10.3.3.0/24<br/>10.3.4.0/24"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Internet on R1 and default origination
@@ -158,6 +169,10 @@ Undo Steps 1–3 (remove the range, area1 template and area, set `originate-defa
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -165,6 +180,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 | No default in OSPF | R1 has no default route itself (`if-installed`) | Check R1's DHCP client. [1] |
 | Area 1 routes missing | R3 not connected to the backbone | An ABR needs a backbone interface. [2] |
 | Summary not shown | Range on the wrong router | Configure it on the ABR. [1] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 
 ## ⚡ Quick Recap
 
