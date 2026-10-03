@@ -84,6 +84,8 @@ B.03 MAC + ARP (deliver within one LAN)
 /interface/bridge/host/print
 ```
 
+CLI reference: [`/interface/ethernet`](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/#interface-ethernet) · [`/ip/arp`](https://manual.mikrotik.com/docs/cli-reference/ip/arp/#ip-arp) · [`/interface/bridge/host`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/host/#interface-bridge-host)
+
 | Command | What to look for |
 | --- | --- |
 | `/interface/ethernet/print` | MTU and MAC address of each port [[5]] |
