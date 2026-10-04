@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -125,6 +125,38 @@ arp -a
 - An ARP entry that is `failed` or missing means the device did not answer at layer 2.
 - A bridge learns MAC addresses per port and is invisible to IP tools like traceroute.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The laptop `192.168.88.254` pings `8.8.8.8`. Whose MAC address does it ask for with ARP?</b></summary>
+
+The gateway's. ARP only finds hosts on the same local network [[8c]], and `8.8.8.8` is not on it, so the frame goes to `192.168.88.1`.
+
+</details>
+
+<details>
+<summary><b>2. Is the ARP request a broadcast or a unicast? And the reply?</b></summary>
+
+The request is broadcast to all devices. The reply is sent only to the requester. [[8c]]
+
+</details>
+
+<details>
+<summary><b>3. You set `arp=reply-only` on the LAN bridge. What happens to a device with a manual address?</b></summary>
+
+It loses contact with the router: the router learns no dynamic entry for it and has no static one. [[8b]]
+
+</details>
+
+<details>
+<summary><b>4. Why do bridges not appear in a traceroute?</b></summary>
+
+They are transparent: hosts cannot tell that a bridge is on the path. [[4a]]
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
@@ -136,7 +168,7 @@ Each citation number opens the exact section of the source.
 5. [RouterOS CLI Reference — interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/): [[5]] interface/ethernet
 6. [RouterOS CLI Reference — ip/arp](https://manual.mikrotik.com/docs/cli-reference/ip/arp/): [[6]] ip/arp
 7. [RouterOS CLI Reference — interface/bridge](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/): [[7]] interface/bridge
-8. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[8a]] Ethernet · [[8b]] ARP modes
+8. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[8a]] Ethernet · [[8b]] ARP modes · [[8c]] ARP and Tying It All Together
 
 [1a]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1 › §2.1 48-Bit MAC Identifiers, OUIs, and Other Prefixes"
 [1b]: https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1.4 "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters, §1.1, §2.1 › §2.1.4 48-Bit MAC Documentation Values"
@@ -151,6 +183,7 @@ Each citation number opens the exact section of the source.
 [7]: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/#interface-bridge "interface/bridge › interface/bridge"
 [8a]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#ethernet "Networking Fundamentals › Ethernet"
 [8b]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#arp-modes "Networking Fundamentals › ARP modes"
+[8c]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#arp-and-tying-it-all-together "Networking Fundamentals › ARP and Tying It All Together"
 
 ---
 
