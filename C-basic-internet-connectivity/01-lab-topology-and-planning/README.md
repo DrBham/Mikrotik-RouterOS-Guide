@@ -99,6 +99,17 @@ Internet
 
 Each step can be tested before the next one, so a fault is always in the last thing you changed.
 
+### Names and comments
+
+A plan is only useful if the router matches it. Two habits keep the configuration readable:
+
+| Habit | Example in this guide | Why |
+| --- | --- | --- |
+| Name interfaces after their role | `bridge-lan`, `pppoe-out1` | A rule that says `interface=bridge-lan` explains itself. |
+| Give each rule a comment | `comment="Masquerade the local network"` | `find` can select the entry by its comment, so the reset steps remove exactly what the lab added. [[10a]] |
+
+Item numbers are not a substitute: they belong to one `print` output and are not constant. [[10b]]
+
 ### How it connects
 
 ```text
@@ -133,6 +144,7 @@ Each citation number opens the exact section of the source.
 7. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/): [[7]] Reset the configuration
 8. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/)
 9. [RouterOS Manual — DHCP Server](https://manual.mikrotik.com/docs/network-management/dhcp/server/): [[9]] Manual configuration
+10. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[10a]] General Commands · [[10b]] Item Numbers
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#configuring-the-internet-connection-wan "First Time Configuration › Configuring the Internet Connection (WAN)"
 [1b]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#verify-internet-connectivity "First Time Configuration › Verify Internet Connectivity"
@@ -144,6 +156,8 @@ Each citation number opens the exact section of the source.
 [7]: https://manual.mikrotik.com/docs/getting-started/configuration-management/#reset-the-configuration "Configuration Management › Reset the configuration"
 [8]: https://manual.mikrotik.com/docs/management-tools/mac-server/ "MAC server › top of the page"
 [9]: https://manual.mikrotik.com/docs/network-management/dhcp/server/#manual-configuration "DHCP Server › Manual configuration"
+[10a]: https://manual.mikrotik.com/docs/management-tools/console/#general-commands "Console › General Commands"
+[10b]: https://manual.mikrotik.com/docs/management-tools/console/#item-numbers "Console › Item Numbers"
 
 ---
 
