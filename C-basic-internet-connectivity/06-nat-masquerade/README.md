@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -213,6 +213,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The router being online does not mean the LAN is; NAT connects the two.
 - Use the `WAN` list so the rule survives a change of uplink.
 - Every service you enable for the LAN must be blocked from the WAN.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The router can ping `8.8.8.8`, but the laptop cannot. Why does this prove a NAT problem and not a routing problem?</b></summary>
+
+The default route works, because the router uses it. The laptop's private source address has no way back until NAT replaces it. [[2]]
+
+</details>
+
+<details>
+<summary><b>2. A laptop downloads a large file through the masquerade rule. Why does the packet counter of the rule grow by only one?</b></summary>
+
+A NAT rule matches only the first packet of a connection. Connection tracking translates all the others. [[1d]]
+
+</details>
+
+<details>
+<summary><b>3. You removed the NAT rule, but an open download continues. Why?</b></summary>
+
+Connection tracking still holds the translation of that connection. `/ip/firewall/connection/remove [find]` clears it. [[4c]]
+
+</details>
+
+<details>
+<summary><b>4. Why does the lab drop port 53 from the WAN right after enabling DNS for the LAN?</b></summary>
+
+The router answers DNS on all its addresses. Without the rule it would be an open resolver for the internet. [[5]]
+
+</details>
 
 ## 📖 References
 
