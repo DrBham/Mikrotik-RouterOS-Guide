@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [The plan](#-the-chapter-c-plan) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [The plan](#-the-chapter-c-plan) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -135,6 +135,38 @@ C.01 plan ──► C.02–C.04 WAN ──► C.05 LAN ──► C.06 NAT ──
 - Write the interface and address plan before touching the router.
 - Rules that use the `WAN` and `LAN` lists survive a change of WAN interface.
 - Build and test one layer at a time.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Your ISP changes from DHCP to PPPoE. Which part of the NAT and firewall rules changes?</b></summary>
+
+None, if the rules use the `WAN` interface list. You add the PPPoE interface to the list. [[6]]
+
+</details>
+
+<details>
+<summary><b>2. Why is a bridge in the `LAN` list not the same as its ports in the list?</b></summary>
+
+A list contains exactly the interfaces you add. Adding a bridge does not add its ports. [[5]]
+
+</details>
+
+<details>
+<summary><b>3. The laptop can ping the router, and the router can ping `8.8.8.8`. Which step of the build order do you check next?</b></summary>
+
+NAT. Devices in the LAN need a NAT rule before they can reach the internet. [[1b]]
+
+</details>
+
+<details>
+<summary><b>4. You reset with `no-defaults=yes`. How do you log in without an IP address?</b></summary>
+
+By MAC address with WinBox. [[8]]
+
+</details>
 
 ## 📖 References
 
