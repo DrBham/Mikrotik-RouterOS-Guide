@@ -65,6 +65,15 @@ Leads to    Q.05 Packet Sniffer and Wireshark
 | Device | MikroTik hAP lite, `TODO` version, A.03 |
 | Collector | Laptop `192.168.88.50`, UDP 2055, NetFlow v9 collector (`TODO` tool) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop 192.168.88.50<br/>NetFlow v9 collector, UDP 2055"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Enable and add a target
@@ -126,12 +135,22 @@ Browse a few websites from a phone, then look at the collector's top talkers.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | No flows at the collector | Laptop firewall blocks UDP 2055, or wrong version | Match version and port. [1] |
 | Bridged LAN traffic missing | Hardware offload bypasses the CPU [1] | Expected. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Flow records contain who talked to whom, so treat the collector's data as private.
 
 ## ⚡ Quick Recap
 
