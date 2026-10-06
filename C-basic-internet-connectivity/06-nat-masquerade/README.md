@@ -138,7 +138,14 @@ ping google.com
 /ip/firewall/filter/add chain=input in-interface-list=WAN protocol=tcp dst-port=53 action=drop comment="drop DNS from WAN"
 ```
 
-Source: [[5]]
+| Parameter | What it does here |
+| --- | --- |
+| `in-interface-list=WAN` | Packets that arrive on an interface in the `WAN` list. |
+| `protocol=udp` | Only UDP packets. |
+| `dst-port=53` | Destination port 53 (DNS). |
+| `protocol=tcp` | Only TCP packets. |
+
+Full argument list: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · Source: [[5]]
 
 ### Verify (CLI)
 
