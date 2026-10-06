@@ -60,6 +60,14 @@ The AP Controller page's example, without its second (slave) SSID:
 
 [2] The manual's version also adds `slave-configurations=slave-cfg` to the provisioning rule for a second SSID. [2]
 
+### How it connects
+
+```text
+Builds on   F.01 Wireless AP Basics · F.02 Wireless Security Profiles
+This topic  F.05 CAPsMAN (Legacy Wireless)
+Leads to    G.01 Static Routes
+```
+
 ## Lab Environment
 
 | Item | Value |
