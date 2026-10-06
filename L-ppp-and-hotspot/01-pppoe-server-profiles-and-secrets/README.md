@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 C.04 was the customer side of PPPoE. This topic is the provider side: a PPPoE server with user accounts (secrets), profiles that assign addresses and speed limits, and the list of active sessions. It is the basis of many small ISPs and RT/RW networks.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Per-user login, per-user speed, and the ability to disconnect a user are what a small network provider needs. RouterOS provides all three through PPP profiles and secrets.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [C.04 — WAN via PPPoE Client](../../C-basic-internet-connectivity/04-wan-pppoe-client/README.md) | PPPoE, MTU 1492. |
 | [K.01 — Queue Concepts and HTB](../../K-bandwidth-management-and-qos/01-queue-concepts-and-htb/README.md) | Rate limits create queues. |
 
-## Theory
+## 📚 Theory
 
 ### Profiles and secrets
 
@@ -65,7 +67,7 @@ This topic  L.01 PPPoE Server, Profiles, and Secrets
 Leads to    M.04 L2TP over IPsec
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -73,7 +75,7 @@ Leads to    M.04 L2TP over IPsec
 | Client port | ether3, removed from the LAN bridge, no IP |
 | Client | Windows laptop (PPPoE dial-up) or a second MikroTik |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Free ether3
 
@@ -85,7 +87,7 @@ Leads to    M.04 L2TP over IPsec
 
 Enter the four commands from the theory section. [2]
 
-`TODO` ![Step 2](images/cli/02-server.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-server.png`
 
 ### Step 3 — Speed and single session
 
@@ -95,7 +97,7 @@ Enter the four commands from the theory section. [2]
 
 [1]
 
-`TODO` ![Step 3](images/cli/03-profile.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-profile.png`
 
 ### Step 4 — NAT for subscribers
 
@@ -119,7 +121,7 @@ On Windows: **Settings → Network & internet → Dial-up → Set up a new conne
 > [!CAUTION]
 > **Privacy:** cover MAC addresses in `/ppp/active`. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 5](images/cli/05-active.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-active.png`
 
 ### Step 6 — Disconnect the user
 
@@ -137,7 +139,7 @@ On Windows: **Settings → Network & internet → Dial-up → Set up a new conne
 | Speed | ~5/10 Mbps | `TODO` |
 | Second login as alice | Refused (`only-one`) [1] | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /ip/firewall/nat/remove [find comment="PPPoE subscribers"]
@@ -147,7 +149,7 @@ On Windows: **Settings → Network & internet → Dial-up → Set up a new conne
 /ip/pool/remove pppoe-pool
 ```
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -156,25 +158,25 @@ On Windows: **Settings → Network & internet → Dial-up → Set up a new conne
 
 **IP → Pool → +**; **PPP → Profiles → +**: Local Address `10.0.0.1`, Remote Address `pppoe-pool`, Limits tab: Rate Limit `5M/10M`, Only One `yes`.
 
-`TODO` ![Step 1](images/gui/01-profile.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-profile.png`
 
 ### Step 2 — Secret
 
 **PPP → Secrets → +**: Name, Password, Service `pppoe`, Profile `subscribers`.
 
-`TODO` ![Step 2](images/gui/02-secret.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-secret.png`
 
 ### Step 3 — Server
 
 **PPP → PPPoE Servers → +**: Service Name `internet`, Interface `ether3`, Default Profile `subscribers`.
 
-`TODO` ![Step 3](images/gui/03-server.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-server.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**.
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -182,7 +184,7 @@ Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**
 | Users bypass login | ether3 has an IP or DHCP | Remove them. [2] |
 | Some websites hang | MTU 1492 | Use a profile with `change-tcp-mss=yes`. [2] |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -191,12 +193,12 @@ Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**
 | `/ppp/active` | Who is connected; remove to disconnect [1] |
 | Server interface | No IP, no DHCP [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Profiles hold policy, secrets hold users.
 - Each connected user gets a dynamic queue from `rate-limit`.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — PPP AAA](https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/)
 2. [RouterOS Manual — PPPoE](https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/)
@@ -206,4 +208,4 @@ Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**
 
 **Previous:** [K.05 — Kid Control](../../K-bandwidth-management-and-qos/05-kid-control/README.md) · **Next:** [L.02 — HotSpot Setup](../02-hotspot-setup/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
