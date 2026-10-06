@@ -41,7 +41,7 @@ The manual's masquerade rule:
 /ip/firewall/nat add chain=srcnat action=masquerade src-address=10.0.0.0/24 out-interface-list=WAN comment="Masquerade the local network"
 ```
 
-Source: [[1b]]
+CLI reference: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · Source: [[1b]]
 
 `masquerade` suits a WAN whose address can change (DHCP, PPPoE), and its connections are cleared when the interface goes down. [[1b]] `out-interface-list=WAN` means the rule follows whatever interface is in the `WAN` list, whether ether1, wlan1, or `pppoe-out1`. [[1b]][[3]]
 
@@ -115,7 +115,7 @@ The first works, the second fails.
 /ip/firewall/nat/print
 ```
 
-Source: [[1b]]
+CLI reference: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · Source: [[1b]]
 
 ### Step 3 — Test and watch the translations
 
@@ -129,7 +129,9 @@ ping google.com
 /ip/firewall/connection/print count-only
 ```
 
-[[1c]][[4b]] The rule's packet counter grows only with new connections.
+CLI reference: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · [`/ip/firewall/connection`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection/#ip-firewall-connection) · Source: [[1c]][[4b]]
+
+The rule's packet counter grows only with new connections.
 
 ### Step 4 — Drop DNS requests from the WAN
 
@@ -162,6 +164,8 @@ Full argument list: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli
 /ip/firewall/nat/remove [find comment="Masquerade the local network"]
 /ip/firewall/filter/remove [find comment="drop DNS from WAN"]
 ```
+
+CLI reference: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
 
 ## 🪟 Method B — WinBox (GUI)
 
