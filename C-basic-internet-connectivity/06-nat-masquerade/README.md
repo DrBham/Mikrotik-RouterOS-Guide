@@ -76,8 +76,15 @@ Leads to    C.07 Verify and Troubleshoot Connectivity · G.02 Policy Routing · 
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | C.02 + C.05 complete |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Continue with the CHR from C.05. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
 
 **Topology**
 
