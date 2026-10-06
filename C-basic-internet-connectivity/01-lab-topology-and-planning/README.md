@@ -52,7 +52,12 @@ RouterOS interface lists group interfaces so that firewall and NAT rules can ref
 /interface/list/member add list=LAN interface=bridge
 ```
 
-Source: [[4]]
+| Parameter | What it does here |
+| --- | --- |
+| `name` | Name of the interface list that firewall and NAT rules refer to. |
+| `list` | The list that the interface joins. |
+
+Full argument list: [`/interface/list`](https://manual.mikrotik.com/docs/cli-reference/interface/list/#interface-list) · [`/interface/list/member`](https://manual.mikrotik.com/docs/cli-reference/interface/list/member/#interface-list-member) · Source: [[4]]
 
 Adding a bridge to a list is not the same as adding all its ports. [[5]] When the WAN changes, for example from ether1 to wlan1 or to a PPPoE interface, only the list membership changes; the NAT and firewall rules stay the same. [[6]]
 
