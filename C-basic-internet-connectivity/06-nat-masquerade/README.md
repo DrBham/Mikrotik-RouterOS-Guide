@@ -45,6 +45,17 @@ Source: [[1b]]
 
 `masquerade` suits a WAN whose address can change (DHCP, PPPoE), and its connections are cleared when the interface goes down. [[1b]] `out-interface-list=WAN` means the rule follows whatever interface is in the `WAN` list, whether ether1, wlan1, or `pppoe-out1`. [[1b]][[3]]
 
+### Masquerade or src-nat?
+
+Both actions replace the source address. They differ in where the new address comes from:
+
+| Action | New source address | Use it when |
+| --- | --- | --- |
+| `masquerade` | The address of the outgoing interface at that moment [[1b]] | The WAN address can change: DHCP or PPPoE [[1b]] |
+| `src-nat` | The address you write in `to-addresses` [[1c]] | The provider gave you a fixed address |
+
+This lab gets its WAN address by DHCP, so it uses `masquerade`.
+
 ### Only the first packet
 
 The rule matches only the first packet of each connection; connection tracking applies the translation to the rest. [[1d]][[4a]]
