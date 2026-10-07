@@ -92,6 +92,12 @@ When you do not know the address of a printer or a camera, let the router search
 /tool/ip-scan address-range=192.168.88.0/24 duration=30s
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `address-range=192.168.88.0/24` | The addresses to ask, one after the other. |
+
+Full argument list: [`/tool/ip-scan`](https://manual.mikrotik.com/docs/cli-reference/tool/ip-scan/#tool-ip-scan)
+
 The list shows the address, the MAC address, the response time, and a name if the device has one. The router asks with ARP first, so a device that ignores ping appears too, only without a time. [[8b]]
 
 You can also check whether an address is free before you use it: scan only this address. A device that is switched off does not answer either. [[8c]]
@@ -180,6 +186,12 @@ For a DHCP WAN:
 ```routeros
 /ip/dhcp-client/set [find] add-default-route=no
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `add-default-route=no` | Keeps the client's address but does not install a default route. |
+
+Full argument list: [`/ip/dhcp-client`](https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/#ip-dhcp-client)
 
 Test 3 passes, test 4 fails with no reply or network unreachable. Set it back to `yes`. [[7]]
 
