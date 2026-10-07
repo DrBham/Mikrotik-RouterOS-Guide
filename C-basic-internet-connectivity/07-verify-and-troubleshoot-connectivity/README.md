@@ -49,6 +49,8 @@ MAC ping goes one step further. It reaches another MikroTik that has no IP addre
 /ping 00:00:5E:00:53:01%ether1 count=2
 ```
 
+CLI reference: [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping)
+
 The other router answers when its MAC ping server is on, which is the default. [[9]] The part after `%` is the interface. Without it, the request leaves through every interface, and replies can come back twice. [[1e]]
 
 ### Traceroute
@@ -81,6 +83,8 @@ Small pings pass, while large packets are lost: that is the sign of a link with 
 /ping 8.8.8.8 size=1500 do-not-fragment count=2
 /ping 8.8.8.8 size=1492 do-not-fragment count=2
 ```
+
+CLI reference: [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping)
 
 Lower `size` until replies arrive. The largest size that gets replies is the path MTU. `size` counts the whole IP packet, so `size=1500` matches `ping -l 1472 -f` on Windows, which counts only the data. [[1f]]
 
@@ -148,7 +152,7 @@ Run the seven tests from the table. On the router:
 /tool/traceroute 8.8.8.8 count=1
 ```
 
-[[1a]][[2a]]
+CLI reference: [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping) · [`/tool/traceroute`](https://manual.mikrotik.com/docs/cli-reference/tool/traceroute/#tool-traceroute) · Source: [[1a]][[2a]]
 
 ### Step 2 — Watch traffic with torch
 
@@ -158,7 +162,7 @@ While the laptop pings `8.8.8.8` continuously (`ping -t 8.8.8.8`):
 /tool/torch bridge-lan
 ```
 
-Source: [[3c]]
+CLI reference: [`/tool/torch`](https://manual.mikrotik.com/docs/cli-reference/tool/torch/#tool-torch) · Source: [[3c]]
 
 Stop with Ctrl+C. Then run it on the WAN interface and compare the source address: on the WAN side it is the router's address, because of NAT.
 
@@ -168,6 +172,8 @@ Stop with Ctrl+C. Then run it on the WAN interface and compare the source addres
 /ip/dns/set allow-remote-requests=no
 ```
 
+CLI reference: [`/ip/dns`](https://manual.mikrotik.com/docs/cli-reference/ip/dns/#ip-dns)
+
 Re-run tests 5–7: 5 and 6 pass, 7 fails. Restore with `allow-remote-requests=yes`. [[4]]
 
 ### Step 4 — Break NAT
@@ -176,6 +182,8 @@ Re-run tests 5–7: 5 and 6 pass, 7 fails. Restore with `allow-remote-requests=y
 /ip/firewall/nat/disable [find comment="Masquerade the local network"]
 /ip/firewall/connection/remove [find]
 ```
+
+CLI reference: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat/#ip-firewall-nat) · [`/ip/firewall/connection`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection/#ip-firewall-connection)
 
 Tests 1–5 pass, 6 fails. Torch on the WAN now shows the laptop's private source address leaving the router. Re-enable the rule. [[5]][[6]]
 
