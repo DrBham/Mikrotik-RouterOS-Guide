@@ -33,6 +33,24 @@ The gateway from C.02–C.06 works. This topic teaches how to prove it, and how 
 
 Ping sends ICMP echo requests and shows each reply with its sequence number, size, TTL, and time, then a summary of sent, received, loss, and round-trip times. [[1a]] The status column reports errors such as timeout, net unreachable, host unreachable, and TTL exceeded. [[1b]] Useful options: `count`, `size`, `do-not-fragment`, `src-address`, `interface`, and `arp-ping=yes` to test layer 2 reachability. [[1c]]
 
+### Ping without IP
+
+Many computers drop ping because their firewall is on, so a working host looks dead. A host on the same subnet must still answer ARP, and ARP ping uses that: [[1d]]
+
+```routeros
+/ping 192.168.88.20 arp-ping=yes interface=bridge count=2
+```
+
+`HOST` then shows the MAC address of the device that answered. A name such as `bridge` is required, because an ARP request belongs to one interface. [[1d]]
+
+MAC ping goes one step further. It reaches another MikroTik that has no IP address at all, as long as both are on the same layer 2 segment: [[1e]]
+
+```routeros
+/ping 00:00:5E:00:53:01%ether1 count=2
+```
+
+The other router answers when its MAC ping server is on, which is the default. [[9]] The part after `%` is the interface. Without it, the request leaves through every interface, and replies can come back twice. [[1e]]
+
 ### Traceroute
 
 Traceroute lists the routers on the path, with loss and round-trip times per hop. [[2a]] It sends probes with TTL 1, 2, 3, and so on; each router that drops a probe at TTL zero returns ICMP time exceeded. [[2b]] RouterOS uses ICMP probes by default and stops at 30 hops. [[2c]] The status column shows errors such as host or network unreachable, packet filtered, or fragmentation needed. [[2d]]
@@ -224,7 +242,7 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/): [[1a]] Check that a host is reachable · [[1b]] Read the status column · [[1c]] Ping from a specific address, interface or VRF · [[1f]] Find the path MTU
+1. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/): [[1a]] Check that a host is reachable · [[1b]] Read the status column · [[1c]] Ping from a specific address, interface or VRF · [[1d]] Find a host that does not answer ping · [[1e]] Ping a MAC address · [[1f]] Find the path MTU
 2. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/): [[2a]] Trace the path to a host · [[2b]] top of the page · [[2c]] Probes · [[2d]] A router rejects the traffic
 3. [RouterOS Manual — Torch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/): [[3a]] top of the page · [[3b]] See traffic that the firewall drops · [[3c]] See what passes an interface
 4. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[4]] Use the router as the DNS server for your network
@@ -232,10 +250,13 @@ Each citation number opens the exact section of the source.
 6. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[6]] Remove connections
 7. [RouterOS Manual — DHCP Client](https://manual.mikrotik.com/docs/network-management/dhcp/client/): [[7]] Routes from the lease
 8. [RouterOS Manual — IP Scan](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ip-scan/): [[8a]] Find the devices on your LAN · [[8b]] Technical details · [[8c]] Check that an address is free · [[8d]] top of the page
+9. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/): [[9]] MAC ping
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#check-that-a-host-is-reachable "Ping › Check that a host is reachable"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#read-the-status-column "Ping › Read the status column"
 [1c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#ping-from-a-specific-address-interface-or-vrf "Ping › Ping from a specific address, interface or VRF"
+[1d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#find-a-host-that-does-not-answer-ping "Ping › Find a host that does not answer ping"
+[1e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#ping-a-mac-address "Ping › Ping a MAC address"
 [1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#find-the-path-mtu "Ping › Find the path MTU"
 [2a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#trace-the-path-to-a-host "Traceroute › Trace the path to a host"
 [2b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/ "Traceroute › top of the page"
@@ -252,6 +273,7 @@ Each citation number opens the exact section of the source.
 [8b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ip-scan/#technical-details "IP Scan › Technical details"
 [8c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ip-scan/#check-that-an-address-is-free "IP Scan › Check that an address is free"
 [8d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ip-scan/ "IP Scan › top of the page"
+[9]: https://manual.mikrotik.com/docs/management-tools/mac-server/#mac-ping "MAC server › MAC ping"
 
 ---
 
