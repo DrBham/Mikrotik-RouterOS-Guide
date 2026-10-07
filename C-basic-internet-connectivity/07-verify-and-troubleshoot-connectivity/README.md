@@ -111,8 +111,15 @@ Leads to    D.01 Ethernet Interfaces and MTU · Q.04 Traffic Flow
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | C.02 + C.05 + C.06 complete and working |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Continue with the CHR from C.06. IP Scan works only here. |
+| hAP lite | ✅ Yes | Everything except IP Scan. |
 
 **Topology**
 
