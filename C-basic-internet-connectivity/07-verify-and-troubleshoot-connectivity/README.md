@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -265,12 +265,44 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 - Router online but LAN offline points to NAT or LAN DNS.
 - Torch shows traffic even when the firewall drops it.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Tests 1 to 4 pass and test 5 fails. Which layer is broken?</b></summary>
+
+DNS on the router: it reaches IP addresses but cannot resolve names.
+
+</details>
+
+<details>
+<summary><b>2. Torch shows packets arriving on the LAN, but nothing leaves on the WAN. What are the two likely causes?</b></summary>
+
+A firewall drop or a missing route. Torch counts packets before the firewall, so dropped traffic still appears. [[3b]]
+
+</details>
+
+<details>
+<summary><b>3. Traceroute shows only timeouts after the first hop. Where do you look?</b></summary>
+
+At the last hop that answered: its route to the destination, its next link, and the route back to you. [[2e]]
+
+</details>
+
+<details>
+<summary><b>4. Why does the ping reply from the internet have a lower TTL than the reply from the router?</b></summary>
+
+Every router on the path lowers the TTL. [[2b]] A reply from the neighbour has not passed any router.
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/): [[1a]] Check that a host is reachable · [[1b]] Read the status column · [[1c]] Ping from a specific address, interface or VRF · [[1d]] Find a host that does not answer ping · [[1e]] Ping a MAC address · [[1f]] Find the path MTU
-2. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/): [[2a]] Trace the path to a host · [[2b]] top of the page · [[2c]] Probes · [[2d]] A router rejects the traffic
+2. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/): [[2a]] Trace the path to a host · [[2b]] top of the page · [[2c]] Probes · [[2d]] A router rejects the traffic · [[2e]] Hops stop answering
 3. [RouterOS Manual — Torch](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/): [[3a]] top of the page · [[3b]] See traffic that the firewall drops · [[3c]] See what passes an interface
 4. [RouterOS Manual — DNS](https://manual.mikrotik.com/docs/network-management/dns/): [[4]] Use the router as the DNS server for your network
 5. [RouterOS Manual — NAT](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat/): [[5]] Masquerade
@@ -289,6 +321,7 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/ "Traceroute › top of the page"
 [2c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#probes "Traceroute › Probes"
 [2d]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#a-router-rejects-the-traffic "Traceroute › A router rejects the traffic"
+[2e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#hops-stop-answering "Traceroute › Hops stop answering"
 [3a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/ "Torch › top of the page"
 [3b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/#see-traffic-that-the-firewall-drops "Torch › See traffic that the firewall drops"
 [3c]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch/#see-what-passes-an-interface "Torch › See what passes an interface"
