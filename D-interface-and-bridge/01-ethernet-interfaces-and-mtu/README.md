@@ -39,6 +39,18 @@ When only one end is forced to 100 Mbps full duplex, the link still comes up, bu
 
 `/interface/ethernet/monitor` shows the link `status` (`link-ok`, `no-link`, `unknown`), the negotiation result, the `rate`, duplex, and what both ends advertised. [[1c]] The statistics include error counters such as `rx-fcs-error` and `rx-too-long`. [[1d]] `rx-fcs-error` counts received frames with an incorrect checksum. [[5]] A counter that keeps growing means that frames are damaged on the way, so test the cable and the connectors first.
 
+### Traffic on a port
+
+The monitor shows the state of the link. `/interface/monitor-traffic` shows what passes through it, as packets and bits per second: [[6a]]
+
+```routeros
+/interface/monitor-traffic ether1,ether2 duration=5
+```
+
+Several interfaces appear side by side, and `aggregate` shows the whole router. Use it to see whether a new VLAN or bridge port passes traffic at all. To see which device or connection causes the traffic, use Torch (C.07). [[6a]]
+
+`rx-drops-per-second` and `tx-drops-per-second` in the same output should stay at 0. The counter `tx-queue-drops-per-second` belongs to the queues (Chapter K), not to the cable. [[6b]]
+
 ### Cable test
 
 `cable-test` checks the copper pairs of a port. It names the damaged pair, the distance to the fault, and whether the pair is open or shorted. The manual's device list includes the RB941-2nD (hAP lite). [[1e]]
@@ -208,6 +220,7 @@ Each citation number opens the exact section of the source.
 3. [RouterOS Manual — Ping](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/): [[3]] Find the path MTU
 4. [MikroTik — hAP lite (RB941-2nD) product page](https://mikrotik.com/product/RB941-2nD)
 5. [RouterOS CLI Reference — interface/ethernet](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/): [[5]] interface/ethernet
+6. [RouterOS Manual — Interface stats and monitor-traffic](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/interface-stats-and-monitor-traffic/): [[6a]] Watch the live rate · [[6b]] Technical details
 
 [1a]: https://manual.mikrotik.com/docs/wired-connections/ethernet/#forced-mode "Ethernet › Forced mode"
 [1b]: https://manual.mikrotik.com/docs/wired-connections/ethernet/#advertise "Ethernet › Advertise"
@@ -220,6 +233,8 @@ Each citation number opens the exact section of the source.
 [3]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping/#find-the-path-mtu "Ping › Find the path MTU"
 [4]: https://mikrotik.com/product/RB941-2nD "hAP lite (RB941-2nD) product page › top of the page"
 [5]: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/#interface-ethernet "interface/ethernet › interface/ethernet"
+[6a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/interface-stats-and-monitor-traffic/#watch-the-live-rate "Interface stats and monitor-traffic › Watch the live rate"
+[6b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/interface-stats-and-monitor-traffic/#technical-details "Interface stats and monitor-traffic › Technical details"
 
 ---
 
