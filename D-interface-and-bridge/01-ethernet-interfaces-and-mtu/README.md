@@ -85,6 +85,13 @@ MTU ──► C.04 PPPoE 1492 ──► Chapter J VLAN tags ──► Chapter M 
 | Starting state | Default configuration + A.03 |
 | Laptop | ether2 |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ⚠️ Partly | Steps 1 and 5 work. A virtual port has no real cable, so its speed and the cable test say nothing. |
+| hAP lite | ✅ Yes | Follow the steps as written. |
+
 **Topology**
 
 ```mermaid
