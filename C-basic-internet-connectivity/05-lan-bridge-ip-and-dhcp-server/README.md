@@ -72,6 +72,15 @@ Leads to    C.06 NAT Masquerade · D.02 Bridge Ports and Host Table · E.01 DHCP
 | Starting state | C.02 finished (WAN online, `WAN`/`LAN` lists) |
 | Laptop | ether2, WinBox by MAC, Ethernet set to automatic (DHCP) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"WAN (C.02)"| R["hAP lite"]
+    R ---|"bridge-lan ether2-ether4<br/>192.168.88.1/24, DHCP server"| PC["Laptop<br/>DHCP client"]
+```
+
 > [!WARNING]
 > Adding ether2 to the bridge can interrupt the MAC WinBox session for a moment. Reconnect from Neighbors if it drops.
 
@@ -214,6 +223,10 @@ Renew the laptop's address and repeat the tests from Method A. Check **IP → DH
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -222,6 +235,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | DHCP server shows an error on the bridge | No bridge port receiving packets | Make sure the laptop port is a running bridge member. [2] |
 | `nslookup` times out | `allow-remote-requests=no` | Step 4. [3] |
 | Address conflict reported | Pool includes a static address | Keep the router and static devices outside the pool. [2] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The DHCP server on a bridge needs at least one real port that receives packets.
 
 ## ⚡ Quick Recap
 
