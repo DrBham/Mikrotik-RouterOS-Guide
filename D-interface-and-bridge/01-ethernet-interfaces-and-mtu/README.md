@@ -47,6 +47,8 @@ The monitor shows the state of the link. `/interface/monitor-traffic` shows what
 /interface/monitor-traffic ether1,ether2 duration=5
 ```
 
+CLI reference: [`/interface/monitor-traffic`](https://manual.mikrotik.com/docs/cli-reference/interface/monitor-traffic/#interface-monitor-traffic)
+
 Several interfaces appear side by side, and `aggregate` shows the whole router. Use it to see whether a new VLAN or bridge port passes traffic at all. To see which device or connection causes the traffic, use Torch (C.07). [[6a]]
 
 `rx-drops-per-second` and `tx-drops-per-second` in the same output should stay at 0. The counter `tx-queue-drops-per-second` belongs to the queues (Chapter K), not to the cable. [[6b]]
@@ -110,6 +112,8 @@ flowchart LR
 /interface/ethernet/print
 ```
 
+CLI reference: [`/interface`](https://manual.mikrotik.com/docs/cli-reference/interface/#interface) · [`/interface/ethernet`](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/#interface-ethernet)
+
 Note `mtu`, `l2mtu`, and `max-l2mtu` on ether2. [[2b]]
 
 ### Step 2 — Monitor the laptop port
@@ -118,7 +122,7 @@ Note `mtu`, `l2mtu`, and `max-l2mtu` on ether2. [[2b]]
 /interface/ethernet/monitor ether2
 ```
 
-Source: [[1c]]
+CLI reference: [`/interface/ethernet/monitor`](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/monitor/#interface-ethernet-monitor) · Source: [[1c]]
 
 Record `status`, `auto-negotiation`, and `rate`. Press Ctrl+C to stop.
 
@@ -128,7 +132,7 @@ Record `status`, `auto-negotiation`, and `rate`. Press Ctrl+C to stop.
 /interface/ethernet/print stats
 ```
 
-Source: [[1d]]
+CLI reference: [`/interface/ethernet`](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/#interface-ethernet) · Source: [[1d]]
 
 ### Step 4 — Test the cable
 
@@ -136,7 +140,7 @@ Source: [[1d]]
 /interface/ethernet/cable-test ether2
 ```
 
-Source: [[1e]]
+CLI reference: [`/interface/ethernet/cable-test`](https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/cable-test/#interface-ethernet-cable-test) · Source: [[1e]]
 
 Repeat on an empty port to see the difference.
 
@@ -147,7 +151,7 @@ Repeat on an empty port to see the difference.
 /ping 8.8.8.8 size=1400 do-not-fragment count=2
 ```
 
-Source: [[3]]
+CLI reference: [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping) · Source: [[3]]
 
 Increase or decrease `size` until you find the largest size that passes.
 
