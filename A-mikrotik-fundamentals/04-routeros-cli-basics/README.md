@@ -6,14 +6,16 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 A.02 opened the RouterOS console. This topic teaches how to move around in it, read configuration, change a setting safely, and undo a mistake. The same skills are then shown in WinBox.
 
@@ -23,17 +25,17 @@ After this topic you can:
 - Use `print`, `set`, `enable`, `disable`, `find`, and `comment`.
 - Protect yourself with safe mode and undo a change.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 Every later topic gives CLI commands. Reading them is easier once you know how the menu tree works, and you will make fewer mistakes once you know how to target the right item. Safe mode and undo matter as soon as you configure a router over the network: a wrong firewall or address change can cut you off from it.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [A.02 — Connecting to RouterOS Using WinBox](../02-connecting-to-routeros-using-winbox/README.md) | You need a working CLI and WinBox login. |
 
-## Theory
+## 📚 Theory
 
 ### The prompt and the menu tree
 
@@ -87,7 +89,7 @@ Ctrl+X (or F4) turns on safe mode, and the prompt shows `<SAFE>`. If the session
 A.02 Log in ──► A.04 Move around and change things safely ──► A.05 Reset ──► A.06 Users and security ──► every later topic
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
@@ -96,7 +98,7 @@ A.02 Log in ──► A.04 Move around and change things safely ──► A.05 R
 | WinBox version | `TODO` |
 | Starting state | Default configuration, internet access from [A.03](../03-lab-internet-access/README.md) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Explore the menu tree
 
@@ -110,7 +112,7 @@ print
 
 Then type `/ip/` and press Tab twice to list the submenus, and press F1 inside `/ip/address`. [1]
 
-`TODO` ![Step 1](images/cli/01-menu-tree.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-menu-tree.png`
 
 ### Step 2 — Read the interface list
 
@@ -123,7 +125,7 @@ Read the flag legend at the top of the output and find `R` (running) on ether2, 
 > [!CAUTION]
 > **Privacy:** use plain `print`. `print detail` shows MAC addresses; if you capture it, cover them. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 2](images/cli/02-interface-print.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-interface-print.png`
 
 ### Step 3 — Add a comment by name
 
@@ -134,7 +136,7 @@ Read the flag legend at the top of the output and find `R` (running) on ether2, 
 
 The comment appears above the item. We used the name `ether3`, not a number. [1]
 
-`TODO` ![Step 3](images/cli/03-comment.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-comment.png`
 
 ### Step 4 — Select an item with `find`
 
@@ -147,7 +149,7 @@ The comment appears above the item. We used the name `ether3`, not a number. [1]
 
 `find` picks the item by a property, so this works even if the item numbers change. [1] After `disable`, the interface shows the `X` flag. [1]
 
-`TODO` ![Step 4](images/cli/04-find-disable-enable.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-find-disable-enable.png`
 
 ### Step 5 — Undo a change
 
@@ -159,7 +161,7 @@ The comment appears above the item. We used the name `ether3`, not a number. [1]
 
 `/undo` reverts the most recent change. [2] Run it until the comment from Step 3 is gone.
 
-`TODO` ![Step 5](images/cli/05-undo.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/05-undo.png`
 
 ### Step 6 — Practise safe mode
 
@@ -168,7 +170,7 @@ The comment appears above the item. We used the name `ether3`, not a number. [1]
 3. Press Ctrl+D to leave and undo, then log in again. [1]
 4. Run `/interface/print`: the comment is gone.
 
-`TODO` ![Step 6](images/cli/06-safe-mode.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/06-safe-mode.png`
 
 ### Verify (CLI)
 
@@ -179,11 +181,11 @@ The comment appears above the item. We used the name `ether3`, not a number. [1]
 | After `/undo` | Comment removed [2] | `TODO` |
 | After Ctrl+D in safe mode | Change undone [1] | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 Method A undid its own changes, so the router is back where it started. Check with `/interface/print` that ether3 has no comment and is enabled. No reset is needed.
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name and button against WinBox v4 while taking the screenshots.
@@ -192,31 +194,31 @@ Method A undid its own changes, so the router is back where it started. Check wi
 
 Open **Interfaces** and **IP → Addresses**. These windows show the same lists as `/interface/print` and `/ip/address/print`.
 
-`TODO` ![Step 1](images/gui/01-interfaces-window.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-interfaces-window.png`
 
 ### Step 2 — Add a comment
 
 Select **ether3** and use the comment button (or open the item and fill in **Comment**). Enter `spare LAN port`.
 
-`TODO` ![Step 2](images/gui/02-comment.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-comment.png`
 
 ### Step 3 — Disable and enable
 
 Select ether3 and use the disable and enable buttons. Watch the item change state in the list.
 
-`TODO` ![Step 3](images/gui/03-disable-enable.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-disable-enable.png`
 
 ### Step 4 — Undo
 
 Use WinBox's undo button, then check that the comment is gone. The change history is the same one `/system/history/print` shows. [2]
 
-`TODO` ![Step 4](images/gui/04-undo.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/04-undo.png`
 
 ### Step 5 — Safe mode
 
 Click **Safe Mode**, change the comment again, and then disconnect without leaving safe mode. Log in again and check that the change was undone.
 
-`TODO` ![Step 5](images/gui/05-safe-mode.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/05-safe-mode.png`
 
 ### Verify (WinBox)
 
@@ -227,7 +229,7 @@ Click **Safe Mode**, change the comment again, and then disconnect without leavi
 | Undo | Comment removed | `TODO` |
 | Safe mode disconnect | Change undone | `TODO` |
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -236,7 +238,7 @@ Click **Safe Mode**, change the comment again, and then disconnect without leavi
 | `/undo` does nothing after a reboot | History is cleared on reboot [2] | Use a backup or export (A.07). |
 | Safe mode did not undo a reset | Safe mode ignores commands that need a reboot [1] | Use the reset button procedure (A.05). |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -248,13 +250,13 @@ Click **Safe Mode**, change the comment again, and then disconnect without leavi
 | Ctrl+X / F4 | Safe mode [1] |
 | `/undo`, `/redo`, `/system/history/print` | Last 100 changes until reboot [2] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - The same general commands work in every menu, and both space and `/` separate menu levels.
 - Item numbers belong to one `print` output; use names or `find` for anything that matters.
 - Turn on safe mode before a change that could cut your connection.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
 2. [RouterOS Manual — Configuration Management](https://manual.mikrotik.com/docs/getting-started/configuration-management/)
@@ -263,4 +265,4 @@ Click **Safe Mode**, change the comment again, and then disconnect without leavi
 
 **Previous:** [A.03 — Lab Internet Access](../03-lab-internet-access/README.md) · **Next:** [A.05 — Default Configuration and Reset](../05-default-configuration-and-reset/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
