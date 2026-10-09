@@ -79,6 +79,8 @@ RouterOS can split the routing work over several processes. That is faster on a 
 /routing/stats/process/print
 ```
 
+CLI reference: [`/routing/settings`](https://manual.mikrotik.com/docs/cli-reference/routing/settings/#routing-settings) · [`/routing/stats/process`](https://manual.mikrotik.com/docs/cli-reference/routing/stats/process/#routing-stats-process)
+
 The first command shows the setting. The second one lists the processes with their tasks and memory. [[8]] For static routes the difference does not matter. It does when a small router also has to run OSPF.
 
 ### How it connects
@@ -139,6 +141,8 @@ From PC-A, ping `10.2.2.10` (PC-B): it fails. R1's table has no route to `10.2.2
 /ip/route/print
 ```
 
+CLI reference: [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route)
+
 ### Step 3 — Add routes in both directions
 
 R1:
@@ -153,7 +157,7 @@ R2:
 /ip/route/add dst-address=10.1.1.0/24 gateway=10.0.12.1
 ```
 
-Source: [[2]]
+CLI reference: [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · Source: [[2]]
 
 Ping again: it works.
 
@@ -165,7 +169,7 @@ From R1:
 /tool/traceroute 10.2.2.10 count=1
 ```
 
-Source: [[4]]
+CLI reference: [`/tool/traceroute`](https://manual.mikrotik.com/docs/cli-reference/tool/traceroute/#tool-traceroute) · Source: [[4]]
 
 Two hops: R2, then PC-B.
 
@@ -179,7 +183,9 @@ Add a second link `10.0.21.0/30` between R1 ether3 (`.1`) and R2 ether3 (`.2`), 
 /ip/route/print where dst-address=10.2.2.0/24
 ```
 
-[[1d]][[3a]] Disable R2 ether1 and watch the distance-2 route become active. Add the mirror routes on R2.
+CLI reference: [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route) · Source: [[1d]][[3a]]
+
+Disable R2 ether1 and watch the distance-2 route become active. Add the mirror routes on R2.
 
 ### Verify (CLI)
 
@@ -200,6 +206,8 @@ and on R2:
 ```routeros
 /ip/route/remove [find dst-address=10.1.1.0/24]
 ```
+
+CLI reference: [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route)
 
 ## 🪟 Method B — WinBox (GUI)
 
