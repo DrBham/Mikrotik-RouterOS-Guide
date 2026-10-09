@@ -125,6 +125,12 @@ R2:
 /ip/address/add address=10.2.2.1/24 interface=ether2
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `interface` | The interface that gets the address. |
+
+Full argument list: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 ### Step 2 — Show the problem
 
 From PC-A, ping `10.2.2.10` (PC-B): it fails. R1's table has no route to `10.2.2.0/24`.
