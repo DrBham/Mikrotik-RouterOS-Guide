@@ -100,6 +100,13 @@ LAN-A 10.1.1.0/24          Transit 10.0.12.0/30           LAN-B 10.2.2.0/24
 | R1, R2 | MikroTik CHR in GNS3 |
 | PC-A, PC-B | GNS3 VPCS or Linux hosts |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Two CHRs and two VPCS in GNS3. Is `ether1` your management port? [Move all ports up by one](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#labs-with-two-or-more-routers). |
+| hAP lite | ❌ No | The lab needs two routers. |
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Addresses
