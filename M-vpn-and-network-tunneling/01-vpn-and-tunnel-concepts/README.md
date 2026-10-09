@@ -47,10 +47,12 @@ Every tunnel adds headers, which lowers the usable MTU:
 | Tunnel | Overhead | MTU on a 1500-byte path |
 | --- | --- | --- |
 | GRE over IPv4 | 24 bytes | 1476 [[1b]] |
+| IPIP over IPv4 | 20 bytes | 1480 [[10a]] |
 | EoIP | 42 bytes | 1458 [[3c]] |
 | L2TP | | 1450 default [[5b]] |
+| PPTP | | 1450 default [[7a]] |
 
-Fragmentation or MSS clamping (C.04) handles the difference.
+The numbers add up. A GRE tunnel over a PPPoE link has 1492 − 24 = 1468 bytes. Packets that are too large must be fragmented, and packets that must not be fragmented are lost. For TCP, lower the segment size with an MSS rule (C.04). [[11]]
 
 ### What the firewall sees
 
@@ -126,10 +128,11 @@ Each citation number opens the exact section of the source.
 4. [RouterOS Manual — IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/): [[4a]] Choose a setup · [[4b]] top of the page · [[4c]] How IKE works · [[4d]] The configuration menus
 5. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/): [[5a]] top of the page · [[5b]] Send large packets and bridge Ethernet · [[5c]] Set up a server and a client
 6. [RouterOS Manual — Virtual Private Networks](https://manual.mikrotik.com/docs/virtual-private-networks/)
-7. [RouterOS Manual — PPTP](https://manual.mikrotik.com/docs/virtual-private-networks/pptp/): [[7b]] top of the page
+7. [RouterOS Manual — PPTP](https://manual.mikrotik.com/docs/virtual-private-networks/pptp/): [[7a]] MTU · [[7b]] top of the page
 8. [RouterOS Manual — Firewall and routing for IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing/): [[8]] Allow IKE and ESP
 9. [RouterOS Manual — SSTP](https://manual.mikrotik.com/docs/virtual-private-networks/sstp/)
 10. [RouterOS Manual — IPIP](https://manual.mikrotik.com/docs/virtual-private-networks/ipip/): [[10a]] How the tunnel works · [[10b]] Filter tunnel traffic
+11. [RouterOS Manual — Mangle](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/): [[11]] Change MSS
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/ "GRE › top of the page"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/#how-the-tunnel-works "GRE › How the tunnel works"
@@ -148,11 +151,13 @@ Each citation number opens the exact section of the source.
 [5b]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#send-large-packets-and-bridge-ethernet "L2TP › Send large packets and bridge Ethernet"
 [5c]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#set-up-a-server-and-a-client "L2TP › Set up a server and a client"
 [6]: https://manual.mikrotik.com/docs/virtual-private-networks/ "Virtual Private Networks › top of the page"
+[7a]: https://manual.mikrotik.com/docs/virtual-private-networks/pptp/#mtu "PPTP › MTU"
 [7b]: https://manual.mikrotik.com/docs/virtual-private-networks/pptp/ "PPTP › top of the page"
 [8]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing/#allow-ike-and-esp "Firewall and routing for IPsec › Allow IKE and ESP"
 [9]: https://manual.mikrotik.com/docs/virtual-private-networks/sstp/ "SSTP › top of the page"
 [10a]: https://manual.mikrotik.com/docs/virtual-private-networks/ipip/#how-the-tunnel-works "IPIP › How the tunnel works"
 [10b]: https://manual.mikrotik.com/docs/virtual-private-networks/ipip/#filter-tunnel-traffic "IPIP › Filter tunnel traffic"
+[11]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle/#change-mss "Mangle › Change MSS"
 
 ---
 
