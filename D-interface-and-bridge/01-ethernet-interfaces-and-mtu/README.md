@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -221,6 +221,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Keep auto-negotiation on at both ends.
 - Rising FCS errors mean a physical problem, not a configuration one.
 - "Small works, large fails" is an MTU problem.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. A port shows `rate: 100Mbps` and `full-duplex: no`. What is the likely cause?</b></summary>
+
+One end is forced to a fixed link mode while the other end still negotiates. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. Which value has to grow when you add a VLAN tag, `mtu` or `l2mtu`?</b></summary>
+
+`l2mtu`. The IP packet stays the same size; the tag needs extra room in the frame. [[2b]]
+
+</details>
+
+<details>
+<summary><b>3. `/ping 8.8.8.8 size=1501 do-not-fragment` fails at once. Who rejects the packet?</b></summary>
+
+Your own router: the packet is larger than the MTU of its outgoing interface. [[2a]]
+
+</details>
+
+<details>
+<summary><b>4. Can you test gigabit speed with auto-negotiation off?</b></summary>
+
+No. Gigabit twisted-pair links need auto-negotiation. [[1a]]
+
+</details>
 
 ## 📖 References
 
