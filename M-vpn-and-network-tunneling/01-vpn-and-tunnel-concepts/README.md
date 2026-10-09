@@ -104,6 +104,8 @@ M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpo
 /interface/print where type~"wg|gre|eoip|l2tp"
 ```
 
+CLI reference: [`/interface`](https://manual.mikrotik.com/docs/cli-reference/interface/#interface)
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
