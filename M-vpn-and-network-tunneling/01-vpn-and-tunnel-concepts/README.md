@@ -60,10 +60,14 @@ WireGuard identifies each peer by its public key; the private key never leaves t
 
 | Need | Good fit |
 | --- | --- |
-| Join two offices, both MikroTik | WireGuard (M.02) |
-| Phones and laptops connecting in | WireGuard (M.03) or L2TP/IPsec (M.04) |
-| One LAN across two sites | EoIP, encrypted (M.05) |
-| Third-party firewall at the other end | IPsec IKEv2 (M.06) |
+| Two sites or remote users, strong encryption, little configuration | WireGuard (M.02, M.03) [[6]] |
+| Remote users with a name and a password, client built into Windows | L2TP with IPsec (M.04), or SSTP [[6]] |
+| Remote users in a network where only web traffic passes | SSTP, or OpenVPN over TCP [[6]] |
+| A device of another vendor, standard and encrypted | IPsec (M.06) [[6]] |
+| IP packets between two routers, no encryption needed | GRE or IPIP (M.05) [[6]] |
+| Ethernet frames between two sites | EoIP (M.05), or L2TP Ether [[6]] |
+
+PPTP is still in RouterOS, but it is not secure. Use it only for old clients that support nothing else. [[7b]]
 
 ### How it connects
 
@@ -107,6 +111,8 @@ Each citation number opens the exact section of the source.
 3. [RouterOS Manual — EoIP](https://manual.mikrotik.com/docs/virtual-private-networks/eoip/): [[3a]] top of the page · [[3b]] Encrypting the tunnel · [[3c]] How the tunnel works
 4. [RouterOS Manual — IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/): [[4a]] Choose a setup · [[4b]] top of the page · [[4c]] How IKE works · [[4d]] The configuration menus
 5. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/): [[5a]] top of the page · [[5b]] Send large packets and bridge Ethernet · [[5c]] Set up a server and a client
+6. [RouterOS Manual — Virtual Private Networks](https://manual.mikrotik.com/docs/virtual-private-networks/)
+7. [RouterOS Manual — PPTP](https://manual.mikrotik.com/docs/virtual-private-networks/pptp/): [[7b]] top of the page
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/ "GRE › top of the page"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/#how-the-tunnel-works "GRE › How the tunnel works"
@@ -123,6 +129,8 @@ Each citation number opens the exact section of the source.
 [5a]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/ "L2TP › top of the page"
 [5b]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#send-large-packets-and-bridge-ethernet "L2TP › Send large packets and bridge Ethernet"
 [5c]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#set-up-a-server-and-a-client "L2TP › Set up a server and a client"
+[6]: https://manual.mikrotik.com/docs/virtual-private-networks/ "Virtual Private Networks › top of the page"
+[7b]: https://manual.mikrotik.com/docs/virtual-private-networks/pptp/ "PPTP › top of the page"
 
 ---
 
