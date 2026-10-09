@@ -85,8 +85,15 @@ E.06 scripts ──► Chapter N Netwatch up/down scripts ──► Chapter Q lo
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite (RB941-2nD) |
+| Device | MikroTik hAP lite (RB941-2nD) or a CHR |
 | Starting state | E.04 done (NTP synchronised) |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Continue with the CHR from E.04. |
+| hAP lite | ✅ Yes | Allow the scheduler in device mode first. The note at the end of the theory section shows how. |
 
 **Topology**
 
