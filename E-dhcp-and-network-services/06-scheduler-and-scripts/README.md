@@ -136,7 +136,9 @@ flowchart LR
 }
 ```
 
-[[1b]][[2e]] The backup is saved without a password here; add `password=` for a real router (A.07).
+CLI reference: [`/system/script`](https://manual.mikrotik.com/docs/cli-reference/system/script/#system-script) · [`/system/backup/save`](https://manual.mikrotik.com/docs/cli-reference/system/backup/save/#system-backup-save) · Source: [[1b]][[2e]]
+
+The backup is saved without a password here; add `password=` for a real router (A.07).
 
 ### Step 2 — Run it once by hand
 
@@ -146,7 +148,7 @@ flowchart LR
 /log/print where message~"nightly"
 ```
 
-Source: [[2e]]
+CLI reference: [`/system/script`](https://manual.mikrotik.com/docs/cli-reference/system/script/#system-script) · [`/file`](https://manual.mikrotik.com/docs/cli-reference/file/#file) · [`/log`](https://manual.mikrotik.com/docs/cli-reference/log/#log) · Source: [[2e]]
 
 ### Step 3 — Schedule it
 
@@ -155,13 +157,15 @@ Source: [[2e]]
 /system/scheduler/print detail
 ```
 
-Source: [[2e]]
+CLI reference: [`/system/scheduler`](https://manual.mikrotik.com/docs/cli-reference/system/scheduler/#system-scheduler) · Source: [[2e]]
 
 ### Step 4 — Test with a short interval
 
 ```routeros
 /system/scheduler/set nightly-backup interval=2m start-time=startup
 ```
+
+CLI reference: [`/system/scheduler`](https://manual.mikrotik.com/docs/cli-reference/system/scheduler/#system-scheduler)
 
 Wait two minutes and check `run-count` and the log, then set it back to `start-time=03:00:00 interval=1d`.
 
@@ -180,6 +184,8 @@ Wait two minutes and check `run-count` and the log, then set it back to `start-t
 /system/script/remove nightly-backup
 /file/remove [find name~"nightly"]
 ```
+
+CLI reference: [`/system/scheduler`](https://manual.mikrotik.com/docs/cli-reference/system/scheduler/#system-scheduler) · [`/system/script`](https://manual.mikrotik.com/docs/cli-reference/system/script/#system-script) · [`/file`](https://manual.mikrotik.com/docs/cli-reference/file/#file)
 
 ## 🪟 Method B — WinBox (GUI)
 
