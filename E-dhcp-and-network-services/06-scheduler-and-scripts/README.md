@@ -61,6 +61,20 @@ The manual's example: a script that saves a backup and an export, scheduled dail
 > [!NOTE]
 > For time-based firewall rules, the manual suggests the firewall `time` matcher instead of the scheduler. [[2f]]
 
+### Send the result by e-mail
+
+A backup on the router is lost with the router. The e-mail tool can send it away every night:
+
+```routeros
+/tool/e-mail/set server=smtp.example.com port=587 tls=starttls from=router@example.com user=router@example.com password=YOUR_MAIL_PASSWORD
+/tool/e-mail/send to=admin@example.com subject="nightly export" file=nightly.rsc
+```
+
+Port and `tls` belong together: 587 with `starttls`, 465 with `yes`. [[4a]] Always set `from`, because many servers refuse a message with an empty sender. [[4b]] An export hides passwords by default [[4c]]; a binary backup keeps them, and without a password it is not even encrypted [[5]]. Do not mail such a file.
+
+> [!IMPORTANT]
+> Neither e-mail nor the scheduler works in the device mode `home`. [[4d]][[2a]] Check it with `/system/device-mode/print`.
+
 ### How it connects
 
 ```text
@@ -192,6 +206,8 @@ Each citation number opens the exact section of the source.
 1. [RouterOS Manual — Scripting](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[1a]] Command-line · [[1b]] Global commands · [[1c]] Local scope · [[1d]] Global scope · [[1e]] Constant Escape Sequences
 2. [RouterOS Manual — Scheduler](https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/): [[2a]] top of the page · [[2b]] Start time and interval · [[2c]] Reboots and the clock · [[2d]] Permissions · [[2e]] Run a script every day · [[2f]] Run on selected weekdays · [[2g]] Run a script at startup
 3. [RouterOS CLI Reference — system/script](https://manual.mikrotik.com/docs/cli-reference/system/script/): [[3]] system/script
+4. [RouterOS Manual — Email](https://manual.mikrotik.com/docs/system-information-and-utilities/e-mail/): [[4a]] Configure the SMTP server · [[4b]] Send a message · [[4c]] Email the configuration export every day · [[4d]] top of the page
+5. [RouterOS Manual — Backup](https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/): [[5]] Save a backup
 
 [1a]: https://manual.mikrotik.com/docs/developer-guides/scripting/#command-line "Scripting › Command-line"
 [1b]: https://manual.mikrotik.com/docs/developer-guides/scripting/#global-commands "Scripting › Global commands"
@@ -206,6 +222,11 @@ Each citation number opens the exact section of the source.
 [2f]: https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/#run-on-selected-weekdays "Scheduler › Run on selected weekdays"
 [2g]: https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/#run-a-script-at-startup "Scheduler › Run a script at startup"
 [3]: https://manual.mikrotik.com/docs/cli-reference/system/script/#system-script "system/script › system/script"
+[4a]: https://manual.mikrotik.com/docs/system-information-and-utilities/e-mail/#configure-the-smtp-server "Email › Configure the SMTP server"
+[4b]: https://manual.mikrotik.com/docs/system-information-and-utilities/e-mail/#send-a-message "Email › Send a message"
+[4c]: https://manual.mikrotik.com/docs/system-information-and-utilities/e-mail/#email-the-configuration-export-every-day "Email › Email the configuration export every day"
+[4d]: https://manual.mikrotik.com/docs/system-information-and-utilities/e-mail/ "Email › top of the page"
+[5]: https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/#save-a-backup "Backup › Save a backup"
 
 ---
 
