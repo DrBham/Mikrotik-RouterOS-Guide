@@ -99,6 +99,13 @@ Leads to    M.05 EoIP and GRE Tunnels
 | Client | Second CHR (or Windows built-in VPN client) |
 | Server address | Documentation address `203.0.113.1` in commands; replace with yours |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Two CHRs, or one CHR and Windows. |
+| hAP lite | ✅ Yes | As the server. The client is a Windows PC in the network of `ether1`. |
+
 **Topology**
 
 ```mermaid
