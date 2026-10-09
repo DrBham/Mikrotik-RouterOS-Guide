@@ -52,6 +52,20 @@ Every tunnel adds headers, which lowers the usable MTU:
 
 Fragmentation or MSS clamping (C.04) handles the difference.
 
+### What the firewall sees
+
+| Tunnel | Runs over | Encrypted by itself? |
+| --- | --- | --- |
+| WireGuard | UDP, the port that you choose in `listen-port` | Yes |
+| IPsec | UDP 500; UDP 4500 with NAT in between; ESP, IP protocol 50 [[8]] | Yes |
+| L2TP | UDP 1701 [[5a]] | No |
+| SSTP | TCP 443, inside TLS [[9]] | Yes |
+| PPTP | TCP 1723 and GRE [[7b]] | Weak, not secure [[7b]] |
+| GRE, EoIP | IP protocol 47 [[1c]] [[3c]] | No |
+| IPIP | IP protocol 4 [[10a]] | No |
+
+The RouterOS firewall calls protocol 4 `ipencap`. The name `ipip` means protocol 94, so a rule with `protocol=ipip` never matches an IPIP tunnel. [[10b]]
+
 ### Keys and peers
 
 WireGuard identifies each peer by its public key; the private key never leaves the router, and only public keys are exchanged. [[2c]] IPsec uses a pre-shared key or certificates, with phase 1 and phase 2 parameters that must match on both sides. [[4c]]
@@ -106,16 +120,20 @@ M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpo
 
 Each citation number opens the exact section of the source.
 
-1. [RouterOS Manual — GRE](https://manual.mikrotik.com/docs/virtual-private-networks/gre/): [[1a]] top of the page · [[1b]] How the tunnel works
+1. [RouterOS Manual — GRE](https://manual.mikrotik.com/docs/virtual-private-networks/gre/): [[1a]] top of the page · [[1b]] How the tunnel works · [[1c]] Troubleshooting
 2. [RouterOS Manual — WireGuard](https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/): [[2a]] The vrf parameter in the WireGuard context · [[2b]] top of the page · [[2c]] WireGuard interface configuration
 3. [RouterOS Manual — EoIP](https://manual.mikrotik.com/docs/virtual-private-networks/eoip/): [[3a]] top of the page · [[3b]] Encrypting the tunnel · [[3c]] How the tunnel works
 4. [RouterOS Manual — IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/): [[4a]] Choose a setup · [[4b]] top of the page · [[4c]] How IKE works · [[4d]] The configuration menus
 5. [RouterOS Manual — L2TP](https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/): [[5a]] top of the page · [[5b]] Send large packets and bridge Ethernet · [[5c]] Set up a server and a client
 6. [RouterOS Manual — Virtual Private Networks](https://manual.mikrotik.com/docs/virtual-private-networks/)
 7. [RouterOS Manual — PPTP](https://manual.mikrotik.com/docs/virtual-private-networks/pptp/): [[7b]] top of the page
+8. [RouterOS Manual — Firewall and routing for IPsec](https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing/): [[8]] Allow IKE and ESP
+9. [RouterOS Manual — SSTP](https://manual.mikrotik.com/docs/virtual-private-networks/sstp/)
+10. [RouterOS Manual — IPIP](https://manual.mikrotik.com/docs/virtual-private-networks/ipip/): [[10a]] How the tunnel works · [[10b]] Filter tunnel traffic
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/ "GRE › top of the page"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/#how-the-tunnel-works "GRE › How the tunnel works"
+[1c]: https://manual.mikrotik.com/docs/virtual-private-networks/gre/#troubleshooting "GRE › Troubleshooting"
 [2a]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#the-vrf-parameter-in-the-wireguard-context "WireGuard › The vrf parameter in the WireGuard context"
 [2b]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/ "WireGuard › top of the page"
 [2c]: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard/#wireguard-interface-configuration "WireGuard › WireGuard interface configuration"
@@ -131,6 +149,10 @@ Each citation number opens the exact section of the source.
 [5c]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#set-up-a-server-and-a-client "L2TP › Set up a server and a client"
 [6]: https://manual.mikrotik.com/docs/virtual-private-networks/ "Virtual Private Networks › top of the page"
 [7b]: https://manual.mikrotik.com/docs/virtual-private-networks/pptp/ "PPTP › top of the page"
+[8]: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing/#allow-ike-and-esp "Firewall and routing for IPsec › Allow IKE and ESP"
+[9]: https://manual.mikrotik.com/docs/virtual-private-networks/sstp/ "SSTP › top of the page"
+[10a]: https://manual.mikrotik.com/docs/virtual-private-networks/ipip/#how-the-tunnel-works "IPIP › How the tunnel works"
+[10b]: https://manual.mikrotik.com/docs/virtual-private-networks/ipip/#filter-tunnel-traffic "IPIP › Filter tunnel traffic"
 
 ---
 
