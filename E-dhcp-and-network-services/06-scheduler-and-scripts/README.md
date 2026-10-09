@@ -58,6 +58,12 @@ The manual's example: a script that saves a backup and an export, scheduled dail
 /system/scheduler/add name=nightly-backup start-time=03:00:00 interval=1d on-event=nightly-backup
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `file=nightly` | Writes the export to `nightly.rsc` instead of the terminal. |
+
+Full argument list: [`/system/script`](https://manual.mikrotik.com/docs/cli-reference/system/script/#system-script) · [`/system/backup/save`](https://manual.mikrotik.com/docs/cli-reference/system/backup/save/#system-backup-save) · [`/system/scheduler`](https://manual.mikrotik.com/docs/cli-reference/system/scheduler/#system-scheduler)
+
 > [!NOTE]
 > For time-based firewall rules, the manual suggests the firewall `time` matcher instead of the scheduler. [[2f]]
 
@@ -69,6 +75,17 @@ A backup on the router is lost with the router. The e-mail tool can send it away
 /tool/e-mail/set server=smtp.example.com port=587 tls=starttls from=router@example.com user=router@example.com password=YOUR_MAIL_PASSWORD
 /tool/e-mail/send to=admin@example.com subject="nightly export" file=nightly.rsc
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `server=smtp.example.com` | The mail server that accepts the messages. |
+| `port=587` | Port of the mail server; the default is 25. |
+| `user=router@example.com` | User name for the login on the mail server. |
+| `to=admin@example.com` | The recipient. |
+| `subject="nightly export"` | The subject line. |
+| `file=nightly.rsc` | The file to attach. |
+
+Full argument list: [`/tool/e-mail`](https://manual.mikrotik.com/docs/cli-reference/tool/e-mail/#tool-e-mail) · [`/tool/e-mail/send`](https://manual.mikrotik.com/docs/cli-reference/tool/e-mail/send/#tool-e-mail-send)
 
 Port and `tls` belong together: 587 with `starttls`, 465 with `yes`. [[4a]] Always set `from`, because many servers refuse a message with an empty sender. [[4b]] An export hides passwords by default [[4c]]; a binary backup keeps them, and without a password it is not even encrypted [[5]]. Do not mail such a file.
 
