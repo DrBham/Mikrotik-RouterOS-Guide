@@ -70,6 +70,17 @@ If you forget `distance=2` on the backup route in Step 5, you get this load shar
 
 Router A needs a route to router B's LAN, and router B needs a route back to router A's LAN. A missing return route is the most common static-routing mistake: the request arrives, the reply has nowhere to go.
 
+### One routing process on small routers
+
+RouterOS can split the routing work over several processes. That is faster on a router with many cores, but every process needs memory. The setting `single-process` puts all of them into one. It is on by default only on devices with 64 MB of RAM or less, so it is on for the hAP lite with its 32 MB, and a change needs a reboot. [[6]][[7]]
+
+```routeros
+/routing/settings/print
+/routing/stats/process/print
+```
+
+The first command shows the setting. The second one lists the processes with their tasks and memory. [[8]] For static routes the difference does not matter. It does when a small router also has to run OSPF.
+
 ### How it connects
 
 ```text
@@ -227,6 +238,9 @@ Each citation number opens the exact section of the source.
 3. [RouterOS Manual — Failover (WAN Backup)](https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/): [[3a]] Check the gateways · [[3b]] top of the page
 4. [RouterOS Manual — Traceroute](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/): [[4]] Trace the path to a host
 5. [RouterOS Manual — Networking Fundamentals](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/): [[5]] Point-to-point addressing
+6. [RouterOS CLI Reference — routing/settings](https://manual.mikrotik.com/docs/cli-reference/routing/settings/): [[6]] routing/settings
+7. [MikroTik Hardware Manual — hAP lite](https://manual.mikrotik.com/hardware/hap-lite): [[7]] Specifications
+8. [RouterOS Manual — Routing Protocol Multi-core Support](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support/): [[8]] Monitor the processes
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#connected-networks "Routing decision › Connected networks"
 [1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision/#nexthop-lookup "Routing decision › Nexthop lookup"
@@ -239,6 +253,9 @@ Each citation number opens the exact section of the source.
 [3b]: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup/ "Failover (WAN Backup) › top of the page"
 [4]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute/#trace-the-path-to-a-host "Traceroute › Trace the path to a host"
 [5]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/#point-to-point-addressing "Networking Fundamentals › Point-to-point addressing"
+[6]: https://manual.mikrotik.com/docs/cli-reference/routing/settings/#routing-settings "routing/settings › routing/settings"
+[7]: https://manual.mikrotik.com/hardware/hap-lite#specifications "hAP lite › Specifications"
+[8]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support/#monitor-the-processes "Routing Protocol Multi-core Support › Monitor the processes"
 
 ---
 
