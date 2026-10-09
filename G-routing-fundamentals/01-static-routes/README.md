@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -249,6 +249,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Every static route needs a matching route back.
 - Use distance and `check-gateway` for a simple backup path.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The router knows `10.2.0.0/16` with distance 1 and `10.2.2.0/24` with distance 10. Which route does a packet to `10.2.2.10` use?</b></summary>
+
+The `/24`. The most specific route wins, and distance only decides between routes to the same destination. [[1c]]
+
+</details>
+
+<details>
+<summary><b>2. PC-A's ping reaches PC-B, but no reply comes back. R1 is correct. What is missing?</b></summary>
+
+The route to `10.1.1.0/24` on R2. PC-B's reply reaches R2 and has no way back.
+
+</details>
+
+<details>
+<summary><b>3. The port of R1 stays up, but R2 has crashed. When does the backup route take over?</b></summary>
+
+With `check-gateway=ping`, after about 20 seconds. [[3a]] Without it, never: the gateway address is still in a connected network, so the route stays active. [[1d]]
+
+</details>
+
+<details>
+<summary><b>4. Why does `gateway=ether1` fail for a route to the internet?</b></summary>
+
+On Ethernet the router asks for the MAC address of the final destination itself, and no host in that network answers. [[1e]]
+
+</details>
 
 ## 📖 References
 
