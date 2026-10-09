@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -228,6 +228,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Schedule backups instead of remembering them.
 - Test a schedule with a short interval, then set the real one.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. A script must run at 03:00 every night. Which two scheduler properties do you set?</b></summary>
+
+`start-time=03:00:00` and `interval=1d`. [[2e]]
+
+</details>
+
+<details>
+<summary><b>2. What happens with `interval=0s`?</b></summary>
+
+The entry runs once and stays in the list with `run-count=1`. [[2b]]
+
+</details>
+
+<details>
+<summary><b>3. The script works by hand, but the log shows `not enough permissions (9)` at night. Why?</b></summary>
+
+The entry runs with its own policies, and one command needs a policy that the entry does not have. [[2d]]
+
+</details>
+
+<details>
+<summary><b>4. Why does the script use fixed file names instead of the date?</b></summary>
+
+The files overwrite the ones of the previous night, so they do not fill the flash. [[2e]]
+
+</details>
 
 ## 📖 References
 
