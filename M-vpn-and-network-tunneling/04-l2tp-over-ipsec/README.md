@@ -46,6 +46,24 @@ A RouterOS client [[1a]]:
 /interface/l2tp-client/add name=l2tp-office connect-to=203.0.113.1 user=alice password=Example-pass-1 disabled=no
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name=vpn-pool` | Name of the address pool. |
+| `ranges=10.0.0.10-10.0.0.100` | First and last address the pool can hand out. |
+| `name=vpn` | Name of the profile that users refer to. |
+| `local-address=10.0.0.1` | The router's own address inside the tunnel. |
+| `remote-address=vpn-pool` | The pool that gives the client its address inside the tunnel. |
+| `name=alice` | The user name the client logs in with. |
+| `password=Example-pass-1` | The password for that user name. |
+| `profile=vpn` | The PPP profile applied to this user. |
+| `default-profile=vpn` | The PPP profile used for tunnels to this server. |
+| `name=l2tp-office` | Name of the tunnel interface on the client. |
+| `connect-to=203.0.113.1` | Address of the L2TP server. |
+| `user=alice` | The user name from the server's PPP secret. |
+| `password=Example-pass-1` | The password from the server's PPP secret. |
+
+Full argument list: [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool) · [`/ppp/profile`](https://manual.mikrotik.com/docs/cli-reference/ppp/profile/#ppp-profile) · [`/ppp/secret`](https://manual.mikrotik.com/docs/cli-reference/ppp/secret/#ppp-secret) · [`/interface/l2tp-server/server`](https://manual.mikrotik.com/docs/cli-reference/interface/l2tp-server/server/#interface-l2tp-server-server) · [`/interface/l2tp-client`](https://manual.mikrotik.com/docs/cli-reference/interface/l2tp-client/#interface-l2tp-client)
+
 ### Adding IPsec
 
 L2TP does not encrypt traffic, so the manual recommends IPsec on untrusted paths. [[1b]] With `use-ipsec`, the server and client build the IPsec configuration themselves; both need the same `ipsec-secret`. [[1c]] `use-ipsec=yes` accepts clients with or without IPsec; `required` refuses clients without it. [[1c]]
@@ -68,6 +86,12 @@ With the default firewall, a connected user reaches the devices of the LAN, but 
 ```routeros
 /ppp/profile/set vpn interface-list=LAN
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `interface-list=LAN` | Adds the interface of each connected user to the list `LAN`. |
+
+Full argument list: [`/ppp/profile`](https://manual.mikrotik.com/docs/cli-reference/ppp/profile/#ppp-profile)
 
 To allow less than the whole LAN, use the profile setting `incoming-filter`. [[5b]]
 
@@ -135,6 +159,19 @@ Source: [[1c]]
 /ip/firewall/filter add chain=input action=accept protocol=ipsec-esp in-interface-list=WAN comment="accept IPsec ESP" place-before=[find comment="defconf: drop all not coming from LAN"]
 /ip/firewall/filter add chain=input action=accept protocol=udp dst-port=1701 ipsec-policy=in,ipsec in-interface-list=WAN comment="accept L2TP over IPsec" place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `chain=input` | Checks packets addressed to the router itself. |
+| `action=accept` | Lets the packet through; later rules in the chain are not checked. |
+| `protocol=udp` | Only UDP packets. |
+| `dst-port=500,4500` | Destination port 500,4500 (IKE and IPsec NAT traversal). |
+| `in-interface-list=WAN` | Packets that arrive on an interface in the `WAN` list. |
+| `protocol=ipsec-esp` | Only ESP packets, the encrypted part of IPsec. |
+| `dst-port=1701` | Destination port 1701 (L2TP). |
+| `ipsec-policy=in,ipsec` | Only packets that arrived inside an IPsec tunnel (`in` is the direction, `ipsec` the policy). |
+
+Full argument list: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter)
 
 The rules must stand above the rule that drops everything else, and all three are needed. [[1d]]
 
