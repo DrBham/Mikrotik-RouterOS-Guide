@@ -73,7 +73,7 @@ L2TP does not encrypt traffic, so the manual recommends IPsec on untrusted paths
 /interface/l2tp-client/set l2tp-office use-ipsec=yes ipsec-secret=Example-ipsec-secret-1
 ```
 
-Source: [[1c]]
+CLI reference: [`/interface/l2tp-server/server`](https://manual.mikrotik.com/docs/cli-reference/interface/l2tp-server/server/#interface-l2tp-server-server) · [`/interface/l2tp-client`](https://manual.mikrotik.com/docs/cli-reference/interface/l2tp-client/#interface-l2tp-client) · Source: [[1c]]
 
 ### Firewall
 
@@ -106,6 +106,8 @@ On a home router, the **VPN** option of Quick Set builds an L2TP/IPsec server fo
 ```routeros
 /interface/pptp-server/server/set enabled=no
 ```
+
+CLI reference: [`/interface/pptp-server/server`](https://manual.mikrotik.com/docs/cli-reference/interface/pptp-server/server/#interface-pptp-server-server)
 
 ### How it connects
 
@@ -150,7 +152,7 @@ Enter the four server commands. [[1a]]
 /interface/l2tp-server/server/set use-ipsec=required ipsec-secret=Example-ipsec-secret-1
 ```
 
-Source: [[1c]]
+CLI reference: [`/interface/l2tp-server/server`](https://manual.mikrotik.com/docs/cli-reference/interface/l2tp-server/server/#interface-l2tp-server-server) · Source: [[1c]]
 
 ### Step 3 — Firewall
 
@@ -198,7 +200,7 @@ On the server:
 /ip/ipsec/active-peers/print
 ```
 
-[[1a]][[2]]
+CLI reference: [`/interface/l2tp-client`](https://manual.mikrotik.com/docs/cli-reference/interface/l2tp-client/#interface-l2tp-client) · [`/ppp/active`](https://manual.mikrotik.com/docs/cli-reference/ppp/active/#ppp-active) · [`/ip/ipsec/active-peers`](https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/active-peers/#ip-ipsec-active-peers) · Source: [[1a]][[2]]
 
 ### Verify (CLI)
 
@@ -217,6 +219,8 @@ On the server:
 /ppp/profile/remove vpn
 /ip/pool/remove vpn-pool
 ```
+
+CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/#ip-firewall-filter) · [`/interface/l2tp-server/server`](https://manual.mikrotik.com/docs/cli-reference/interface/l2tp-server/server/#interface-l2tp-server-server) · [`/ppp/secret`](https://manual.mikrotik.com/docs/cli-reference/ppp/secret/#ppp-secret) · [`/ppp/profile`](https://manual.mikrotik.com/docs/cli-reference/ppp/profile/#ppp-profile) · [`/ip/pool`](https://manual.mikrotik.com/docs/cli-reference/ip/pool/#ip-pool)
 
 On the client: `/interface/l2tp-client/remove l2tp-office`.
 
