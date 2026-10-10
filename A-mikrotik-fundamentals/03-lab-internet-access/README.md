@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCNA › Module 1 Introduction](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=2) — default configuration for internet access · [MTCNA › Module 5 Wireless](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=4) — station configuration, scan, registration table
+
 </div>
 
 ## 📝 Overview
