@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCNA › Module 1 Introduction](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=2) — RouterOS logins, IP services · [MTCSE › Module 2 Firewall](https://i.mt.lv/cdn/training_pdf/mtcse_outline_2019181161836.pdf#page=2) — best practices for management access · [MTCSE › Module 5 Securing the Router](https://i.mt.lv/cdn/training_pdf/mtcse_outline_2019181161836.pdf#page=3) — secure connections, default ports
+
 </div>
 
 ## 📝 Overview
