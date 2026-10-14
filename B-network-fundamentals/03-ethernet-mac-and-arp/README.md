@@ -10,6 +10,8 @@
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
+**Certification topics:** [MTCNA › Module 3 DHCP](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=3) — ARP modes and the ARP table · [MTCSWE › Module 1 Introduction](https://i.mt.lv/cdn/training_pdf/mtcswe_outline_202083141326.pdf#page=2) — unicast, multicast, broadcast, MAC learning
+
 </div>
 
 ## 📝 Overview
