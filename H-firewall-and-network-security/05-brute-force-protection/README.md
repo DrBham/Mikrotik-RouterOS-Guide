@@ -51,6 +51,14 @@ Each SSH connection allows up to 9 password attempts, so a fast attacker gets ab
 
 Successful logins also count, so you can block yourself. The manual adds a `secured` address list with an accept rule placed before the counting rules. [1] The rules cover IPv4 only; IPv6 needs the same rules under `/ipv6/firewall/filter`. [1]
 
+### How it connects
+
+```text
+Builds on   H.04 Address Lists and RAW Rules · A.06 Users and Basic Router Security
+This topic  H.05 Brute-Force Protection
+Leads to    I.01 Port Forwarding with dst-nat
+```
+
 ## Lab Environment
 
 | Item | Value |
