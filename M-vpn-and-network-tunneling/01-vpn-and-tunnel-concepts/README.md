@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -119,6 +119,38 @@ CLI reference: [`/interface`](https://manual.mikrotik.com/docs/cli-reference/int
 
 - Decide layer 2 or layer 3 first, then whether you need encryption.
 - Every tunnel lowers the MTU; plan for it.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Site B must receive the DHCP broadcasts of site A. Which kind of tunnel do you need?</b></summary>
+
+A layer 2 tunnel such as EoIP. It carries whole Ethernet frames, also broadcasts. [[3a]] GRE and IPIP carry only IP packets. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. You add `protocol=ipip` to the firewall, and the IPIP tunnel still does not come up. Why?</b></summary>
+
+`ipip` means protocol 94. The tunnel uses protocol 4, which the firewall calls `ipencap`. [[10b]]
+
+</details>
+
+<details>
+<summary><b>3. Can you use an EoIP tunnel over the internet as it is?</b></summary>
+
+It works, but everyone on the path can read the traffic. Set `ipsec-secret` on both ends. [[3b]]
+
+</details>
+
+<details>
+<summary><b>4. A hotel blocks everything except web pages. Which VPN still has a chance?</b></summary>
+
+SSTP. It uses TCP port 443, the port of HTTPS. [[9]]
+
+</details>
 
 ## 📖 References
 
