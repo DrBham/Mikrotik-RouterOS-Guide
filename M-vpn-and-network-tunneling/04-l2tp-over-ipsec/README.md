@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -270,6 +270,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Never run L2TP without IPsec on the internet.
 - L2TP users are ordinary PPP secrets.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. `encoding` is empty in `/ppp/active/print`. What does that tell you?</b></summary>
+
+The link is not encrypted. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. The IPsec peer is established, but no user appears in `/ppp/active`. Which rule is missing?</b></summary>
+
+The one for UDP port 1701 with `ipsec-policy=in,ipsec`. The client connects only when it is in place. [[1d]]
+
+</details>
+
+<details>
+<summary><b>3. Two colleagues in the same hotel cannot be connected at the same time. Why?</b></summary>
+
+They share one NAT address, and L2TP with IPsec does not support that. [[1c]]
+
+</details>
+
+<details>
+<summary><b>4. What is the difference between `use-ipsec=yes` and `use-ipsec=required` on the server?</b></summary>
+
+`yes` also accepts clients without encryption. `required` refuses them. [[1c]]
+
+</details>
 
 ## 📖 References
 
