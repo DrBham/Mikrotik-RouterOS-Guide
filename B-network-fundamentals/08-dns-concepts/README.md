@@ -10,6 +10,8 @@
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
+**Certification topics:** [MTCNA › Module 3 DHCP](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=3) — DNS · [MTCTCE › Module 4 DNS Client, Cache](https://i.mt.lv/cdn/training_pdf/mtctce_outline_2020154113204.pdf#page=3) — DNS client and cache
+
 </div>
 
 ## 📝 Overview
