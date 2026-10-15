@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCNA › Module 8 Tunnels](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=6) — PPPoE client, service-name · [MTCRE › Module 3 VPN](https://i.mt.lv/cdn/training_pdf/mtcre_outline_2019181161836.pdf#page=2) — PPPoE · [MTCUME › Module 3 PPPoE](https://i.mt.lv/cdn/training_pdf/mtcume_outline_2019181161836.pdf#page=3) — PPPoE client configuration
+
 </div>
 
 ## 📝 Overview
