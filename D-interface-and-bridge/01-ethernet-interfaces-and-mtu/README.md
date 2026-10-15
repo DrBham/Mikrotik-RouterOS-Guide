@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCSWE › Module 2 MTU](https://i.mt.lv/cdn/training_pdf/mtcswe_outline_202083141326.pdf#page=2) — MTU, L2MTU, jumbo frames · [MTCNA › Module 9 Tools](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=6) — interface traffic monitor
+
 </div>
 
 ## 📝 Overview
