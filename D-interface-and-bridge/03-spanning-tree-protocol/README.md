@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCSWE › Module 4 Spanning Tree Protocol](https://i.mt.lv/cdn/training_pdf/mtcswe_outline_202083141326.pdf#page=2) — STP and RSTP, bridge priority, port path cost, MSTP
+
 </div>
 
 ## 📝 Overview
