@@ -72,6 +72,15 @@ Leads to    C.03 WAN via Static IP, Route, and DNS · C.04 WAN via PPPoE Client 
 | Laptop | ether2, WinBox by MAC |
 | Starting state | Empty configuration |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"WAN: ether1 or wlan1<br/>DHCP client"| R["hAP lite<br/>empty configuration"]
+    R ---|"ether2, WinBox by MAC"| PC["Laptop"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Start from an empty configuration
@@ -208,6 +217,10 @@ Open **IP → Routes** and **IP → DNS**.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -216,6 +229,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `bound` but no default route | `add-default-route=no` | Set it to `yes`. [2] |
 | Ping 8.8.8.8 works, google.com fails | No DNS servers | `use-peer-dns=yes`, or set static `servers`. [2][3] |
 | WAN address is in `192.168.88.0/24` | Upstream uses the planned LAN subnet | Change the LAN plan (C.01). |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The upstream network must not use `192.168.88.0/24`, the LAN subnet used later in C.05.
 
 ## ⚡ Quick Recap
 
