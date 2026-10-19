@@ -98,6 +98,15 @@ A.02 Log in ──► A.04 Move around and change things safely ──► A.05 R
 | WinBox version | `TODO` |
 | Starting state | Default configuration, internet access from [A.03](../03-lab-internet-access/README.md) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Explore the menu tree
@@ -229,6 +238,10 @@ Click **Safe Mode**, change the comment again, and then disconnect without leavi
 | Undo | Comment removed | `TODO` |
 | Safe mode disconnect | Change undone | `TODO` |
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -237,6 +250,12 @@ Click **Safe Mode**, change the comment again, and then disconnect without leavi
 | A command changed the wrong item | Item numbers changed since the last `print` | Use names or `find` instead of numbers. [1] |
 | `/undo` does nothing after a reboot | History is cleared on reboot [2] | Use a backup or export (A.07). |
 | Safe mode did not undo a reset | Safe mode ignores commands that need a reboot [1] | Use the reset button procedure (A.05). |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Safe mode keeps at most 100 changes and does not cover commands that need a reboot, such as a reset or a backup restore.
 
 ## ⚡ Quick Recap
 
