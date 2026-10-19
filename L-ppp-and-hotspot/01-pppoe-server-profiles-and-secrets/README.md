@@ -75,6 +75,15 @@ Leads to    M.04 L2TP over IPsec
 | Client port | ether3, removed from the LAN bridge, no IP |
 | Client | Windows laptop (PPPoE dial-up) or a second MikroTik |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or A.03"| R["hAP lite<br/>PPPoE server"]
+    R ---|"ether3, no IP"| C["Client<br/>Windows PPPoE or MikroTik"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Free ether3
@@ -176,6 +185,10 @@ On Windows: **Settings → Network & internet → Dial-up → Set up a new conne
 
 Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**.
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -183,6 +196,12 @@ Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**
 | Client cannot find the server | Wrong interface, or ether3 still in the bridge | Step 1. |
 | Users bypass login | ether3 has an IP or DHCP | Remove them. [2] |
 | Some websites hang | MTU 1492 | Use a profile with `change-tcp-mss=yes`. [2] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The client is a laptop or a second MikroTik on one port, not a real access network with many subscribers.
 
 ## ⚡ Quick Recap
 
