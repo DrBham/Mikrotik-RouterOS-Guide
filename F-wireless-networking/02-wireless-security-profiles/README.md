@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCNA › Module 5 Wireless](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=4) — WPA2-PSK, WPA3-PSK, management frames, WPS · [MTCWE › Module 6 Wireless Security](https://i.mt.lv/cdn/training_pdf/mtcwe_outline_2019181161836.pdf#page=2) — encryption, EAP, management frame protection · [MTCEWE › Module 6 Wireless Security](https://i.mt.lv/cdn/training_pdf/mtcewe_outline_202083141141.pdf#page=3) — weaknesses of WEP and TKIP
+
 </div>
 
 ## 📝 Overview
