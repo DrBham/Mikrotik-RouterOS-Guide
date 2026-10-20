@@ -83,8 +83,15 @@ Leads to    Q.06 Bandwidth Test
 
 | Item | Value |
 | --- | --- |
-| Device | MikroTik hAP lite, default configuration |
+| Device | MikroTik hAP lite or a CHR, default configuration |
 | Laptop | `192.168.88.50` with Wireshark |
+
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Reset it to the [starting point](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#the-same-starting-point-on-a-chr) first. |
+| hAP lite | ✅ Yes | Allow the sniffer in device mode first, see the note below. |
 
 **Topology**
 
