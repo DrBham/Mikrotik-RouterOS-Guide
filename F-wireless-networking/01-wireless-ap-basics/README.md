@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCNA › Module 5 Wireless](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=4) — 802.11 concepts, bands, channels, access point configuration · [MTCWE › Module 1 Wireless Standard](https://i.mt.lv/cdn/training_pdf/mtcwe_outline_2019181161836.pdf#page=1) — 802.11 standards, channel width, frequencies · [MTCEWE › Module 3 Wireless Standards](https://i.mt.lv/cdn/training_pdf/mtcewe_outline_202083141141.pdf#page=2) — bands, channels, modulation, CSMA/CA
+
 </div>
 
 ## 📝 Overview
