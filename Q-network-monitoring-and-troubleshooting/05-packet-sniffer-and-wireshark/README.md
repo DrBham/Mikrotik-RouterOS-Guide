@@ -126,6 +126,12 @@ Now open a website on the laptop, so that there is something to capture. Then st
 /tool/sniffer/save file-name=capture.pcap
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `ip-address=192.168.88.50/32` | Captures only packets from or to this address. |
+
+Full argument list: [`/tool/sniffer/start`](https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/start/#tool-sniffer-start) · [`/tool/sniffer/stop`](https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/stop/#tool-sniffer-stop) · [`/tool/sniffer/save`](https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/save/#tool-sniffer-save)
+
 Download `capture.pcap` from **Files** (A.07) and open it in Wireshark. [[1d]]
 
 Without Wireshark, look at the same packets on the router. They stay in memory for 10 minutes after the stop: [[1f]]
