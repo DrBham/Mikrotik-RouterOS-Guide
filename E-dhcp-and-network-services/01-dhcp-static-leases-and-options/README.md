@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCNA › Module 3 DHCP](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=3) — lease management, DHCP server network configuration · [MTCTCE › Module 5 DHCP Client, Relay, Server](https://i.mt.lv/cdn/training_pdf/mtctce_outline_2020154113204.pdf#page=3) — built-in and custom DHCP options
+
 </div>
 
 ## 📝 Overview
