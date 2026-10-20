@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -123,6 +123,38 @@ CLI reference: [`/routing/ospf/instance`](https://manual.mikrotik.com/docs/cli-r
 
 - Use OSPF inside your network, BGP between networks.
 - OSPF neighbours must agree on area, subnet, and timers.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. A 1 Gbps path and a 10 Mbps path lead to the same network, both with one hop. Which one does OSPF use in RouterOS?</b></summary>
+
+Both, because every interface has cost 1. Set a higher cost on the slow link. [[8a]]
+
+</details>
+
+<details>
+<summary><b>2. You give a router the priority 200, but it does not become DR. Why?</b></summary>
+
+The election does not replace a working DR. [[5d]]
+
+</details>
+
+<details>
+<summary><b>3. Two neighbours stay in `TwoWay`. Is this a fault?</b></summary>
+
+Not if both are neither DR nor BDR. They exchange routes through the DR. [[10b]]
+
+</details>
+
+<details>
+<summary><b>4. Which of the three protocols does not run on the hAP lite?</b></summary>
+
+BGP. It is not available on SMIPS devices. [[4c]]
+
+</details>
 
 ## 📖 References
 
