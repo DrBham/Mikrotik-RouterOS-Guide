@@ -109,7 +109,7 @@ flowchart LR
 /tool/sniffer/quick interface=bridge port=bootps,bootpc duration=10s
 ```
 
-Source: [[1e]]
+CLI reference: [`/tool/sniffer/quick`](https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/quick/#tool-sniffer-quick) · Source: [[1e]]
 
 While it runs, `ipconfig /renew` on the laptop.
 
@@ -150,6 +150,8 @@ Without Wireshark, look at the same packets on the router. They stay in memory f
 /tool/sniffer/start interface=ether1
 ```
 
+CLI reference: [`/tool/sniffer`](https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/#tool-sniffer) · [`/tool/sniffer/start`](https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/start/#tool-sniffer-start)
+
 In Wireshark, start a capture on the Ethernet port of the laptop with the capture filter `udp port 37008`. If the capture already runs, use the display filter `udp.port==37008`. Wireshark unpacks the stream and shows the packets of `ether1` inside. [[1b]]
 
 `filter-stream=yes` is important: without it, the sniffer can capture its own stream and send it again, in a loop. [[1b]] Stop with `/tool/sniffer/stop`.
@@ -169,6 +171,8 @@ In Wireshark, start a capture on the Ethernet port of the laptop with the captur
 /tool/sniffer/reset
 /file/remove capture.pcap
 ```
+
+CLI reference: [`/tool/sniffer/stop`](https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/stop/#tool-sniffer-stop) · [`/tool/sniffer`](https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/#tool-sniffer) · [`/file`](https://manual.mikrotik.com/docs/cli-reference/file/#file)
 
 `reset` clears all settings of the sniffer. Otherwise, a saved filter would also apply to the next capture. [[1g]]
 
