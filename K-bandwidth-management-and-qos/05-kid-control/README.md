@@ -58,6 +58,14 @@ Matching is by MAC address, and many phones use random MACs. Time comes from the
 
 [1]
 
+### How it connects
+
+```text
+Builds on   K.02 Simple Queues · E.04 NTP, Clock, and Identity
+This topic  K.05 Kid Control
+Leads to    L.01 PPPoE Server, Profiles, and Secrets
+```
+
 ## Lab Environment
 
 | Item | Value |
