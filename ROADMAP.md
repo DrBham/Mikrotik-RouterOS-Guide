@@ -1,6 +1,6 @@
 # Detailed Roadmap
 
-This file maps every planned topic folder, its type, and the sources each topic must be written from. The chapter list matches the [main README](README.md#learning-roadmap).
+This file maps every planned topic folder, its type, and the sources each topic must be written from. The chapter list matches the [main README](README.md#-learning-roadmap).
 
 **Status legend:** ✅ published · 📝 draft (waiting for lab screenshots) · ⏳ planned
 

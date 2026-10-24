@@ -8,12 +8,13 @@
 ![Topics](https://img.shields.io/badge/Lessons-90%20(1%20recorded)-2563EB?style=flat-square)
 ![Documentation](https://img.shields.io/badge/Documentation-English-0D9488?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Drafting%20Labs-F59E0B?style=flat-square)
+![License](https://img.shields.io/badge/License-CC%20BY%204.0-64748B?style=flat-square)
 
-[Start here](#start-here) · [Lab](#lab-environment) · [Roadmap](#learning-roadmap) · [Lesson format](#lesson-format) · [Progress](#learning-progress)
+[Start here](#-start-here) · [Lab](#-lab-environment) · [Roadmap](#-learning-roadmap) · [Lesson format](#-lesson-format) · [Progress](#-learning-progress)
 
 </div>
 
-## Overview
+## 📝 Overview
 
 Most MikroTik tutorials show commands without saying why they work, or show WinBox clicks without the CLI behind them. This guide explains each feature from its source (the official RouterOS manual and the IETF RFCs), then configures it twice: once in the CLI and once in WinBox, on a real hAP lite and on virtual routers.
 
@@ -21,7 +22,7 @@ It is written for networking students, MTCNA candidates, IT support technicians,
 
 The guide started as my own learning journal, so every lesson is checked in my lab before it is marked complete.
 
-## Start here
+## 🚀 Start here
 
 **What you need**
 
@@ -50,7 +51,7 @@ The guide started as my own learning journal, so every lesson is checked in my l
 > [!WARNING]
 > Several lessons reset the router or change firewall rules. Use a lab router, not the one your home or office depends on, and keep a backup ([A.07](A-mikrotik-fundamentals/07-backup-export-and-restore/README.md)).
 
-## Lab Environment
+## 🧪 Lab Environment
 
 ```mermaid
 flowchart LR
@@ -66,7 +67,7 @@ flowchart LR
 
 Each lesson records the RouterOS version, device, and topology used. Features that depend on hardware are marked; for example, the hAP lite uses the legacy `wireless` package and cannot run BGP or Back To Home.
 
-## Learning Roadmap
+## 🧭 Learning Roadmap
 
 Chapter folders are named by letter. The topic-by-topic list is in [ROADMAP.md](ROADMAP.md).
 
@@ -79,28 +80,31 @@ Chapter folders are named by letter. The topic-by-topic list is in [ROADMAP.md](
 
 The levels are a learning guide, not an official certification syllabus.
 
-## Lesson format
+## 📐 Lesson format
 
 Every lesson folder contains one `README.md` with the same sections, defined in [TOPIC-TEMPLATE.md](TOPIC-TEMPLATE.md):
 
 | Section | Content |
 | --- | --- |
+| Header | Level, type, and status badges, plus a **Tested on / Evidence** line |
 | Overview, Why This Matters, Prerequisites | What you will do and why it is needed |
-| Theory, How It Connects | The concepts, each statement numbered against the References list |
+| Theory | The concepts, each statement numbered against the References list, ending with a **How it connects** map |
+| Lab Environment | Device, versions, starting state, and a topology diagram |
 | Method A — CLI | Commands with an explanation of each parameter, then a verification table |
 | Reset Before Method B | How to return the router to the starting state |
 | Method B — WinBox (GUI) | The same configuration in WinBox, then a verification table |
-| Troubleshooting, Quick Recap, Key Takeaways, References | Fixes, a one-table summary, and sources |
+| Results, Troubleshooting, Limitations | Measured results, fixes, and what the lab cannot show |
+| Quick Recap, Key Takeaways, References | A one-table summary, the main points, and sources |
 
-Theory-only lessons replace the two methods with a **How It Appears in RouterOS** section of read-only commands. When the lab is recorded, each step gets a screenshot in `images/cli/` or `images/gui/`, and practical lessons get a `configuration.rsc` export.
+Theory-only lessons replace the lab sections with a **How It Appears in RouterOS** section of read-only commands. When the lab is recorded, each step gets a screenshot in `images/cli/` or `images/gui/`, and practical lessons get a `configuration.rsc` export. Until then, each step names its planned file after *Screenshot pending*.
 
 If you follow both methods, reset between them; applying both on top of each other creates duplicate entries.
 
-## Sources
+## 📚 Sources
 
 Theory comes from the official [RouterOS Manual](https://manual.mikrotik.com/), MikroTik product pages, and IETF RFCs. Each statement is numbered against the lesson's **References** list. My own lab observations are labelled as such. A statement without an official source is marked **Source needed** in the lesson instead of being guessed.
 
-## Repository Structure
+## 📁 Repository Structure
 
 Target layout of a completed lesson (drafts have the `README.md` only):
 
@@ -109,6 +113,7 @@ Mikrotik-RouterOS-Guide/
 ├── README.md
 ├── ROADMAP.md
 ├── TOPIC-TEMPLATE.md
+├── LICENSE
 ├── A-mikrotik-fundamentals/
 │   └── 02-connecting-to-routeros-using-winbox/
 │       ├── README.md
@@ -120,7 +125,7 @@ Mikrotik-RouterOS-Guide/
 └── R-capstone-projects/
 ```
 
-## Learning Progress
+## 📊 Learning Progress
 
 | Chapter | Lessons | Status |
 | :--- | :---: | :--- |
@@ -145,7 +150,7 @@ Mikrotik-RouterOS-Guide/
 
 A draft has the theory with references and both walkthroughs, with `TODO` placeholders where lab screenshots and results go. A lesson becomes ✅ when its lab evidence is added.
 
-## Documentation & Safety
+## 🔒 Documentation & Safety
 
 - Review every command before applying it, and practise on a lab router.
 - Untested steps are marked `TODO` or **Draft** until the lab confirms them.
@@ -153,7 +158,44 @@ A draft has the theory with references and both walkthroughs, with `TODO` placeh
 - Examples use documentation addresses (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, `2001:db8::/32`) and placeholders such as `YOUR_WIFI_PASSWORD`.
 - The lessons are learning material, not a guarantee of production suitability.
 
-## References
+## 🚧 Limitations
+
+- **One physical router.** The hAP lite (RB941-2nD) is an SMIPS device with 10/100 Ethernet ports, a 2.4 GHz radio, and the legacy `wireless` package. Lessons that need more (BGP, Back To Home, WPA3) say so and use CHR or another device.
+- **Simulated multi-router labs.** Routing, VPN, and failover lessons run on CHR in GNS3, so providers and links are simulated.
+- **Drafts.** Until a lesson shows **Evidence: recorded**, its steps follow the cited manual pages but have not been run in this lab.
+- **Learning material.** The configurations are written for a lab, not reviewed for production networks.
+
+## 🔤 Glossary
+
+| Term | Meaning |
+| --- | --- |
+| **RouterOS** | MikroTik's operating system for routers and switches. |
+| **RouterBOARD** | MikroTik's hardware line; the hAP lite is one model. |
+| **CHR** | Cloud Hosted Router: RouterOS running as a virtual machine. |
+| **GNS3** | Software that simulates a network of routers and PCs on one computer. |
+| **WinBox** | MikroTik's graphical tool for configuring RouterOS. |
+| **CLI** | Command-line interface: the RouterOS terminal. |
+| **LAN / WAN** | The local network / the link towards the provider or the internet. |
+| **DHCP** | Protocol that gives devices their address, gateway, and DNS server automatically. |
+| **DNS** | Service that turns names such as `google.com` into IP addresses. |
+| **NAT** | Rewriting addresses as packets pass the router, for example so a LAN can share one public address. |
+| **VLAN** | A separate virtual network on the same cables and switches. |
+| **VPN** | An encrypted tunnel that joins networks or devices across the internet. |
+
+## 🔗 Related projects
+
+| Project | What it is |
+| --- | --- |
+| [MikroTik MTCNA Home Labs](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA) | Hands-on labs that build a small two-site office network, following the MTCNA course outline |
+| [MikroTik MTCRE Home Labs](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE) | RouterOS 7 routing labs, from static routing to multi-area OSPF, following the MTCRE course outline |
+| [Small Office Multi-Site Network Deployment](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment) | A two-site MikroTik network built and validated in GNS3 |
+| [NetWatch NOC](https://github.com/DrBham/NetWatch-NOC-Network-Monitoring-System) | Network monitoring and incident management lab with MikroTik, GNS3, and Zabbix |
+
+## 📄 License
+
+The lessons and images are licensed under [Creative Commons Attribution 4.0 International](LICENSE) (CC BY 4.0): you may share and adapt them with credit.
+
+## 📖 References
 
 | Resource | Description |
 | :--- | :--- |
