@@ -6,29 +6,31 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+
+**Tested on:** not yet · **Evidence:** draft; the lab has not been run
 
 </div>
 
 > [!NOTE]
 > **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` must be replaced with real lab evidence before publishing.
 
-## Overview
+## 📝 Overview
 
 The log is the first place to look when something changed and nobody knows why. This topic reads and filters the RouterOS log, keeps a separate debug buffer for one feature, saves logs to disk, and sends them to a syslog server on the laptop.
 
-## Why This Matters
+## 🎯 Why This Matters
 
 The default log lives in memory and disappears on reboot, which is exactly when you need it most. Keeping logs on disk or on another machine turns "it rebooted and stopped working" into something you can investigate.
 
-## Prerequisites
+## 📋 Prerequisites
 
 | Topic | Why it is needed |
 | --- | --- |
 | [E.04 — NTP, Clock, and Identity](../../E-dhcp-and-network-services/04-ntp-clock-and-identity/README.md) | Log timestamps must be correct. |
 | [E.06 — Scheduler and Scripts](../../E-dhcp-and-network-services/06-scheduler-and-scripts/README.md) | Scripts write to the log. |
 
-## Theory
+## 📚 Theory
 
 ### Default logging
 
@@ -55,14 +57,14 @@ Debug messages can contain secrets; the manual warns, for example, that `ssh,deb
 Q.01 logs ──► Q.02 resources and graphs ──► Q.03 SNMP ──► Q.05 packet capture when logs are not enough
 ```
 
-## Lab Environment
+## 🧪 Lab Environment
 
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite, `TODO` version, default configuration + A.03 |
 | Syslog server | Laptop `192.168.88.50` running a free syslog receiver (`TODO` name the tool used) |
 
-## Method A — CLI
+## 💻 Method A — CLI
 
 ### Step 1 — Read and filter the log
 
@@ -76,7 +78,7 @@ Q.01 logs ──► Q.02 resources and graphs ──► Q.03 SNMP ──► Q.05
 > [!CAUTION]
 > **Privacy:** log lines contain MAC addresses, host names, and login addresses. Cover them. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 1](images/cli/01-print.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/01-print.png`
 
 ### Step 2 — A separate debug buffer
 
@@ -88,7 +90,7 @@ Q.01 logs ──► Q.02 resources and graphs ──► Q.03 SNMP ──► Q.05
 
 [1] Renew the laptop's address (`ipconfig /renew`) and read the DHCP conversation.
 
-`TODO` ![Step 2](images/cli/02-debug.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/02-debug.png`
 
 ### Step 3 — Keep logs across reboots
 
@@ -99,7 +101,7 @@ Q.01 logs ──► Q.02 resources and graphs ──► Q.03 SNMP ──► Q.05
 
 [1] Reboot, then check that `log.0.txt` still holds entries from before the reboot.
 
-`TODO` ![Step 3](images/cli/03-disk.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/03-disk.png`
 
 ### Step 4 — Send warnings to a syslog server
 
@@ -111,7 +113,7 @@ Q.01 logs ──► Q.02 resources and graphs ──► Q.03 SNMP ──► Q.05
 
 [1] The message appears in the laptop's syslog receiver.
 
-`TODO` ![Step 4](images/cli/04-syslog.png)
+`TODO` 📷 *Screenshot pending:* `images/cli/04-syslog.png`
 
 ### Verify (CLI)
 
@@ -122,7 +124,7 @@ Q.01 logs ──► Q.02 resources and graphs ──► Q.03 SNMP ──► Q.05
 | After reboot | Old entries in `log.0.txt` | `TODO` |
 | Syslog receiver | "syslog test" received | `TODO` |
 
-## Reset Before Method B
+## 🔄 Reset Before Method B
 
 ```routeros
 /system/logging/remove [find action=dhcpdebug]
@@ -134,7 +136,7 @@ Q.01 logs ──► Q.02 resources and graphs ──► Q.03 SNMP ──► Q.05
 
 [1]
 
-## Method B — WinBox (GUI)
+## 🪟 Method B — WinBox (GUI)
 
 > [!NOTE]
 > `TODO` confirm each menu name against WinBox v4 while taking the screenshots.
@@ -143,25 +145,25 @@ Q.01 logs ──► Q.02 resources and graphs ──► Q.03 SNMP ──► Q.05
 
 Open **Log** and type `dhcp` in the filter box.
 
-`TODO` ![Step 1](images/gui/01-log.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/01-log.png`
 
 ### Step 2 — Actions and rules
 
 **System → Logging → Actions → +**: `dhcpdebug`, Type `memory`, Lines `2000`. **Rules → +**: Topics `dhcp`, `debug`, Action `dhcpdebug`.
 
-`TODO` ![Step 2](images/gui/02-actions-rules.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/02-actions-rules.png`
 
 ### Step 3 — Remote
 
 Edit the `remote` action: Remote Address `192.168.88.50`, format `syslog`. Add a rule for `warning` to it.
 
-`TODO` ![Step 3](images/gui/03-remote.png)
+`TODO` 📷 *Screenshot pending:* `images/gui/03-remote.png`
 
 ### Verify (WinBox)
 
 Same checks as [Verify (CLI)](#verify-cli).
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
@@ -169,7 +171,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Rule never matches | Entry lacks one of the listed topics [1] | A rule needs all its topics. |
 | Syslog receiver gets nothing | Laptop firewall blocks UDP 514 | Allow it on the laptop. |
 
-## Quick Recap
+## ⚡ Quick Recap
 
 | Item | Meaning |
 | --- | --- |
@@ -178,12 +180,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | `memory`, `disk`, `remote` | RAM, files, syslog [1] |
 | `debug` topics | Off by default; may contain secrets [1] |
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Memory logs vanish on reboot; send important topics to disk or a syslog server.
 - Turn debug on for one topic at a time, and never send it off the router.
 
-## References
+## 📖 References
 
 1. [RouterOS Manual — Logs](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/)
 
@@ -191,4 +193,4 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 **Previous:** [P.04 — IPv6 Firewall](../../P-ipv6-networking/04-ipv6-firewall/README.md) · **Next:** [Q.02 — Resources, Profiler, and Graphing](../02-resources-profiler-and-graphing/README.md)
 
-[Back to the main learning journal](../../README.md)
+[Back to the RouterOS Field Manual index](../../README.md)
