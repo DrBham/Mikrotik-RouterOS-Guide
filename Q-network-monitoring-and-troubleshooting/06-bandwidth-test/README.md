@@ -93,6 +93,13 @@ This topic  Q.06 Bandwidth Test
 | R2, server | CHR, `ether2` with `10.0.0.2/30` |
 | Path | A direct link between the two `ether2` ports; later through the M.02 tunnel |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Two CHRs. A free license shows about 1 Mbit/s, see the theory section. Is `ether1` your management port? [Move all ports up by one](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#labs-with-two-or-more-routers). |
+| hAP lite | ⚠️ Partly | Only as one of the two routers. The other one is always a CHR, and it needs a cable to the hAP lite. Allow `bandwidth-test` in device mode first. |
+
 **Topology**
 
 ```mermaid
