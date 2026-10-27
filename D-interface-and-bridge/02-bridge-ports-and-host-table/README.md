@@ -77,6 +77,16 @@ D.02 bridge ──► D.03 STP between bridges ──► Chapter J VLAN filterin
 | Starting state | C.05 or default configuration |
 | Devices | Laptop on ether2, a second device (phone over Wi-Fi or a PC on ether3) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+    R ---|"wlan1 or ether3"| D2["Second device<br/>phone or PC"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Inspect the bridge
@@ -162,6 +172,10 @@ Method A only read information. Move the laptop back to ether2.
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -169,6 +183,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Device on a port gets no DHCP address | Port not a bridge member | `/interface/bridge/port/print`. [1] |
 | Firewall rule does not match LAN-to-LAN traffic | Bridged traffic skips the IP firewall | `use-ip-firewall=yes`, or use the bridge filter. [1] |
 | All LAN ports dropped briefly | A bridge setting that restarts ports was changed [1] | Expected; avoid changing it remotely. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Hardware offloading and fast paths depend on the switch chip; other models report different flags.
 
 ## ⚡ Quick Recap
 
