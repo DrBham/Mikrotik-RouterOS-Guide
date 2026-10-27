@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCNA › Module 5 Wireless](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=4) — client isolation · [MTCWE › Module 4 Wireless Advanced Settings](https://i.mt.lv/cdn/training_pdf/mtcwe_outline_2019181161836.pdf#page=1) — virtual AP
+
 </div>
 
 ## 📝 Overview
