@@ -68,6 +68,15 @@ G.02 tables + rules ──► Chapter N PCC load balancing ──► Chapter M r
 | WAN2 | ether2 removed from the bridge, gateway `10.20.0.1` (second CHR or phone tethering) |
 | Special device | `192.168.88.50` (static lease, E.01) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    W1["Uplink 1"] ---|"ether1, DHCP"| R["hAP lite or CHR"]
+    W2["Uplink 2<br/>gateway 10.20.0.1"] ---|"ether2"| R
+    R ---|"LAN 192.168.88.0/24"| PC["Device 192.168.88.50<br/>uses uplink 2"]
+```
+
 > [!NOTE]
 > `TODO` document how the second uplink is provided in your lab.
 
@@ -168,6 +177,10 @@ From `192.168.88.50` and from another LAN device, open a "what is my IP" page or
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -175,6 +188,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Marked device has no internet | No NAT on WAN2 | Step 4. [1] |
 | Rule ignored | Mangle routing mark overrides it [2] | Check mangle rules. |
 | Some connections ignore the table | FastTrack (main table only) [2] | Exclude marked traffic from FastTrack. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- FastTrack works only with the `main` table, so policy-routed traffic must not be FastTracked.
 
 ## ⚡ Quick Recap
 
