@@ -42,6 +42,16 @@ The manual creates a user that can only run tests: [[1b]]
 /user/add name=btest group=btest password=...
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `name=btest` | Name of the group. |
+| `policy=test,winbox` | The only rights the group has: run bandwidth tests and log in with WinBox. |
+| `name=btest` | The login name. |
+| `group=btest` | The group whose rights the user gets. |
+| `password=...` | The login password. |
+
+Full argument list: [`/user/group`](https://manual.mikrotik.com/docs/cli-reference/user/group/#user-group) · [`/user`](https://manual.mikrotik.com/docs/cli-reference/user/#user)
+
 ### Device mode
 
 Device mode must allow `bandwidth-test`; the `home` and `basic` modes turn it off. [[1b]]
@@ -119,7 +129,13 @@ flowchart LR
 /tool/bandwidth-server/set enabled=yes allowed-addresses4=10.0.0.0/30
 ```
 
-Source: [[1b]]
+| Parameter | What it does here |
+| --- | --- |
+| `interface=ether2` | The interface that gets the address. |
+| `password="YOUR_TEST_PASSWORD"` | The login password. |
+| `enabled=yes` | Lets the router answer bandwidth tests. |
+
+Full argument list: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/user/group`](https://manual.mikrotik.com/docs/cli-reference/user/group/#user-group) · [`/user`](https://manual.mikrotik.com/docs/cli-reference/user/#user) · [`/tool/bandwidth-server`](https://manual.mikrotik.com/docs/cli-reference/tool/bandwidth-server/#tool-bandwidth-server) · Source: [[1b]]
 
 ### Step 2 — Run a test (R1)
 
@@ -129,7 +145,12 @@ Source: [[1b]]
 /tool/bandwidth-test address=10.0.0.2 user=btest password="YOUR_TEST_PASSWORD" protocol=tcp direction=both duration=10s
 ```
 
-Source: [[1g]]
+| Parameter | What it does here |
+| --- | --- |
+| `user=btest` | The user name on the test server. |
+| `password="YOUR_TEST_PASSWORD"` | The password of that user. |
+
+Full argument list: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address) · [`/tool/ping`](https://manual.mikrotik.com/docs/cli-reference/tool/ping/#tool-ping) · [`/tool/bandwidth-test`](https://manual.mikrotik.com/docs/cli-reference/tool/bandwidth-test/#tool-bandwidth-test) · Source: [[1g]]
 
 ### Step 3 — Compare UDP and watch CPU
 
@@ -140,6 +161,12 @@ Open a second terminal with `/system/resource/monitor`. [[2]] Then let R2 send U
 /tool/bandwidth-test address=10.0.0.2 user=btest password="YOUR_TEST_PASSWORD" protocol=udp direction=receive remote-tx-speed=2M duration=10s
 ```
 
+| Parameter | What it does here |
+| --- | --- |
+| `remote-tx-speed` | The highest rate that the server sends at. |
+
+Full argument list: [`/tool/bandwidth-test`](https://manual.mikrotik.com/docs/cli-reference/tool/bandwidth-test/#tool-bandwidth-test)
+
 TCP slows down when the path is full. UDP does not: the sender continues, and what does not fit is lost. [[1e]]
 
 ### Step 4 — Everything in one run with Speed Test
@@ -149,6 +176,14 @@ Speed Test uses the same server and user, but measures five things one after the
 ```routeros
 /tool/speed-test address=10.0.0.2 user=btest password="YOUR_TEST_PASSWORD" test-duration=5s
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `user=btest` | The user name on the test server. |
+| `password="YOUR_TEST_PASSWORD"` | The password of that user. |
+| `test-duration=5s` | The length of each of the five parts of the test. |
+
+Full argument list: [`/tool/speed-test`](https://manual.mikrotik.com/docs/cli-reference/tool/speed-test/#tool-speed-test)
 
 Each part takes 5 seconds here. The default is 10. [[5a]] Download means from R2 to R1. The pings run before the other parts, on an empty link, so they do not show the delay under load. [[5b]]
 
@@ -170,6 +205,12 @@ On R2:
 /user/remove btest
 /user/group/remove btest
 ```
+
+| Parameter | What it does here |
+| --- | --- |
+| `enabled=no` | Stops the router from answering bandwidth tests. |
+
+Full argument list: [`/tool/bandwidth-server`](https://manual.mikrotik.com/docs/cli-reference/tool/bandwidth-server/#tool-bandwidth-server) · [`/user`](https://manual.mikrotik.com/docs/cli-reference/user/#user) · [`/user/group`](https://manual.mikrotik.com/docs/cli-reference/user/group/#user-group)
 
 ## 🪟 Method B — WinBox (GUI)
 
