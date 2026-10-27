@@ -64,6 +64,15 @@ Q.01 logs ──► Q.02 resources and graphs ──► Q.03 SNMP ──► Q.05
 | Device | MikroTik hAP lite, `TODO` version, default configuration + A.03 |
 | Syslog server | Laptop `192.168.88.50` running a free syslog receiver (`TODO` name the tool used) |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"ether1 or wlan1 (A.03)"| R["hAP lite"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop 192.168.88.50<br/>syslog receiver"]
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Read and filter the log
@@ -163,6 +172,10 @@ Edit the `remote` action: Remote Address `192.168.88.50`, format `syslog`. Add a
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -170,6 +183,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Log empty after reboot | Only the memory action is used [1] | Add a disk or remote action. |
 | Rule never matches | Entry lacks one of the listed topics [1] | A rule needs all its topics. |
 | Syslog receiver gets nothing | Laptop firewall blocks UDP 514 | Allow it on the laptop. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Logs kept in RAM are lost on reboot unless they are written to disk or sent to syslog.
 
 ## ⚡ Quick Recap
 
