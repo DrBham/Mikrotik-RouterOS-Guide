@@ -69,6 +69,14 @@ Leads to    R.01 Complete Home Network
 | Client | hAP lite, `TODO` version |
 | Path | hAP lite LAN ↔ CHR (wired), later through the M.02 tunnel |
 
+**Topology**
+
+```mermaid
+flowchart LR
+    R["hAP lite<br/>bandwidth-test client"] ---|"wired"| S["CHR<br/>bandwidth-test server"]
+    R -.-|"later: M.02 tunnel"| S
+```
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Server side (CHR)
@@ -138,6 +146,10 @@ On the hAP lite: **Tools → Bandwidth Test**: Test To, Protocol, Direction, Use
 
 Same checks as [Verify (CLI)](#verify-cli).
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -145,6 +157,12 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Connection refused | Server disabled (A.06) or address not allowed | Step 1. [1] |
 | Not available | Device mode `home` or `basic` [1] | Check device mode. |
 | Result far below the link speed | CPU at 100% | Test between faster devices. [2] |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Generating traffic is CPU-heavy, so the hAP lite may measure its own CPU limit instead of the link.
 
 ## ⚡ Quick Recap
 
