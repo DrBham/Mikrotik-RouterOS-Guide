@@ -94,7 +94,14 @@ Chapter B explains the theory (IP addressing, gateway, DHCP, NAT), and Chapter C
 | Laptop | Lenovo LOQ 15IAX9 on **ether2** |
 | Starting state | Factory default configuration ([reset steps](../02-connecting-to-routeros-using-winbox/README.md#starting-state-reset-to-defaults)) |
 
-`TODO` 📷 *Screenshot pending:* `images/topology.svg`
+**Topology**
+
+```mermaid
+flowchart LR
+    UP["Upstream network<br/>home router or phone hotspot"]
+    UP ---|"Option 1: ether1 cable<br/>Option 2: wlan1 station, 2.4 GHz"| R["hAP lite<br/>default configuration"]
+    R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop<br/>WinBox"]
+```
 
 > [!IMPORTANT]
 > The upstream network must **not** use `192.168.88.0/24`, the same subnet as the MikroTik LAN. Check the address your phone or laptop gets from it before you start. Chapter B explains why two networks on a router cannot share a subnet.
@@ -342,6 +349,10 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 
 ---
 
+## 📊 Results
+
+Not recorded yet. After the lab run, this section lists the measured results with the RouterOS version and the date. Until then, the expected results in the verification tables show what the lab should produce.
+
 ## 🔧 Troubleshooting
 
 | Symptom | Likely cause | Check / fix |
@@ -353,6 +364,13 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 | `ping 8.8.8.8` works, `ping google.com` fails | No DNS | Check `use-peer-dns` on the DHCP client. [7] |
 | Upstream gives `192.168.88.x` | Same subnet as the MikroTik LAN | Use another upstream or change the hotspot subnet. Chapter C covers changing the LAN subnet. |
 | Lost access after Step 4/5 | Changed the interface you were connected through | Connect by cable on ether2 and log in again. |
+
+## 🚧 Limitations
+
+- **Draft:** the steps follow the cited manual pages but have not been run in this lab yet.
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- The radio is 2.4 GHz only, so a 5 GHz hotspot cannot be used as the uplink.
+- While wlan1 is a station for the uplink, it cannot also be the access point for your devices.
 
 ## ⚡ Quick Recap
 
