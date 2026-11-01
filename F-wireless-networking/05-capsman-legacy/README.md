@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCEWE › Module 9 CAPsMAN v2](https://i.mt.lv/cdn/training_pdf/mtcewe_outline_202083141141.pdf#page=4) — CAP discovery, provisioning, datapath
+
 </div>
 
 ## 📝 Overview
