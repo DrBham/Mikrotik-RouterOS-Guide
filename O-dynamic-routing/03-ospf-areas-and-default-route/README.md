@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -279,6 +279,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Only the edge router needs a static default; OSPF spreads it.
 - Summarise at area borders to keep tables small.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. R1 loses its internet link. What happens to the default route on R3?</b></summary>
+
+It disappears, because `if-installed` advertises it only while R1 has an active default route. [[1a]]
+
+</details>
+
+<details>
+<summary><b>2. A router in a stub area cannot reach the internet, although the ABR can. What did you forget?</b></summary>
+
+`default-cost` on the ABR. [[1g]]
+
+</details>
+
+<details>
+<summary><b>3. After the summary, R3 has a route of type `blackhole` for `10.3.0.0/16`. Is this an error?</b></summary>
+
+No. The router adds it for every active range. [[1e]]
+
+</details>
+
+<details>
+<summary><b>4. Two exits advertise the same external route, one as type 1 with metric 100, one as type 2 with metric 1. Which one wins?</b></summary>
+
+Type 1. It is always preferred. [[1a]]
+
+</details>
 
 ## 📖 References
 
