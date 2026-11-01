@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCNA › Module 4 Routing](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=4) — static routes, administrative distance, route flags, ECMP, single routing process · [MTCRE › Module 1 Static Routing](https://i.mt.lv/cdn/training_pdf/mtcre_outline_2019181161836.pdf#page=2) — more specific routes, gateway via interface, reachability check
+
 </div>
 
 ## 📝 Overview
