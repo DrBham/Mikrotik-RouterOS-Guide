@@ -95,9 +95,9 @@ Full argument list: [`/routing/bgp/instance`](https://manual.mikrotik.com/docs/c
 ### Before you use it on the internet
 
 > [!CAUTION]
-> Do not add a second provider with this configuration. Without filters, the router passes the routes of one provider to the other and can carry traffic between them. [[2d]] The manual has a complete example with filters. [[7]]
+> Do not add a second provider with this configuration. Without filters, the router passes the routes of one provider to the other and can carry traffic between them. [[2d]] The manual has a complete example with filters. [[6]]
 
-The default firewall drops BGP on ports outside the `LAN` list. Accept `protocol=tcp dst-port=179` from the address of the neighbour. [[8]] Without `input.filter`, the router accepts every route that the neighbour sends. [[3]]
+The default firewall drops BGP on ports outside the `LAN` list. Accept `protocol=tcp dst-port=179` from the address of the neighbour. [[7]] Without `input.filter`, the router accepts every route that the neighbour sends. [[3]]
 
 ### How it connects
 
@@ -124,7 +124,7 @@ AS 65531  R1 192.168.1.1 ──── 192.168.1.2 R2  AS 65532
 | Platform | Works? | What to know |
 | --- | --- | --- |
 | CHR (virtual) | ✅ Yes | Two CHRs. Is `ether1` your management port? [Move all ports up by one](../../A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#labs-with-two-or-more-routers). |
-| hAP lite | ❌ No | There is no BGP on SMIPS. [[9]] |
+| hAP lite | ❌ No | There is no BGP on SMIPS. [[8]] |
 
 ## 💻 Method A — CLI
 
@@ -317,10 +317,9 @@ Each citation number opens the exact section of the source.
 3. [RouterOS CLI Reference — routing/bgp/connection](https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/): [[3]] routing/bgp/connection
 4. [RouterOS CLI Reference — ip/firewall/address-list](https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/): [[4]] ip/firewall/address-list
 5. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/): [[5]] ip/route
-6. [RouterOS Help — IP Routing (Hardware Offloaded Route example)](https://help.mikrotik.com/docs/spaces/ROS/pages/328084/IP+Routing)
-7. [RouterOS Manual — Connect to two providers with BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/)
-8. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[8]] Allow routing protocols
-9. [RouterOS Manual — Feature Support Based on Architecture](https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/): [[9]] Feature Support by Architecture
+6. [RouterOS Manual — Connect to two providers with BGP](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/)
+7. [RouterOS Manual — Filter](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/): [[7]] Allow routing protocols
+8. [RouterOS Manual — Feature Support Based on Architecture](https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/): [[8]] Feature Support by Architecture
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#terminology "Understanding BGP › Terminology"
 [1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/#protocol-basics "Understanding BGP › Protocol basics"
@@ -336,9 +335,9 @@ Each citation number opens the exact section of the source.
 [3]: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection/#routing-bgp-connection "routing/bgp/connection › routing/bgp/connection"
 [4]: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list/#ip-firewall-address-list "ip/firewall/address-list › ip/firewall/address-list"
 [5]: https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route "ip/route › ip/route"
-[7]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/ "Connect to two providers with BGP › top of the page"
-[8]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols "Filter › Allow routing protocols"
-[9]: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/#feature-support-by-architecture "Feature Support Based on Architecture › Feature Support by Architecture"
+[6]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/ "Connect to two providers with BGP › top of the page"
+[7]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols "Filter › Allow routing protocols"
+[8]: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture/#feature-support-by-architecture "Feature Support Based on Architecture › Feature Support by Architecture"
 
 ---
 
