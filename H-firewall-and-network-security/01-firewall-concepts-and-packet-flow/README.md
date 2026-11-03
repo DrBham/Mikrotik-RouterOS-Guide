@@ -10,6 +10,8 @@
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
+**Certification topics:** [MTCNA › Module 6 Firewall](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=5) — connection states, chains, actions, Fast Path · [MTCSE › Module 2 Firewall](https://i.mt.lv/cdn/training_pdf/mtcse_outline_2019181161836.pdf#page=2) — packet flow, stateful firewall · [MTCTCE › Module 1 Packet Flow Diagram](https://i.mt.lv/cdn/training_pdf/mtctce_outline_2020154113204.pdf#page=2) — packet flow diagram
+
 </div>
 
 ## 📝 Overview
