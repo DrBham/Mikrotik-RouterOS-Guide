@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -275,6 +275,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - BGP connects networks run by different organisations.
 - An established session does not advertise anything until you tell it to.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The session is established, but R2 gets no route. `output.network` points to a list with `10.1.0.0/16`. What is wrong?</b></summary>
+
+R1 has only the route `10.1.1.0/24`. The prefix in the list must match an active route exactly. [[2d]]
+
+</details>
+
+<details>
+<summary><b>2. Two paths have the same LOCAL_PREF. One crosses two ASes with 1 Gbps, the other three ASes with 10 Gbps. Which one wins?</b></summary>
+
+The shorter AS path. BGP does not look at bandwidth. [[1c]]
+
+</details>
+
+<details>
+<summary><b>3. Why does BGP refuse a route that contains your own AS number?</b></summary>
+
+It has already been in your network, so using it would make a loop. [[2a]]
+
+</details>
+
+<details>
+<summary><b>4. Does your router become a transit network when you connect a second provider?</b></summary>
+
+Yes, without filters. By default it advertises its active BGP routes to all peers. [[1c]] [[2d]]
+
+</details>
 
 ## 📖 References
 
