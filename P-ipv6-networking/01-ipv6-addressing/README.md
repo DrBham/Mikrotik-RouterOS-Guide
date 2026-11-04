@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Complete-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [In RouterOS](#-how-it-appears-in-routeros) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
@@ -174,6 +174,38 @@ Flags include `L` for link-local, `G` for global, and `D` for dynamic. [[5]] Eve
 - Every IPv6 interface has at least two addresses: link-local and usually global.
 - Use `2001:db8::/32` in examples, never real prefixes.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. Write `2001:0db8:0000:0000:0500:0000:0000:0001` as short as possible.</b></summary>
+
+`2001:db8::500:0:0:1`. The `::` may appear only once. [[2a]] Both runs of zeros are equally long, and then the first one is shortened. [[16]]
+
+</details>
+
+<details>
+<summary><b>2. Your provider delegates a `/60`. How many LANs can you number?</b></summary>
+
+16, because 2 to the power of (64 − 60) is 16 and every LAN gets a `/64`. [[2j]]
+
+</details>
+
+<details>
+<summary><b>3. A computer has the address `fe80::200:5eff:fe00:5301`. What is its MAC address, and can you reach it from the internet?</b></summary>
+
+`00:00:5E:00:53:01`: take out `FFFE` and invert the seventh bit again. [[6c]] No, routers never forward link-local addresses. [[2f]]
+
+</details>
+
+<details>
+<summary><b>4. `ether2` shows no `fe80::` address. Is IPv6 broken?</b></summary>
+
+Not if `ether2` is a bridge port. Then only the bridge has a link-local address. [[6d]]
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
@@ -193,6 +225,7 @@ Each citation number opens the exact section of the source.
 13. [RFC 4380 — Teredo: Tunneling IPv6 over UDP through NATs](https://www.rfc-editor.org/rfc/rfc4380.html): [[13]] §1 Introduction
 14. [RFC 6333 — Dual-Stack Lite Broadband Deployments](https://www.rfc-editor.org/rfc/rfc6333.html): [[14]] §1 Introduction
 15. [RouterOS Manual — 6to4](https://manual.mikrotik.com/docs/virtual-private-networks/6to4/): [[15]] Automatic 6to4 addresses
+16. [RFC 5952 — A Recommendation for IPv6 Address Text Representation](https://www.rfc-editor.org/rfc/rfc5952.html): [[16]] §4.2.3 Choice in Placement of "::"
 
 [1a]: https://www.rfc-editor.org/rfc/rfc8200.html#section-1 "Internet Protocol, Version 6 (IPv6) Specification › §1 Introduction"
 [1b]: https://www.rfc-editor.org/rfc/rfc8200.html#section-3 "Internet Protocol, Version 6 (IPv6) Specification › §3 IPv6 Header Format"
@@ -228,6 +261,7 @@ Each citation number opens the exact section of the source.
 [13]: https://www.rfc-editor.org/rfc/rfc4380.html#section-1 "Teredo: Tunneling IPv6 over UDP through NATs › §1 Introduction"
 [14]: https://www.rfc-editor.org/rfc/rfc6333.html#section-1 "Dual-Stack Lite Broadband Deployments › §1 Introduction"
 [15]: https://manual.mikrotik.com/docs/virtual-private-networks/6to4/#automatic-6to4-addresses "6to4 › Automatic 6to4 addresses"
+[16]: https://www.rfc-editor.org/rfc/rfc5952.html#section-4.2.3 "A Recommendation for IPv6 Address Text Representation › §4.2.3 Choice in Placement of '::'"
 
 ---
 
