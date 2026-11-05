@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCNA › Module 6 Firewall](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=5) — protecting LAN devices (forward chain), FastTrack
+
 </div>
 
 ## 📝 Overview
