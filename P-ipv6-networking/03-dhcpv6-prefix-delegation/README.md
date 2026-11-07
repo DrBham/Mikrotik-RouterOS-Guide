@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -236,6 +236,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - The ISP delegates a prefix; the router splits it into `/64` LANs.
 - Global IPv6 addresses show your prefix. Hide them before you share an output.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The ISP delegates a `/60`. You set `pool-prefix-length=64`. How many LANs can the router number?</b></summary>
+
+16. Each address with `from-pool` takes one `/64`. [[4]]
+
+</details>
+
+<details>
+<summary><b>2. The client is `bound`, the laptop has a global address, but no website opens over IPv6. What is missing most often?</b></summary>
+
+The default route on the router. `add-default-route` is off by default. [[3]]
+
+</details>
+
+<details>
+<summary><b>3. Why does R1 know the way to the LAN of the customer?</b></summary>
+
+The DHCPv6 server adds a dynamic route to every delegated prefix. [[6b]]
+
+</details>
+
+<details>
+<summary><b>4. Why does the address use `::1/64` and not the full prefix?</b></summary>
+
+The prefix belongs to the ISP and can change. The router fills it in from the pool. [[4]]
+
+</details>
 
 ## 📖 References
 
