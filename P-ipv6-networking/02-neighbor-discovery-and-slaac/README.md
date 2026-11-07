@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Theory%20%2B%20Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -236,6 +236,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 - IPv6 clients configure themselves from router advertisements.
 - The default gateway in IPv6 is the router's link-local address.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The router has no DHCPv6 server. How does the laptop get an address?</b></summary>
+
+It takes the prefix from the Router Advertisement and adds an interface identifier. [[3a]]
+
+</details>
+
+<details>
+<summary><b>2. You set the flag `managed-address-configuration` but have no DHCPv6 server. What happens?</b></summary>
+
+Hosts ask for an address by DHCPv6 and get no answer. They still use SLAAC if the prefix has the A flag. [[7b]]
+
+</details>
+
+<details>
+<summary><b>3. The laptop has an `fd00:88::` address but no gateway. Which setting do you check?</b></summary>
+
+`ra-lifetime`. With 0, the router says that it is not a default router. [[5]]
+
+</details>
+
+<details>
+<summary><b>4. Why does IPv6 need no broadcast to find a MAC address?</b></summary>
+
+The Neighbor Solicitation goes to a multicast group that only nodes with the same last 24 address bits have joined. [[1c]] [[14]]
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
@@ -253,6 +285,7 @@ Each citation number opens the exact section of the source.
 11. [RFC 4193 — Unique Local IPv6 Unicast Addresses](https://www.rfc-editor.org/rfc/rfc4193.html): [[11]] §3.2.1 Locally Assigned Global IDs
 12. [RouterOS Manual — Scripting](https://manual.mikrotik.com/docs/developer-guides/scripting/): [[12]] Global commands
 13. [RouterOS Manual — DHCPv6 Client](https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/)
+14. [RouterOS Manual — IPv6 Addresses](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/): [[14]] Multicast Address
 
 [1a]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3 "Neighbor Discovery for IP version 6 › §3 Protocol Overview"
 [1b]: https://www.rfc-editor.org/rfc/rfc4861.html#section-3.1 "Neighbor Discovery for IP version 6 › §3.1 Comparison with IPv4"
@@ -280,6 +313,7 @@ Each citation number opens the exact section of the source.
 [11]: https://www.rfc-editor.org/rfc/rfc4193.html#section-3.2.1 "Unique Local IPv6 Unicast Addresses › §3.2.1 Locally Assigned Global IDs"
 [12]: https://manual.mikrotik.com/docs/developer-guides/scripting/#global-commands "Scripting › Global commands"
 [13]: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client/ "DHCPv6 Client › top of the page"
+[14]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#multicast-address "IPv6 Addresses › Multicast Address"
 
 ---
 
