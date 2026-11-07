@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCSE › Module 3 OSI Layer Attacks](https://i.mt.lv/cdn/training_pdf/mtcse_outline_2019181161836.pdf#page=2) — SSH brute-force and port-scan detection and prevention · [MTCSE › Module 5 Securing the Router](https://i.mt.lv/cdn/training_pdf/mtcse_outline_2019181161836.pdf#page=3) — port knocking
+
 </div>
 
 ## 📝 Overview
