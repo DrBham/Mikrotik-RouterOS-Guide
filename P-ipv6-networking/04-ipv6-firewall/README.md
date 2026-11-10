@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -284,6 +284,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Every IPv6-enabled router needs an IPv6 firewall, not just an IPv4 one.
 - Never drop all ICMPv6.
 
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. A friend says: "IPv6 is safe, my router does NAT." What is wrong?</b></summary>
+
+The NAT is for IPv4. IPv6 devices usually have public addresses, and only filter rules protect them. [[1b]]
+
+</details>
+
+<details>
+<summary><b>2. You drop all ICMPv6 on the input chain. What fails first?</b></summary>
+
+Neighbor Discovery, and with it every IPv6 connection of the router. [[1a]]
+
+</details>
+
+<details>
+<summary><b>3. After a new contract, the ISP delegates another prefix. The LAN can ping, but no website opens. Why?</b></summary>
+
+The new prefix is not in `allowed`. Such devices can send only ICMPv6. [[1a]]
+
+</details>
+
+<details>
+<summary><b>4. Why is the rule for UDP 546 limited to `fe80::/10`?</b></summary>
+
+The ISP router next to you answers from its link-local address. Nobody farther away can use one, because link-local packets are never forwarded. [[1a]] [[5]]
+
+</details>
+
 ## 📖 References
 
 Each citation number opens the exact section of the source.
@@ -292,6 +324,7 @@ Each citation number opens the exact section of the source.
 2. [MikroTik — default configuration script, router mode](https://manual.mikrotik.com/assets/167706790_RouterMode.txt): [[2a]] /ipv6 firewall · [[2b]] defconf: drop everything else not coming from LAN
 3. [RFC 8201 — Path MTU Discovery for IP version 6](https://www.rfc-editor.org/rfc/rfc8201.html): [[3]] §3 Protocol Overview
 4. [RouterOS Manual — Connection tracking](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/): [[4]] Connection states
+5. [RouterOS Manual — IPv6 Addresses](https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/): [[5]] Link-local Address
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-router-1 "Filter › Protect the router"
 [1b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter/#protect-the-devices-of-the-local-network-1 "Filter › Protect the devices of the local network"
@@ -300,6 +333,7 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/assets/167706790_RouterMode.txt#:~:text=defconf%3A%20drop%20everything%20else%20not%20coming%20from%20LAN "default configuration script, router mode › defconf: drop everything else not coming from LAN"
 [3]: https://www.rfc-editor.org/rfc/rfc8201.html#section-3 "Path MTU Discovery for IP version 6 › §3 Protocol Overview"
 [4]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking/#connection-states "Connection tracking › Connection states"
+[5]: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses/#link-local-address "IPv6 Addresses › Link-local Address"
 
 ---
 
