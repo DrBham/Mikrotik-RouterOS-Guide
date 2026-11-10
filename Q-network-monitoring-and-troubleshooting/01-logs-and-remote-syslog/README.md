@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -275,6 +275,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Memory logs vanish on reboot; send important topics to disk or a syslog server.
 - Turn debug on for one topic at a time, and never send it off the router.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. You add one rule with `topics=info,warning,error action=disk`, and the file stays empty. Why?</b></summary>
+
+The rule matches only entries that have all three topics. Add one rule for each topic. [[1d]]
+
+</details>
+
+<details>
+<summary><b>2. The router rebooted at night. Where can you still find the entries from before?</b></summary>
+
+Only in the files on the disk or on the syslog server. The memory buffer is lost on reboot. [[1a]]
+
+</details>
+
+<details>
+<summary><b>3. A failed login has the topics `system,error,critical`. Where does a new router put it?</b></summary>
+
+In two places: the rule for `error` keeps it in memory, and the rule for `critical` prints it on the terminal. [[1a]] Every matching rule passes its own copy. [[1d]]
+
+</details>
+
+<details>
+<summary><b>4. The internet was down for an hour, but the log shows nothing. Is the log broken?</b></summary>
+
+No. The link to the provider stayed up, so nothing happened on the router itself. Netwatch can log this. [[1i]]
+
+</details>
 
 ## 📖 References
 
