@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCSWE › Module 3 VLAN](https://i.mt.lv/cdn/training_pdf/mtcswe_outline_202083141326.pdf#page=2) — inter-VLAN routing · [MTCSWE › Module 6 Port Isolation](https://i.mt.lv/cdn/training_pdf/mtcswe_outline_202083141326.pdf#page=3) — isolation
+
 </div>
 
 ## 📝 Overview
