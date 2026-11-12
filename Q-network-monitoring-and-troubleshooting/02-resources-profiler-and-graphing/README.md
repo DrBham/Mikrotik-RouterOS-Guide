@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -225,6 +225,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Check the CPU before blaming the network.
 - Restrict graph access; it shows your traffic.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. `cpu-load` shows 25 % on a router with four cores, but transfers are slow. What do you check?</b></summary>
+
+The single cores. One of them can be at 100 % while the average stays at 25 %. [[1d]] Use `/system/resource/cpu/print` or `/tool/profile cpu=all`.
+
+</details>
+
+<details>
+<summary><b>2. The profiler shows `console` at the top, and nobody is logged in. Where do you look?</b></summary>
+
+At the scripts and the scheduler. A script that runs in a loop shows up as `console`. [[2c]]
+
+</details>
+
+<details>
+<summary><b>3. A user downloads for one minute at full speed. Why is the peak in the daily graph so low?</b></summary>
+
+Every point is an average of 5 minutes, so the other four minutes pull it down. [[3b]]
+
+</details>
+
+<details>
+<summary><b>4. Which password protects `/graphs/`?</b></summary>
+
+None. The pages need no login. Only `allow-address` decides who sees a graph. [[3c]]
+
+</details>
 
 ## 📖 References
 
