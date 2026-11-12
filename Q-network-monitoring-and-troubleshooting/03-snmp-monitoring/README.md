@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -288,6 +288,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Enable SNMP read-only, for the collector's address only.
 - Never leave the default community open.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. A wrong community name and a router without power look the same to the collector. Why?</b></summary>
+
+The router does not answer a request that matches no community. The collector sees a timeout in both cases. [[1i]]
+
+</details>
+
+<details>
+<summary><b>2. Two readings of `bytes-in`, 10 seconds apart, differ by 12,500,000 bytes. How fast is the traffic?</b></summary>
+
+12,500,000 × 8 ÷ 10 = 10,000,000 bit/s, so 10 Mbit/s.
+
+</details>
+
+<details>
+<summary><b>3. Why is a community with `write-access=yes` a risk?</b></summary>
+
+Everyone who knows its name can change the identity, run scripts, and reboot the router. [[1d]]
+
+</details>
+
+<details>
+<summary><b>4. You set `trap-target`, but no trap arrives when `ether3` goes down. What is missing?</b></summary>
+
+`trap-generators=interfaces`. By default, only the temperature trap is on. [[1g]]
+
+</details>
 
 ## 📖 References
 
