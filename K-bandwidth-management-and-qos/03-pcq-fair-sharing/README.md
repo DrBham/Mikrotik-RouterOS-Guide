@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCNA › Module 7 QoS](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=5) — queue types, one simple queue for the whole network (PCQ), PCQ rate and size · [MTCTCE › Module 3 Quality of Service](https://i.mt.lv/cdn/training_pdf/mtctce_outline_2020154113204.pdf#page=3) — queue types: FIFO, SFQ, RED, PCQ
+
 </div>
 
 ## 📝 Overview
