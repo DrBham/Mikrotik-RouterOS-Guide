@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -200,6 +200,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Flows answer "who talked to whom"; counters only say "how much".
 - Flow data is personal data; protect the collector.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The collector shows only a few kilobytes of a large download. The router has the default configuration. Why?</b></summary>
+
+FastTrack. Its packets skip Traffic Flow. [[2]]
+
+</details>
+
+<details>
+<summary><b>2. A backup runs between two PCs on the same router, but no flow appears. Why?</b></summary>
+
+The switch chip forwards the frames without the CPU, and only traffic through the CPU is counted. [[1a]]
+
+</details>
+
+<details>
+<summary><b>3. Wireshark receives the packets but reports that no template was found. What do you do?</b></summary>
+
+Wait. The flows can be read as soon as the next template arrives. [[4b]] The router repeats it after 20 packets. [[5]]
+
+</details>
+
+<details>
+<summary><b>4. Can Traffic Flow show which page of a website was opened?</b></summary>
+
+No. A record has addresses, ports, and counters, not the content of the packets. [[4a]]
+
+</details>
 
 ## 📖 References
 
