@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCNA › Module 8 Tunnels](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=5) — PPP profile, secrets, active connections · [MTCUME › Module 1 PPP](https://i.mt.lv/cdn/training_pdf/mtcume_outline_2019181161836.pdf#page=2) — PPP profile, PPP secret, IP pool · [MTCUME › Module 3 PPPoE](https://i.mt.lv/cdn/training_pdf/mtcume_outline_2019181161836.pdf#page=3) — PPPoE server configuration
+
 </div>
 
 ## 📝 Overview
