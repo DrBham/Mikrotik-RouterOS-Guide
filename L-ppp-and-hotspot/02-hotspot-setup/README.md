@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCUME › Module 6 HotSpot](https://i.mt.lv/cdn/training_pdf/mtcume_outline_2019181161836.pdf#page=5) — HotSpot setup, login methods, walled garden, IP binding
+
 </div>
 
 ## 📝 Overview
