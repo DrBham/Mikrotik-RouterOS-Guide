@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Advanced-7C3AED) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -216,6 +216,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Packets settle arguments that logs cannot.
 - Capture briefly with filters; a small router feels the load.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. You filter for `192.168.88.50` on `ether1` and see nothing, but the laptop is online. Why?</b></summary>
+
+NAT has already replaced the address with the one of the router. Capture on the LAN side. [[1d]]
+
+</details>
+
+<details>
+<summary><b>2. A packet from the internet appears as received on `ether1` and never as sent. What happened to it?</b></summary>
+
+It arrived, and the router did not forward it, most likely because of a firewall rule. The sniffer sees received packets before the firewall. [[1c]]
+
+</details>
+
+<details>
+<summary><b>3. The laptop sends a SYN and gets an RST at once. Is the host reachable?</b></summary>
+
+Yes. Something answered. Nothing listens on that port. [[8]]
+
+</details>
+
+<details>
+<summary><b>4. Why does streaming need `filter-stream=yes`?</b></summary>
+
+Otherwise the sniffer captures its own stream packets and streams them again, in a loop. [[1b]]
+
+</details>
 
 ## 📖 References
 
