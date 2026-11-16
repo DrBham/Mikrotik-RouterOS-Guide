@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCUME › Module 6 HotSpot](https://i.mt.lv/cdn/training_pdf/mtcume_outline_2019181161836.pdf#page=5) — HotSpot users, limits, user profiles, host and active tables
+
 </div>
 
 ## 📝 Overview
