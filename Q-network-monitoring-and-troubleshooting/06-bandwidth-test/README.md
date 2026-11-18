@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Intermediate-2563EB) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
@@ -255,6 +255,38 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 - Measure one link at a time with Bandwidth Test.
 - Turn the server off again after testing.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The test shows 900 Mbit/s, but one download reaches only 100 Mbit/s. Is the test wrong?</b></summary>
+
+No. The test adds up 20 connections. `connection-count=1` is closer to one download. [[1e]]
+
+</details>
+
+<details>
+<summary><b>2. `remote-cpu-load` is 100 %. What did you measure?</b></summary>
+
+The server router, not the link. [[1d]]
+
+</details>
+
+<details>
+<summary><b>3. How do you find out how much traffic a router can forward?</b></summary>
+
+Test between two other routers, with this one in the middle. [[1f]]
+
+</details>
+
+<details>
+<summary><b>4. The user `btest` has an address limit in `/user`. Can other hosts still start a test with this user?</b></summary>
+
+Yes. That setting does not limit logins of the bandwidth test. Use `allowed-addresses4` on the server. [[1c]]
+
+</details>
 
 ## 📖 References
 
