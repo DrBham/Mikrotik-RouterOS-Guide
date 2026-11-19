@@ -10,6 +10,8 @@
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
+**Certification topics:** [MTCRE › Module 3 VPN](https://i.mt.lv/cdn/training_pdf/mtcre_outline_2019181161836.pdf#page=2) — types of VPN, IPIP, EoIP, PPTP, SSTP, L2TP, PPPoE · [MTCNA › Module 8 Tunnels](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=6) — secure communication with remote networks
+
 </div>
 
 ## 📝 Overview
