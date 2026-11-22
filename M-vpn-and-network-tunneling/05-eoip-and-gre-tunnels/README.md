@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCRE › Module 3 VPN](https://i.mt.lv/cdn/training_pdf/mtcre_outline_2019181161836.pdf#page=2) — EoIP, site-to-site tunnels · [MTCUME › Module 4 Bridging](https://i.mt.lv/cdn/training_pdf/mtcume_outline_2019181161836.pdf#page=3) — bridging two sites with EoIP
+
 </div>
 
 ## 📝 Overview
