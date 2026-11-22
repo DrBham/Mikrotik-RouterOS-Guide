@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCUME › Module 5 IPsec](https://i.mt.lv/cdn/training_pdf/mtcume_outline_2019181161836.pdf#page=4) — IPsec peer, policy, proposal, installed SA · [MTCSE › Module 6 Secure Tunnels](https://i.mt.lv/cdn/training_pdf/mtcse_outline_2019181161836.pdf#page=3) — introduction to IPsec
+
 </div>
 
 ## 📝 Overview
