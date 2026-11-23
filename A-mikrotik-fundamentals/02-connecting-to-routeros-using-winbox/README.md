@@ -79,8 +79,8 @@ A.01 What RouterOS is ──► A.02 How to log in ──► A.03 Lab internet a
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite (RB941-2nD) |
-| RouterOS version | `TODO` (from `/system/resource/print`) |
-| WinBox version | `TODO` (WinBox v4) |
+| RouterOS version | 7.20.7 (long-term), from `/system/resource/print` |
+| WinBox version | 4.5 |
 | Computer | Lenovo LOQ 15IAX9, Windows 11 |
 | Connection | Laptop Ethernet ↔ hAP lite **ether2** |
 | Starting state | Factory default configuration (reset with the reset button) |
@@ -120,7 +120,7 @@ ipconfig
 
 Use plain `ipconfig`, not `ipconfig /all`, so the laptop's MAC addresses are not shown.
 
-`TODO` ![Step 1](images/cli/01-laptop-ip-address.png)
+![ipconfig shows the Ethernet adapter with 192.168.88.254 and gateway 192.168.88.1](images/cli/01-laptop-ip-address.png)
 
 ### Step 2 — Log in over SSH
 
@@ -134,7 +134,13 @@ Username `admin`; the password is empty, or the one printed on the device label.
 
 The RouterOS SSH server is enabled by default and listens on TCP port 22. [6]
 
-`TODO` ![Step 2](images/cli/02-ssh-login.png)
+On the first connection, SSH shows the router's host key fingerprint and asks for confirmation; type `yes`. The fingerprint is covered here.
+
+![First SSH connection: host key prompt, a timeout at the password prompt, and a second attempt](images/cli/02a-ssh-first-connect.png)
+
+After login, RouterOS asks whether to show the license, then describes the default configuration. Press any key except `r` to keep it.
+
+![RouterOS 7.20.7 welcome banner and default configuration summary](images/cli/02-ssh-login.png)
 
 ### Step 3 — Read router information
 
@@ -155,7 +161,9 @@ These commands only read information; they do not change the configuration.
 > [!CAUTION]
 > **Privacy:** cover any MAC address in the output with a solid box before publishing. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 3](images/cli/03-read-router-info.png)
+Menu words can be separated by `/` or by a space [4], so `system resource print` works the same as `/system/resource/print`.
+
+![Output of resource, identity, and IP address print](images/cli/03-read-router-info.png)
 
 ### Step 4 — Practise CLI navigation
 
@@ -169,22 +177,24 @@ print
 
 Press **Tab** twice after `/ip/` to list the submenus, and **F1** for help. [4]
 
-`TODO` ![Step 4](images/cli/04-cli-navigation.png)
+![Pressing Tab twice after ip lists the submenus](images/cli/04-cli-navigation.png)
+
+![Pressing Tab twice after ip address/ lists the commands of that menu](images/cli/04b-cli-tab-commands.png)
 
 ### Step 5 — Log out
 
 Type `/quit`, or press Ctrl+D on an empty prompt. [4]
 
-`TODO` ![Step 5](images/cli/05-logout.png)
+![quit closes the session](images/cli/05-logout.png)
 
 ### Verify (CLI)
 
 | Check | Expected result | Actual result |
 | --- | --- | --- |
-| Laptop IP address | An address in `192.168.88.0/24` [5] | `TODO` |
-| SSH login | Prompt similar to `[admin@MikroTik] >` [4] | `TODO` |
-| `/system/resource/print` | `board-name: RB941-2nD` and the RouterOS version | `TODO` |
-| `/ip/address/print` | `192.168.88.1/24` on the LAN bridge [5] | `TODO` |
+| Laptop IP address | An address in `192.168.88.0/24` [5] | `192.168.88.254/24`, gateway `192.168.88.1` |
+| SSH login | Prompt similar to `[admin@MikroTik] >` [4] | `[admin@MikroTik] >` |
+| `/system/resource/print` | Board name and RouterOS version | `board-name: hAP lite`, `version: 7.20.7 (long-term)`, `architecture-name: smips` |
+| `/ip/address/print` | `192.168.88.1/24` on the LAN bridge [5] | `192.168.88.1/24` on `bridge` (`defconf`) |
 
 ## Reset Before Method B
 
@@ -253,6 +263,7 @@ Click **New Terminal**. This is the same RouterOS console used in Method A, reac
 | IP shows `0.0.0.0` or IP login fails | No usable IP on the router, or laptop in a different subnet | Log in with the MAC address. [1] |
 | MAC login drops or is unstable | MAC sessions use broadcasts and are not fully reliable [2] | Use the MAC session only to set an IP address, then reconnect by IP. |
 | Login rejected with empty password | Device has a password on its label | Use the password printed on the label. [1] |
+| SSH closes with `auth timeout` | **Lab note:** the password was not entered in time | Run `ssh admin@192.168.88.1` again and enter the password promptly. |
 
 ## Quick Recap
 
