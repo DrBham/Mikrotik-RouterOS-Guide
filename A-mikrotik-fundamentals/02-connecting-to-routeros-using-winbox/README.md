@@ -11,7 +11,7 @@
 </div>
 
 > [!NOTE]
-> **Draft.** Screenshots and lab results are not recorded yet. Every `TODO` below must be replaced with real lab evidence before publishing.
+> **Draft.** The CLI and WinBox walkthroughs are recorded on a hAP lite with RouterOS 7.20.7. Still missing: a photo of the reset LED.
 
 ## Overview
 
@@ -206,7 +206,7 @@ Method A only read information, so the router is still in its starting state. **
 
 Download WinBox from the official link `https://mt.lv/winbox`. On Windows it is a ZIP file containing `WinBox.exe`; no installation is needed. [1]
 
-`TODO` ![Step 1](images/gui/01-download-winbox.png)
+![WinBox download page showing version 4.5 for Windows, macOS, and Linux](images/gui/01-download-winbox.png)
 
 ### Step 2 — Find the router in Neighbors
 
@@ -215,7 +215,7 @@ Keep the laptop connected to ether2. Open WinBox and select the **Neighbors** ta
 > [!CAUTION]
 > **Privacy:** cover the MAC addresses of the router and any other device in the Neighbors list with a solid box before publishing. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 2](images/gui/02-neighbors-list.png)
+![Neighbors tab listing the router at 192.168.88.1, identity MikroTik, RouterOS 7.20.7; MAC address covered](images/gui/02-neighbors-list.png)
 
 ### Step 3 — Log in by MAC address
 
@@ -226,34 +226,46 @@ Keep the laptop connected to ether2. Open WinBox and select the **Neighbors** ta
 > [!CAUTION]
 > **Privacy:** cover the MAC address in the Connect To field with a solid box before publishing. See the [privacy checklist](../../TOPIC-TEMPLATE.md#screenshot--privacy-checklist).
 
-`TODO` ![Step 3](images/gui/03-login-mac.png)
+![WinBox connected by MAC address; the address in the title bar is covered](images/gui/03-login-mac.png)
+
+On the first login to a router with the default configuration, WinBox shows a summary of it. Click **OK** to keep it; **Remove Configuration** would erase it.
+
+![RouterOS default configuration summary window](images/gui/03b-default-config-popup.png)
 
 ### Step 4 — Log out and log in by IP address
 
 Disconnect, then log in again using `192.168.88.1`. This is the connection type the WinBox manual recommends for daily use. [2]
 
-`TODO` ![Step 4](images/gui/04-login-ip.png)
+![WinBox connected to 192.168.88.1](images/gui/04-login-ip.png)
 
 ### Step 5 — Check router information
 
 Open **System → Resources** to see the RouterOS version and board name. This shows the same information as `/system/resource/print` in Method A.
 
-`TODO` ![Step 5](images/gui/05-system-resources.png)
+![System menu with Resources selected](images/gui/05a-system-menu-resources.png)
+
+![Resources window: hAP lite, smips, RouterOS 7.20.7 (long-term)](images/gui/05-system-resources.png)
+
+**System → Identity** shows the router name, the same value as `/system/identity/print`.
+
+![System menu with Identity selected](images/gui/05b-system-menu-identity.png)
+
+![Identity window showing MikroTik](images/gui/05c-identity.png)
 
 ### Step 6 — Open the CLI from WinBox
 
 Click **New Terminal**. This is the same RouterOS console used in Method A, reached through WinBox. [4]
 
-`TODO` ![Step 6](images/gui/06-new-terminal.png)
+![New Terminal window inside WinBox with the RouterOS 7.20.7 prompt](images/gui/06-new-terminal.png)
 
 ### Verify (WinBox)
 
 | Check | Expected result | Actual result |
 | --- | --- | --- |
-| Router appears in Neighbors | MAC address and identity listed [2] | `TODO` |
-| MAC login | WinBox main window opens | `TODO` |
-| IP login | WinBox main window opens | `TODO` |
-| System → Resources | Same board name and version as Method A | `TODO` |
+| Router appears in Neighbors | MAC address and identity listed [2] | `192.168.88.1`, identity `MikroTik`, version 7.20.7 |
+| MAC login | WinBox main window opens | Main window opened |
+| IP login | WinBox main window opens | Main window opened |
+| System → Resources | Same board name and version as Method A | `hAP lite`, `smips`, 7.20.7 (long-term) |
 
 ## Troubleshooting
 
