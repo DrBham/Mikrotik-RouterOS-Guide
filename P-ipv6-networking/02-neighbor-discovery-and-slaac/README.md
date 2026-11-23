@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCIPv6E › Module 2 IPv6 Protocol](https://i.mt.lv/cdn/training_pdf/mtcipv6e_outline_2019181161836.pdf#page=2) — stateless auto-configuration, neighbor discovery · [MTCIPv6E › Module 4 IPv6 Security](https://i.mt.lv/cdn/training_pdf/mtcipv6e_outline_2019181161836.pdf#page=3) — router solicitation and advertisement, M and O flags, duplicate address detection
+
 </div>
 
 ## 📝 Overview
