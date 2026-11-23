@@ -387,6 +387,6 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 
 ---
 
-**Previous:** [A.02 — Connecting to RouterOS Using WinBox](../02-connecting-to-routeros-using-winbox/README.md) · **Next:** A.04 — RouterOS CLI Basics (planned)
+**Previous:** [A.02 — Connecting to RouterOS Using WinBox](../02-connecting-to-routeros-using-winbox/README.md) · **Next:** [A.04 — RouterOS CLI Basics](../04-routeros-cli-basics/README.md)
 
 [Back to the main learning journal](../../README.md)
