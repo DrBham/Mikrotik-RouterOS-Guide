@@ -4,14 +4,14 @@
 
 *Chapter A — MikroTik Fundamentals | Topic A.02*
 
-![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
+![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Status](https://img.shields.io/badge/Status-Lab%20recorded-16A34A)
 
 [Overview](#overview) · [Theory](#theory) · [Method A — CLI](#method-a--cli) · [Method B — WinBox](#method-b--winbox-gui) · [Quick Recap](#quick-recap) · [References](#references)
 
 </div>
 
 > [!NOTE]
-> **Draft.** The CLI and WinBox walkthroughs are recorded on a hAP lite with RouterOS 7.20.7. Still missing: a photo of the reset LED.
+> **Lab recorded.** Both walkthroughs were run on a hAP lite with RouterOS 7.20.7 and WinBox 4.5.
 
 ## Overview
 
@@ -93,16 +93,16 @@ This topic does not need the router to be online. If your laptop loses internet 
 
 ### Starting state: reset to defaults
 
-If the router was configured before, return it to the factory default configuration with the reset button [7]:
+If the router was configured before, return it to the factory default configuration with the reset button [7]. On the hAP lite the button is the hole labelled **RES/WPS**, next to the power socket, and the front LEDs are labelled **PWR** and **ACT**:
+
+![hAP lite front panel: RES/WPS button, ACT and PWR LEDs, laptop cable in port 2](images/reset-button.jpg)
 
 1. Disconnect power, then press and hold the reset button.
 2. Reconnect power while holding the button.
-3. Release the button when the **USR** LED starts flashing.
+3. Release the button when the LED starts flashing. The reset page calls it the **USR** LED [7]; the hAP lite manual says the green LED [8].
 4. The device reboots with the default configuration.
 
 The reset also removes the current password. [7] Holding the button longer after the LED flashes starts other modes (CAPsMAN, Netinstall), so release it as soon as the LED starts flashing. [7]
-
-`TODO` photo of the USR LED flashing: ![Reset](images/reset-button.jpg)
 
 ## Method A — CLI
 
@@ -305,6 +305,7 @@ Click **New Terminal**. This is the same RouterOS console used in Method A, reac
 5. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/)
 6. [RouterOS Manual — SSH](https://manual.mikrotik.com/docs/management-tools/ssh/)
 7. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/)
+8. [MikroTik Hardware Manual — hAP lite](https://manual.mikrotik.com/hardware/hap-lite/)
 
 ---
 
