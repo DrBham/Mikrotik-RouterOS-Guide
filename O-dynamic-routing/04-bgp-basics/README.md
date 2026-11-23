@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCINE › Module 1 BGP](https://i.mt.lv/cdn/training_pdf/mtcine_outline_2020154114220.pdf#page=2) — autonomous systems, iBGP and eBGP, best path selection, route filters
+
 </div>
 
 ## 📝 Overview
