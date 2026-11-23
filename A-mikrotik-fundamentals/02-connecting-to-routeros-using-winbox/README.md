@@ -4,11 +4,11 @@
 
 *Chapter A — MikroTik Fundamentals | Topic A.02*
 
-![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Not%20recorded-F59E0B)
+![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Recorded-16A34A)
 
 [Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
 
-**Status:** the steps come from the cited manual pages; not yet run in my own lab
+**Tested on:** hAP lite (RB941-2nD), RouterOS 7.20.7, WinBox 4.5 · **Evidence:** recorded (2026-11-23)
 
 </div>
 
@@ -78,6 +78,8 @@ A.01 What RouterOS is ──► A.02 How to log in ──► A.03 Lab internet a
 | Item | Value |
 | --- | --- |
 | Device | MikroTik hAP lite (RB941-2nD) |
+| RouterOS version | 7.20.7 (long-term), from `/system/resource/print` |
+| WinBox version | 4.5 |
 | Computer | Laptop, Windows 11 |
 | Connection | Laptop Ethernet ↔ hAP lite **ether2** |
 | Starting state | Factory default configuration (reset with the reset button) |
@@ -90,11 +92,15 @@ This topic does not need the router to be online. If your laptop loses internet 
 
 ### Starting state: reset to defaults
 
-If the router was configured before, return it to the factory default configuration with the reset button [7]:
+If the router was configured before, return it to the factory default configuration with the reset button [7]. On the hAP lite the button is the hole labelled **RES/WPS**, next to the power socket, and the front LEDs are labelled **PWR** and **ACT**:
+
+![hAP lite front panel: RES/WPS button, ACT and PWR LEDs, laptop cable in port 2](images/reset-button.jpg)
+
+*Illustration digitally enhanced from a photo of the lab router.*
 
 1. Disconnect power, then press and hold the reset button.
 2. Reconnect power while holding the button.
-3. Release the button when the **USR** LED starts flashing.
+3. Release the button when the LED starts flashing. The reset page calls it the **USR** LED [7]; the hAP lite manual says the green LED [8].
 4. The device reboots with the default configuration.
 
 The reset also removes the current password. [7] Holding the button longer after the LED flashes starts other modes (CAPsMAN, Netinstall), so release it as soon as the LED starts flashing. [7]
@@ -115,6 +121,8 @@ ipconfig
 
 Use plain `ipconfig`, not `ipconfig /all`, so the laptop's MAC addresses are not shown.
 
+![ipconfig shows the Ethernet adapter with 192.168.88.254 and gateway 192.168.88.1](images/cli/01-laptop-ip-address.png)
+
 ### Step 2 — Log in over SSH
 
 Open PowerShell on the laptop and run:
@@ -126,6 +134,14 @@ ssh admin@192.168.88.1
 Username `admin`; the password is empty, or the one printed on the device label. [1]
 
 The RouterOS SSH server is enabled by default and listens on TCP port 22. [6]
+
+On the first connection, SSH shows the router's host key fingerprint and asks for confirmation; type `yes`. The fingerprint is covered here.
+
+![First SSH connection: host key prompt, a timeout at the password prompt, and a second attempt](images/cli/02a-ssh-first-connect.png)
+
+After login, RouterOS asks whether to show the license, then describes the default configuration. Press any key except `r` to keep it.
+
+![RouterOS 7.20.7 welcome banner and default configuration summary](images/cli/02-ssh-login.png)
 
 ### Step 3 — Read router information
 
@@ -143,6 +159,10 @@ These commands only read information; they do not change the configuration.
 | `/system/identity/print` | The router's name, shown in the prompt. |
 | `/ip/address/print` | IP addresses configured on each interface. |
 
+Menu words can be separated by `/` or by a space [4], so `system resource print` works the same as `/system/resource/print`.
+
+![Output of resource, identity, and IP address print](images/cli/03-read-router-info.png)
+
 ### Step 4 — Practise CLI navigation
 
 ```routeros
@@ -155,18 +175,24 @@ print
 
 Press **Tab** twice after `/ip/` to list the submenus, and **F1** for help. [4]
 
+![Pressing Tab twice after ip lists the submenus](images/cli/04-cli-navigation.png)
+
+![Pressing Tab twice after ip address/ lists the commands of that menu](images/cli/04b-cli-tab-commands.png)
+
 ### Step 5 — Log out
 
 Type `/quit`, or press Ctrl+D on an empty prompt. [4]
 
+![quit closes the session](images/cli/05-logout.png)
+
 ### Verify (CLI)
 
-| Check | Expected result |
-| --- | --- |
-| Laptop IP address | An address in `192.168.88.0/24` [5] |
-| SSH login | Prompt similar to `[admin@MikroTik] >` [4] |
-| `/system/resource/print` | `board-name: RB941-2nD` and the RouterOS version |
-| `/ip/address/print` | `192.168.88.1/24` on the LAN bridge [5] |
+| Check | Expected result | Actual result |
+| --- | --- | --- |
+| Laptop IP address | An address in `192.168.88.0/24` [5] | `192.168.88.254/24`, gateway `192.168.88.1` |
+| SSH login | Prompt similar to `[admin@MikroTik] >` [4] | `[admin@MikroTik] >` |
+| `/system/resource/print` | Board name and RouterOS version | `board-name: hAP lite`, `version: 7.20.7 (long-term)`, `architecture-name: smips` |
+| `/ip/address/print` | `192.168.88.1/24` on the LAN bridge [5] | `192.168.88.1/24` on `bridge` (`defconf`) |
 
 ## 🔄 Reset Before Method B
 
@@ -178,9 +204,13 @@ Method A only read information, so the router is still in its starting state. **
 
 Download WinBox from the official link `https://mt.lv/winbox`. On Windows it is a ZIP file containing `WinBox.exe`; no installation is needed. [1]
 
+![WinBox download page showing version 4.5 for Windows, macOS, and Linux](images/gui/01-download-winbox.png)
+
 ### Step 2 — Find the router in Neighbors
 
 Keep the laptop connected to ether2. Open WinBox and select the **Neighbors** tab. The router should appear with its MAC address, IP address, identity, and RouterOS version. [2]
+
+![Neighbors tab listing the router at 192.168.88.1, identity MikroTik, RouterOS 7.20.7; MAC address covered](images/gui/02-neighbors-list.png)
 
 ### Step 3 — Log in by MAC address
 
@@ -188,26 +218,59 @@ Keep the laptop connected to ether2. Open WinBox and select the **Neighbors** ta
 2. Login: `admin`. Password: empty, or the password from the device label. [1]
 3. Click **Connect**.
 
+![WinBox connected by MAC address; the address in the title bar is covered](images/gui/03-login-mac.png)
+
+On the first login to a router with the default configuration, WinBox shows a summary of it. Click **OK** to keep it; **Remove Configuration** would erase it.
+
+![RouterOS default configuration summary window](images/gui/03b-default-config-popup.png)
+
 ### Step 4 — Log out and log in by IP address
 
 Disconnect, then log in again using `192.168.88.1`. This is the connection type the WinBox manual recommends for daily use. [2]
+
+![WinBox connected to 192.168.88.1](images/gui/04-login-ip.png)
 
 ### Step 5 — Check router information
 
 Open **System → Resources** to see the RouterOS version and board name. This shows the same information as `/system/resource/print` in Method A.
 
+![System menu with Resources selected](images/gui/05a-system-menu-resources.png)
+
+![Resources window: hAP lite, smips, RouterOS 7.20.7 (long-term)](images/gui/05-system-resources.png)
+
+**System → Identity** shows the router name, the same value as `/system/identity/print`.
+
+![System menu with Identity selected](images/gui/05b-system-menu-identity.png)
+
+![Identity window showing MikroTik](images/gui/05c-identity.png)
+
 ### Step 6 — Open the CLI from WinBox
 
 Click **New Terminal**. This is the same RouterOS console used in Method A, reached through WinBox. [4]
 
+![New Terminal window inside WinBox with the RouterOS 7.20.7 prompt](images/gui/06-new-terminal.png)
+
 ### Verify (WinBox)
 
-| Check | Expected result |
+| Check | Expected result | Actual result |
+| --- | --- | --- |
+| Router appears in Neighbors | MAC address and identity listed [2] | `192.168.88.1`, identity `MikroTik`, version 7.20.7 |
+| MAC login | WinBox main window opens | Main window opened |
+| IP login | WinBox main window opens | Main window opened |
+| System → Resources | Same board name and version as Method A | `hAP lite`, `smips`, 7.20.7 (long-term) |
+
+## 📊 Results
+
+Recorded on 2026-11-23 on a hAP lite (RB941-2nD) with RouterOS 7.20.7 (long-term) and WinBox 4.5.
+
+| Test | Result |
 | --- | --- |
-| Router appears in Neighbors | MAC address and identity listed [2] |
-| MAC login | WinBox main window opens |
-| IP login | WinBox main window opens |
-| System → Resources | Same board name and version as Method A |
+| Laptop address on the LAN | `192.168.88.254/24`, gateway `192.168.88.1` |
+| SSH login | Prompt `[admin@MikroTik] >` |
+| `/system/resource/print` | `board-name: hAP lite`, `architecture-name: smips`, `version: 7.20.7 (long-term)` |
+| `/ip/address/print` | `192.168.88.1/24` on `bridge` (`defconf`) |
+| WinBox Neighbors | Router listed at `192.168.88.1`, identity `MikroTik`, version 7.20.7 |
+| WinBox login by MAC and by IP | Main window opened both ways |
 
 ## 🔧 Troubleshooting
 
@@ -217,6 +280,13 @@ Click **New Terminal**. This is the same RouterOS console used in Method A, reac
 | IP shows `0.0.0.0` or IP login fails | No usable IP on the router, or laptop in a different subnet | Log in with the MAC address. [1] |
 | MAC login drops or is unstable | MAC sessions use broadcasts and are not fully reliable [2] | Use the MAC session only to set an IP address, then reconnect by IP. |
 | Login rejected with empty password | Device has a password on its label | Use the password printed on the label. [1] |
+| SSH closes with `auth timeout` | **Lab note:** the password was not entered in time | Run `ssh admin@192.168.88.1` again and enter the password promptly. |
+
+## 🚧 Limitations
+
+- Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
+- Recorded with RouterOS 7.20.7 and WinBox 4.5. Other versions can show different window layouts.
+- MAC login works only on the same layer 2 segment, so this method cannot reach a router behind another router.
 
 ## ⚡ Quick Recap
 
@@ -246,6 +316,7 @@ Click **New Terminal**. This is the same RouterOS console used in Method A, reac
 5. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/)
 6. [RouterOS Manual — SSH](https://manual.mikrotik.com/docs/management-tools/ssh/)
 7. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/)
+8. [MikroTik Hardware Manual — hAP lite](https://manual.mikrotik.com/hardware/hap-lite/)
 
 ---
 
