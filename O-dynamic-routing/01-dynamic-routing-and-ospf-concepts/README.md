@@ -10,6 +10,8 @@
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
+**Certification topics:** [MTCRE › Module 4 OSPF](https://i.mt.lv/cdn/training_pdf/mtcre_outline_2019181161836.pdf#page=2) — how OSPF works, LSA types, areas, router types, DR and BDR
+
 </div>
 
 ## 📝 Overview
