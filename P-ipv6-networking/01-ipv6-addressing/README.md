@@ -10,6 +10,8 @@
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
+**Certification topics:** [MTCIPv6E › Module 1 Introduction to IPv6](https://i.mt.lv/cdn/training_pdf/mtcipv6e_outline_2019181161836.pdf#page=2) — address notation, EUI-64, subnetting, address types · [MTCIPv6E › Module 2 IPv6 Protocol](https://i.mt.lv/cdn/training_pdf/mtcipv6e_outline_2019181161836.pdf#page=2) — address configuration
+
 </div>
 
 ## 📝 Overview
