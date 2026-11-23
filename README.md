@@ -12,6 +12,12 @@
 
 </div>
 
+| In the CLI | The same in WinBox |
+| :---: | :---: |
+| <img src="A-mikrotik-fundamentals/02-connecting-to-routeros-using-winbox/images/cli/03-read-router-info.png" alt="Terminal output of system resource print, system identity print and ip address print on a hAP lite" width="380"> | <img src="A-mikrotik-fundamentals/02-connecting-to-routeros-using-winbox/images/gui/05-system-resources.png" alt="WinBox Resources window of the same hAP lite" width="380"> |
+
+*The same hAP lite, read in two ways. Both pictures are from lesson [A.02](A-mikrotik-fundamentals/02-connecting-to-routeros-using-winbox/README.md).*
+
 ## 📝 Overview
 
 A router decides where the traffic of a network goes. MikroTik routers do this with an operating system called RouterOS, which can do far more than a home router and asks for more knowledge in return.
@@ -123,7 +129,8 @@ Mikrotik-RouterOS-Guide/
 │   ├── 01-introduction-to-mikrotik/
 │   │   └── README.md       one lesson
 │   ├── 02-connecting-to-routeros-using-winbox/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── images/         screenshots: cli/ and gui/
 │   └── ...
 ├── B-network-fundamentals/
 └── ...                     chapters C to Q
