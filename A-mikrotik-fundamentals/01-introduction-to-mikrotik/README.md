@@ -2,11 +2,11 @@
 
 # Introduction to MikroTik
 
-*Chapter 01 — MikroTik Fundamentals | Topic 01.01*
+*Chapter A — MikroTik Fundamentals | Topic A.01*
 
-![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Topic](https://img.shields.io/badge/Topic-RouterOS-0891B2)
+![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Theory-2563EB) ![Status](https://img.shields.io/badge/Status-Draft-F59E0B)
 
-[Overview](#overview) · [Core Concepts](#core-concepts) · [Management Tools](#management-tools) · [Key Takeaways](#key-takeaways) · [References](#references)
+[Overview](#overview) · [Theory](#theory) · [Quick Recap](#quick-recap) · [Key Takeaways](#key-takeaways) · [References](#references)
 
 </div>
 
@@ -22,7 +22,15 @@ This is the first topic in my RouterOS learning journal. I want to build a clear
 | Cloud Hosted Router (CHR) | Understand how RouterOS can be used in a virtual lab. |
 | Management tools | Know how to access a router and why closing a management application does not stop the router. |
 
-## Core Concepts
+## Why This Matters
+
+Every later lesson uses the names MikroTik, RouterOS, RouterBOARD, CHR, and WinBox. Mixing them up leads to wrong assumptions, for example that closing WinBox stops the router, or that every feature works the same on a hAP lite and on a virtual CHR.
+
+## Prerequisites
+
+None. This is the first lesson of the guide.
+
+## Theory
 
 ### 1. What is MikroTik?
 
@@ -62,7 +70,7 @@ In my learning environment, I use a physical hAP lite and virtual RouterOS insta
 
 Both environments support core routing and firewall concepts. However, not every hardware-dependent feature can be reproduced in CHR. RouterOS versions, installed packages, and device capabilities must be checked before following a configuration guide. [2][3][4]
 
-## Management Tools
+### 4. Management tools
 
 RouterOS can be managed in several ways. [5]
 
@@ -74,13 +82,21 @@ RouterOS can be managed in several ways. [5]
 
 SSH and WebFig require the relevant service to be enabled and reachable, along with valid authentication. Management services should not be exposed directly to the public internet. [6]
 
-### Does closing WinBox stop the router?
+#### Does closing WinBox stop the router?
 
 No. This was an important distinction for me while studying RouterOS. WinBox is a management application running on my computer; RouterOS runs on the router itself.
 
 For example, if I configure a DHCP server on my hAP lite and then close WinBox, another laptop connected to the correct LAN can still receive an IP address, provided the DHCP service is working. Closing the management application does not stop that service.
 
 Receiving an IP address is not the same as having internet access. Internet connectivity also depends on the upstream connection, routing, firewall policy, and, where needed, NAT and DNS.
+
+### How it connects
+
+```text
+Builds on   nothing earlier
+This topic  A.01 Introduction to MikroTik
+Leads to    A.02 Connecting to RouterOS Using WinBox
+```
 
 ## Lab Environment
 
@@ -125,6 +141,6 @@ This topic is a theory introduction. No configuration changes or new lab tests a
 
 ---
 
-**Next topic:** [A.02 — Connecting to RouterOS Using WinBox](../02-connecting-to-routeros-using-winbox/README.md) (draft)
+**Previous:** Start of the guide · **Next:** [A.02 — Connecting to RouterOS Using WinBox](../02-connecting-to-routeros-using-winbox/README.md)
 
 [Back to the main learning journal](../../README.md)
