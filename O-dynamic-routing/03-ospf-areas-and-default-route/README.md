@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCRE › Module 4 OSPF](https://i.mt.lv/cdn/training_pdf/mtcre_outline_2019181161836.pdf#page=2) — areas, area ranges, external routes type 1 and 2, virtual links
+
 </div>
 
 ## 📝 Overview
