@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCIPv6E › Module 6 Interoperability](https://i.mt.lv/cdn/training_pdf/mtcipv6e_outline_2019181161836.pdf#page=4) — IPv6 pool, DHCPv6 prefix delegation client
+
 </div>
 
 ## 📝 Overview
