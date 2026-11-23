@@ -97,6 +97,8 @@ If the router was configured before, return it to the factory default configurat
 
 ![hAP lite front panel: RES/WPS button, ACT and PWR LEDs, laptop cable in port 2](images/reset-button.jpg)
 
+*Illustration digitally enhanced from a photo of the lab router.*
+
 1. Disconnect power, then press and hold the reset button.
 2. Reconnect power while holding the button.
 3. Release the button when the LED starts flashing. The reset page calls it the **USR** LED [7]; the hAP lite manual says the green LED [8].
