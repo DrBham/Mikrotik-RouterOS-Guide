@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCIPv6E › Module 4 IPv6 Security](https://i.mt.lv/cdn/training_pdf/mtcipv6e_outline_2019181161836.pdf#page=3) — IPv6 firewall, ICMPv6 · [MTCNA › Module 1 Introduction](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=2) — IPv6 defaults
+
 </div>
 
 ## 📝 Overview
