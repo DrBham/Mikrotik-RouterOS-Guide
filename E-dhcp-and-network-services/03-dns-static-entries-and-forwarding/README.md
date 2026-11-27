@@ -213,6 +213,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Static DNS entries only affect clients that use the router as their DNS server.
 
+## 🔬 Evidence from My Other Labs
+
+A static name on the router was used across two sites:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| PC1 resolves `isp.lab` through its router | `192.168.100.1`, 5 of 5 replies | [MTCNA LAB-06](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-06%20Routing%20Fundamental/README.md#-results) |
+| PC2 at the branch resolves the same name | Resolved, 5 of 5 replies | [MTCNA LAB-06](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-06%20Routing%20Fundamental/README.md#-results) |
+| Test name `lab02.test` on the ISP router | Resolved to `8.8.8.1`, 7 of 7 replies | [MTCNA LAB-02](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-02%20WAN%20%26%20DHCP%20Client/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
