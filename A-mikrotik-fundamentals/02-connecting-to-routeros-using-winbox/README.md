@@ -24,7 +24,7 @@ After this topic you can:
 
 ## 🎯 Why This Matters
 
-Every later topic starts with "log in to the router". If we cannot log in, we cannot configure anything. Knowing two ways in (MAC and IP) also matters for recovery: MikroTik documents MAC access for the first setup of a new router and for recovering a router whose IP settings are wrong or missing. [3]
+Every later topic starts with "log in to the router". If we cannot log in, we cannot configure anything. Knowing two ways in (MAC and IP) also matters for recovery: MikroTik documents MAC access for the first setup of a new router and for recovering a router whose IP settings are wrong or missing. [[3a]]
 
 ## 📋 Prerequisites
 
@@ -44,10 +44,10 @@ On devices with a default configuration, ether1 is the WAN port with a DHCP clie
 
 | | IP connection | MAC connection |
 | --- | --- | --- |
-| How it works | WinBox connects to the router's `winbox` service on **TCP port 8291**. [[2a]] | MAC WinBox works at layer 2 using the router's MAC address, carried as UDP port 20561 inside Ethernet frames. [3] |
+| How it works | WinBox connects to the router's `winbox` service on **TCP port 8291**. [[2a]] | MAC WinBox works at layer 2 using the router's MAC address, carried as UDP port 20561 inside Ethernet frames. [[3b]] |
 | Needs an IP address on the router? | Yes | No |
 | Reliability | Preferred | "A MAC session uses network broadcasts and is not 100% reliable." [[2a]] |
-| Typical use | Normal daily management | First setup, or recovery when IP settings are wrong or missing. [3] |
+| Typical use | Normal daily management | First setup, or recovery when IP settings are wrong or missing. [[3a]] |
 
 The WinBox manual recommends using an IP address whenever possible. [[2a]] The First Time Configuration guide recommends the MAC address when the IP address is unreachable or shows `0.0.0.0`. [[1b]]
 
@@ -61,9 +61,9 @@ Username `admin`. The password is empty, or it is the password printed on the de
 
 ### The RouterOS CLI
 
-The CLI prompt shows the user, router identity, and current menu path, for example `[admin@MikroTik] >`. Commands are organised in a hierarchy such as `/ip/route/print`; `/` goes to the top level and `..` goes up one level. Pressing **Tab** completes a word and pressing it twice lists the options. **F1** shows help. [4]
+The CLI prompt shows the user, router identity, and current menu path, for example `[admin@MikroTik] >`. Commands are organised in a hierarchy such as `/ip/route/print`; `/` goes to the top level and `..` goes up one level. Pressing **Tab** completes a word and pressing it twice lists the options. **F1** shows help. [[4a]]
 
-**Safe mode** (Ctrl+X or F4) undoes changes made in that session if the session ends abnormally. [4] It is a useful habit before changing anything over a remote connection.
+**Safe mode** (Ctrl+X or F4) undoes changes made in that session if the session ends abnormally. [[4b]] It is a useful habit before changing anything over a remote connection.
 
 ### How it connects
 
@@ -107,7 +107,7 @@ The reset also removes the current password. [7] Holding the button longer after
 
 ## 💻 Method A — CLI
 
-In this method we reach the RouterOS command line directly over SSH, without WinBox. The console is available over serial, Telnet, SSH, or the WinBox terminal. [4]
+In this method we reach the RouterOS command line directly over SSH, without WinBox. The console is available over serial, Telnet, SSH, or the WinBox terminal. [[4c]]
 
 ### Step 1 — Connect the cable
 
@@ -159,7 +159,7 @@ These commands only read information; they do not change the configuration.
 | `/system/identity/print` | The router's name, shown in the prompt. |
 | `/ip/address/print` | IP addresses configured on each interface. |
 
-Menu words can be separated by `/` or by a space [4], so `system resource print` works the same as `/system/resource/print`.
+Menu words can be separated by `/` or by a space [[4d]], so `system resource print` works the same as `/system/resource/print`.
 
 ![Output of resource, identity, and IP address print](images/cli/03-read-router-info.png)
 
@@ -173,7 +173,7 @@ print
 /
 ```
 
-Press **Tab** twice after `/ip/` to list the submenus, and **F1** for help. [4]
+Press **Tab** twice after `/ip/` to list the submenus, and **F1** for help. [[4e]]
 
 ![Pressing Tab twice after ip lists the submenus](images/cli/04-cli-navigation.png)
 
@@ -181,7 +181,7 @@ Press **Tab** twice after `/ip/` to list the submenus, and **F1** for help. [4]
 
 ### Step 5 — Log out
 
-Type `/quit`, or press Ctrl+D on an empty prompt. [4]
+Type `/quit`, or press Ctrl+D on an empty prompt. [[4f]]
 
 ![quit closes the session](images/cli/05-logout.png)
 
@@ -190,7 +190,7 @@ Type `/quit`, or press Ctrl+D on an empty prompt. [4]
 | Check | Expected result | Actual result |
 | --- | --- | --- |
 | Laptop IP address | An address in `192.168.88.0/24` [5] | `192.168.88.254/24`, gateway `192.168.88.1` |
-| SSH login | Prompt similar to `[admin@MikroTik] >` [4] | `[admin@MikroTik] >` |
+| SSH login | Prompt similar to `[admin@MikroTik] >` [[4a]] | `[admin@MikroTik] >` |
 | `/system/resource/print` | Board name and RouterOS version | `board-name: hAP lite`, `version: 7.20.7 (long-term)`, `architecture-name: smips` |
 | `/ip/address/print` | `192.168.88.1/24` on the LAN bridge [5] | `192.168.88.1/24` on `bridge` (`defconf`) |
 
@@ -246,7 +246,7 @@ Open **System → Resources** to see the RouterOS version and board name. This s
 
 ### Step 6 — Open the CLI from WinBox
 
-Click **New Terminal**. This is the same RouterOS console used in Method A, reached through WinBox. [4]
+Click **New Terminal**. This is the same RouterOS console used in Method A, reached through WinBox. [[4c]]
 
 ![New Terminal window inside WinBox with the RouterOS 7.20.7 prompt](images/gui/06-new-terminal.png)
 
@@ -297,9 +297,9 @@ Recorded on 2026-11-23 on a hAP lite (RB941-2nD) with RouterOS 7.20.7 (long-term
 | Default user | `admin`, password empty or from the label [[1b]] |
 | WinBox over IP | TCP 8291 [[2a]] |
 | SSH | TCP 22, enabled by default [6] |
-| WinBox over MAC | Layer 2, UDP 20561 in Ethernet frames, for setup and recovery [3] |
-| CLI navigation | `/` top level, `..` up, Tab completes, F1 help [4] |
-| Safe mode | Ctrl+X or F4 [4] |
+| WinBox over MAC | Layer 2, UDP 20561 in Ethernet frames, for setup and recovery [[3b]] |
+| CLI navigation | `/` top level, `..` up, Tab completes, F1 help [[4f]] |
+| Safe mode | Ctrl+X or F4 [[4b]] |
 
 ## 💡 Key Takeaways
 
@@ -313,8 +313,8 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[1a]] Step 1: Physical Connection · [[1b]] Step 3: Find Your Router Using Neighbor Discovery · [[1c]] Step 2: Connect to the router
 2. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[2a]] Login section · [[2b]] Use the Neighbors tab to discover available routers
-3. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/)
-4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
+3. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/): [[3a]] top of the page · [[3b]] Transport
+4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[4a]] Command Prompt · [[4b]] Safe Mode · [[4c]] Login Options · [[4d]] Hierarchy · [[4e]] Built-in Help · [[4f]] List of Keys
 5. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/)
 6. [RouterOS Manual — SSH](https://manual.mikrotik.com/docs/management-tools/ssh/)
 7. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/)
@@ -325,6 +325,14 @@ Each citation number opens the exact section of the source.
 [1c]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#step-2-connect-to-the-router "First Time Configuration › Step 2: Connect to the router"
 [2a]: https://manual.mikrotik.com/docs/management-tools/winbox/#login-section "WinBox › Login section"
 [2b]: https://manual.mikrotik.com/docs/management-tools/winbox/#:~:text=Use%20the%20Neighbors%20tab%20to%20discover%20available%20routers "WinBox › Use the Neighbors tab to discover available routers"
+[3a]: https://manual.mikrotik.com/docs/management-tools/mac-server/ "MAC server › top of the page"
+[3b]: https://manual.mikrotik.com/docs/management-tools/mac-server/#transport "MAC server › Transport"
+[4a]: https://manual.mikrotik.com/docs/management-tools/console/#command-prompt "Console › Command Prompt"
+[4b]: https://manual.mikrotik.com/docs/management-tools/console/#safe-mode "Console › Safe Mode"
+[4c]: https://manual.mikrotik.com/docs/management-tools/console/#login-options "Console › Login Options"
+[4d]: https://manual.mikrotik.com/docs/management-tools/console/#hierarchy "Console › Hierarchy"
+[4e]: https://manual.mikrotik.com/docs/management-tools/console/#built-in-help "Console › Built-in Help"
+[4f]: https://manual.mikrotik.com/docs/management-tools/console/#list-of-keys "Console › List of Keys"
 
 ---
 
