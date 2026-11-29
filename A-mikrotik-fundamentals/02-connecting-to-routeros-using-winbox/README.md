@@ -36,7 +36,7 @@ Every later topic starts with "log in to the router". If we cannot log in, we ca
 
 ### Which port to use
 
-The official First Time Configuration guide says to connect the computer to any Ethernet port **except ether1**, and to connect the ISP cable to ether1. After powering on, wait about one minute for the router to boot. [1]
+The official First Time Configuration guide says to connect the computer to any Ethernet port **except ether1**, and to connect the ISP cable to ether1. After powering on, wait about one minute for the router to boot. [[1a]]
 
 On devices with a default configuration, ether1 is the WAN port with a DHCP client and firewall, while the other Ethernet ports are in the LAN bridge with the address `192.168.88.1/24`. [5] Plugging the laptop into ether1 would put it on the WAN side.
 
@@ -44,20 +44,20 @@ On devices with a default configuration, ether1 is the WAN port with a DHCP clie
 
 | | IP connection | MAC connection |
 | --- | --- | --- |
-| How it works | WinBox connects to the router's `winbox` service on **TCP port 8291**. [2] | MAC WinBox works at layer 2 using the router's MAC address, carried as UDP port 20561 inside Ethernet frames. [3] |
+| How it works | WinBox connects to the router's `winbox` service on **TCP port 8291**. [[2a]] | MAC WinBox works at layer 2 using the router's MAC address, carried as UDP port 20561 inside Ethernet frames. [3] |
 | Needs an IP address on the router? | Yes | No |
-| Reliability | Preferred | "A MAC session uses network broadcasts and is not 100% reliable." [2] |
+| Reliability | Preferred | "A MAC session uses network broadcasts and is not 100% reliable." [[2a]] |
 | Typical use | Normal daily management | First setup, or recovery when IP settings are wrong or missing. [3] |
 
-The WinBox manual recommends using an IP address whenever possible. [2] The First Time Configuration guide recommends the MAC address when the IP address is unreachable or shows `0.0.0.0`. [1]
+The WinBox manual recommends using an IP address whenever possible. [[2a]] The First Time Configuration guide recommends the MAC address when the IP address is unreachable or shows `0.0.0.0`. [[1b]]
 
 ### How WinBox finds the router
 
-The WinBox **Neighbors** tab lists routers on the same layer 2 network; selecting one connects to it. [2] This only works when the laptop and router share the same Ethernet segment, which is why the cable must go to a LAN port.
+The WinBox **Neighbors** tab lists routers on the same layer 2 network; selecting one connects to it. [[2b]] This only works when the laptop and router share the same Ethernet segment, which is why the cable must go to a LAN port.
 
 ### Default login
 
-Username `admin`. The password is empty, or it is the password printed on the device label, if the device has one. [1]
+Username `admin`. The password is empty, or it is the password printed on the device label, if the device has one. [[1b]]
 
 ### The RouterOS CLI
 
@@ -111,7 +111,7 @@ In this method we reach the RouterOS command line directly over SSH, without Win
 
 ### Step 1 — Connect the cable
 
-Connect the laptop to **ether2** (any port except ether1) and power on the router. Wait about one minute. [1]
+Connect the laptop to **ether2** (any port except ether1) and power on the router. Wait about one minute. [[1a]]
 
 With the default configuration, the LAN bridge has the address `192.168.88.1/24` and runs a DHCP server, so the laptop should receive an address in `192.168.88.0/24` automatically. [5]
 
@@ -131,7 +131,7 @@ Open PowerShell on the laptop and run:
 ssh admin@192.168.88.1
 ```
 
-Username `admin`; the password is empty, or the one printed on the device label. [1]
+Username `admin`; the password is empty, or the one printed on the device label. [[1b]]
 
 The RouterOS SSH server is enabled by default and listens on TCP port 22. [6]
 
@@ -202,20 +202,20 @@ Method A only read information, so the router is still in its starting state. **
 
 ### Step 1 — Download WinBox
 
-Download WinBox from the official link `https://mt.lv/winbox`. On Windows it is a ZIP file containing `WinBox.exe`; no installation is needed. [1]
+Download WinBox from the official link `https://mt.lv/winbox`. On Windows it is a ZIP file containing `WinBox.exe`; no installation is needed. [[1c]]
 
 ![WinBox download page showing version 4.5 for Windows, macOS, and Linux](images/gui/01-download-winbox.png)
 
 ### Step 2 — Find the router in Neighbors
 
-Keep the laptop connected to ether2. Open WinBox and select the **Neighbors** tab. The router should appear with its MAC address, IP address, identity, and RouterOS version. [2]
+Keep the laptop connected to ether2. Open WinBox and select the **Neighbors** tab. The router should appear with its MAC address, IP address, identity, and RouterOS version. [[2b]]
 
 ![Neighbors tab listing the router at 192.168.88.1, identity MikroTik, RouterOS 7.20.7; MAC address covered](images/gui/02-neighbors-list.png)
 
 ### Step 3 — Log in by MAC address
 
-1. Click the router's **MAC address**. [1]
-2. Login: `admin`. Password: empty, or the password from the device label. [1]
+1. Click the router's **MAC address**. [[1b]]
+2. Login: `admin`. Password: empty, or the password from the device label. [[1b]]
 3. Click **Connect**.
 
 ![WinBox connected by MAC address; the address in the title bar is covered](images/gui/03-login-mac.png)
@@ -226,7 +226,7 @@ On the first login to a router with the default configuration, WinBox shows a su
 
 ### Step 4 — Log out and log in by IP address
 
-Disconnect, then log in again using `192.168.88.1`. This is the connection type the WinBox manual recommends for daily use. [2]
+Disconnect, then log in again using `192.168.88.1`. This is the connection type the WinBox manual recommends for daily use. [[2a]]
 
 ![WinBox connected to 192.168.88.1](images/gui/04-login-ip.png)
 
@@ -254,7 +254,7 @@ Click **New Terminal**. This is the same RouterOS console used in Method A, reac
 
 | Check | Expected result | Actual result |
 | --- | --- | --- |
-| Router appears in Neighbors | MAC address and identity listed [2] | `192.168.88.1`, identity `MikroTik`, version 7.20.7 |
+| Router appears in Neighbors | MAC address and identity listed [[2b]] | `192.168.88.1`, identity `MikroTik`, version 7.20.7 |
 | MAC login | WinBox main window opens | Main window opened |
 | IP login | WinBox main window opens | Main window opened |
 | System → Resources | Same board name and version as Method A | `hAP lite`, `smips`, 7.20.7 (long-term) |
@@ -276,10 +276,10 @@ Recorded on 2026-11-23 on a hAP lite (RB941-2nD) with RouterOS 7.20.7 (long-term
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| Router does not appear in Neighbors | Cable in ether1, or not on the same layer 2 segment | Move the cable to ether2–ether4. [1] |
-| IP shows `0.0.0.0` or IP login fails | No usable IP on the router, or laptop in a different subnet | Log in with the MAC address. [1] |
-| MAC login drops or is unstable | MAC sessions use broadcasts and are not fully reliable [2] | Use the MAC session only to set an IP address, then reconnect by IP. |
-| Login rejected with empty password | Device has a password on its label | Use the password printed on the label. [1] |
+| Router does not appear in Neighbors | Cable in ether1, or not on the same layer 2 segment | Move the cable to ether2–ether4. [[1a]] |
+| IP shows `0.0.0.0` or IP login fails | No usable IP on the router, or laptop in a different subnet | Log in with the MAC address. [[1b]] |
+| MAC login drops or is unstable | MAC sessions use broadcasts and are not fully reliable [[2a]] | Use the MAC session only to set an IP address, then reconnect by IP. |
+| Login rejected with empty password | Device has a password on its label | Use the password printed on the label. [[1b]] |
 | SSH closes with `auth timeout` | **Lab note:** the password was not entered in time | Run `ssh admin@192.168.88.1` again and enter the password promptly. |
 
 ## 🚧 Limitations
@@ -292,10 +292,10 @@ Recorded on 2026-11-23 on a hAP lite (RB941-2nD) with RouterOS 7.20.7 (long-term
 
 | Item | Value |
 | --- | --- |
-| Laptop port | Any Ethernet port except ether1 [1] |
+| Laptop port | Any Ethernet port except ether1 [[1a]] |
 | Default LAN address | `192.168.88.1/24` [5] |
-| Default user | `admin`, password empty or from the label [1] |
-| WinBox over IP | TCP 8291 [2] |
+| Default user | `admin`, password empty or from the label [[1b]] |
+| WinBox over IP | TCP 8291 [[2a]] |
 | SSH | TCP 22, enabled by default [6] |
 | WinBox over MAC | Layer 2, UDP 20561 in Ethernet frames, for setup and recovery [3] |
 | CLI navigation | `/` top level, `..` up, Tab completes, F1 help [4] |
@@ -309,14 +309,22 @@ Recorded on 2026-11-23 on a hAP lite (RB941-2nD) with RouterOS 7.20.7 (long-term
 
 ## 📖 References
 
-1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration)
-2. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/)
+Each citation number opens the exact section of the source.
+
+1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[1a]] Step 1: Physical Connection · [[1b]] Step 3: Find Your Router Using Neighbor Discovery · [[1c]] Step 2: Connect to the router
+2. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[2a]] Login section · [[2b]] Use the Neighbors tab to discover available routers
 3. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/)
 4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/)
 5. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/)
 6. [RouterOS Manual — SSH](https://manual.mikrotik.com/docs/management-tools/ssh/)
 7. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/)
 8. [MikroTik Hardware Manual — hAP lite](https://manual.mikrotik.com/hardware/hap-lite/)
+
+[1a]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#step-1-physical-connection "First Time Configuration › Step 1: Physical Connection"
+[1b]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#step-3-find-your-router-using-neighbor-discovery "First Time Configuration › Step 3: Find Your Router Using Neighbor Discovery"
+[1c]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#step-2-connect-to-the-router "First Time Configuration › Step 2: Connect to the router"
+[2a]: https://manual.mikrotik.com/docs/management-tools/winbox/#login-section "WinBox › Login section"
+[2b]: https://manual.mikrotik.com/docs/management-tools/winbox/#:~:text=Use%20the%20Neighbors%20tab%20to%20discover%20available%20routers "WinBox › Use the Neighbors tab to discover available routers"
 
 ---
 
