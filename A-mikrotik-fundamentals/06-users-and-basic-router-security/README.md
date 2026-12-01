@@ -234,6 +234,15 @@ Same checks as [Verify (CLI)](#verify-cli), using WinBox logins and **IP → Ser
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - This is a starting point, not a complete hardening: the firewall comes in Chapter H.
 
+## 🔬 Evidence from My Other Labs
+
+I applied the same ideas on the CHR routers of my MTCNA lab:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Read-only user `noc` | Can log in and view; the terminal is refused with `not enough permissions` | [MTCNA LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-08%20RouterOS%20Management%20and%20Backup/README.md#-results) |
+| Management services after hardening | Only WinBox and SSH, from `192.168.56.0/24` | [MTCNA LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-08%20RouterOS%20Management%20and%20Backup/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
