@@ -38,7 +38,7 @@ Every later topic starts with "log in to the router". If we cannot log in, we ca
 
 The official First Time Configuration guide says to connect the computer to any Ethernet port **except ether1**, and to connect the ISP cable to ether1. After powering on, wait about one minute for the router to boot. [[1a]]
 
-On devices with a default configuration, ether1 is the WAN port with a DHCP client and firewall, while the other Ethernet ports are in the LAN bridge with the address `192.168.88.1/24`. [5] Plugging the laptop into ether1 would put it on the WAN side.
+On devices with a default configuration, ether1 is the WAN port with a DHCP client and firewall, while the other Ethernet ports are in the LAN bridge with the address `192.168.88.1/24`. [[5]] Plugging the laptop into ether1 would put it on the WAN side.
 
 ### Two ways WinBox can connect
 
@@ -113,7 +113,7 @@ In this method we reach the RouterOS command line directly over SSH, without Win
 
 Connect the laptop to **ether2** (any port except ether1) and power on the router. Wait about one minute. [[1a]]
 
-With the default configuration, the LAN bridge has the address `192.168.88.1/24` and runs a DHCP server, so the laptop should receive an address in `192.168.88.0/24` automatically. [5]
+With the default configuration, the LAN bridge has the address `192.168.88.1/24` and runs a DHCP server, so the laptop should receive an address in `192.168.88.0/24` automatically. [[5]]
 
 ```powershell
 ipconfig
@@ -133,7 +133,7 @@ ssh admin@192.168.88.1
 
 Username `admin`; the password is empty, or the one printed on the device label. [[1b]]
 
-The RouterOS SSH server is enabled by default and listens on TCP port 22. [6]
+The RouterOS SSH server is enabled by default and listens on TCP port 22. [[6]]
 
 On the first connection, SSH shows the router's host key fingerprint and asks for confirmation; type `yes`. The fingerprint is covered here.
 
@@ -189,10 +189,10 @@ Type `/quit`, or press Ctrl+D on an empty prompt. [[4f]]
 
 | Check | Expected result | Actual result |
 | --- | --- | --- |
-| Laptop IP address | An address in `192.168.88.0/24` [5] | `192.168.88.254/24`, gateway `192.168.88.1` |
+| Laptop IP address | An address in `192.168.88.0/24` [[5]] | `192.168.88.254/24`, gateway `192.168.88.1` |
 | SSH login | Prompt similar to `[admin@MikroTik] >` [[4a]] | `[admin@MikroTik] >` |
 | `/system/resource/print` | Board name and RouterOS version | `board-name: hAP lite`, `version: 7.20.7 (long-term)`, `architecture-name: smips` |
-| `/ip/address/print` | `192.168.88.1/24` on the LAN bridge [5] | `192.168.88.1/24` on `bridge` (`defconf`) |
+| `/ip/address/print` | `192.168.88.1/24` on the LAN bridge [[5]] | `192.168.88.1/24` on `bridge` (`defconf`) |
 
 ## 🔄 Reset Before Method B
 
@@ -293,10 +293,10 @@ Recorded on 2026-11-23 on a hAP lite (RB941-2nD) with RouterOS 7.20.7 (long-term
 | Item | Value |
 | --- | --- |
 | Laptop port | Any Ethernet port except ether1 [[1a]] |
-| Default LAN address | `192.168.88.1/24` [5] |
+| Default LAN address | `192.168.88.1/24` [[5]] |
 | Default user | `admin`, password empty or from the label [[1b]] |
 | WinBox over IP | TCP 8291 [[2a]] |
-| SSH | TCP 22, enabled by default [6] |
+| SSH | TCP 22, enabled by default [[6]] |
 | WinBox over MAC | Layer 2, UDP 20561 in Ethernet frames, for setup and recovery [[3b]] |
 | CLI navigation | `/` top level, `..` up, Tab completes, F1 help [[4f]] |
 | Safe mode | Ctrl+X or F4 [[4b]] |
@@ -315,8 +315,8 @@ Each citation number opens the exact section of the source.
 2. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[2a]] Login section · [[2b]] Use the Neighbors tab to discover available routers
 3. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/): [[3a]] top of the page · [[3b]] Transport
 4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[4a]] Command Prompt · [[4b]] Safe Mode · [[4c]] Login Options · [[4d]] Hierarchy · [[4e]] Built-in Help · [[4f]] List of Keys
-5. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/)
-6. [RouterOS Manual — SSH](https://manual.mikrotik.com/docs/management-tools/ssh/)
+5. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[5]] AP router
+6. [RouterOS Manual — SSH](https://manual.mikrotik.com/docs/management-tools/ssh/): [[6]] SSH server
 7. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/)
 8. [MikroTik Hardware Manual — hAP lite](https://manual.mikrotik.com/hardware/hap-lite/)
 
@@ -333,6 +333,8 @@ Each citation number opens the exact section of the source.
 [4d]: https://manual.mikrotik.com/docs/management-tools/console/#hierarchy "Console › Hierarchy"
 [4e]: https://manual.mikrotik.com/docs/management-tools/console/#built-in-help "Console › Built-in Help"
 [4f]: https://manual.mikrotik.com/docs/management-tools/console/#list-of-keys "Console › List of Keys"
+[5]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
+[6]: https://manual.mikrotik.com/docs/management-tools/ssh/#ssh-server "SSH › SSH server"
 
 ---
 
