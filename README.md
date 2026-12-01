@@ -8,7 +8,7 @@
 ![Lessons](https://img.shields.io/badge/Lessons-90-2563EB?style=flat-square)
 ![License](https://img.shields.io/badge/License-CC%20BY%204.0-64748B?style=flat-square)
 
-[Start here](#-start-here) · [Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md)
+[Start here](#-start-here) · [Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md) · [Sources](#-sources-and-evidence)
 
 </div>
 
@@ -22,7 +22,7 @@
 
 A router decides where the traffic of a network goes. MikroTik routers do this with an operating system called RouterOS, which can do far more than a home router and asks for more knowledge in return.
 
-This guide teaches RouterOS one topic at a time. Each lesson explains the idea first, with a link to the official manual or the internet standard (RFC) that it comes from. Then you build it twice, first with commands and then with the mouse, and check the result against a table.
+This guide teaches RouterOS one topic at a time. Each lesson explains the idea first, with a link to the exact place in the official manual or the internet standard (RFC) where it comes from. Then you build it twice, first with commands and then with the mouse, and check the result against a table.
 
 It is written for networking students, candidates for the MTCNA certificate, IT support staff, and junior network engineers. If you already know the topic, go straight to the **Quick Recap** table near the end of a lesson.
 
@@ -114,9 +114,13 @@ Every lesson is one `README.md` with the same sections in the same order:
 | Method B — WinBox (GUI) | The same configuration with the mouse |
 | Troubleshooting, Limitations | What can go wrong and what the lab cannot show |
 | Quick Recap, Key Takeaways | A summary in one table and the main points |
-| References | The sources |
+| References | The sources, down to the section |
 
 Theory lessons have a section **How It Appears in RouterOS** instead of a lab, with commands that only read.
+
+## 📚 Sources and evidence
+
+**You can check every statement.** A number such as `[2b]` in the text is a link. It opens the exact section of the source, not the first page of a website. The sources are the official [RouterOS manual](https://manual.mikrotik.com/), the [RFCs](https://www.rfc-editor.org/) for the protocols, and the documentation of the tools.
 
 ## 📁 Repository Structure
 
@@ -161,6 +165,10 @@ Mikrotik-RouterOS-Guide/
 | **VPN** | An encrypted tunnel that connects networks or devices over the internet |
 | **MTCNA** | MikroTik Certified Network Associate, the first MikroTik certificate |
 | **RFC** | A document that defines an internet protocol |
+
+## 🛠️ Corrections
+
+Did you find a wrong command, a claim that its source does not support, or a link that opens the wrong section? Please open an issue with the lesson code (for example `H.03`), the RouterOS version, and the source.
 
 ## 📄 License
 
