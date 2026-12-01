@@ -92,7 +92,7 @@ This topic does not need the router to be online. If your laptop loses internet 
 
 ### Starting state: reset to defaults
 
-If the router was configured before, return it to the factory default configuration with the reset button [7]. On the hAP lite the button is the hole labelled **RES/WPS**, next to the power socket, and the front LEDs are labelled **PWR** and **ACT**:
+If the router was configured before, return it to the factory default configuration with the reset button [[7a]]. On the hAP lite the button is the hole labelled **RES/WPS**, next to the power socket, and the front LEDs are labelled **PWR** and **ACT**:
 
 ![hAP lite front panel: RES/WPS button, ACT and PWR LEDs, laptop cable in port 2](images/reset-button.jpg)
 
@@ -100,10 +100,10 @@ If the router was configured before, return it to the factory default configurat
 
 1. Disconnect power, then press and hold the reset button.
 2. Reconnect power while holding the button.
-3. Release the button when the LED starts flashing. The reset page calls it the **USR** LED [7]; the hAP lite manual says the green LED [8].
+3. Release the button when the LED starts flashing. The reset page calls it the **USR** LED [[7a]]; the hAP lite manual says the green LED [[8]].
 4. The device reboots with the default configuration.
 
-The reset also removes the current password. [7] Holding the button longer after the LED flashes starts other modes (CAPsMAN, Netinstall), so release it as soon as the LED starts flashing. [7]
+The reset also removes the current password. [[7a]] Holding the button longer after the LED flashes starts other modes (CAPsMAN, Netinstall), so release it as soon as the LED starts flashing. [[7b]]
 
 ## 💻 Method A — CLI
 
@@ -317,8 +317,8 @@ Each citation number opens the exact section of the source.
 4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[4a]] Command Prompt · [[4b]] Safe Mode · [[4c]] Login Options · [[4d]] Hierarchy · [[4e]] Built-in Help · [[4f]] List of Keys
 5. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[5]] AP router
 6. [RouterOS Manual — SSH](https://manual.mikrotik.com/docs/management-tools/ssh/): [[6]] SSH server
-7. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/)
-8. [MikroTik Hardware Manual — hAP lite](https://manual.mikrotik.com/hardware/hap-lite/)
+7. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/): [[7a]] Reset with the reset button · [[7b]] Other reset button functions
+8. [MikroTik Hardware Manual — hAP lite](https://manual.mikrotik.com/hardware/hap-lite/): [[8]] Reset button
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#step-1-physical-connection "First Time Configuration › Step 1: Physical Connection"
 [1b]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#step-3-find-your-router-using-neighbor-discovery "First Time Configuration › Step 3: Find Your Router Using Neighbor Discovery"
@@ -335,6 +335,9 @@ Each citation number opens the exact section of the source.
 [4f]: https://manual.mikrotik.com/docs/management-tools/console/#list-of-keys "Console › List of Keys"
 [5]: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/#ap-router "Default configurations › AP router"
 [6]: https://manual.mikrotik.com/docs/management-tools/ssh/#ssh-server "SSH › SSH server"
+[7a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#reset-with-the-reset-button "RouterOS configuration reset › Reset with the reset button"
+[7b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#other-reset-button-functions "RouterOS configuration reset › Other reset button functions"
+[8]: https://manual.mikrotik.com/hardware/hap-lite/#reset-button "hAP lite › Reset button"
 
 ---
 
