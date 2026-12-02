@@ -65,6 +65,19 @@ The CLI prompt shows the user, router identity, and current menu path, for examp
 
 **Safe mode** (Ctrl+X or F4) undoes changes made in that session if the session ends abnormally. [[4b]] It is a useful habit before changing anything over a remote connection.
 
+### Other ways in
+
+SSH and WinBox are enough for this guide. The MTCNA outline lists more, and each one solves a different problem:
+
+| Method | What it needs | When it helps |
+| --- | --- | --- |
+| WebFig | A web browser and an IP address in the router's subnet, by default `192.168.88.1`. [[9]] | No WinBox on the computer. |
+| Mobile app | A phone connected to the router's Wi-Fi. [[10]] | First setup in the field. |
+| Quick Set | WinBox or WebFig, on a router that still has its default configuration. [[11]] | A home setup on one page. It can overwrite settings made by hand, so do not use it later. [[11]] |
+| MAC Telnet | A second RouterOS device on the same layer 2 segment. [[3c]] | The router has no usable IP address. The session is not encrypted. [[3d]] |
+| RoMON | RoMON enabled on each router; device-mode must not be `home`. [[12]] | Reaching a router several hops away when its IP configuration or firewall is broken. [[12]] |
+| Serial console | A serial port and a null-modem cable. [[13]] | Initial or recovery setup without any network. The hAP lite has no serial port. |
+
 ### How it connects
 
 ```text
@@ -313,12 +326,17 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — First Time Configuration](https://manual.mikrotik.com/docs/getting-started/first-time-configuration): [[1a]] Step 1: Physical Connection · [[1b]] Step 3: Find Your Router Using Neighbor Discovery · [[1c]] Step 2: Connect to the router
 2. [RouterOS Manual — WinBox](https://manual.mikrotik.com/docs/management-tools/winbox/): [[2a]] Login section · [[2b]] Use the Neighbors tab to discover available routers
-3. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/): [[3a]] top of the page · [[3b]] Transport
+3. [RouterOS Manual — MAC server](https://manual.mikrotik.com/docs/management-tools/mac-server/): [[3a]] top of the page · [[3b]] Transport · [[3c]] Connect with MAC Telnet · [[3d]] Security
 4. [RouterOS Manual — Console](https://manual.mikrotik.com/docs/management-tools/console/): [[4a]] Command Prompt · [[4b]] Safe Mode · [[4c]] Login Options · [[4d]] Hierarchy · [[4e]] Built-in Help · [[4f]] List of Keys
 5. [RouterOS Manual — Default configurations](https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations/): [[5]] AP router
 6. [RouterOS Manual — SSH](https://manual.mikrotik.com/docs/management-tools/ssh/): [[6]] SSH server
 7. [RouterOS Manual — RouterOS configuration reset](https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/): [[7a]] Reset with the reset button · [[7b]] Other reset button functions
 8. [MikroTik Hardware Manual — hAP lite](https://manual.mikrotik.com/hardware/hap-lite/): [[8]] Reset button
+9. [RouterOS Manual — WebFig](https://manual.mikrotik.com/docs/management-tools/webfig/): [[9]] Connecting to a Router
+10. [RouterOS Manual — MikroTik Mobile App](https://manual.mikrotik.com/docs/management-tools/mikrotik-mobile-app/): [[10]] Quick start
+11. [RouterOS Manual — Quick Set](https://manual.mikrotik.com/docs/management-tools/quick-set/): [[11]] Summary
+12. [RouterOS Manual — RoMON](https://manual.mikrotik.com/docs/management-tools/romon/)
+13. [RouterOS Manual — Serial Console](https://manual.mikrotik.com/docs/management-tools/serial-console/)
 
 [1a]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#step-1-physical-connection "First Time Configuration › Step 1: Physical Connection"
 [1b]: https://manual.mikrotik.com/docs/getting-started/first-time-configuration#step-3-find-your-router-using-neighbor-discovery "First Time Configuration › Step 3: Find Your Router Using Neighbor Discovery"
@@ -327,6 +345,8 @@ Each citation number opens the exact section of the source.
 [2b]: https://manual.mikrotik.com/docs/management-tools/winbox/#:~:text=Use%20the%20Neighbors%20tab%20to%20discover%20available%20routers "WinBox › Use the Neighbors tab to discover available routers"
 [3a]: https://manual.mikrotik.com/docs/management-tools/mac-server/ "MAC server › top of the page"
 [3b]: https://manual.mikrotik.com/docs/management-tools/mac-server/#transport "MAC server › Transport"
+[3c]: https://manual.mikrotik.com/docs/management-tools/mac-server/#connect-with-mac-telnet "MAC server › Connect with MAC Telnet"
+[3d]: https://manual.mikrotik.com/docs/management-tools/mac-server/#security "MAC server › Security"
 [4a]: https://manual.mikrotik.com/docs/management-tools/console/#command-prompt "Console › Command Prompt"
 [4b]: https://manual.mikrotik.com/docs/management-tools/console/#safe-mode "Console › Safe Mode"
 [4c]: https://manual.mikrotik.com/docs/management-tools/console/#login-options "Console › Login Options"
@@ -338,6 +358,11 @@ Each citation number opens the exact section of the source.
 [7a]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#reset-with-the-reset-button "RouterOS configuration reset › Reset with the reset button"
 [7b]: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset/#other-reset-button-functions "RouterOS configuration reset › Other reset button functions"
 [8]: https://manual.mikrotik.com/hardware/hap-lite/#reset-button "hAP lite › Reset button"
+[9]: https://manual.mikrotik.com/docs/management-tools/webfig/#connecting-to-a-router "WebFig › Connecting to a Router"
+[10]: https://manual.mikrotik.com/docs/management-tools/mikrotik-mobile-app/#quick-start "MikroTik Mobile App › Quick start"
+[11]: https://manual.mikrotik.com/docs/management-tools/quick-set/#summary "Quick Set › Summary"
+[12]: https://manual.mikrotik.com/docs/management-tools/romon/ "RoMON › top of the page"
+[13]: https://manual.mikrotik.com/docs/management-tools/serial-console/ "Serial Console › top of the page"
 
 ---
 
