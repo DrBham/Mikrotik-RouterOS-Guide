@@ -173,6 +173,8 @@ These commands only read information; they do not change the configuration.
 /ip/address/print
 ```
 
+CLI reference: [`/system/resource`](https://manual.mikrotik.com/docs/cli-reference/system/resource/#system-resource) · [`/system/identity`](https://manual.mikrotik.com/docs/cli-reference/system/identity/#system-identity) · [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
+
 | Command | What it shows |
 | --- | --- |
 | `/system/resource/print` | RouterOS version, board name, uptime, CPU, and memory. |
@@ -192,6 +194,8 @@ print
 ..
 /
 ```
+
+CLI reference: [`/ip/address`](https://manual.mikrotik.com/docs/cli-reference/ip/address/#ip-address)
 
 Press **Tab** twice after `/ip/` to list the submenus, and **F1** for help. [[4e]]
 
