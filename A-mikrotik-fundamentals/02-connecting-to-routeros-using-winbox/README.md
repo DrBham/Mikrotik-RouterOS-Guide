@@ -97,6 +97,13 @@ A.01 What RouterOS is ──► A.02 How to log in ──► A.03 Lab internet a
 | Connection | Laptop Ethernet ↔ hAP lite **ether2** |
 | Starting state | Factory default configuration (reset with the reset button) |
 
+**Where to run it**
+
+| Platform | Works? | What to know |
+| --- | --- | --- |
+| CHR (virtual) | ✅ Yes | Build the [virtual lab](../05-default-configuration-and-reset/README.md#a-virtual-lab-with-the-same-ports) first. WinBox lists the CHR under **Neighbors** like any other router. It has no reset button. |
+| hAP lite | ✅ Yes | All steps were recorded on this router. |
+
 ![Lab topology](images/topology.svg)
 
 ### Internet access during this topic
