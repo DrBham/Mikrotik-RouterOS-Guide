@@ -32,14 +32,14 @@ It is written for networking students, candidates for the MTCNA certificate, IT 
 
 | Item | What it is for |
 | --- | --- |
-| A MikroTik router with RouterOS v7, **or** a virtual one | Every lab. See [Lab environment](#-lab-environment). |
+| A MikroTik router with RouterOS v7, **or** a virtual one | Every lab. One physical router is enough, and most labs need none. See [Lab environment](#-lab-environment). |
 | A computer with [WinBox](https://mikrotik.com/download/winbox) | Management. The commands for the computer are written for PowerShell on Windows. |
 | [Wireshark](https://www.wireshark.org/) | The lessons that capture packets: [D.04](D-interface-and-bridge/04-port-mirroring-with-the-switch-chip/README.md), [Q.01](Q-network-monitoring-and-troubleshooting/01-logs-and-remote-syslog/README.md), [Q.03](Q-network-monitoring-and-troubleshooting/03-snmp-monitoring/README.md), [Q.04](Q-network-monitoring-and-troubleshooting/04-traffic-flow/README.md), [Q.05](Q-network-monitoring-and-troubleshooting/05-packet-sniffer-and-wireshark/README.md) |
 
 **First steps**
 
 1. Read [A.01 Introduction to MikroTik](A-mikrotik-fundamentals/01-introduction-to-mikrotik/README.md).
-2. Get a router: take a real one, or build a virtual one.
+2. Get a router: take a real one, or build a virtual one with the [virtual lab](A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md#a-virtual-lab-with-the-same-ports) section of A.05.
 3. Log in with [A.02 Connecting to RouterOS Using WinBox](A-mikrotik-fundamentals/02-connecting-to-routeros-using-winbox/README.md). You are done when you see a prompt such as `[admin@MikroTik] >` and the router appears in the Neighbors list of WinBox.
 4. Give the router internet access with [A.03 Lab Internet Access](A-mikrotik-fundamentals/03-lab-internet-access/README.md). You are done when `ping google.com` on your computer gets replies through the router.
 
@@ -66,38 +66,42 @@ flowchart LR
     PC -. "VirtualBox or GNS3" .- CHR["CHR<br/>one or more virtual routers"]
 ```
 
-The labs use two kinds of routers:
+The labs use two kinds of routers, and each lesson has a table, **Where to run it**, that says which one works and what to change:
 
 | Router | Use it for | Good to know |
 | --- | --- | --- |
-| **CHR** (Cloud Hosted Router), RouterOS as a virtual machine | Labs with two or more routers | Free. The free license sends at most 1 Mbit/s on each interface. [License levels](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/#chr-license-levels) |
+| **CHR** (Cloud Hosted Router), RouterOS as a virtual machine | Almost everything, and every lab with two or more routers | Free. The free license sends at most 1 Mbit/s on each interface. [License levels](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/#chr-license-levels) |
 | **hAP lite** (RB941-2nD), a small physical router | Wi-Fi, the reset button, the switch chip, and other things that need hardware | 32 MB of RAM and 2.4 GHz Wi-Fi only. [Specifications](https://manual.mikrotik.com/hardware/hap-lite#specifications) |
+
+No lab needs two physical routers. The file [`chr-start.rsc`](A-mikrotik-fundamentals/05-default-configuration-and-reset/chr-start.rsc) gives a CHR the same starting point as a hAP lite, so the same steps work on both. [A.05](A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md) explains how to use it.
+
+If you have never built a virtual lab, MikroTik describes the [installation of a CHR](https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/), and I wrote down my own setup with [GNS3 and VirtualBox](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-00%20GNS3%20and%20VirtualBox%20Setup/README.md).
 
 ## 🧭 Lessons
 
-90 lessons in 17 chapters. 18 explain theory only, 72 have a lab.
+90 lessons in 17 chapters. 18 explain theory only, 72 have a lab. The last two columns count the labs that run on each router, fully or in part.
 
-| Chapter | Lessons | You learn to |
-| :--- | :---: | :--- |
-| [A — MikroTik Fundamentals](ROADMAP.md#a--mikrotik-fundamentals) | 8 | Log in, use the command line, secure, back up, reset, and upgrade a router |
-| [B — Network Fundamentals & IP Addressing](ROADMAP.md#b--network-fundamentals--ip-addressing) | 11 | Understand addresses, subnets, gateways, ARP, DNS, DHCP, and NAT |
-| [C — Basic Internet Connectivity](ROADMAP.md#c--basic-internet-connectivity) | 7 | Turn an empty router into an internet gateway, step by step |
-| [D — Interface & Bridge](ROADMAP.md#d--interface--bridge) | 5 | Work with ports, MTU, bridges, spanning tree, port mirroring, and bonding |
-| [E — DHCP & Network Services](ROADMAP.md#e--dhcp--network-services) | 8 | Give fixed addresses, relay DHCP, run DNS, keep the time, and automate tasks |
-| [F — Wireless Networking](ROADMAP.md#f--wireless-networking) | 5 | Build an access point, secure it, and add a guest network |
-| [G — Routing Fundamentals](ROADMAP.md#g--routing-fundamentals) | 2 | Send traffic to other networks, also by source |
-| [H — Firewall & Network Security](ROADMAP.md#h--firewall--network-security) | 5 | Read the packet flow and write rules that protect the router and the LAN |
-| [I — Network Address Translation (NAT)](ROADMAP.md#i--network-address-translation-nat) | 3 | Open a service to the internet and fix the problems that follow |
-| [J — VLAN & Network Segmentation](ROADMAP.md#j--vlan--network-segmentation) | 4 | Split one network into several and decide who may talk to whom |
-| [K — Bandwidth Management & QoS](ROADMAP.md#k--bandwidth-management--qos) | 5 | Set limits, share a line fairly, and put voice first |
-| [L — PPP & HotSpot](ROADMAP.md#l--ppp--hotspot) | 3 | Give users their own login, over PPPoE or on a portal page |
-| [M — VPN & Network Tunneling](ROADMAP.md#m--vpn--network-tunneling) | 6 | Connect sites and phones over the internet with an encrypted tunnel |
-| [N — Load Balancing & High Availability](ROADMAP.md#n--load-balancing--high-availability) | 4 | Keep the internet running when a line or a router fails |
-| [O — Dynamic Routing](ROADMAP.md#o--dynamic-routing) | 4 | Let routers learn routes from each other with OSPF and BGP |
-| [P — IPv6 Networking](ROADMAP.md#p--ipv6-networking) | 4 | Address, configure, and protect an IPv6 network |
-| [Q — Network Monitoring & Troubleshooting](ROADMAP.md#q--network-monitoring--troubleshooting) | 6 | Read logs, graphs, flows, and packets, and measure speed |
+| Chapter | Lessons | You learn to | CHR | hAP lite |
+| :--- | :---: | :--- | :---: | :---: |
+| [A — MikroTik Fundamentals](ROADMAP.md#a--mikrotik-fundamentals) | 8 | Log in, use the command line, secure, back up, reset, and upgrade a router | 7 of 7 | 7 of 7 |
+| [B — Network Fundamentals & IP Addressing](ROADMAP.md#b--network-fundamentals--ip-addressing) | 11 | Understand addresses, subnets, gateways, ARP, DNS, DHCP, and NAT | 1 of 1 | 1 of 1 |
+| [C — Basic Internet Connectivity](ROADMAP.md#c--basic-internet-connectivity) | 7 | Turn an empty router into an internet gateway, step by step | 6 of 6 | 6 of 6 |
+| [D — Interface & Bridge](ROADMAP.md#d--interface--bridge) | 5 | Work with ports, MTU, bridges, spanning tree, port mirroring, and bonding | 4 of 5 | 5 of 5 |
+| [E — DHCP & Network Services](ROADMAP.md#e--dhcp--network-services) | 8 | Give fixed addresses, relay DHCP, run DNS, keep the time, and automate tasks | 6 of 8 | 7 of 8 |
+| [F — Wireless Networking](ROADMAP.md#f--wireless-networking) | 5 | Build an access point, secure it, and add a guest network | 1 of 5 | 5 of 5 |
+| [G — Routing Fundamentals](ROADMAP.md#g--routing-fundamentals) | 2 | Send traffic to other networks, also by source | 2 of 2 | 1 of 2 |
+| [H — Firewall & Network Security](ROADMAP.md#h--firewall--network-security) | 5 | Read the packet flow and write rules that protect the router and the LAN | 4 of 4 | 4 of 4 |
+| [I — Network Address Translation (NAT)](ROADMAP.md#i--network-address-translation-nat) | 3 | Open a service to the internet and fix the problems that follow | 3 of 3 | 3 of 3 |
+| [J — VLAN & Network Segmentation](ROADMAP.md#j--vlan--network-segmentation) | 4 | Split one network into several and decide who may talk to whom | 3 of 3 | 3 of 3 |
+| [K — Bandwidth Management & QoS](ROADMAP.md#k--bandwidth-management--qos) | 5 | Set limits, share a line fairly, and put voice first | 4 of 4 | 4 of 4 |
+| [L — PPP & HotSpot](ROADMAP.md#l--ppp--hotspot) | 3 | Give users their own login, over PPPoE or on a portal page | 3 of 3 | 3 of 3 |
+| [M — VPN & Network Tunneling](ROADMAP.md#m--vpn--network-tunneling) | 6 | Connect sites and phones over the internet with an encrypted tunnel | 5 of 5 | 5 of 5 |
+| [N — Load Balancing & High Availability](ROADMAP.md#n--load-balancing--high-availability) | 4 | Keep the internet running when a line or a router fails | 4 of 4 | 3 of 4 |
+| [O — Dynamic Routing](ROADMAP.md#o--dynamic-routing) | 4 | Let routers learn routes from each other with OSPF and BGP | 3 of 3 | 0 of 3 |
+| [P — IPv6 Networking](ROADMAP.md#p--ipv6-networking) | 4 | Address, configure, and protect an IPv6 network | 3 of 3 | 3 of 3 |
+| [Q — Network Monitoring & Troubleshooting](ROADMAP.md#q--network-monitoring--troubleshooting) | 6 | Read logs, graphs, flows, and packets, and measure speed | 6 of 6 | 6 of 6 |
 
-Chapters A, B, and C are for beginners. Most lessons after that are intermediate, and chapter O is the most advanced. The [lesson index](ROADMAP.md) lists every lesson with its level and type.
+Chapters A, B, and C are for beginners. Most lessons after that are intermediate, and chapter O is the most advanced. The [lesson index](ROADMAP.md) lists every lesson with its level and type, and the router it runs on.
 
 ## 📐 Lesson format
 
@@ -108,7 +112,7 @@ Every lesson is one `README.md` with the same sections in the same order:
 | Header | Level, type, and what was tested |
 | Overview, Why This Matters, Prerequisites | What you will do and why |
 | Theory | The idea, with a source for each statement and a map of how it connects to other lessons |
-| Lab Environment | Starting state and topology |
+| Lab Environment | Starting state, topology, and which router can run the lab |
 | Method A — CLI | Commands, the meaning of each parameter, and a table to check the result |
 | Reset Before Method B | How to return to the starting state |
 | Method B — WinBox (GUI) | The same configuration with the mouse |

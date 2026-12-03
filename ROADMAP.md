@@ -1,10 +1,11 @@
 # Lesson Index and Roadmap
 
-All 90 lessons with their level and type. The [main page](README.md) explains how to start.
+All 90 lessons with their level and type, the router they run on. The [main page](README.md) explains how to start.
 
 | Column | Meaning |
 | --- | --- |
 | Type | *Theory* explains an idea and has no lab. *Practice* is mostly a lab. *Theory + Practice* has both. |
+| Runs on | CHR is a virtual router, hAP lite a physical one. *Partly* means that some steps need the other one; the lesson says which. |
 
 ## Choose by goal
 
@@ -26,210 +27,210 @@ Do chapters A, B, and C first, or at least the lessons that a page lists as prer
 
 Log in, use the command line, secure, back up, reset, and upgrade a router.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [Introduction to MikroTik](A-mikrotik-fundamentals/01-introduction-to-mikrotik/README.md) | Beginner | Theory |
-| 02 | [Connecting to RouterOS Using WinBox](A-mikrotik-fundamentals/02-connecting-to-routeros-using-winbox/README.md) | Beginner | Practice |
-| 03 | [Lab Internet Access](A-mikrotik-fundamentals/03-lab-internet-access/README.md) | Beginner | Theory + Practice |
-| 04 | [RouterOS CLI Basics](A-mikrotik-fundamentals/04-routeros-cli-basics/README.md) | Beginner | Practice |
-| 05 | [Default Configuration and Reset](A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md) | Beginner | Theory + Practice |
-| 06 | [Users and Basic Router Security](A-mikrotik-fundamentals/06-users-and-basic-router-security/README.md) | Beginner | Practice |
-| 07 | [Backup, Export, and Restore](A-mikrotik-fundamentals/07-backup-export-and-restore/README.md) | Beginner | Practice |
-| 08 | [Upgrading RouterOS and Packages](A-mikrotik-fundamentals/08-upgrading-routeros-and-packages/README.md) | Beginner | Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [Introduction to MikroTik](A-mikrotik-fundamentals/01-introduction-to-mikrotik/README.md) | Beginner | Theory | — |
+| 02 | [Connecting to RouterOS Using WinBox](A-mikrotik-fundamentals/02-connecting-to-routeros-using-winbox/README.md) | Beginner | Practice | CHR · hAP lite |
+| 03 | [Lab Internet Access](A-mikrotik-fundamentals/03-lab-internet-access/README.md) | Beginner | Theory + Practice | CHR · hAP lite |
+| 04 | [RouterOS CLI Basics](A-mikrotik-fundamentals/04-routeros-cli-basics/README.md) | Beginner | Practice | CHR · hAP lite |
+| 05 | [Default Configuration and Reset](A-mikrotik-fundamentals/05-default-configuration-and-reset/README.md) | Beginner | Theory + Practice | CHR (partly) · hAP lite |
+| 06 | [Users and Basic Router Security](A-mikrotik-fundamentals/06-users-and-basic-router-security/README.md) | Beginner | Practice | CHR · hAP lite |
+| 07 | [Backup, Export, and Restore](A-mikrotik-fundamentals/07-backup-export-and-restore/README.md) | Beginner | Practice | CHR · hAP lite |
+| 08 | [Upgrading RouterOS and Packages](A-mikrotik-fundamentals/08-upgrading-routeros-and-packages/README.md) | Beginner | Practice | CHR (partly) · hAP lite |
 
 ## B — Network Fundamentals & IP Addressing
 
 Understand addresses, subnets, gateways, ARP, DNS, DHCP, and NAT.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [What Is a Computer Network](B-network-fundamentals/01-what-is-a-computer-network/README.md) | Beginner | Theory |
-| 02 | [OSI and TCP/IP Models](B-network-fundamentals/02-osi-and-tcp-ip-models/README.md) | Beginner | Theory |
-| 03 | [Ethernet, MAC Addresses, and ARP](B-network-fundamentals/03-ethernet-mac-and-arp/README.md) | Beginner | Theory |
-| 04 | [IPv4 Addresses and Subnet Masks](B-network-fundamentals/04-ipv4-addresses-and-subnet-masks/README.md) | Beginner | Theory |
-| 05 | [Subnetting and CIDR](B-network-fundamentals/05-subnetting-and-cidr/README.md) | Beginner | Theory |
-| 06 | [Public and Private IP Addresses](B-network-fundamentals/06-public-and-private-ip-addresses/README.md) | Beginner | Theory |
-| 07 | [Gateway and Default Route](B-network-fundamentals/07-gateway-and-default-route/README.md) | Beginner | Theory |
-| 08 | [DNS Concepts](B-network-fundamentals/08-dns-concepts/README.md) | Beginner | Theory |
-| 09 | [DHCP Concepts](B-network-fundamentals/09-dhcp-concepts/README.md) | Beginner | Theory |
-| 10 | [NAT Concepts](B-network-fundamentals/10-nat-concepts/README.md) | Beginner | Theory |
-| 11 | [Static IP Configuration](B-network-fundamentals/11-static-ip-configuration/README.md) | Beginner | Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [What Is a Computer Network](B-network-fundamentals/01-what-is-a-computer-network/README.md) | Beginner | Theory | — |
+| 02 | [OSI and TCP/IP Models](B-network-fundamentals/02-osi-and-tcp-ip-models/README.md) | Beginner | Theory | — |
+| 03 | [Ethernet, MAC Addresses, and ARP](B-network-fundamentals/03-ethernet-mac-and-arp/README.md) | Beginner | Theory | — |
+| 04 | [IPv4 Addresses and Subnet Masks](B-network-fundamentals/04-ipv4-addresses-and-subnet-masks/README.md) | Beginner | Theory | — |
+| 05 | [Subnetting and CIDR](B-network-fundamentals/05-subnetting-and-cidr/README.md) | Beginner | Theory | — |
+| 06 | [Public and Private IP Addresses](B-network-fundamentals/06-public-and-private-ip-addresses/README.md) | Beginner | Theory | — |
+| 07 | [Gateway and Default Route](B-network-fundamentals/07-gateway-and-default-route/README.md) | Beginner | Theory | — |
+| 08 | [DNS Concepts](B-network-fundamentals/08-dns-concepts/README.md) | Beginner | Theory | — |
+| 09 | [DHCP Concepts](B-network-fundamentals/09-dhcp-concepts/README.md) | Beginner | Theory | — |
+| 10 | [NAT Concepts](B-network-fundamentals/10-nat-concepts/README.md) | Beginner | Theory | — |
+| 11 | [Static IP Configuration](B-network-fundamentals/11-static-ip-configuration/README.md) | Beginner | Practice | CHR · hAP lite |
 
 ## C — Basic Internet Connectivity
 
 Turn an empty router into an internet gateway, step by step.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [Lab Topology and Planning](C-basic-internet-connectivity/01-lab-topology-and-planning/README.md) | Beginner | Theory |
-| 02 | [WAN via DHCP Client](C-basic-internet-connectivity/02-wan-dhcp-client/README.md) | Beginner | Practice |
-| 03 | [WAN via Static IP, Route, and DNS](C-basic-internet-connectivity/03-wan-static-ip-route-and-dns/README.md) | Beginner | Practice |
-| 04 | [WAN via PPPoE Client](C-basic-internet-connectivity/04-wan-pppoe-client/README.md) | Beginner | Practice |
-| 05 | [LAN Bridge, IP, and DHCP Server](C-basic-internet-connectivity/05-lan-bridge-ip-and-dhcp-server/README.md) | Beginner | Practice |
-| 06 | [NAT Masquerade](C-basic-internet-connectivity/06-nat-masquerade/README.md) | Beginner | Practice |
-| 07 | [Verify and Troubleshoot Connectivity](C-basic-internet-connectivity/07-verify-and-troubleshoot-connectivity/README.md) | Beginner | Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [Lab Topology and Planning](C-basic-internet-connectivity/01-lab-topology-and-planning/README.md) | Beginner | Theory | — |
+| 02 | [WAN via DHCP Client](C-basic-internet-connectivity/02-wan-dhcp-client/README.md) | Beginner | Practice | CHR · hAP lite |
+| 03 | [WAN via Static IP, Route, and DNS](C-basic-internet-connectivity/03-wan-static-ip-route-and-dns/README.md) | Beginner | Practice | CHR · hAP lite |
+| 04 | [WAN via PPPoE Client](C-basic-internet-connectivity/04-wan-pppoe-client/README.md) | Beginner | Practice | CHR · hAP lite (partly) |
+| 05 | [LAN Bridge, IP, and DHCP Server](C-basic-internet-connectivity/05-lan-bridge-ip-and-dhcp-server/README.md) | Beginner | Practice | CHR · hAP lite |
+| 06 | [NAT Masquerade](C-basic-internet-connectivity/06-nat-masquerade/README.md) | Beginner | Practice | CHR · hAP lite |
+| 07 | [Verify and Troubleshoot Connectivity](C-basic-internet-connectivity/07-verify-and-troubleshoot-connectivity/README.md) | Beginner | Practice | CHR · hAP lite |
 
 ## D — Interface & Bridge
 
 Work with ports, MTU, bridges, spanning tree, port mirroring, and bonding.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [Ethernet Interfaces and MTU](D-interface-and-bridge/01-ethernet-interfaces-and-mtu/README.md) | Beginner | Practice |
-| 02 | [Bridge Ports and Host Table](D-interface-and-bridge/02-bridge-ports-and-host-table/README.md) | Beginner | Practice |
-| 03 | [Spanning Tree Protocol](D-interface-and-bridge/03-spanning-tree-protocol/README.md) | Intermediate | Theory + Practice |
-| 04 | [Port Mirroring with the Switch Chip](D-interface-and-bridge/04-port-mirroring-with-the-switch-chip/README.md) | Intermediate | Practice |
-| 05 | [Bonding](D-interface-and-bridge/05-bonding/README.md) | Intermediate | Theory + Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [Ethernet Interfaces and MTU](D-interface-and-bridge/01-ethernet-interfaces-and-mtu/README.md) | Beginner | Practice | CHR (partly) · hAP lite |
+| 02 | [Bridge Ports and Host Table](D-interface-and-bridge/02-bridge-ports-and-host-table/README.md) | Beginner | Practice | CHR · hAP lite |
+| 03 | [Spanning Tree Protocol](D-interface-and-bridge/03-spanning-tree-protocol/README.md) | Intermediate | Theory + Practice | CHR · hAP lite |
+| 04 | [Port Mirroring with the Switch Chip](D-interface-and-bridge/04-port-mirroring-with-the-switch-chip/README.md) | Intermediate | Practice | hAP lite |
+| 05 | [Bonding](D-interface-and-bridge/05-bonding/README.md) | Intermediate | Theory + Practice | CHR · hAP lite (partly) |
 
 ## E — DHCP & Network Services
 
 Give fixed addresses, relay DHCP, run DNS, keep the time, and automate tasks.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [DHCP Static Leases and Options](E-dhcp-and-network-services/01-dhcp-static-leases-and-options/README.md) | Beginner | Practice |
-| 02 | [DHCP Relay](E-dhcp-and-network-services/02-dhcp-relay/README.md) | Intermediate | Theory + Practice |
-| 03 | [DNS Static Entries and Forwarding](E-dhcp-and-network-services/03-dns-static-entries-and-forwarding/README.md) | Beginner | Practice |
-| 04 | [NTP, Clock, and Identity](E-dhcp-and-network-services/04-ntp-clock-and-identity/README.md) | Beginner | Practice |
-| 05 | [IP Cloud and DDNS](E-dhcp-and-network-services/05-ip-cloud-and-ddns/README.md) | Beginner | Practice |
-| 06 | [Scheduler and Scripts](E-dhcp-and-network-services/06-scheduler-and-scripts/README.md) | Intermediate | Practice |
-| 07 | [DNS Adlist](E-dhcp-and-network-services/07-dns-adlist/README.md) | Beginner | Practice |
-| 08 | [Back To Home](E-dhcp-and-network-services/08-back-to-home/README.md) | Beginner | Theory + Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [DHCP Static Leases and Options](E-dhcp-and-network-services/01-dhcp-static-leases-and-options/README.md) | Beginner | Practice | CHR · hAP lite |
+| 02 | [DHCP Relay](E-dhcp-and-network-services/02-dhcp-relay/README.md) | Intermediate | Theory + Practice | CHR · hAP lite (partly) |
+| 03 | [DNS Static Entries and Forwarding](E-dhcp-and-network-services/03-dns-static-entries-and-forwarding/README.md) | Beginner | Practice | CHR · hAP lite |
+| 04 | [NTP, Clock, and Identity](E-dhcp-and-network-services/04-ntp-clock-and-identity/README.md) | Beginner | Practice | CHR · hAP lite |
+| 05 | [IP Cloud and DDNS](E-dhcp-and-network-services/05-ip-cloud-and-ddns/README.md) | Beginner | Practice | hAP lite |
+| 06 | [Scheduler and Scripts](E-dhcp-and-network-services/06-scheduler-and-scripts/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 07 | [DNS Adlist](E-dhcp-and-network-services/07-dns-adlist/README.md) | Beginner | Practice | CHR · hAP lite (partly) |
+| 08 | [Back To Home](E-dhcp-and-network-services/08-back-to-home/README.md) | Beginner | Theory + Practice | Neither, see the lesson |
 
 ## F — Wireless Networking
 
 Build an access point, secure it, and add a guest network.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [Wireless AP Basics](F-wireless-networking/01-wireless-ap-basics/README.md) | Beginner | Theory + Practice |
-| 02 | [Wireless Security Profiles](F-wireless-networking/02-wireless-security-profiles/README.md) | Beginner | Practice |
-| 03 | [Access List and Connect List](F-wireless-networking/03-access-list-and-connect-list/README.md) | Intermediate | Practice |
-| 04 | [Virtual AP Guest Network](F-wireless-networking/04-virtual-ap-guest-network/README.md) | Intermediate | Practice |
-| 05 | [CAPsMAN (Legacy Wireless)](F-wireless-networking/05-capsman-legacy/README.md) | Advanced | Theory + Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [Wireless AP Basics](F-wireless-networking/01-wireless-ap-basics/README.md) | Beginner | Theory + Practice | hAP lite |
+| 02 | [Wireless Security Profiles](F-wireless-networking/02-wireless-security-profiles/README.md) | Beginner | Practice | hAP lite |
+| 03 | [Access List and Connect List](F-wireless-networking/03-access-list-and-connect-list/README.md) | Intermediate | Practice | hAP lite |
+| 04 | [Virtual AP Guest Network](F-wireless-networking/04-virtual-ap-guest-network/README.md) | Intermediate | Practice | hAP lite |
+| 05 | [CAPsMAN (Legacy Wireless)](F-wireless-networking/05-capsman-legacy/README.md) | Advanced | Theory + Practice | CHR (partly) · hAP lite |
 
 ## G — Routing Fundamentals
 
 Send traffic to other networks, also by source.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [Static Routes](G-routing-fundamentals/01-static-routes/README.md) | Intermediate | Theory + Practice |
-| 02 | [Policy Routing](G-routing-fundamentals/02-policy-routing/README.md) | Intermediate | Theory + Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [Static Routes](G-routing-fundamentals/01-static-routes/README.md) | Intermediate | Theory + Practice | CHR |
+| 02 | [Policy Routing](G-routing-fundamentals/02-policy-routing/README.md) | Intermediate | Theory + Practice | CHR · hAP lite (partly) |
 
 ## H — Firewall & Network Security
 
 Read the packet flow and write rules that protect the router and the LAN.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [Firewall Concepts and Packet Flow](H-firewall-and-network-security/01-firewall-concepts-and-packet-flow/README.md) | Intermediate | Theory |
-| 02 | [Protecting the Router](H-firewall-and-network-security/02-protecting-the-router/README.md) | Intermediate | Practice |
-| 03 | [Protecting the LAN](H-firewall-and-network-security/03-protecting-the-lan/README.md) | Intermediate | Practice |
-| 04 | [Address Lists and RAW Rules](H-firewall-and-network-security/04-address-lists-and-raw-rules/README.md) | Intermediate | Practice |
-| 05 | [Brute-Force Protection](H-firewall-and-network-security/05-brute-force-protection/README.md) | Intermediate | Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [Firewall Concepts and Packet Flow](H-firewall-and-network-security/01-firewall-concepts-and-packet-flow/README.md) | Intermediate | Theory | — |
+| 02 | [Protecting the Router](H-firewall-and-network-security/02-protecting-the-router/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 03 | [Protecting the LAN](H-firewall-and-network-security/03-protecting-the-lan/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 04 | [Address Lists and RAW Rules](H-firewall-and-network-security/04-address-lists-and-raw-rules/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 05 | [Brute-Force Protection](H-firewall-and-network-security/05-brute-force-protection/README.md) | Intermediate | Practice | CHR · hAP lite |
 
 ## I — Network Address Translation (NAT)
 
 Open a service to the internet and fix the problems that follow.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [Port Forwarding with dst-nat](I-network-address-translation/01-port-forwarding-with-dst-nat/README.md) | Intermediate | Practice |
-| 02 | [Hairpin NAT](I-network-address-translation/02-hairpin-nat/README.md) | Intermediate | Theory + Practice |
-| 03 | [Redirect, Netmap, and NAT Helpers](I-network-address-translation/03-redirect-netmap-and-nat-helpers/README.md) | Intermediate | Theory + Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [Port Forwarding with dst-nat](I-network-address-translation/01-port-forwarding-with-dst-nat/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 02 | [Hairpin NAT](I-network-address-translation/02-hairpin-nat/README.md) | Intermediate | Theory + Practice | CHR · hAP lite |
+| 03 | [Redirect, Netmap, and NAT Helpers](I-network-address-translation/03-redirect-netmap-and-nat-helpers/README.md) | Intermediate | Theory + Practice | CHR · hAP lite |
 
 ## J — VLAN & Network Segmentation
 
 Split one network into several and decide who may talk to whom.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [VLAN Concepts](J-vlan-and-network-segmentation/01-vlan-concepts/README.md) | Intermediate | Theory |
-| 02 | [VLAN Interfaces on a Router](J-vlan-and-network-segmentation/02-vlan-interfaces-on-a-router/README.md) | Intermediate | Practice |
-| 03 | [Bridge VLAN Filtering](J-vlan-and-network-segmentation/03-bridge-vlan-filtering/README.md) | Intermediate | Practice |
-| 04 | [Inter-VLAN Routing and Isolation](J-vlan-and-network-segmentation/04-inter-vlan-routing-and-isolation/README.md) | Intermediate | Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [VLAN Concepts](J-vlan-and-network-segmentation/01-vlan-concepts/README.md) | Intermediate | Theory | — |
+| 02 | [VLAN Interfaces on a Router](J-vlan-and-network-segmentation/02-vlan-interfaces-on-a-router/README.md) | Intermediate | Practice | CHR · hAP lite (partly) |
+| 03 | [Bridge VLAN Filtering](J-vlan-and-network-segmentation/03-bridge-vlan-filtering/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 04 | [Inter-VLAN Routing and Isolation](J-vlan-and-network-segmentation/04-inter-vlan-routing-and-isolation/README.md) | Intermediate | Practice | CHR · hAP lite (partly) |
 
 ## K — Bandwidth Management & QoS
 
 Set limits, share a line fairly, and put voice first.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [Queue Concepts and HTB](K-bandwidth-management-and-qos/01-queue-concepts-and-htb/README.md) | Intermediate | Theory |
-| 02 | [Simple Queues](K-bandwidth-management-and-qos/02-simple-queues/README.md) | Intermediate | Practice |
-| 03 | [PCQ Fair Sharing](K-bandwidth-management-and-qos/03-pcq-fair-sharing/README.md) | Intermediate | Practice |
-| 04 | [Queue Tree with Mangle](K-bandwidth-management-and-qos/04-queue-tree-with-mangle/README.md) | Advanced | Practice |
-| 05 | [Kid Control](K-bandwidth-management-and-qos/05-kid-control/README.md) | Beginner | Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [Queue Concepts and HTB](K-bandwidth-management-and-qos/01-queue-concepts-and-htb/README.md) | Intermediate | Theory | — |
+| 02 | [Simple Queues](K-bandwidth-management-and-qos/02-simple-queues/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 03 | [PCQ Fair Sharing](K-bandwidth-management-and-qos/03-pcq-fair-sharing/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 04 | [Queue Tree with Mangle](K-bandwidth-management-and-qos/04-queue-tree-with-mangle/README.md) | Advanced | Practice | CHR · hAP lite |
+| 05 | [Kid Control](K-bandwidth-management-and-qos/05-kid-control/README.md) | Beginner | Practice | CHR (partly) · hAP lite |
 
 ## L — PPP & HotSpot
 
 Give users their own login, over PPPoE or on a portal page.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [PPPoE Server, Profiles, and Secrets](L-ppp-and-hotspot/01-pppoe-server-profiles-and-secrets/README.md) | Intermediate | Practice |
-| 02 | [HotSpot Setup](L-ppp-and-hotspot/02-hotspot-setup/README.md) | Intermediate | Practice |
-| 03 | [HotSpot Users and Profiles](L-ppp-and-hotspot/03-hotspot-users-and-profiles/README.md) | Intermediate | Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [PPPoE Server, Profiles, and Secrets](L-ppp-and-hotspot/01-pppoe-server-profiles-and-secrets/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 02 | [HotSpot Setup](L-ppp-and-hotspot/02-hotspot-setup/README.md) | Intermediate | Practice | CHR (partly) · hAP lite |
+| 03 | [HotSpot Users and Profiles](L-ppp-and-hotspot/03-hotspot-users-and-profiles/README.md) | Intermediate | Practice | CHR (partly) · hAP lite |
 
 ## M — VPN & Network Tunneling
 
 Connect sites and phones over the internet with an encrypted tunnel.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [VPN and Tunnel Concepts](M-vpn-and-network-tunneling/01-vpn-and-tunnel-concepts/README.md) | Intermediate | Theory |
-| 02 | [WireGuard Site-to-Site](M-vpn-and-network-tunneling/02-wireguard-site-to-site/README.md) | Intermediate | Practice |
-| 03 | [WireGuard Road Warrior](M-vpn-and-network-tunneling/03-wireguard-road-warrior/README.md) | Intermediate | Practice |
-| 04 | [L2TP over IPsec](M-vpn-and-network-tunneling/04-l2tp-over-ipsec/README.md) | Intermediate | Practice |
-| 05 | [EoIP and GRE Tunnels](M-vpn-and-network-tunneling/05-eoip-and-gre-tunnels/README.md) | Intermediate | Practice |
-| 06 | [IPsec Site-to-Site](M-vpn-and-network-tunneling/06-ipsec-site-to-site/README.md) | Advanced | Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [VPN and Tunnel Concepts](M-vpn-and-network-tunneling/01-vpn-and-tunnel-concepts/README.md) | Intermediate | Theory | — |
+| 02 | [WireGuard Site-to-Site](M-vpn-and-network-tunneling/02-wireguard-site-to-site/README.md) | Intermediate | Practice | CHR · hAP lite (partly) |
+| 03 | [WireGuard Road Warrior](M-vpn-and-network-tunneling/03-wireguard-road-warrior/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 04 | [L2TP over IPsec](M-vpn-and-network-tunneling/04-l2tp-over-ipsec/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 05 | [EoIP and GRE Tunnels](M-vpn-and-network-tunneling/05-eoip-and-gre-tunnels/README.md) | Intermediate | Practice | CHR · hAP lite (partly) |
+| 06 | [IPsec Site-to-Site](M-vpn-and-network-tunneling/06-ipsec-site-to-site/README.md) | Advanced | Practice | CHR · hAP lite (partly) |
 
 ## N — Load Balancing & High Availability
 
 Keep the internet running when a line or a router fails.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [WAN Failover](N-load-balancing-and-high-availability/01-wan-failover/README.md) | Intermediate | Theory + Practice |
-| 02 | [PCC Load Balancing](N-load-balancing-and-high-availability/02-pcc-load-balancing/README.md) | Advanced | Theory + Practice |
-| 03 | [VRRP Gateway Redundancy](N-load-balancing-and-high-availability/03-vrrp-gateway-redundancy/README.md) | Advanced | Theory + Practice |
-| 04 | [Netwatch](N-load-balancing-and-high-availability/04-netwatch/README.md) | Intermediate | Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [WAN Failover](N-load-balancing-and-high-availability/01-wan-failover/README.md) | Intermediate | Theory + Practice | CHR · hAP lite (partly) |
+| 02 | [PCC Load Balancing](N-load-balancing-and-high-availability/02-pcc-load-balancing/README.md) | Advanced | Theory + Practice | CHR · hAP lite (partly) |
+| 03 | [VRRP Gateway Redundancy](N-load-balancing-and-high-availability/03-vrrp-gateway-redundancy/README.md) | Advanced | Theory + Practice | CHR |
+| 04 | [Netwatch](N-load-balancing-and-high-availability/04-netwatch/README.md) | Intermediate | Practice | CHR · hAP lite |
 
 ## O — Dynamic Routing
 
 Let routers learn routes from each other with OSPF and BGP.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [Dynamic Routing and OSPF Concepts](O-dynamic-routing/01-dynamic-routing-and-ospf-concepts/README.md) | Advanced | Theory |
-| 02 | [Single-Area OSPF](O-dynamic-routing/02-single-area-ospf/README.md) | Advanced | Practice |
-| 03 | [OSPF Areas and Default Route](O-dynamic-routing/03-ospf-areas-and-default-route/README.md) | Advanced | Practice |
-| 04 | [BGP Basics](O-dynamic-routing/04-bgp-basics/README.md) | Advanced | Theory + Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [Dynamic Routing and OSPF Concepts](O-dynamic-routing/01-dynamic-routing-and-ospf-concepts/README.md) | Advanced | Theory | — |
+| 02 | [Single-Area OSPF](O-dynamic-routing/02-single-area-ospf/README.md) | Advanced | Practice | CHR |
+| 03 | [OSPF Areas and Default Route](O-dynamic-routing/03-ospf-areas-and-default-route/README.md) | Advanced | Practice | CHR |
+| 04 | [BGP Basics](O-dynamic-routing/04-bgp-basics/README.md) | Advanced | Theory + Practice | CHR |
 
 ## P — IPv6 Networking
 
 Address, configure, and protect an IPv6 network.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [IPv6 Addressing](P-ipv6-networking/01-ipv6-addressing/README.md) | Intermediate | Theory |
-| 02 | [Neighbor Discovery and SLAAC](P-ipv6-networking/02-neighbor-discovery-and-slaac/README.md) | Intermediate | Theory + Practice |
-| 03 | [DHCPv6 Prefix Delegation](P-ipv6-networking/03-dhcpv6-prefix-delegation/README.md) | Intermediate | Practice |
-| 04 | [IPv6 Firewall](P-ipv6-networking/04-ipv6-firewall/README.md) | Intermediate | Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [IPv6 Addressing](P-ipv6-networking/01-ipv6-addressing/README.md) | Intermediate | Theory | — |
+| 02 | [Neighbor Discovery and SLAAC](P-ipv6-networking/02-neighbor-discovery-and-slaac/README.md) | Intermediate | Theory + Practice | CHR · hAP lite |
+| 03 | [DHCPv6 Prefix Delegation](P-ipv6-networking/03-dhcpv6-prefix-delegation/README.md) | Intermediate | Practice | CHR · hAP lite (partly) |
+| 04 | [IPv6 Firewall](P-ipv6-networking/04-ipv6-firewall/README.md) | Intermediate | Practice | CHR · hAP lite (partly) |
 
 ## Q — Network Monitoring & Troubleshooting
 
 Read logs, graphs, flows, and packets, and measure speed.
 
-| # | Lesson | Level | Type |
-| :-- | :--- | :--- | :--- |
-| 01 | [Logs and Remote Syslog](Q-network-monitoring-and-troubleshooting/01-logs-and-remote-syslog/README.md) | Intermediate | Practice |
-| 02 | [Resources, Profiler, and Graphing](Q-network-monitoring-and-troubleshooting/02-resources-profiler-and-graphing/README.md) | Intermediate | Practice |
-| 03 | [SNMP Monitoring](Q-network-monitoring-and-troubleshooting/03-snmp-monitoring/README.md) | Intermediate | Practice |
-| 04 | [Traffic Flow](Q-network-monitoring-and-troubleshooting/04-traffic-flow/README.md) | Intermediate | Practice |
-| 05 | [Packet Sniffer and Wireshark](Q-network-monitoring-and-troubleshooting/05-packet-sniffer-and-wireshark/README.md) | Advanced | Practice |
-| 06 | [Bandwidth Test](Q-network-monitoring-and-troubleshooting/06-bandwidth-test/README.md) | Intermediate | Practice |
+| # | Lesson | Level | Type | Runs on |
+| :-- | :--- | :--- | :--- | :--- |
+| 01 | [Logs and Remote Syslog](Q-network-monitoring-and-troubleshooting/01-logs-and-remote-syslog/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 02 | [Resources, Profiler, and Graphing](Q-network-monitoring-and-troubleshooting/02-resources-profiler-and-graphing/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 03 | [SNMP Monitoring](Q-network-monitoring-and-troubleshooting/03-snmp-monitoring/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 04 | [Traffic Flow](Q-network-monitoring-and-troubleshooting/04-traffic-flow/README.md) | Intermediate | Practice | CHR · hAP lite |
+| 05 | [Packet Sniffer and Wireshark](Q-network-monitoring-and-troubleshooting/05-packet-sniffer-and-wireshark/README.md) | Advanced | Practice | CHR · hAP lite |
+| 06 | [Bandwidth Test](Q-network-monitoring-and-troubleshooting/06-bandwidth-test/README.md) | Intermediate | Practice | CHR · hAP lite (partly) |
 
 ---
 
