@@ -110,6 +110,16 @@ RouterOS menus follow the same layers. These commands only read information:
 | Transport | Firewall rules match `protocol` and ports | `/ip/firewall/nat/print` [[8]] |
 | Application | DNS resolver, management services | `/ip/dns/print`, `/ip/service/print` [[9]][[10]] |
 
+## 🔬 Evidence from My Other Labs
+
+Each layer can be tested on its own. These results come from my own labs:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Link: `ether4` after connecting a cable | Interface flag shows running | [MTCNA LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-07%20Bridging%20and%20ARP/README.md#-results) |
+| Internet: PC1 to the ISP router | 4 of 4 replies, `ttl=63`, so one router was on the path | [MTCNA LAB-03](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-03%20NAT%20%26%20Internet%20Access/README.md#-results) |
+| Application: PC1 resolves `isp.lab` | Resolved to `192.168.100.1`, 5 of 5 replies | [MTCNA LAB-06](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-06%20Routing%20Fundamental/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
