@@ -51,7 +51,7 @@ After that, finish chapters A, B, and C in order. From chapter D on, choose what
 2. Do **Method A — CLI** and compare with the **Verify (CLI)** table.
 3. Reset the router as described in **Reset Before Method B**. If you skip this, the second method creates every entry twice.
 4. Do **Method B — WinBox** and compare with **Verify (WinBox)**.
-5. If a check fails, look at **Troubleshooting**.
+5. If a check fails, look at **Troubleshooting**. At the end, answer the questions in **Check Yourself**.
 
 > [!WARNING]
 > Several lessons reset the router or change its firewall. Use a lab router, not the one that your home or office depends on, and make a backup first ([A.07](A-mikrotik-fundamentals/07-backup-export-and-restore/README.md)).
@@ -117,7 +117,7 @@ Every lesson is one `README.md` with the same sections in the same order:
 | Reset Before Method B | How to return to the starting state |
 | Method B — WinBox (GUI) | The same configuration with the mouse |
 | Troubleshooting, Limitations | What can go wrong and what the lab cannot show |
-| Quick Recap, Key Takeaways | A summary in one table and the main points |
+| Quick Recap, Key Takeaways, Check Yourself | A summary in one table, the main points, and four questions with answers |
 | References | The sources, down to the section |
 
 Theory lessons have a section **How It Appears in RouterOS** instead of a lab, with commands that only read.
