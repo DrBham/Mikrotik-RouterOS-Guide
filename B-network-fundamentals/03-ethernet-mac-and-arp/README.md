@@ -110,6 +110,17 @@ From the laptop, the Windows ARP cache shows the router's entry:
 arp -a
 ```
 
+## 🔬 Evidence from My Other Labs
+
+Bridge learning and the `reply-only` mode were tested on a CHR with three PCs:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| MAC learning on `bridge-lan` | PC1 seen on `ether2`, PC3 on `ether4` | [MTCNA LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-07%20Bridging%20and%20ARP/README.md#-results) |
+| ARP table after `arp=reply-only` | Only the DHCP clients stay, with flags `DCH` | [MTCNA LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-07%20Bridging%20and%20ARP/README.md#-results) |
+| PC3 with a manual address | 5 of 5 timeouts | [MTCNA LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-07%20Bridging%20and%20ARP/README.md#-results) |
+| The same PC3 after a static ARP entry | 5 of 5 replies | [MTCNA LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-07%20Bridging%20and%20ARP/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
