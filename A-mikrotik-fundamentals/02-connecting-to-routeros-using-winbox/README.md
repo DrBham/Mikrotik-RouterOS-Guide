@@ -6,7 +6,7 @@
 
 ![Level](https://img.shields.io/badge/Level-Beginner-16A34A) ![Type](https://img.shields.io/badge/Type-Practice-7C3AED) ![Lab](https://img.shields.io/badge/Lab-Recorded-16A34A)
 
-[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [References](#-references)
+[Overview](#-overview) · [Theory](#-theory) · [Method A — CLI](#-method-a--cli) · [Method B — WinBox](#-method-b--winbox-gui) · [Quick Recap](#-quick-recap) · [Check Yourself](#-check-yourself) · [References](#-references)
 
 **Tested on:** hAP lite (RB941-2nD), RouterOS 7.20.7, WinBox 4.5 · **Evidence:** recorded (2026-11-23)
 
@@ -330,6 +330,38 @@ Recorded on 2026-11-23 on a hAP lite (RB941-2nD) with RouterOS 7.20.7 (long-term
 - Connect the laptop to a LAN port, not ether1.
 - Prefer IP connections; keep MAC connections for first setup and recovery.
 - The CLI and WinBox manage the same router; they are two views of one configuration.
+
+## ✅ Check Yourself
+
+Answer first, then open the solution.
+
+<details>
+<summary><b>1. The laptop is plugged into ether1 of a router with the default configuration. Why does it get no address?</b></summary>
+
+ether1 is the WAN port: it has a DHCP client and a firewall. The DHCP server runs on the LAN bridge, which holds the other ports. [[5]]
+
+</details>
+
+<details>
+<summary><b>2. The Neighbors list shows the router with IP address `0.0.0.0`. How do you log in?</b></summary>
+
+Click the MAC address instead. MAC WinBox does not need IP settings on either side. [[3a]]
+
+</details>
+
+<details>
+<summary><b>3. Why should a MAC session not be your daily way in?</b></summary>
+
+It uses network broadcasts and is not fully reliable, so the manual recommends the IP address whenever possible. [[2a]]
+
+</details>
+
+<details>
+<summary><b>4. What does F1 do in the console, and what does pressing Tab twice do?</b></summary>
+
+F1 shows help. Tab completes a word, and a second Tab lists the possible completions. [[4f]]
+
+</details>
 
 ## 📖 References
 
