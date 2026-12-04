@@ -235,6 +235,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - The DHCP server on a bridge needs at least one real port that receives packets.
 
+## 🔬 Evidence from My Other Labs
+
+A bridge with a DHCP server was tested with several PCs:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| PC1 and PC3 on two ports of `bridge-lan` | Leases `192.168.10.100` and `192.168.10.99` | [MTCNA LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-07%20Bridging%20and%20ARP/README.md#-results) |
+| PC3 to the gateway and to PC1 | 5 of 5 replies each | [MTCNA LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-07%20Bridging%20and%20ARP/README.md#-results) |
+| Lease table of the DHCP server | Status `bound`, server `DHCP-LAN` | [MTCNA LAB-05](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-05%20DHCP%20Server%20%26%20LAN%20Client%20Management/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
