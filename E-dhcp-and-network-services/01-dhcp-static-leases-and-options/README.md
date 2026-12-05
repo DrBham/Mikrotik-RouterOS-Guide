@@ -198,6 +198,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Static addresses are not conflict-checked, so keep them outside any address used elsewhere.
 
+## 🔬 Evidence from My Other Labs
+
+Leases were checked on a CHR router with virtual PCs:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| PC1 after `ip dhcp` | `192.168.10.100/24`, gateway and DNS `192.168.10.1` | [MTCNA LAB-05](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-05%20DHCP%20Server%20%26%20LAN%20Client%20Management/README.md#-results) |
+| Lease table on the router | Server `DHCP-LAN`, status `bound` | [MTCNA LAB-05](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-05%20DHCP%20Server%20%26%20LAN%20Client%20Management/README.md#-results) |
+| Two clients behind one bridge | `192.168.10.100` and `192.168.10.99` | [MTCNA LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-07%20Bridging%20and%20ARP/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
