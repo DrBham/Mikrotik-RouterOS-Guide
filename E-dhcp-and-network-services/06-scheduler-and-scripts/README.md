@@ -217,6 +217,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - The hAP lite has 16 MB of flash, so the nightly files keep fixed names instead of dated ones.
 
+## 🔬 Evidence from My Other Labs
+
+Script and scheduler were used for a daily backup:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Files after the first run | `auto-backup.backup` (28.6 KiB) and `auto-export.rsc` (3,776 B) | [MTCNA LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-08%20RouterOS%20Management%20and%20Backup/README.md#-results) |
+| Scheduler entry | Daily at 02:00, next run shown for the next day | [MTCNA LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-08%20RouterOS%20Management%20and%20Backup/README.md#-results) |
+| Restore from the `.backup` file | Router fully recovered, including users | [MTCNA LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-08%20RouterOS%20Management%20and%20Backup/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
