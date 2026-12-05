@@ -9,7 +9,7 @@ This file maps every planned topic folder, its type, and the sources each topic 
 | Type | Contents |
 | :--- | :--- |
 | Theory | Concepts, why they matter, how they connect to other topics, cited sources. No configuration file. |
-| Practice | Short theory recap, Method A (WinBox, screenshots), Method B (CLI, screenshots), verification, troubleshooting, `configuration.rsc`. |
+| Practice | Short theory recap, Method A (CLI, screenshots), reset, Method B (WinBox, screenshots), verification, troubleshooting, `configuration.rsc`. |
 | Theory + Practice | Both of the above in one folder. |
 
 ## Learning path
@@ -40,7 +40,7 @@ Statements that cannot yet be traced to a source are marked `> [!WARNING] Source
 | # | Folder | Type | Status | Main sources |
 | :-- | :--- | :--- | :---: | :--- |
 | 01 | `01-introduction-to-mikrotik` | Theory | 📝 | mikrotik.com/software, CHR Installation, Management Tools |
-| 02 | `02-connecting-to-routeros-using-winbox` | Practice | 📝 | WinBox, MAC server, First Time Configuration (Accessing the router) |
+| 02 | `02-connecting-to-routeros-using-winbox` | Practice | ✅ | WinBox, MAC server, First Time Configuration (Accessing the router) |
 | 03 | `03-lab-internet-access` | Theory + Practice | 📝 | Default configurations, Wireless Interface, DHCP Client, First Time Configuration |
 | 04 | `04-routeros-cli-basics` | Practice | 📝 | Console |
 | 05 | `05-default-configuration-and-reset` | Theory + Practice | 📝 | Default configurations, RouterOS configuration reset |

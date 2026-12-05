@@ -5,7 +5,7 @@
 **Step-by-step MikroTik RouterOS lessons, from first login to VPN and dynamic routing, with every lab shown in both the CLI and WinBox.**
 
 ![MikroTik](https://img.shields.io/badge/MikroTik-RouterOS%20v7-293239?style=flat-square&logo=mikrotik&logoColor=white)
-![Topics](https://img.shields.io/badge/Lessons-90%20drafted-2563EB?style=flat-square)
+![Topics](https://img.shields.io/badge/Lessons-90%20(1%20recorded)-2563EB?style=flat-square)
 ![Documentation](https://img.shields.io/badge/Documentation-English-0D9488?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Drafting%20Labs-F59E0B?style=flat-square)
 
@@ -124,7 +124,7 @@ Mikrotik-RouterOS-Guide/
 
 | Chapter | Lessons | Status |
 | :--- | :---: | :--- |
-| [A — MikroTik Fundamentals](A-mikrotik-fundamentals/) | 8 | 📝 Draft, waiting for lab screenshots |
+| [A — MikroTik Fundamentals](A-mikrotik-fundamentals/) | 8 | 📝 Draft; A.02 ✅ lab recorded |
 | [B — Network Fundamentals & IP Addressing](B-network-fundamentals/) | 11 | 📝 Draft, waiting for lab screenshots |
 | [C — Basic Internet Connectivity](C-basic-internet-connectivity/) | 7 | 📝 Draft, waiting for lab screenshots |
 | [D — Interface & Bridge](D-interface-and-bridge/) | 5 | 📝 Draft, waiting for lab screenshots |
