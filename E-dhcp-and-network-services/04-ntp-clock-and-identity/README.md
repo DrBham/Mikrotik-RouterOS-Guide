@@ -189,6 +189,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - After a power cut the clock starts from the last saved time, which can be up to a day old. [[2e]] The first log lines after a start can therefore have an old time, even with NTP.
 
+## 🔬 Evidence from My Other Labs
+
+NTP was used between several routers, with the ISP router as the server:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| NTP client on HQ and BRANCH | `synchronized` to `192.168.100.1`, stratum 6 | [MTCNA LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-08%20RouterOS%20Management%20and%20Backup/README.md#-results) |
+| Time zone on all routers | `Asia/Makassar` | [MTCNA LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-08%20RouterOS%20Management%20and%20Backup/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
