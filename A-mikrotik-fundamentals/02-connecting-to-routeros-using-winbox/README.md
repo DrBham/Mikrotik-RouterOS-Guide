@@ -10,6 +10,8 @@
 
 **Tested on:** hAP lite (RB941-2nD), RouterOS 7.20.7, WinBox 4.5 · **Evidence:** recorded (2026-11-23)
 
+**Certification topics:** [MTCNA › Module 1 Introduction](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=2) — first access, WinBox and MAC-WinBox, SSH, RoMON, WebFig, mobile app
+
 </div>
 
 ## 📝 Overview
