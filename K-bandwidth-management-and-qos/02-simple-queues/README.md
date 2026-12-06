@@ -67,6 +67,18 @@ Children of a parent share the parent's `max-limit`; `limit-at` is only effectiv
 
 Full argument list: [`/queue/simple`](https://manual.mikrotik.com/docs/cli-reference/queue/simple/#queue-simple)
 
+### Burst
+
+Burst lets a queue go above `max-limit` for a short time, for example to open web pages faster. It is allowed while the average rate stays below a threshold. [[3a]]
+
+| Property | Meaning [[3a]] |
+| --- | --- |
+| `burst-limit` | The highest rate during a burst |
+| `burst-threshold` | Burst is allowed while the average rate is below this value |
+| `burst-time` | The period over which the average is calculated. It is not the length of the burst |
+
+The longest burst is `burst-threshold` × `burst-time` / `burst-limit`. [[3b]] With a threshold of 192k, a time of 16 seconds, and a limit of 512k, it is 192 × 16 / 512 = 6 seconds.
+
 ### Time
 
 `time=8h-18h,mon,tue,wed,thu,fri` makes a queue active only during those hours. [[1f]]
@@ -269,7 +281,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Simple Queue](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/): [[1a]] top of the page · [[1b]] Limit a network · [[1c]] Give one device a different limit · [[1d]] Before you start: FastTrack · [[1e]] Guarantee a rate for one device · [[1f]] Limit at certain hours · [[1g]] Limit one device · [[1h]] Limit upload and download together
 2. [RouterOS Manual — CoDel and FQ-CoDel](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/): [[2]] Limit an Internet connection with FQ-CoDel
-3. [RouterOS Manual — Queue Burst](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-burst/): [[3b]] Burst-time=16s
+3. [RouterOS Manual — Queue Burst](https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-burst/): [[3a]] top of the page · [[3b]] Burst-time=16s
 4. [RouterOS Manual — CHR: Licensing](https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/): [[4]] CHR License Levels
 
 [1a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/ "Simple Queue › top of the page"
@@ -281,6 +293,7 @@ Each citation number opens the exact section of the source.
 [1g]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-one-device "Simple Queue › Limit one device"
 [1h]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue/#limit-upload-and-download-together "Simple Queue › Limit upload and download together"
 [2]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel/#limit-an-internet-connection-with-fq-codel "CoDel and FQ-CoDel › Limit an Internet connection with FQ-CoDel"
+[3a]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-burst/ "Queue Burst › top of the page"
 [3b]: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-burst/#burst-time16s "Queue Burst › Burst-time=16s"
 [4]: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/#chr-license-levels "CHR: Licensing › CHR License Levels"
 
