@@ -201,6 +201,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 
+## 🔬 Evidence from My Other Labs
+
+The effect of masquerade was measured on a CHR router:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| PC1 to the ISP router through NAT | 4 of 4 replies, `ttl=63` | [MTCNA LAB-03](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-03%20NAT%20%26%20Internet%20Access/README.md#-results) |
+| Counter of the NAT rule during the ping | Rose from 5 to 10 packets | [MTCNA LAB-03](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-03%20NAT%20%26%20Internet%20Access/README.md#-results) |
+| `src-nat` to the fixed address `192.168.100.254` | 5 of 5 replies, connections flagged `s` | [MTCNA LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-10%20Advanced%20Firewall%20and%20Port%20Forwarding/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
