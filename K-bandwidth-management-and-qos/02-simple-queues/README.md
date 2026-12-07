@@ -231,6 +231,16 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - FastTrack bypasses simple queues, so it is disabled for this lesson.
 
+## 🔬 Evidence from My Other Labs
+
+The same kinds of limits were measured on CHR with the bandwidth test:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| No queue | 1,016.4 / 990.6 kbps | [MTCNA LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-09%20QoS%20and%20Bandwidth%20Management/README.md#-results) |
+| `max-limit=256k/512k` | 211.0 / 465.9 kbps | [MTCNA LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-09%20QoS%20and%20Bandwidth%20Management/README.md#-results) |
+| Burst to 512k, threshold 192k, 16 s | Peak of about 480k, then 212.1 / 239.0 kbps | [MTCNA LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-09%20QoS%20and%20Bandwidth%20Management/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
