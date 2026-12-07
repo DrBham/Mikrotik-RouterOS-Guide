@@ -101,6 +101,15 @@ CLI reference: [`/ip/firewall/filter`](https://manual.mikrotik.com/docs/cli-refe
 
 On a default configuration, identify the established/related rule, the invalid drop, the FastTrack rule, and the "drop all not coming from LAN" rule.
 
+## 🔬 Evidence from My Other Labs
+
+Chains and FastTrack were checked on CHR routers:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Filter counters after the test traffic | Drop rules counted 35 packets in `input` and 7 in `forward` | [MTCNA LAB-04](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-04%20Firewall%20Fundamental/README.md#-results) |
+| Connection list with a FastTrack rule | TCP connections carry the flags `SACFs` | [MTCNA LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-10%20Advanced%20Firewall%20and%20Port%20Forwarding/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
