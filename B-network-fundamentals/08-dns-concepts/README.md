@@ -110,6 +110,16 @@ Three tests, from the router outwards, show which part fails:
 | `nslookup mikrotik.com 192.168.88.1` on the laptop | The router does not answer the LAN: check `allow-remote-requests` and the firewall [[3c]] | The router serves the LAN |
 | `nslookup mikrotik.com` on the laptop | The laptop uses another DNS server: check what DHCP gave it | DNS works from end to end |
 
+## 🔬 Evidence from My Other Labs
+
+Name resolution through a RouterOS router, from my own labs:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| PC1 pings the name `isp.lab` | Resolved to `192.168.100.1`, 5 of 5 replies | [MTCNA LAB-06](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-06%20Routing%20Fundamental/README.md#-results) |
+| Lookup of `google.com` without a real upstream server | `resolve failed`, as expected in a closed lab | [MTCNA LAB-02](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-02%20WAN%20%26%20DHCP%20Client/README.md#-results) |
+| PC1 with DNS `8.8.8.8` behind a DNS redirect rule | The router answered and resolved `isp.lab` | [MTCNA LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-10%20Advanced%20Firewall%20and%20Port%20Forwarding/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
