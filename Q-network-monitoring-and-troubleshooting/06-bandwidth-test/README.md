@@ -244,6 +244,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Generating traffic is CPU-heavy, so the hAP lite may measure its own CPU limit instead of the link.
 
+## 🔬 Evidence from My Other Labs
+
+The license limit was measured between two CHRs in another project:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| TCP test between two free CHRs without any queue | 1,016.4 and 990.6 kbit/s | [MTCNA LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-09%20QoS%20and%20Bandwidth%20Management/README.md#-results) |
+| The same test with a simple queue of 256k and 512k | 211.0 and 465.9 kbit/s | [MTCNA LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-09%20QoS%20and%20Bandwidth%20Management/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
