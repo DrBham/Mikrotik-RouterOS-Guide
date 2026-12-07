@@ -102,6 +102,16 @@ CLI reference: [`/queue/interface`](https://manual.mikrotik.com/docs/cli-referen
 
 `/queue/interface/print` shows the default queue of each interface.
 
+## 🔬 Evidence from My Other Labs
+
+Guaranteed and maximum rates were measured with two sites that share 512 kbps:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Only the branch sends (`limit-at` 128k, `max-limit` 512k) | 440.2 / 451.4 kbps | [MTCNA LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-09%20QoS%20and%20Bandwidth%20Management/README.md#-results) |
+| Both send at once, branch with `limit-at` 128k | 126.8 / 112.6 kbps | [MTCNA LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-09%20QoS%20and%20Bandwidth%20Management/README.md#-results) |
+| Both send at once, headquarters with `limit-at` 384k | 346.8 / 366.4 kbps | [MTCNA LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-09%20QoS%20and%20Bandwidth%20Management/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
