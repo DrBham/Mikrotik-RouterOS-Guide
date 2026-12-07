@@ -109,6 +109,16 @@ Full argument list: [`/ip/firewall/nat`](https://manual.mikrotik.com/docs/cli-re
 
 [[3b]] (The manual's example also limits `src-address` to the LAN subnet.)
 
+## 🔬 Evidence from My Other Labs
+
+Source and destination NAT were measured on CHR routers:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Masquerade counter while PC1 pings | Rose from 5 to 10 packets | [MTCNA LAB-03](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-03%20NAT%20%26%20Internet%20Access/README.md#-results) |
+| Tracked connection of that ping | Flag `s` for SRCNAT | [MTCNA LAB-03](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-03%20NAT%20%26%20Internet%20Access/README.md#-results) |
+| `dst-nat` of ICMP to PC1 | 15 of 18 replies, `ttl=63`; the first three were lost | [MTCNA LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-10%20Advanced%20Firewall%20and%20Port%20Forwarding/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
