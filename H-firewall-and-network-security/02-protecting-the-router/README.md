@@ -209,6 +209,16 @@ Same checks as [Verify (CLI)](#verify-cli). Click **Safe Mode** again to keep th
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Testing from the WAN uses a device on the upstream network, not the real internet.
 
+## 🔬 Evidence from My Other Labs
+
+The same input policy was tested on a CHR router:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Ping from the provider side to the WAN address | 3/3 lost, logged with `DROP-IN input: in:ether3` | [MTCNA LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-10%20Advanced%20Firewall%20and%20Port%20Forwarding/README.md#-results) |
+| WinBox session through the management rule | Stayed connected | [MTCNA LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-10%20Advanced%20Firewall%20and%20Port%20Forwarding/README.md#-results) |
+| Drop counter of the input chain | 35 packets | [MTCNA LAB-04](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-04%20Firewall%20Fundamental/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
