@@ -210,6 +210,14 @@ Same checks as [Verify (CLI)](#verify-cli). Set the laptop DNS back to automatic
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - `redirect` catches only plain DNS; encrypted DNS (DoH, DoT) from a device is not redirected.
 
+## 🔬 Evidence from My Other Labs
+
+The DNS redirect was tested on a CHR router:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| PC with DNS `8.8.8.8` asks for a name that only the router knows | `isp.lab` resolved to `192.168.100.1` | [MTCNA LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-10%20Advanced%20Firewall%20and%20Port%20Forwarding/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
