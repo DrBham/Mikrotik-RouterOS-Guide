@@ -101,6 +101,9 @@ flowchart LR
     R ---|"ether2<br/>192.168.88.0/24"| PC["Laptop 192.168.88.50<br/>Wireshark"]
 ```
 
+> [!IMPORTANT]
+> The sniffer does not work in the device mode `home`, which home routers such as the hAP lite have. [[1a]] [[3a]] Check it with `/system/device-mode/print`. To allow it, run `/system/device-mode/update sniffer=yes` and press the reset or mode button, or unplug the power, within 5 minutes. [[3b]] The CHR in my lab allowed the sniffer without a change ([MTCNA LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-12%20Network%20Tools%20and%20Troubleshooting/README.md)).
+
 ## 💻 Method A — CLI
 
 ### Step 1 — Live view of DHCP
@@ -195,6 +198,7 @@ Same checks as [Verify (CLI)](#verify-cli).
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
 | Router slows during capture | Fast path off while sniffing [[1c]] | Filter tightly; capture briefly. |
+| `not allowed by device-mode` | The device mode is `home` | Allow `sniffer`, see the note above Method A. [[1a]] |
 | Wireshark shows nothing | Laptop firewall blocks UDP 37008, or wrong filter | Allow it; `udp.port==37008`. [[1b]] |
 | Old Wireshark cannot open the file | pcapng from 7.20+ [[2]] | Update Wireshark. |
 
@@ -255,6 +259,7 @@ Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — Packet Sniffer](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/): [[1a]] top of the page · [[1b]] Stream packets to Wireshark · [[1c]] What the sniffer sees · [[1d]] Capture packets and open them in Wireshark · [[1e]] Watch packets live · [[1f]] Look at a capture in the console · [[1g]] Choose what to capture
 2. [RouterOS CLI Reference — tool/sniffer/save](https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/save/): [[2]] tool/sniffer/save
+3. [RouterOS Manual — Device Mode](https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/): [[3a]] top of the page · [[3b]] Change device-mode
 4. [Wireshark Display Filter Reference — dhcp](https://www.wireshark.org/docs/dfref/d/dhcp.html)
 5. [Wireshark Display Filter Reference — dns](https://www.wireshark.org/docs/dfref/d/dns.html)
 6. [RFC 1035 — Domain Names: Implementation and Specification](https://www.rfc-editor.org/rfc/rfc1035.html): [[6]] §4.1.1 Header section format
@@ -270,6 +275,8 @@ Each citation number opens the exact section of the source.
 [1f]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#look-at-a-capture-in-the-console "Packet Sniffer › Look at a capture in the console"
 [1g]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/#choose-what-to-capture "Packet Sniffer › Choose what to capture"
 [2]: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/save/#tool-sniffer-save "tool/sniffer/save › tool/sniffer/save"
+[3a]: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/ "Device Mode › top of the page"
+[3b]: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode/#change-device-mode "Device Mode › Change device-mode"
 [4]: https://www.wireshark.org/docs/dfref/d/dhcp.html "dhcp › top of the page"
 [5]: https://www.wireshark.org/docs/dfref/d/dns.html "dns › top of the page"
 [6]: https://www.rfc-editor.org/rfc/rfc1035.html#section-4.1.1 "Domain Names: Implementation and Specification › §4.1.1 Header section format"
