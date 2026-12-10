@@ -196,6 +196,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - The legacy `wireless` package has no WPA3 or fast roaming; those need the newer `wifi` package and hardware.
 
+## 🔬 Evidence from My Other Labs
+
+The same radio was measured on my hAP lite:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Phone next to the router | −39 dBm, Tx 72.2 / Rx 65 Mbps | [MTCNA LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-13%20Wireless%20with%20hAP%20lite/README.md#-results) |
+| Phone one room away | −66 dBm, Tx 72.2 / Rx 39 Mbps | [MTCNA LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-13%20Wireless%20with%20hAP%20lite/README.md#-results) |
+| Phone two rooms away | −81 dBm, Tx 43.3 / Rx 6.5 Mbps | [MTCNA LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-13%20Wireless%20with%20hAP%20lite/README.md#-results) |
+| Frequency chosen after a scan | 2422 MHz, 5.7% usage | [MTCNA LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-13%20Wireless%20with%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
