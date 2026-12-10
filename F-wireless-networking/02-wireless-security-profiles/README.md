@@ -170,6 +170,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - WPA2 with a long random key is the strongest option on this device, because WPA3 is not available.
 
+## 🔬 Evidence from My Other Labs
+
+These security settings were checked on my hAP lite:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| WPA3 in the `wireless` package | Not available | [MTCNA LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-13%20Wireless%20with%20hAP%20lite/README.md#-results) |
+| Management protection set to `allowed` | Phones still connect | [MTCNA LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-13%20Wireless%20with%20hAP%20lite/README.md#-results) |
+| WPS on the router and on the phones | Available on the router; the phones have no WPS option | [MTCNA LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-13%20Wireless%20with%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
