@@ -240,6 +240,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - The guest network shares the one 2.4 GHz radio with the main network, so both share its airtime.
 
+## 🔬 Evidence from My Other Labs
+
+Client isolation was measured with two phones on my hAP lite:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Phone 1 to phone 2 with isolation | 100% loss | [MTCNA LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-13%20Wireless%20with%20hAP%20lite/README.md#-results) |
+| Both phones to the router with isolation | 0% loss | [MTCNA LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-13%20Wireless%20with%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
