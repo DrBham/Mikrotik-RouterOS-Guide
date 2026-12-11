@@ -203,6 +203,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - A MAC address can be copied, so the access list is not a security control on its own.
 
+## 🔬 Evidence from My Other Labs
+
+The access list was tested with two phones on my hAP lite:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Unlisted phone with Default Authenticate off | Not connected | [MTCNA LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-13%20Wireless%20with%20hAP%20lite/README.md#-results) |
+| Listed phone | Lease `192.168.88.99` | [MTCNA LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-13%20Wireless%20with%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
