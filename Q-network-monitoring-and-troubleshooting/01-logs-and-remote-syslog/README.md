@@ -264,6 +264,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Logs kept in RAM are lost on reboot unless they are written to disk or sent to syslog.
 
+## 🔬 Evidence from My Other Labs
+
+I used the log in a GNS3 lab with a firewall rule, Netwatch, and a support file:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| A firewall rule logs dropped pings to memory and to a file | Each entry appears twice in the log, and `lab12-log.0.txt` (579 bytes) is on the disk | [MTCNA LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-12%20Network%20Tools%20and%20Troubleshooting/README.md) |
+| Netwatch writes a line when a neighbour is gone | Entry about 10 seconds after the port was disabled, and another one when it came back | [MTCNA LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-12%20Network%20Tools%20and%20Troubleshooting/README.md) |
+| Support file | `supout.rif`, 422.0 KiB; kept private | [MTCNA LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-12%20Network%20Tools%20and%20Troubleshooting/README.md) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
