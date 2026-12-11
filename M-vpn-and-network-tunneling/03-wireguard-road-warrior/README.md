@@ -226,6 +226,14 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Behind carrier-grade NAT, inbound connections are not possible; use the site-to-site direction instead.
 
+## 🔬 Evidence from My Other Labs
+
+WireGuard itself is not tested yet. One related result exists:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Back to Home, MikroTik's ready-made WireGuard VPN, on the hAP lite | Not offered on this model (RouterOS 7.25.2) | [MTCNA LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-11%20PPPoE%20and%20Tunnels/README.md) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
