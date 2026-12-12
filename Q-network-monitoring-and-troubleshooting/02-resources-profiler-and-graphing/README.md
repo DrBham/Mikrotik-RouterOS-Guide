@@ -85,6 +85,12 @@ With `store-on-disk=yes`, the default, the graphs survive a reboot but write to 
 > [!NOTE]
 > A.06 disabled the `www` service. Graphs need it, so this lab re-enables it for the LAN only (Step 4).
 
+### Health
+
+`/system/health/print` shows the temperature, the voltage, and the fans, if the board has sensors for them. A CHR has none, and boards without sensors print nothing. [[6]] The hAP lite is one of them ([MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results)).
+
+A tip of my own: on a router with sensors, look here first after an unexpected reboot. A low voltage points to the power supply, and a high temperature to a hot place or a broken fan.
+
 ### How it connects
 
 ```text
@@ -267,6 +273,7 @@ Each citation number opens the exact section of the source.
 3. [RouterOS Manual — Graphing](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/): [[3a]] top of the page · [[3b]] Graph an interface and the router's resources · [[3c]] Control who can see the graphs · [[3d]] Keep the graphs across reboots · [[3e]] Web pages
 4. [MikroTik — hAP lite (RB941-2nD)](https://mikrotik.com/product/RB941-2nD)
 5. [RouterOS Manual — Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/): [[5]] Management service ports
+6. [RouterOS Manual — Health](https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/health/)
 
 [1a]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/ "Resource › top of the page"
 [1b]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource/#watch-usage-live "Resource › Watch usage live"
@@ -282,6 +289,7 @@ Each citation number opens the exact section of the source.
 [3e]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing/#web-pages "Graphing › Web pages"
 [4]: https://mikrotik.com/product/RB941-2nD "hAP lite (RB941-2nD) › top of the page"
 [5]: https://manual.mikrotik.com/docs/getting-started/securing-your-router/#management-service-ports "Securing your router › Management service ports"
+[6]: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/health/ "Health › top of the page"
 
 ---
 
