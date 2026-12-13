@@ -128,6 +128,16 @@ Leads to    A.02 Connecting to RouterOS Using WinBox
 
 This lesson is theory only, so there is nothing to configure. The header of every lab lesson says whether the lab was run, and on which version.
 
+## 🔬 Evidence from My Other Labs
+
+I checked these points on my own hAP lite and CHR routers:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| License level of the hAP lite | `nlevel: 4` | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+| Hardware resources of the hAP lite | 650 MHz CPU, 32 MiB RAM, 16 MiB storage | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+| WebFig, Quick Set, and the mobile app | All three connected to the same router | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Term | Meaning |
