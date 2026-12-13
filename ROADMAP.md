@@ -22,6 +22,7 @@ Do chapters A, B, and C first, or at least the lessons that a page lists as prer
 | Share a slow line fairly | [K.01](K-bandwidth-management-and-qos/01-queue-concepts-and-htb/README.md) → [K.02](K-bandwidth-management-and-qos/02-simple-queues/README.md) → [K.03](K-bandwidth-management-and-qos/03-pcq-fair-sharing/README.md) → [K.04](K-bandwidth-management-and-qos/04-queue-tree-with-mangle/README.md) |
 | Find out what makes the network slow | [D.01](D-interface-and-bridge/01-ethernet-interfaces-and-mtu/README.md) → [Q.02](Q-network-monitoring-and-troubleshooting/02-resources-profiler-and-graphing/README.md) → [Q.05](Q-network-monitoring-and-troubleshooting/05-packet-sniffer-and-wireshark/README.md) → [Q.06](Q-network-monitoring-and-troubleshooting/06-bandwidth-test/README.md) |
 | Separate departments | [J.01](J-vlan-and-network-segmentation/01-vlan-concepts/README.md) → [J.02](J-vlan-and-network-segmentation/02-vlan-interfaces-on-a-router/README.md) → [J.03](J-vlan-and-network-segmentation/03-bridge-vlan-filtering/README.md) → [J.04](J-vlan-and-network-segmentation/04-inter-vlan-routing-and-isolation/README.md) |
+| Prepare for a MikroTik certificate | [Certification map](CERTIFICATION-MAP.md) |
 
 ## A — MikroTik Fundamentals
 
@@ -232,6 +233,25 @@ Read logs, graphs, flows, and packets, and measure speed.
 | 05 | [Packet Sniffer and Wireshark](Q-network-monitoring-and-troubleshooting/05-packet-sniffer-and-wireshark/README.md) | Advanced | Practice | CHR · hAP lite |
 | 06 | [Bandwidth Test](Q-network-monitoring-and-troubleshooting/06-bandwidth-test/README.md) | Intermediate | Practice | CHR · hAP lite (partly) |
 
+## Planned topics
+
+These topics are in the official outlines but not in the guide yet. The order is not fixed.
+
+| Topic | Outline |
+| --- | --- |
+| Certificates on RouterOS, then SSTP with certificates | MTCSE modules 4 and 6 |
+| Security on layer 2: DHCP snooping, bridge filter, neighbor discovery attacks | MTCSWE module 8, MTCSE module 3 |
+| QinQ and MSTP labs | MTCSWE modules 3 and 4 |
+| Point-to-point addressing | MTCRE module 2 |
+| Route filters for OSPF and BGP | MTCRE module 4, MTCINE module 1 |
+| RADIUS and User Manager | MTCUME module 7 |
+| MPLS, LDP, VPLS, and VRF | MTCINE module 2 |
+| IPv6 tunnels | MTCIPv6E modules 5 and 6 |
+| Wireless tools: snooper, sniffer, signal quality | MTCWE modules 2 and 3 |
+| Web proxy | MTCTCE module 6 |
+
+Not planned, because the lab has no hardware for it: PoE output, SwOS and large switches, wireless mesh, and 60 GHz links.
+
 ---
 
-[Back to the main page](README.md)
+[Back to the main page](README.md) · [Certification map](CERTIFICATION-MAP.md)

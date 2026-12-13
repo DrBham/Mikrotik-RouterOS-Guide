@@ -8,7 +8,7 @@
 ![Lessons](https://img.shields.io/badge/Lessons-90-2563EB?style=flat-square)
 ![License](https://img.shields.io/badge/License-CC%20BY%204.0-64748B?style=flat-square)
 
-[Start here](#-start-here) · [Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md) · [Sources](#-sources-and-evidence)
+[Start here](#-start-here) · [Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md) · [Certification map](CERTIFICATION-MAP.md) · [Sources](#-sources-and-evidence)
 
 </div>
 
@@ -103,13 +103,15 @@ If you have never built a virtual lab, MikroTik describes the [installation of a
 
 Chapters A, B, and C are for beginners. Most lessons after that are intermediate, and chapter O is the most advanced. The [lesson index](ROADMAP.md) lists every lesson with its level and type, and the router it runs on.
 
+**Preparing for a certificate?** The [certification map](CERTIFICATION-MAP.md) connects the outlines of all ten MikroTik certifications to the lessons, MTCNA topic by topic, and names what is missing.
+
 ## 📐 Lesson format
 
 Every lesson is one `README.md` with the same sections in the same order:
 
 | Section | Content |
 | --- | --- |
-| Header | Level, type, and what was tested |
+| Header | Level, type, what was tested, and the certification topics it belongs to |
 | Overview, Why This Matters, Prerequisites | What you will do and why |
 | Theory | The idea, with a source for each statement and a map of how it connects to other lessons |
 | Lab Environment | Starting state, topology, and which router can run the lab |
@@ -131,7 +133,8 @@ Theory lessons have a section **How It Appears in RouterOS** instead of a lab, w
 ```text
 Mikrotik-RouterOS-Guide/
 ├── README.md               this page
-├── ROADMAP.md              index of all lessons, paths by goal
+├── ROADMAP.md              index of all lessons, paths by goal, planned topics
+├── CERTIFICATION-MAP.md    outline topics of ten certifications and their lessons
 ├── LICENSE
 ├── A-mikrotik-fundamentals/
 │   ├── 01-introduction-to-mikrotik/
