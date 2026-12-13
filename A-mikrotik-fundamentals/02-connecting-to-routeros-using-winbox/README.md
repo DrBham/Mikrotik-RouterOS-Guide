@@ -314,6 +314,18 @@ Recorded on 2026-11-23 on a hAP lite (RB941-2nD) with RouterOS 7.20.7 (long-term
 - Recorded with RouterOS 7.20.7 and WinBox 4.5. Other versions can show different window layouts.
 - MAC login works only on the same layer 2 segment, so this method cannot reach a router behind another router.
 
+## 🔬 Evidence from My Other Labs
+
+The same router was used again on 2026-12-04 to test every access method in the MTCNA outline:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| WinBox by IP and by MAC | Both connected | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+| WebFig and Quick Set | Login page and Home AP page shown | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+| Mobile app | Connected, with a security update warning for RouterOS 7.20.7 | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+| RoMON on the hAP lite | Refused: not allowed by device-mode | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+| SSH after a reset | Failed on the old host key, worked after removing it from `known_hosts` | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Value |
