@@ -334,6 +334,16 @@ Same checks as [Verify (CLI)](#verify-cli), using **Wireless → Registration**,
 - The radio is 2.4 GHz only, so a 5 GHz hotspot cannot be used as the uplink.
 - While wlan1 is a station for the uplink, it cannot also be the access point for your devices.
 
+## 🔬 Evidence from My Other Labs
+
+The wireless uplink of Option 2 was run on the same hAP lite in another lab:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| `mode=station` link to the home access point | `connected to ess`, signal −55 dBm, 78 Mbps | [MTCNA LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-13%20Wireless%20with%20hAP%20lite/README.md#-results) |
+| Laptop behind the hAP lite to `8.8.8.8` and `google.com` | 4 of 4 replies each, before and after adding the firewall | [MTCNA LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-13%20Wireless%20with%20hAP%20lite/README.md#-results) |
+| Default configuration that Option 1 relies on | `192.168.88.1/24` on `bridge`, DHCP client on `ether1`, masquerade rule present | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Value |
