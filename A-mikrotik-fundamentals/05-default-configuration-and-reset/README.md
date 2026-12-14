@@ -272,6 +272,16 @@ Reset again with every option unticked, or use the reset button, so the lab is r
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - A reset cannot be undone with Ctrl+X or `/undo`; take a backup (A.07) first.
 
+## 🔬 Evidence from My Other Labs
+
+Every kind of reset in this lesson was run on a hAP lite:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Content of the default configuration | `192.168.88.1/24` on `bridge`, DHCP server, DHCP client on `ether1`, masquerade, 12 IPv4 and 24 IPv6 filter rules | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+| Import of an edited export on a blank router | Router unreachable by MAC and by IP afterwards | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+| Recovery with Netinstall | `routeros` and `wireless` 7.25.2 installed, then the default configuration was back | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
