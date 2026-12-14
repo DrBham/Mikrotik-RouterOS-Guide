@@ -250,6 +250,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - A binary backup is meant for the same device; use an export to move a configuration to another model.
 
+## 🔬 Evidence from My Other Labs
+
+Both restore methods were tested on real routers, and the difference was clear:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Backup script | `auto-backup.backup` (28.6 KiB) and `auto-export.rsc` (3,776 B) created | [MTCNA LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-08%20RouterOS%20Management%20and%20Backup/README.md#-results) |
+| Rebuild from the `.rsc` after a reset | Stopped at the DHCP client line; only part of the configuration was applied | [MTCNA LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-08%20RouterOS%20Management%20and%20Backup/README.md#-results) |
+| Restore from the `.backup` | Router fully recovered, including its users | [MTCNA LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-08%20RouterOS%20Management%20and%20Backup/README.md#-results) |
+| Edited export imported on a blank hAP lite | Router unreachable by MAC and by IP; recovered with Netinstall | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
