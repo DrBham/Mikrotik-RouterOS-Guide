@@ -245,6 +245,15 @@ Click **Safe Mode**, change the comment again, and then disconnect without leavi
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Safe mode keeps at most 100 changes and does not cover commands that need a reboot, such as a reset or a backup restore.
 
+## 🔬 Evidence from My Other Labs
+
+The same console skills were tested on a hAP lite and on CHR routers:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Tab, double Tab, F1, `..`, and `/` | All worked as described | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+| The `?` key for help | Did not work in RouterOS 7; F1 is the help key | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
