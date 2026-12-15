@@ -252,6 +252,17 @@ This topic is the troubleshooting guide for Chapter C. Real problems met while d
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - The faults are introduced one at a time; real outages can combine several of them.
 
+## 🔬 Evidence from My Other Labs
+
+Break-fix practice with the same tools is part of two other projects:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| PC1 to an address without a route | `Destination network unreachable` | [MTCNA LAB-03](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-03%20NAT%20%26%20Internet%20Access/README.md#-results) |
+| Six faults with Netwatch, Torch, and the packet sniffer | Each fault found and repaired; see the break-fix section | [MTCNA LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-12%20Network%20Tools%20and%20Troubleshooting/README.md) |
+| IP Scan on the LAN of a CHR | Found the router itself and PC1, with the MAC address of PC1 | [MTCNA LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-12%20Network%20Tools%20and%20Troubleshooting/README.md) |
+| Five fault scenarios in a multi-site office | Documented with symptom, test, and fix | [Small Office project](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment#readme) |
+
 ## ⚡ Quick Recap
 
 | Tool | Shows |
