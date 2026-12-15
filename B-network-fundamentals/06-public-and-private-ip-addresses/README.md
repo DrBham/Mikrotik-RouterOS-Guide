@@ -101,6 +101,15 @@ Classify each address: the LAN bridge (`192.168.88.1/24`) and the wlan1 address 
 
 On the laptop, disconnect the cable from ether2, wait, and run `ipconfig` with the Ethernet adapter still enabled. If Windows assigns a `169.254.x.x` address, that is the link-local fallback. [[6]]
 
+## 🔬 Evidence from My Other Labs
+
+Private ranges as they appear in real labs:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| LAN of the hAP lite after a reset | `192.168.88.1/24` on `bridge` | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+| WAN address of a lab router | `192.168.100.254/24` by DHCP, private because the ISP is simulated | [MTCNA LAB-02](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-02%20WAN%20%26%20DHCP%20Client/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Range | Meaning |
