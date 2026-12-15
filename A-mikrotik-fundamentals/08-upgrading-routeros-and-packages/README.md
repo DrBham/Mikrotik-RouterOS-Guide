@@ -244,6 +244,16 @@ Same checks as [Verify (CLI)](#verify-cli), using **System → Resources** and *
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - An upgrade needs internet access and a reboot, so plan a short outage.
 
+## 🔬 Evidence from My Other Labs
+
+The full upgrade path was recorded on a hAP lite:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| RouterOS upgrade | 7.20.7 (long-term) → 7.25.2 (stable) | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+| RouterBOOT upgrade | 7.20.7 → 7.25.2, active only after a second reboot | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+| Device-mode of the hAP lite | `home`, with 15 features off | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
