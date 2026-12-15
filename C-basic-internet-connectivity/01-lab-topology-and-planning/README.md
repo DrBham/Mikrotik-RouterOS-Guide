@@ -123,6 +123,15 @@ Item numbers are not a substitute: they belong to one `print` output and are not
 C.01 plan ──► C.02–C.04 WAN ──► C.05 LAN ──► C.06 NAT ──► C.07 verify ──► Chapter H adds the firewall
 ```
 
+## 🔬 Evidence from My Other Labs
+
+The same way of working, plan first and then build, was used in a complete project:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Address plan with VLSM for several sites | Used unchanged from planning to the final tests | [Small Office project](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment#readme) |
+| WAN, DNS, LAN, and NAT built and tested in this order | Each step has its own test in the results table | [MTCNA LAB-03](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-03%20NAT%20%26%20Internet%20Access/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
