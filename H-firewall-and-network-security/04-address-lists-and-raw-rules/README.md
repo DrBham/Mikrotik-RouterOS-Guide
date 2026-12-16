@@ -201,6 +201,15 @@ Trigger from the WAN side and watch **Address Lists** fill.
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Untracked traffic cannot be NATed, so RAW `notrack` rules must not cover traffic that needs NAT.
 
+## 🔬 Evidence from My Other Labs
+
+Address lists were used in two other labs:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| PC in a `BLOCKED` list with a timeout | Internet 5/5 lost, gateway 5/5 replies; the entry expired after 10 minutes | [MTCNA LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-10%20Advanced%20Firewall%20and%20Port%20Forwarding/README.md#-results) |
+| Address lists by role on a provider router | 8 entries in roles such as `SITE-HQ` and `SITE-BRANCH` | [Small Office project](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment#readme) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
