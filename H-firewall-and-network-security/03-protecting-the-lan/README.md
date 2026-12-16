@@ -213,6 +213,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - FastTracked connections bypass queues (Chapter K).
 
+## 🔬 Evidence from My Other Labs
+
+Forward filtering was tested in two other labs:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Branch PC pings an address it may not reach | 5 timeouts, 5 log entries from the default drop | [Small Office project](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment#readme) |
+| Service forwarded with dst-nat behind the same firewall | `200 OK`, NAT counter increased | [Small Office project](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment#readme) |
+| Connection list with a FastTrack rule | TCP connections carry the flags `SACFs` | [MTCNA LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-10%20Advanced%20Firewall%20and%20Port%20Forwarding/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
