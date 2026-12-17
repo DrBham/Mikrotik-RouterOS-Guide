@@ -210,6 +210,16 @@ Same checks as [Verify (CLI)](#verify-cli). Re-enable FastTrack when finished.
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Speed tests from a browser vary; repeat them and compare averages.
 
+## 🔬 Evidence from My Other Labs
+
+PCQ was measured with several devices behind one limit:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Branch PC, 128k per address, 512k in total | 104.1 / 103.4 kbps | [MTCNA LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-09%20QoS%20and%20Bandwidth%20Management/README.md#-results) |
+| Headquarters PC at the same time | 119.4 kbps download | [MTCNA LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-09%20QoS%20and%20Bandwidth%20Management/README.md#-results) |
+| Two PCs behind the branch router | `pcq-queues=2/2` | [Small Office project](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment#readme) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
