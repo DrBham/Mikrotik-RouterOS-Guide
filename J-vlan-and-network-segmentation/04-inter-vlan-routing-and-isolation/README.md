@@ -235,6 +235,14 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
 - The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 
+## 🔬 Evidence from My Other Labs
+
+A default-drop policy between sites was tested in the Small Office project:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Branch PC pings an address it may not reach | 5 timeouts and 5 log entries from the drop rule | [Small Office project](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment#readme) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
