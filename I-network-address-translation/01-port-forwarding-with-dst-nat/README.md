@@ -196,6 +196,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - The WAN sits behind the home router's NAT, so the test comes from the upstream network, not the real internet.
 
+## 🔬 Evidence from My Other Labs
+
+Destination NAT was measured in two other labs:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| HTTP through the WAN address of the headquarters router | `200 OK`, NAT counter increased | [Small Office project](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment#readme) |
+| ICMP forwarded to a PC with dst-nat | 15 of 18 replies; the first three were lost | [MTCNA LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-10%20Advanced%20Firewall%20and%20Port%20Forwarding/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
