@@ -178,6 +178,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Netwatch reports only whether each watched host is up or down; finding the cause still needs the tools from C.07.
 
+## 🔬 Evidence from My Other Labs
+
+Netwatch ran in two of my projects:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| LAN port of the other router disabled, `simple`, 10 s | `down` after about 10 s; both scripts wrote to the log | [MTCNA LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-12%20Network%20Tools%20and%20Troubleshooting/README.md) |
+| E-mail from a Netwatch script on the hAP lite | One mail for `down`, one for `up` | [MTCNA LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-12%20Network%20Tools%20and%20Troubleshooting/README.md) |
+| Web server in another office stopped and started | Log shows `UP`, `DOWN`, `UP` | [Small Office project](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment#readme) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
