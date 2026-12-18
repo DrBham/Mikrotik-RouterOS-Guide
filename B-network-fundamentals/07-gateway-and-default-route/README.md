@@ -105,6 +105,17 @@ route print -4
 
 The laptop's default route points to `192.168.88.1`.
 
+## 🔬 Evidence from My Other Labs
+
+Gateways and default routes measured in other labs:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Router with a DHCP client on the WAN | `bound`, gateway `192.168.100.1`, 6 of 6 replies | [MTCNA LAB-02](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-02%20WAN%20%26%20DHCP%20Client/README.md#-results) |
+| PC1 to an address without a route | `Destination network unreachable` | [MTCNA LAB-03](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-03%20NAT%20%26%20Internet%20Access/README.md#-results) |
+| Static routes between two sites | 10 of 10 replies in both directions | [MTCNA LAB-06](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-06%20Routing%20Fundamental/README.md#-results) |
+| More specific route against a default route | The more specific route carried the traffic | [MTCRE LAB-01](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-01%20Static%20Routing%20and%20More%20Specific%20Routes/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
