@@ -207,6 +207,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The upstream values are examples; use the address, gateway, and DNS your provider gives you.
 - A static default route stays active when the gateway stops answering unless `check-gateway` is set.
 
+## 🔬 Evidence from My Other Labs
+
+Static addresses and routes between routers, from my own labs:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Static routes between HQ and BRANCH | PC1 to PC2 10 of 10 replies, and 10 of 10 back | [MTCNA LAB-06](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-06%20Routing%20Fundamental/README.md#-results) |
+| Name `isp.lab` through the router's DNS | Resolved, 5 of 5 replies | [MTCNA LAB-06](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-06%20Routing%20Fundamental/README.md#-results) |
+| `check-gateway` on a default route | Failover after about 20 seconds, 11 pings lost | [MTCRE LAB-03](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-03%20Gateway%20Check%20and%20Failover/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
