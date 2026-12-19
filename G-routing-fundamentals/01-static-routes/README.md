@@ -238,6 +238,18 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
 - The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 
+## 🔬 Evidence from My Other Labs
+
+The same behaviour was measured on three CHR routers:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Trace to PC3 with a `/24` and a `/16` route | Uses the `/24`; the `/16` takes over when the `/24` is disabled | [MTCRE LAB-01](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-01%20Static%20Routing%20and%20More%20Specific%20Routes/README.md#-results) |
+| Backup route with distance 10 | Flag `S` while the main route works, `AS` after it is disabled | [MTCRE LAB-01](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-01%20Static%20Routing%20and%20More%20Specific%20Routes/README.md#-results) |
+| Two equal routes, five destination addresses | Two went through R2, three went direct; repeated pings kept their path | [MTCRE LAB-02](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-02%20ECMP%20and%20Gateway%20via%20Interface/README.md#-results) |
+| Far port down, no gateway check | 28 pings lost, no failover until the link was repaired | [MTCRE LAB-03](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-03%20Gateway%20Check%20and%20Failover/README.md#-results) |
+| Same failure with `check-gateway=ping` | 11 pings lost, failover after about 20 seconds | [MTCRE LAB-03](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-03%20Gateway%20Check%20and%20Failover/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
