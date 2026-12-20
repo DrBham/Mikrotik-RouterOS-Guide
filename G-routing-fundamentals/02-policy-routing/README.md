@@ -240,6 +240,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - FastTrack works only with the `main` table, so policy-routed traffic must not be FastTracked.
 
+## 🔬 Evidence from My Other Labs
+
+Policy routing with two providers was measured on CHR routers:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Trace with no policy | Both PCs use `172.16.1.1` | [MTCRE LAB-04](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-04%20Policy%20Routing/README.md#-results) |
+| Trace with a routing rule for PC2 | PC2 uses `172.16.2.1`; PC1 still uses `172.16.1.1` | [MTCRE LAB-04](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-04%20Policy%20Routing/README.md#-results) |
+| Trace with a mangle mark instead | PC2 uses `172.16.2.1`, 18 packets matched | [MTCRE LAB-04](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-04%20Policy%20Routing/README.md#-results) |
+| Rules disabled | PC2 is back on `172.16.1.1` | [MTCRE LAB-04](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-04%20Policy%20Routing/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
