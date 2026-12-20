@@ -300,6 +300,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 - PCC does not work together with HotSpot.
 
+## 🔬 Evidence from My Other Labs
+
+PCC itself is not tested yet. Two parts of it were measured on CHR:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Two equal routes (ECMP), five destinations | Two went over one path, three over the other; repeated pings to one address kept their path | [MTCRE LAB-02](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-02%20ECMP%20and%20Gateway%20via%20Interface/README.md#-results) |
+| Routing mark set by a mangle rule | The marked PC left through the second provider; the rule counted 18 packets | [MTCRE LAB-04](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-04%20Policy%20Routing/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
