@@ -254,6 +254,18 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
 - The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 
+## 🔬 Evidence from My Other Labs
+
+Both methods were measured on CHR routers:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Link behind the gateway fails, no check | No failover; pings lost until the repair | [MTCRE LAB-03](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-03%20Gateway%20Check%20and%20Failover/README.md#-results) |
+| `check-gateway=ping`, gateway fails | Failover after about 20 s, 11 pings lost | [MTCRE LAB-03](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-03%20Gateway%20Check%20and%20Failover/README.md#-results) |
+| Provider fails behind a gateway that still answers, check on the gateway | No failover; the route stayed active | [MTCRE LAB-05](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-05%20Recursive%20Next-Hop%20and%20Scope/README.md#-results) |
+| Same failure, check on a host behind it | Failover, 14 pings lost | [MTCRE LAB-05](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-05%20Recursive%20Next-Hop%20and%20Scope/README.md#-results) |
+| Host route with `scope=30` | Default route unreachable (`USI`) | [MTCRE LAB-05](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-05%20Recursive%20Next-Hop%20and%20Scope/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
