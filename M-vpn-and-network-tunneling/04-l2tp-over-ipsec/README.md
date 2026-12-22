@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCNA › Module 8 Tunnels](https://cdn.mikrotik.com/web-assets/training/course_outlines/MTCNA_course_outline.pdf#page=6) — Quick Set VPN with L2TP · [MTCSE › Module 6 Secure Tunnels](https://i.mt.lv/cdn/training_pdf/mtcse_outline_2019181161836.pdf#page=3) — L2TP + IPsec · [MTCUME › Module 2 PPTP, L2TP](https://i.mt.lv/cdn/training_pdf/mtcume_outline_2019181161836.pdf#page=2) — L2TP server configuration
+
 </div>
 
 ## 📝 Overview
