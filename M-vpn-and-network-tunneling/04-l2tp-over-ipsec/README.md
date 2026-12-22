@@ -109,6 +109,10 @@ On a home router, the **VPN** option of Quick Set builds an L2TP/IPsec server fo
 
 CLI reference: [`/interface/pptp-server/server`](https://manual.mikrotik.com/docs/cli-reference/interface/pptp-server/server/#interface-pptp-server-server)
 
+### When the tunnel is down
+
+IPsec protects the tunnel, not the traffic that misses it. When the tunnel is down, its route is inactive, and the packets for the other office follow the default route to the provider without encryption. This happened in [MTCRE LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-08%20PPTP%20and%20L2TP%20Site-to-Site/README.md#-results). A route with `blackhole` [[7]] and a higher distance for the same network drops them instead. The lab did not test this cure.
+
 ### How it connects
 
 ```text
@@ -313,6 +317,7 @@ Each citation number opens the exact section of the source.
 4. [RouterOS Manual — Virtual Private Networks](https://manual.mikrotik.com/docs/virtual-private-networks/)
 5. [RouterOS Manual — PPP AAA](https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/): [[5a]] Put the addresses of users in an address list · [[5b]] Filter the traffic of users
 6. [RouterOS Manual — Quick Set](https://manual.mikrotik.com/docs/management-tools/quick-set/): [[6]] VPN
+7. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/): [[7]] ip/route
 
 [1a]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/#set-up-a-server-and-a-client "L2TP › Set up a server and a client"
 [1b]: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/ "L2TP › top of the page"
@@ -325,6 +330,7 @@ Each citation number opens the exact section of the source.
 [5a]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#put-the-addresses-of-users-in-an-address-list "PPP AAA › Put the addresses of users in an address list"
 [5b]: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa/#filter-the-traffic-of-users "PPP AAA › Filter the traffic of users"
 [6]: https://manual.mikrotik.com/docs/management-tools/quick-set/#vpn "Quick Set › VPN"
+[7]: https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route "ip/route › ip/route"
 
 ---
 
