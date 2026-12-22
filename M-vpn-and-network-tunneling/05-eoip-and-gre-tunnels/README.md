@@ -277,6 +277,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 - GRE and EoIP do not encrypt; add IPsec for untrusted paths.
 
+## 🔬 Evidence from My Other Labs
+
+IPIP and EoIP were built between two CHRs with a provider router in between:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| IPIP, PC to PC | 5 of 5 replies, `actual-mtu` 1480 | [MTCRE LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-07%20IPIP%20and%20EoIP%20Tunnels/README.md#-results) |
+| IPIP with `ipsec-secret` | Peer `established`, `actual-mtu` 1438, only ESP in Wireshark | [MTCRE LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-07%20IPIP%20and%20EoIP%20Tunnels/README.md#-results) |
+| EoIP, PC to PC in one subnet | 5 of 5 replies, `actual-mtu` 1458 | [MTCRE LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-07%20IPIP%20and%20EoIP%20Tunnels/README.md#-results) |
+| Bridge host table with EoIP | The remote PC is learned on the tunnel interface | [MTCRE LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-07%20IPIP%20and%20EoIP%20Tunnels/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
