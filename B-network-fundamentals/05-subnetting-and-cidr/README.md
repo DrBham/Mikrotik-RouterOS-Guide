@@ -115,6 +115,16 @@ Full argument list: [`/ip/address`](https://manual.mikrotik.com/docs/cli-referen
 
 The `network` column shows `10.10.10.0`, the start of the `/30`. The connected route appears once the interface is running.
 
+## 🔬 Evidence from My Other Labs
+
+The arithmetic of this lesson was used in these builds:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| `/31` link between two CHR routers | Both sides reachable; results are in the lab table | [MTCRE LAB-06](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-06%20Point-to-Point%20Addressing/README.md#-results) |
+| One address block split for several departments with VLSM | Used as the address plan of a multi-site office | [Small Office project](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment#readme) |
+| Overlapping prefixes | The longest prefix carried the traffic | [MTCRE LAB-01](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-01%20Static%20Routing%20and%20More%20Specific%20Routes/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
