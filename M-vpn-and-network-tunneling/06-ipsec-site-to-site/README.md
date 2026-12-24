@@ -285,6 +285,15 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 - Documentation addresses stand in for public addresses; replace them with your own.
 
+## 🔬 Evidence from My Other Labs
+
+A plain IKEv2 site-to-site tunnel is not recorded yet. Two parts of the lesson were measured elsewhere:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| IPsec around an IPIP tunnel | Peer `established` on both routers; Wireshark showed only ESP and IKE, no private address | [MTCRE LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-07%20IPIP%20and%20EoIP%20Tunnels/README.md#-results) |
+| NAT exemption between two sites | The counters of the exemption and of masquerade both rise, so site traffic keeps its addresses | [Small Office project](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment#readme) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
