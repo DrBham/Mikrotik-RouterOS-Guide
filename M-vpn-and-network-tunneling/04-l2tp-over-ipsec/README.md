@@ -263,6 +263,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 - L2TP without IPsec does not encrypt traffic; this lesson requires IPsec.
 - Several clients behind the same NAT address cannot be connected with L2TP/IPsec at the same time. [[1c]]
 
+## 🔬 Evidence from My Other Labs
+
+L2TP/IPsec was built three times, on CHR and on the hAP lite:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Windows laptop to CHR | Connected, got `10.20.20.20` from the pool, 4 of 4 replies from a PC in the LAN | [MTCNA LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-11%20PPPoE%20and%20Tunnels/README.md) |
+| Quick Set VPN on the hAP lite, laptop on the WAN side | 4 timeouts before, 4 of 4 replies over the VPN. An extra rule for ESP was needed, because there was no NAT in between | [MTCNA LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-11%20PPPoE%20and%20Tunnels/README.md) |
+| Two routers, `use-ipsec=required` | Connected; Wireshark showed only IKE and ESP | [MTCRE LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-08%20PPTP%20and%20L2TP%20Site-to-Site/README.md#-results) |
+| Tunnel switched off | The pings left unencrypted through the default route | [MTCRE LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-08%20PPTP%20and%20L2TP%20Site-to-Site/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
