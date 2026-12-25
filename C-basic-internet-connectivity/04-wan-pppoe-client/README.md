@@ -222,6 +222,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Most learners have no PPPoE line, so the provider side is a CHR running the manual's example server.
 
+## 🔬 Evidence from My Other Labs
+
+PPPoE was built twice in other labs, with CHR routers on both sides:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Session after dialling | Up, MTU and MRU 1492 | [MTCRE LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-09%20SSTP%20and%20PPPoE%20Links/README.md#-results) |
+| Largest packet that passes | 1492 bytes: 5 of 5; 1493 bytes: `packet too large and cannot be fragmented` | [MTCRE LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-09%20SSTP%20and%20PPPoE%20Links/README.md#-results) |
+| Discovery seen in Wireshark | PADI, PADO, PADR, PADS in this order | [MTCRE LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-09%20SSTP%20and%20PPPoE%20Links/README.md#-results) |
+| PPPoE uplink of an office site | Up, MTU 1492 | [Small Office project](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment#readme) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
