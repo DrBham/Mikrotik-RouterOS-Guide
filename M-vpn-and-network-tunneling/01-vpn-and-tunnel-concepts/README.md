@@ -108,6 +108,18 @@ M.01 concepts ──► M.02–M.06 builds ──► E.05 DDNS name as the endpo
 
 CLI reference: [`/interface`](https://manual.mikrotik.com/docs/cli-reference/interface/#interface)
 
+## 🔬 Evidence from My Other Labs
+
+These values come from captures and interface lists of finished labs on CHR:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| IPIP tunnel, `actual-mtu` | 1480; with `ipsec-secret` 1438 | [MTCRE LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-07%20IPIP%20and%20EoIP%20Tunnels/README.md#-results) |
+| EoIP tunnel, `actual-mtu` | 1458 | [MTCRE LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-07%20IPIP%20and%20EoIP%20Tunnels/README.md#-results) |
+| SSTP tunnel, MTU | 1500 | [MTCRE LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-09%20SSTP%20and%20PPPoE%20Links/README.md#-results) |
+| Wireshark on an IPIP tunnel | The private addresses are readable; with IPsec only ESP is visible | [MTCRE LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-07%20IPIP%20and%20EoIP%20Tunnels/README.md#-results) |
+| Wireshark on a PPTP login | The user name is readable | [MTCRE LAB-08](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-08%20PPTP%20and%20L2TP%20Site-to-Site/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
