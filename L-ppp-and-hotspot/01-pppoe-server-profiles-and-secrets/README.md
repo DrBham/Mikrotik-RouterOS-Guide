@@ -243,6 +243,16 @@ Same checks as [Verify (CLI)](#verify-cli), using **PPP → Active Connections**
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - The client is a laptop or a second MikroTik on one port, not a real access network with many subscribers.
 
+## 🔬 Evidence from My Other Labs
+
+The same server setup ran on CHR, with a second CHR as the client:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Login with the right service name | Connected; the client got `10.10.10.20` from the pool and a default route | [MTCNA LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-11%20PPPoE%20and%20Tunnels/README.md) |
+| Client asks for a service name that does not exist | Status `connecting...`, no session, no default route | [MTCNA LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-11%20PPPoE%20and%20Tunnels/README.md) |
+| Largest packet on the PPPoE link | 1492 bytes pass, 1493 bytes fail | [MTCRE LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-09%20SSTP%20and%20PPPoE%20Links/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
