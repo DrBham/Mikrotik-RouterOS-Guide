@@ -208,6 +208,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - The hAP lite ports are 10/100 Mbps, so gigabit behaviour cannot be tested on this device.
 
+## 🔬 Evidence from My Other Labs
+
+The path MTU test of this lesson was used on tunnels and PPPoE:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| IPIP tunnel between two routers | MTU 1480, and 1438 with IPsec | [MTCRE LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-07%20IPIP%20and%20EoIP%20Tunnels/README.md#-results) |
+| EoIP tunnel | MTU 1458 | [MTCRE LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-07%20IPIP%20and%20EoIP%20Tunnels/README.md#-results) |
+| PPPoE: 1492 bytes, then 1493 bytes | 5 of 5 replies, then `packet too large and cannot be fragmented` | [MTCRE LAB-09](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-09%20SSTP%20and%20PPPoE%20Links/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
