@@ -10,6 +10,8 @@
 
 **Status:** the steps come from the cited manual pages; not yet run in my own lab
 
+**Certification topics:** [MTCSWE › Module 1 Introduction](https://i.mt.lv/cdn/training_pdf/mtcswe_outline_202083141326.pdf#page=2) — switch chip overview · [MTCSWE › Module 10 Tools](https://i.mt.lv/cdn/training_pdf/mtcswe_outline_202083141326.pdf#page=3) — port mirroring
+
 </div>
 
 ## 📝 Overview
