@@ -10,6 +10,8 @@
 
 **Type:** theory · **Evidence:** cited sources; no lab steps
 
+**Certification topics:** [MTCSWE › Module 3 VLAN](https://i.mt.lv/cdn/training_pdf/mtcswe_outline_202083141326.pdf#page=2) — 802.1Q and 802.1ad, tagging concepts · [MTCRE › Module 3 VPN](https://i.mt.lv/cdn/training_pdf/mtcre_outline_2019181161836.pdf#page=2) — VLAN usage, QinQ
+
 </div>
 
 ## 📝 Overview
