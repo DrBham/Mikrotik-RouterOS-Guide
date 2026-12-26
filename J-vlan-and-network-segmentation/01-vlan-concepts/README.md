@@ -63,6 +63,19 @@ The VLAN ID ranges from 1 to 4094. [[1a]] IDs 0, 1, and 4095 should not be used 
 | Trunk | A link between switches, or a switch and a router, carrying tagged frames for several VLANs. [[1a]][[2c]] |
 | PVID | The VLAN that untagged frames arriving on a port are placed into. [[2b]] |
 
+### One ping between two VLANs
+
+PC-20 is in VLAN 20 and pings PC-30 in VLAN 30. Both are connected to the same switch:
+
+| Step | Where | Tag |
+| --- | --- | --- |
+| 1 | PC-20 sends the frame to its access port | None |
+| 2 | The switch puts it in VLAN 20, the PVID of the port, and sends it over the trunk | 20 |
+| 3 | The router receives it on its VLAN 20 interface, routes the packet, and sends it back over the same trunk | 30 |
+| 4 | The switch removes the tag and sends the frame to PC-30 | None |
+
+The router is needed even though both PCs share a switch. [[1a]]
+
 ### Filtering
 
 With bridge VLAN filtering, the bridge checks which VLANs each port may send and receive. `ingress-filtering` drops frames for VLANs a port is not a member of, and `frame-types` limits whether a port accepts tagged, untagged, or both. [[2c]] The manual recommends ingress filtering wherever possible. [[2c]]
