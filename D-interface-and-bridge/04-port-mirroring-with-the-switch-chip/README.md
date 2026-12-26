@@ -46,7 +46,7 @@ The manual warns that a mirror setup involving two switch chips can create a loo
 
 ### The hAP lite switch chip
 
-The manual's device table lists the RB941-2nD (hAP lite) with an Atheros8227 switch chip on ether1 to ether4. [[1a]] The feature table marks Port Mirroring as supported on the Atheros8227. [[1a]] The product page names the switch chip model as QCA9533-BL3A. [[3]] Step 1 shows which type RouterOS reports on your device.
+The manual's device table lists the RB941-2nD (hAP lite) with an Atheros8227 switch chip on ether1 to ether4. [[1a]] The feature table marks Port Mirroring as supported on the Atheros8227. [[1a]] The product page names QCA9533-BL3A instead, the same name it gives for the CPU. [[3]] For the feature table, use the type that RouterOS reports: my hAP lite shows `Atheros 8227`. ([MTCRE LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-11%20VLAN%20and%20Switch%20Chip%20on%20hAP%20lite/README.md#-results)) Step 1 repeats this check on your device.
 
 ### Port isolation
 
