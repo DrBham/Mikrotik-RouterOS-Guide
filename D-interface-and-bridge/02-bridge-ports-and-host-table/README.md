@@ -191,6 +191,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Hardware offloading and fast paths depend on the switch chip; other models report different flags.
 
+## 🔬 Evidence from My Other Labs
+
+Host table and `H` flag were checked on a CHR and on a hAP lite:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| MAC learning on `bridge-lan` (CHR) | PC1 on `ether2`, PC3 on `ether4` | [MTCNA LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-07%20Bridging%20and%20ARP/README.md#-results) |
+| Plain bridge on the hAP lite | Flag `H` on `ether2`, `ether3`, `ether4` | [MTCRE LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-11%20VLAN%20and%20Switch%20Chip%20on%20hAP%20lite/README.md#-results) |
+| Same bridge with VLAN filtering | Flag `H` gone from all ports | [MTCRE LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-11%20VLAN%20and%20Switch%20Chip%20on%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
