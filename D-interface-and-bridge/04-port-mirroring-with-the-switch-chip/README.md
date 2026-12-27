@@ -167,6 +167,15 @@ Same checks as [Verify (CLI)](#verify-cli). Disable mirroring afterwards.
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Mirroring depends on the switch chip read in Step 1; the packet sniffer (Q.05) is the software alternative.
 
+## 🔬 Evidence from My Other Labs
+
+The switch chip of the hAP lite was used in a VLAN lab:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Type shown by `/interface/ethernet/switch/print` | `Atheros 8227` | [MTCRE LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-11%20VLAN%20and%20Switch%20Chip%20on%20hAP%20lite/README.md#-results) |
+| CPU use while the chip forwards ≈ 37 Mbps | No increase | [MTCRE LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-11%20VLAN%20and%20Switch%20Chip%20on%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
