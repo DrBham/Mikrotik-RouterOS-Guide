@@ -242,6 +242,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Mistakes while enabling VLAN filtering can cut management access; keep MAC WinBox or safe mode ready.
 
+## 🔬 Evidence from My Other Labs
+
+Both methods were compared on a hAP lite:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| H flag with bridge VLAN filtering | Gone from all ports | [MTCRE LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-11%20VLAN%20and%20Switch%20Chip%20on%20hAP%20lite/README.md#-results) |
+| H flag with the switch chip method | Present on all ports | [MTCRE LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-11%20VLAN%20and%20Switch%20Chip%20on%20hAP%20lite/README.md#-results) |
+| Extra CPU use at about 37 Mbps, bridge VLAN filtering | 5.0 percentage points | [MTCRE LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-11%20VLAN%20and%20Switch%20Chip%20on%20hAP%20lite/README.md#-results) |
+| Extra CPU use at about 37 Mbps, switch chip | 0 | [MTCRE LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-11%20VLAN%20and%20Switch%20Chip%20on%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
