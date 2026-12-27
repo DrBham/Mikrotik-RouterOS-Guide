@@ -111,6 +111,17 @@ O.01 concepts ──► O.02 single-area OSPF ──► O.03 areas and default r
 
 CLI reference: [`/routing/ospf/instance`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance/#routing-ospf-instance) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route)
 
+## 🔬 Evidence from My Other Labs
+
+The rules of the election and the timers were measured with four CHR routers:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Equal priorities | The highest Router ID became DR, the next one BDR | [MTCRE LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-12%20OSPF%20Single%20Area/README.md#-results) |
+| Priority raised while OSPF runs | The DR did not change; it did after a restart of OSPF | [MTCRE LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-12%20OSPF%20Single%20Area/README.md#-results) |
+| States on the shared network | `TwoWay` between the two others, `Full` with DR and BDR | [MTCRE LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-12%20OSPF%20Single%20Area/README.md#-results) |
+| Time between two Hellos | 9.99 to 10.02 s | [MTCRE LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-12%20OSPF%20Single%20Area/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
