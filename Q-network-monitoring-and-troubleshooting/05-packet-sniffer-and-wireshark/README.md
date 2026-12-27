@@ -210,6 +210,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - Capturing on the router uses its CPU, and captures can contain private data.
 
+## 🔬 Evidence from My Other Labs
+
+I used captures in several labs to prove what a configuration really does. The first one was made with the RouterOS sniffer, the other two on the links in GNS3:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Does traffic between two sites skip NAT? | 12 packets; all ten packets of the ping keep the address `192.168.10.100`, so the exception works | [MTCNA LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-12%20Network%20Tools%20and%20Troubleshooting/README.md) |
+| The same tunnel without and with IPsec | Without: the inner addresses are readable. With: only ESP and IKE | [MTCRE LAB-07](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-07%20IPIP%20and%20EoIP%20Tunnels/README.md#-results) |
+| A ping between two VLANs on a trunk | The request passes twice, first with tag 10, then with tag 20 | [MTCRE LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-10%20VLAN%2C%20Managed%20Switch%20and%20QinQ/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
