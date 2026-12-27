@@ -184,7 +184,7 @@ Each router should have two neighbours and routes to the two remote LANs.
 
 ### Step 4 — Break a link
 
-Disable the R1–R2 link. After the dead interval (40 s by default [[1b]]), R1 reaches `10.2.2.0/24` via R3.
+On R1, disable the port to R2 with `/interface/disable ether1`. R1 sees its own port go down and tells the others over R3, so the new path is there almost at once. In [MTCRE LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-12%20OSPF%20Single%20Area/README.md#-results) it took less than a second. R2 does not see the port of R1, so its neighbour entry for R1 stays until the dead interval ends, 40 seconds by default. [[1b]]
 
 ```routeros
 /tool/traceroute 10.2.2.1 count=1
