@@ -137,6 +137,16 @@ J.01 concepts ──► J.02 VLAN interfaces on a router port ──► J.03 bri
 
 CLI reference: [`/interface/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/vlan/#interface-vlan) · [`/interface/bridge/vlan`](https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan/#interface-bridge-vlan)
 
+## 🔬 Evidence from My Other Labs
+
+VLAN tags were captured with Wireshark in a GNS3 lab:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Ping between two VLANs, captured on the trunk | Request with tag 10, then tag 20; reply with tag 20, then tag 10 | [MTCRE LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-10%20VLAN%2C%20Managed%20Switch%20and%20QinQ/README.md#-results) |
+| Q-in-Q between two provider routers | Outer tag `802.1ad` 100, inner tag `802.1Q` 10 or 20, 78 bytes | [MTCRE LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-10%20VLAN%2C%20Managed%20Switch%20and%20QinQ/README.md#-results) |
+| The same ping on the customer side | One tag, 74 bytes | [MTCRE LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-10%20VLAN%2C%20Managed%20Switch%20and%20QinQ/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
