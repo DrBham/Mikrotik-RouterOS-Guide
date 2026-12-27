@@ -216,6 +216,16 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
 - The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 
+## 🔬 Evidence from My Other Labs
+
+The same design was tested with two CHR routers in GNS3:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Ping inside one VLAN | 5/5 replies, `ttl=64` | [MTCRE LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-10%20VLAN%2C%20Managed%20Switch%20and%20QinQ/README.md#-results) |
+| Ping to the other VLAN without the router | `host not reachable` | [MTCRE LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-10%20VLAN%2C%20Managed%20Switch%20and%20QinQ/README.md#-results) |
+| Ping to the other VLAN through the router | 5/5 replies, `ttl=63`; the first hop is the router | [MTCRE LAB-10](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-10%20VLAN%2C%20Managed%20Switch%20and%20QinQ/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
