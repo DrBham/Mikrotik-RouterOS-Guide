@@ -220,6 +220,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 - Written for the hAP lite (RB941-2nD): an SMIPS device with 10/100 Ethernet ports and the legacy `wireless` package. Port names, menus, and speeds differ on other models.
 - The profiler and graphs show this one router only; they do not monitor other devices.
 
+## 🔬 Evidence from My Other Labs
+
+Two labs on a CHR and one on the hAP lite used these tools:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| Profiler on a CHR during one ping per second | CPU 5 %, all of it `ethernet` | [MTCNA LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-12%20Network%20Tools%20and%20Troubleshooting/README.md) |
+| Daily graph of the interface with that ping | At most 976 bits/s in each direction; the page needs the service `www` | [MTCNA LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-12%20Network%20Tools%20and%20Troubleshooting/README.md) |
+| Profiler on the hAP lite during a download of about 37 Mbit/s between two LAN ports | Switch chip: no extra CPU load. Bridge VLAN filtering: 5.0 points more | [MTCRE LAB-11](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-11%20VLAN%20and%20Switch%20Chip%20on%20hAP%20lite/README.md#-results) |
+| Health and resources of the hAP lite | No sensors; 650 MHz, 32 MiB of RAM, 16 MiB of storage | [MTCNA LAB-14](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA/blob/main/LAB-14%20Device%20Management%20with%20hAP%20lite/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
