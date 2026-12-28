@@ -243,6 +243,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
 - The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 
+## 🔬 Evidence from My Other Labs
+
+The same kind of network was measured with four CHR routers:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| PC to PC through two routers | 5 of 5 replies, `ttl=62` | [MTCRE LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-12%20OSPF%20Single%20Area/README.md#-results) |
+| Two paths with equal cost | Both in the routing table (`+`) | [MTCRE LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-12%20OSPF%20Single%20Area/README.md#-results) |
+| Cost 10 at one end, then at both ends | One router changes its path, then both do | [MTCRE LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-12%20OSPF%20Single%20Area/README.md#-results) |
+| Cable cut | New information after 0.77 s; old neighbour removed after 40.0 s | [MTCRE LAB-12](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-12%20OSPF%20Single%20Area/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
