@@ -268,6 +268,17 @@ Same checks as [Verify (CLI)](#verify-cli).
 - The steps follow the cited manual pages. I have not run this lab yet, so an output or a menu name can differ on your version.
 - The routers are CHRs in GNS3, so the lab has no real provider or physical links; results on hardware can differ.
 
+## 🔬 Evidence from My Other Labs
+
+Areas, redistribution, and the default route were measured with five CHR routers:
+
+| What was tested | Measured result | Recorded in |
+| --- | --- | --- |
+| LSDB in area 1 before and after redistribution | First only types 1 and 3, then also 4 and 5 | [MTCRE LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-13%20OSPF%20Multi-Area%20and%20Redistribution/README.md#-results) |
+| Type 1 route on a near and a distant router | Metric 21 and 24 | [MTCRE LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-13%20OSPF%20Multi-Area%20and%20Redistribution/README.md#-results) |
+| Type 2 route on the same routers | Metric 20 and 20 | [MTCRE LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-13%20OSPF%20Multi-Area%20and%20Redistribution/README.md#-results) |
+| Default route of the ASBR disabled | Withdrawn everywhere, back after enabling | [MTCRE LAB-13](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE/blob/main/LAB-13%20OSPF%20Multi-Area%20and%20Redistribution/README.md#-results) |
+
 ## ⚡ Quick Recap
 
 | Item | Meaning |
