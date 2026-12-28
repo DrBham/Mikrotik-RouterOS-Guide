@@ -33,13 +33,13 @@ The triangle is the smallest network where dynamic routing clearly wins: with st
 
 ### RouterOS 7 OSPF in three objects
 
-| Object | Purpose [[7a]] |
+| Object | Purpose [[4a]] |
 | --- | --- |
 | Instance | One OSPF process, with its version and router ID |
 | Area | An area in that instance; the backbone is `0.0.0.0` |
 | Interface template | Which networks or interfaces run OSPF, and in which area |
 
-The smallest configuration, with the names that the manual uses in its area examples [[8]]:
+The smallest configuration, with the names that the manual uses in its area examples [[5]]:
 
 ```routeros
 /routing/ospf/instance add name=v2inst version=2 router-id=1.2.3.4
@@ -59,7 +59,7 @@ Full argument list: [`/routing/ospf/instance`](https://manual.mikrotik.com/docs/
 
 ### Prefer a path
 
-OSPF takes the path with the lowest total cost, and every interface has cost 1. [[7b]] To use a slow link only as a backup, raise its cost at both ends, because the cost counts only for packets that leave the interface [[7b]]:
+OSPF takes the path with the lowest total cost, and every interface has cost 1. [[4b]] To use a slow link only as a backup, raise its cost at both ends, because the cost counts only for packets that leave the interface [[4b]]:
 
 ```routeros
 /routing/ospf/interface-template/add networks=10.0.12.0/30 area=backbone_v2 cost=10
@@ -75,7 +75,7 @@ In this lab, one template covers all three links. Use one template per link if y
 
 ### Keep strangers out
 
-Every router that sends correct Hello packets can become a neighbour. A shared key prevents this. Set the same three values on both ends of a link [[7c]]:
+Every router that sends correct Hello packets can become a neighbour. A shared key prevents this. Set the same three values on both ends of a link [[4c]]:
 
 | Property | Example |
 | --- | --- |
@@ -169,7 +169,7 @@ R1 (change the router ID on R2 and R3):
 
 CLI reference: [`/routing/ospf/instance`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance/#routing-ospf-instance) · [`/routing/ospf/area`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area/#routing-ospf-area) · [`/routing/ospf/interface-template`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/#routing-ospf-interface-template) · Source: [[1a]]
 
-The `10.0.0.0/16` template covers all three transit links; the second template adds the LAN (use `10.2.2.0/24` and `10.3.3.0/24` on R2 and R3). With `passive`, OSPF advertises the LAN but sends no Hello packets into it. Do this for every LAN without another router. [[7d]]
+The `10.0.0.0/16` template covers all three transit links; the second template adds the LAN (use `10.2.2.0/24` and `10.3.3.0/24` on R2 and R3). With `passive`, OSPF advertises the LAN but sends no Hello packets into it. Do this for every LAN without another router. [[4d]]
 
 ### Step 3 — Neighbours and routes
 
@@ -180,7 +180,7 @@ The `10.0.0.0/16` template covers all three transit links; the second template a
 
 CLI reference: [`/routing/ospf/neighbor`](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/neighbor/#routing-ospf-neighbor) · [`/ip/route`](https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route)
 
-The `/routing/ospf/neighbor` menu lists the active OSPF neighbours. A neighbour in the `Full` state is fully adjacent. [[4]] In `/ip/route`, routes added by OSPF carry the `o` (`ospf`) flag. [[5]] The manual checks its own example with the same command. [[7e]]
+The `/routing/ospf/neighbor` menu lists the active OSPF neighbours. A neighbour in the `Full` state is fully adjacent. [[2]] In `/ip/route`, routes added by OSPF carry the `o` (`ospf`) flag. [[3]] The manual checks its own example with the same command. [[4e]]
 
 Each router should have two neighbours and routes to the two remote LANs.
 
@@ -232,11 +232,11 @@ Same checks as [Verify (CLI)](#verify-cli).
 
 | Symptom | Likely cause | Check / fix |
 | --- | --- | --- |
-| No neighbour | Different area, subnet, mask, or timers | They must match. [[9a]] |
-| No neighbour on a router with the default configuration | The firewall drops OSPF on ports outside the `LAN` list | Accept `protocol=ospf` on that port, above the drop rule. [[9b]] |
-| You do not know which value differs | The log names it, for example `hello interval mismatch` | `/log/print where topics~"ospf"`. A wrong area ID gives no message, so compare it by hand. [[9c]] |
-| Neighbour up, LAN missing | LAN not in an interface template | Add it. [[9a]] |
-| Duplicate router IDs | Same `router-id` on two routers | Set unique IDs. [[9d]] |
+| No neighbour | Different area, subnet, mask, or timers | They must match. [[6a]] |
+| No neighbour on a router with the default configuration | The firewall drops OSPF on ports outside the `LAN` list | Accept `protocol=ospf` on that port, above the drop rule. [[6b]] |
+| You do not know which value differs | The log names it, for example `hello interval mismatch` | `/log/print where topics~"ospf"`. A wrong area ID gives no message, so compare it by hand. [[6c]] |
+| Neighbour up, LAN missing | LAN not in an interface template | Add it. [[6a]] |
+| Duplicate router IDs | Same `router-id` on two routers | Set unique IDs. [[6d]] |
 
 ## 🚧 Limitations
 
@@ -258,10 +258,10 @@ The same kind of network was measured with four CHR routers:
 
 | Item | Meaning |
 | --- | --- |
-| `/routing/ospf/instance add router-id=` | OSPF process [[7a]] |
-| `/routing/ospf/area add area-id=0.0.0.0` | Backbone [[7a]] |
+| `/routing/ospf/instance add router-id=` | OSPF process [[4a]] |
+| `/routing/ospf/area add area-id=0.0.0.0` | Backbone [[4a]] |
 | `/routing/ospf/interface-template add networks= area=` | Where OSPF runs [[1a]] |
-| `passive` | Advertise the network, but have no neighbours there [[10]] |
+| `passive` | Advertise the network, but have no neighbours there [[7]] |
 
 ## 💡 Key Takeaways
 
@@ -275,28 +275,28 @@ Answer first, then open the solution.
 <details>
 <summary><b>1. R1 has a neighbour, but R2 does not know the LAN of R1. What do you check?</b></summary>
 
-Whether an interface template on R1 matches the LAN. [[9a]]
+Whether an interface template on R1 matches the LAN. [[6a]]
 
 </details>
 
 <details>
 <summary><b>2. You copy the configuration of R1 to R2 and change only the addresses. What breaks?</b></summary>
 
-Both have the same Router ID. The neighbours stay in `ExStart`. [[9d]]
+Both have the same Router ID. The neighbours stay in `ExStart`. [[6d]]
 
 </details>
 
 <details>
 <summary><b>3. You raise the cost only on R1. Which direction changes its path?</b></summary>
 
-Only the traffic that leaves R1. Set the cost at both ends. [[7b]]
+Only the traffic that leaves R1. Set the cost at both ends. [[4b]]
 
 </details>
 
 <details>
 <summary><b>4. The path of a cut cable is still used for 40 seconds. When does this happen?</b></summary>
 
-When the ports stay up, for example with a switch in between. The router then waits for the dead interval. BFD finds such a failure in about a second. [[7f]]
+When the ports stay up, for example with a switch in between. The router then waits for the dead interval. BFD finds such a failure in about a second. [[4f]]
 
 </details>
 
@@ -305,32 +305,29 @@ When the ports stay up, for example with a switch in between. The router then wa
 Each citation number opens the exact section of the source.
 
 1. [RouterOS Manual — OSPF Neighbor Relationship](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/): [[1a]] Interfaces in OSPF · [[1b]] Neighbor discovery
-2. [RouterOS Manual — OSPF Neighbor Relationship (timers)](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/)
-3. [RouterOS Manual — Understanding OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/)
-4. [RouterOS CLI Reference — routing/ospf/neighbor](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/neighbor/): [[4]] routing/ospf/neighbor
-5. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/): [[5]] ip/route
-6. [RouterOS Help — IP Routing (Hardware Offloaded Route example)](https://help.mikrotik.com/docs/spaces/ROS/pages/328084/IP+Routing)
-7. [RouterOS Manual — OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/): [[7a]] top of the page · [[7b]] Change the cost of a link · [[7c]] Authenticate OSPF packets · [[7d]] Configure OSPF on three routers · [[7e]] Check OSPF · [[7f]] Detect link failures with BFD
-8. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[8]] Standard area
-9. [RouterOS Manual — OSPF Troubleshooting](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/): [[9a]] Check the neighbor state · [[9b]] Allow OSPF in the firewall · [[9c]] Read the OSPF log · [[9d]] Use a unique Router ID
-10. [RouterOS CLI Reference — routing/ospf/interface-template](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/): [[10]] routing/ospf/interface-template
+2. [RouterOS CLI Reference — routing/ospf/neighbor](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/neighbor/): [[2]] routing/ospf/neighbor
+3. [RouterOS CLI Reference — ip/route](https://manual.mikrotik.com/docs/cli-reference/ip/route/): [[3]] ip/route
+4. [RouterOS Manual — OSPF](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/): [[4a]] top of the page · [[4b]] Change the cost of a link · [[4c]] Authenticate OSPF packets · [[4d]] Configure OSPF on three routers · [[4e]] Check OSPF · [[4f]] Detect link failures with BFD
+5. [RouterOS Manual — OSPF Areas and Virtual Links](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/): [[5]] Standard area
+6. [RouterOS Manual — OSPF Troubleshooting](https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/): [[6a]] Check the neighbor state · [[6b]] Allow OSPF in the firewall · [[6c]] Read the OSPF log · [[6d]] Use a unique Router ID
+7. [RouterOS CLI Reference — routing/ospf/interface-template](https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/): [[7]] routing/ospf/interface-template
 
 [1a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#interfaces-in-ospf "OSPF Neighbor Relationship › Interfaces in OSPF"
 [1b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#neighbor-discovery "OSPF Neighbor Relationship › Neighbor discovery"
-[4]: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/neighbor/#routing-ospf-neighbor "routing/ospf/neighbor › routing/ospf/neighbor"
-[5]: https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route "ip/route › ip/route"
-[7a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/ "OSPF › top of the page"
-[7b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#change-the-cost-of-a-link "OSPF › Change the cost of a link"
-[7c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#authenticate-ospf-packets "OSPF › Authenticate OSPF packets"
-[7d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#configure-ospf-on-three-routers "OSPF › Configure OSPF on three routers"
-[7e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#check-ospf "OSPF › Check OSPF"
-[7f]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#detect-link-failures-with-bfd "OSPF › Detect link failures with BFD"
-[8]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#standard-area "OSPF Areas and Virtual Links › Standard area"
-[9a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#check-the-neighbor-state "OSPF Troubleshooting › Check the neighbor state"
-[9b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#allow-ospf-in-the-firewall "OSPF Troubleshooting › Allow OSPF in the firewall"
-[9c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#read-the-ospf-log "OSPF Troubleshooting › Read the OSPF log"
-[9d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#use-a-unique-router-id "OSPF Troubleshooting › Use a unique Router ID"
-[10]: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/#routing-ospf-interface-template "routing/ospf/interface-template › routing/ospf/interface-template"
+[2]: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/neighbor/#routing-ospf-neighbor "routing/ospf/neighbor › routing/ospf/neighbor"
+[3]: https://manual.mikrotik.com/docs/cli-reference/ip/route/#ip-route "ip/route › ip/route"
+[4a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/ "OSPF › top of the page"
+[4b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#change-the-cost-of-a-link "OSPF › Change the cost of a link"
+[4c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#authenticate-ospf-packets "OSPF › Authenticate OSPF packets"
+[4d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#configure-ospf-on-three-routers "OSPF › Configure OSPF on three routers"
+[4e]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#check-ospf "OSPF › Check OSPF"
+[4f]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/#detect-link-failures-with-bfd "OSPF › Detect link failures with BFD"
+[5]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links/#standard-area "OSPF Areas and Virtual Links › Standard area"
+[6a]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#check-the-neighbor-state "OSPF Troubleshooting › Check the neighbor state"
+[6b]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#allow-ospf-in-the-firewall "OSPF Troubleshooting › Allow OSPF in the firewall"
+[6c]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#read-the-ospf-log "OSPF Troubleshooting › Read the OSPF log"
+[6d]: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq/#use-a-unique-router-id "OSPF Troubleshooting › Use a unique Router ID"
+[7]: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template/#routing-ospf-interface-template "routing/ospf/interface-template › routing/ospf/interface-template"
 
 ---
 
