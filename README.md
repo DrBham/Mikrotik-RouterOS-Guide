@@ -6,6 +6,7 @@
 
 ![RouterOS](https://img.shields.io/badge/MikroTik-RouterOS%20v7-293239?style=flat-square&logo=mikrotik&logoColor=white)
 ![Lessons](https://img.shields.io/badge/Lessons-90-2563EB?style=flat-square)
+![Measured values](https://img.shields.io/badge/Measured%20values-203-0D9488?style=flat-square)
 ![License](https://img.shields.io/badge/License-CC%20BY%204.0-64748B?style=flat-square)
 
 [Start here](#-start-here) · [Lab](#-lab-environment) · [Lessons](#-lessons) · [Lesson index](ROADMAP.md) · [Certification map](CERTIFICATION-MAP.md) · [Sources](#-sources-and-evidence)
@@ -126,7 +127,15 @@ Theory lessons have a section **How It Appears in RouterOS** instead of a lab, w
 
 ## 📚 Sources and evidence
 
-**You can check every statement.** A number such as `[2b]` in the text is a link. It opens the exact section of the source, not the first page of a website. The sources are the official [RouterOS manual](https://manual.mikrotik.com/), the [RFCs](https://www.rfc-editor.org/) for the protocols, and the documentation of the tools.
+**You can check every statement.** A number such as `[2b]` in the text is a link. It opens the exact section of the source, not the first page of a website. The sources are the official [RouterOS manual](https://manual.mikrotik.com/) (version 7.26), the [RFCs](https://www.rfc-editor.org/) for the protocols, and the documentation of the tools.
+
+**Theory and measurements are kept apart.** The guide marks what was tested and what was not:
+
+| Mark | Meaning | Lessons |
+| --- | --- | :---: |
+| `Lab: Recorded` in the header | The lesson was run from start to end, with screenshots | 1 |
+| Section **Evidence from My Other Labs** | 203 values that I measured on real or virtual routers in other projects, each with a link to the lab page | 68 |
+| `Lab: Not recorded` in the header | The steps follow the manual, and I have not run them in this form | 71 |
 
 ## 📁 Repository Structure
 
@@ -149,7 +158,7 @@ Mikrotik-RouterOS-Guide/
 
 ## 🚧 Limitations
 
-- **Read the header of a lesson.** It says whether I have run the lab or whether the steps only follow the manual.
+- **Most labs are not recorded yet.** 1 of 72 labs was run in this repository. The others follow the manual, and an output or a menu name can differ on your version.
 - **One physical router.** The hAP lite has 10/100 Ethernet ports, one 2.4 GHz radio, and the older `wireless` package. Lessons about newer Wi-Fi drivers, PoE output, and large switches are not part of this guide.
 - **Simulated providers.** In the labs about routing, VPN, and failover, the provider is another virtual router.
 - **For learning, not for production.** The configurations are small on purpose. Read every command before you use it in a real network.
@@ -172,6 +181,18 @@ Mikrotik-RouterOS-Guide/
 | **VPN** | An encrypted tunnel that connects networks or devices over the internet |
 | **MTCNA** | MikroTik Certified Network Associate, the first MikroTik certificate |
 | **RFC** | A document that defines an internet protocol |
+
+## 🔗 Related projects
+
+The measured values in the lessons come from the first three projects.
+
+| Project | What it is |
+| --- | --- |
+| [MikroTik MTCNA Home Labs](https://github.com/DrBham/Mikrotik-HomeLabs-MTCNA) | 14 labs that build a small two-site office network |
+| [MikroTik MTCRE Home Labs](https://github.com/DrBham/Mikrotik-HomeLabs-MTCRE) | Routing labs with RouterOS 7, from static routes to OSPF with several areas |
+| [Small Office Multi-Site Network Deployment](https://github.com/DrBham/Small-Office-Multi-Site-Network-Deployment) | A complete network for a fictional company with two sites, built and tested in GNS3 |
+| [NetWatch NOC](https://github.com/DrBham/NetWatch-NOC-Network-Monitoring-System) | A monitoring lab with MikroTik and Zabbix, in progress |
+| [Cisco CCNA Home Labs](https://github.com/DrBham/Cisco-HomeLabs-CCNA) | The same networking ideas on Cisco devices, in progress |
 
 ## 🛠️ Corrections
 
